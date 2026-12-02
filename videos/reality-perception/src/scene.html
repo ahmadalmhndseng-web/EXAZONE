@@ -1,0 +1,216 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/package/files/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/package/files/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:400;src:url(../fonts/package/files/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/package/files/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/package/files/cairo-arabic-900-normal.woff2)}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head>
+<body>
+<span style="font-family:Cairo;font-weight:900;position:absolute;opacity:0">ابت AB=?</span>
+<span style="font-family:Cairo;font-weight:700;position:absolute;opacity:0">ابت</span>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const K=1.035, T=s=>s/K;                         // voice-over tempo factor
+const BG='#0b0f1a', CY='#4de1ff', WARM='#ffb84d', GRAY='#808080';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const outBack=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const prog=(t,a,d)=>clamp((t-a)/d);
+
+// ---- captions (voice-over timing, pre-tempo seconds) ----
+const CAP=[
+ [0.00,1.45,'هذانِ المربّعانِ'],[1.50,3.30,'بنفسِ اللونِ *تمامًا*'],
+ [3.45,4.30,'لا تصدّقني؟'],[4.45,5.05,'*انظُرْ*'],
+ [5.13,6.30,'عينُك لم تُخطئ'],[6.50,9.15,'*لكنّ* دماغَك قرّرَ بدلًا منها'],
+ [9.30,11.40,'كلُّ ما تراهُ الآنَ'],[11.40,13.45,'يصلُك *متأخّرًا*'],
+ [13.62,15.80,'*لذلك* دماغُك يتوقّعُ'],[15.86,17.12,'ويملأُ *الفراغات*'],
+ [17.29,19.25,'وفي عينِك *نقطةٌ عمياء*'],[19.45,20.62,'يرسمُها دماغُك'],[20.66,22.42,'ولا تلاحظُها *أبدًا*'],
+ [22.58,23.85,'*ونتيجةً لذلك*'],[23.99,26.00,'أنتَ لا ترى العالمَ كما هو'],[26.05,28.30,'*بل* كما يتوقّعُه دماغُك'],
+ [28.57,29.10,'والآن…'],[29.37,31.20,'هل ما زالا بنفسِ اللون؟'],
+];
+
+function caption(t){
+  for(const [a,b,txt] of CAP){
+    const A=T(a),B=T(b);
+    if(t<A||t>=B) continue;
+    const p=A===0?1:outBack(clamp((t-A)/0.16));
+    const y=1430;
+    x.save(); x.translate(W/2,y); x.scale(0.85+0.15*p,0.85+0.15*p); x.globalAlpha=A===0?1:clamp((t-A)/0.08);
+    x.direction='rtl'; x.textAlign='center'; x.textBaseline='middle';
+    x.font='900 78px Cairo';
+    // build runs: *word* = highlight
+    const runs=txt.split('*').map((s,i)=>({s,hl:i%2===1})).filter(r=>r.s);
+    const widths=runs.map(r=>x.measureText(r.s).width), total=widths.reduce((a,b)=>a+b,0);
+    // pill
+    x.fillStyle='rgba(0,0,0,0.55)'; roundRect(-total/2-36,-62,total+72,124,30); x.fill();
+    // draw RTL: first run on the right
+    let cur=total/2; x.textAlign='right';
+    runs.forEach((r,i)=>{
+      x.lineWidth=10; x.strokeStyle='rgba(0,0,0,0.6)'; x.strokeText(r.s,cur,4);
+      x.fillStyle=r.hl?WARM:'#fff'; x.fillText(r.s,cur,4); cur-=widths[i];
+    });
+    x.restore();
+  }
+}
+function roundRect(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function text(s,X,Y,size,color,weight=900,alpha=1){x.save();x.globalAlpha=alpha;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.font=`${weight} ${size}px Cairo`;x.fillStyle=color;x.fillText(s,X,Y);x.restore();}
+function vignette(){const g=x.createRadialGradient(W/2,H/2,H*0.25,W/2,H/2,H*0.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.55)');x.fillStyle=g;x.fillRect(0,0,W,H);}
+function grain(t){const n=Math.floor(t*30);for(let i=0;i<220;i++){const r=Math.sin(i*12.9898+n*78.233)*43758.5453;const fx=(r-Math.floor(r));const r2=Math.sin(i*4.1414+n*11.17)*24634.6345;const fy=r2-Math.floor(r2);x.fillStyle=`rgba(255,255,255,${0.03+0.04*fx})`;x.fillRect(fx*W,fy*H,2,2);}}
+
+// ---------- SCENE A / H : illusion ----------
+function sceneIllusion(t, t0, reveal, endLoop){
+  const local=t-t0;
+  const z=1+0.04*clamp(local/4.5);              // slow push-in
+  x.save(); x.translate(W/2,H/2); x.scale(z,z); x.translate(-W/2,-H/2);
+  // gradient background (dark top -> light bottom), fades to neutral on reveal
+  const rv=ease(reveal);
+  const g=x.createLinearGradient(0,250,0,1650);
+  const mix=(a,b)=>Math.round(a+(b-a)*rv);
+  const top=mix(18,40), bot=mix(235,40);
+  g.addColorStop(0,`rgb(${top},${top},${top+6})`); g.addColorStop(1,`rgb(${bot},${bot},${bot})`);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // connecting bar on reveal
+  if(reveal>0){ x.fillStyle=GRAY; const h=ease(clamp(reveal*1.4))*560; x.fillRect(W/2-60,700,120,h*0.5); }
+  // two identical squares
+  x.fillStyle=GRAY; x.fillRect(W/2-170,420,340,340); x.fillRect(W/2-170,960,340,340);
+  for(const [L,Y] of [['A',590],['B',1130]]){x.save();x.direction='ltr';x.textAlign='center';x.textBaseline='middle';x.font='900 120px Cairo';x.fillStyle='rgba(0,0,0,0.35)';x.fillText(L,W/2,Y);x.restore();}
+  x.restore();
+  // hook title
+  const pop=t0===0?1:outBack(clamp(local/0.2));
+  x.save(); x.translate(W/2,300); x.scale(pop,pop);
+  if(reveal>0.5){ x.save(); x.direction='ltr'; x.textAlign='center'; x.textBaseline='middle'; x.font='900 150px Cairo'; x.fillStyle='#3dff8a'; x.fillText('A = B ✓',0,0); x.restore(); }
+  else { x.save(); x.direction='ltr'; x.textAlign='center'; x.textBaseline='middle'; x.font='900 150px Cairo'; x.fillStyle='#fff'; x.fillText('A = B ?',0,0); x.restore(); }
+  x.restore();
+  if(endLoop){ const p=clamp((t-T(29.37))/0.3); text('شاهد مرة أخرى ↻',W/2,1640,54,CY,700,p*0.9); }
+}
+
+// ---------- SCENE C : eye vs brain ----------
+const NODES=[...Array(26)].map((_,i)=>{const a=i*2.399, r=60+Math.sqrt(i)*52; return [Math.cos(a)*r*1.25, Math.sin(a)*r];});
+function brain(cx,cy,s,alpha,pulse,t){
+  x.save(); x.translate(cx,cy); x.scale(s,s); x.globalAlpha=alpha;
+  x.strokeStyle=CY; x.lineWidth=2.5;
+  for(let i=0;i<NODES.length;i++)for(let j=i+1;j<NODES.length;j++){const [a,b]=NODES[i],[c2,d]=NODES[j];const dd=Math.hypot(a-c2,b-d);if(dd<120){x.globalAlpha=alpha*(0.25+0.5*Math.max(0,Math.sin(t*4+i+j)));x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();}}
+  x.globalAlpha=alpha;
+  NODES.forEach(([a,b],i)=>{const r=7+4*Math.max(0,Math.sin(t*5+i))+pulse*6; x.fillStyle=i%5===0?WARM:CY; x.shadowColor=CY; x.shadowBlur=20; x.beginPath(); x.arc(a,b,r,0,7); x.fill();});
+  x.restore();
+}
+function eye(cx,cy,s,alpha,look){
+  x.save(); x.translate(cx,cy); x.scale(s,s); x.globalAlpha=alpha;
+  x.fillStyle='#f4f4f4'; x.beginPath(); x.moveTo(-220,0); x.quadraticCurveTo(0,-170,220,0); x.quadraticCurveTo(0,170,-220,0); x.fill();
+  x.save(); x.clip(); x.fillStyle='#2a6f97'; x.beginPath(); x.arc(look*40,0,92,0,7); x.fill(); x.fillStyle='#000'; x.beginPath(); x.arc(look*40,0,42,0,7); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(look*40+28,-30,16,0,7); x.fill(); x.restore();
+  x.restore();
+}
+function sceneEyeBrain(t){
+  const t0=T(5.13), tb=T(6.5), l=t-t0;
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  const smash=t>=tb, sp=clamp((t-tb)/0.25);
+  // eye: big first, then shrinks to the top
+  const es=smash? 1-0.45*ease(sp) : 0.9+0.1*outBack(clamp(l/0.3));
+  const ey=smash? 900-520*ease(sp) : 900;
+  eye(W/2,ey,es,smash?1-0.4*sp:1,Math.sin(l*2));
+  if(smash){
+    const zoom=1+0.08*Math.exp(-(t-tb)*6);
+    brain(W/2,980,1.5*ease(sp)*zoom,ease(sp),Math.exp(-(t-tb)*4),t);
+    // arrow eye -> brain
+    x.strokeStyle='rgba(255,255,255,0.5)'; x.lineWidth=6; x.setLineDash([16,14]); x.lineDashOffset=-t*80;
+    x.beginPath(); x.moveTo(W/2,500); x.lineTo(W/2,640); x.stroke(); x.setLineDash([]);
+    text('القرار هنا',W/2,1260,64,WARM,700,clamp((t-tb-0.4)/0.3));
+  } else text('عينك',W/2,1160,64,'#fff',700,clamp(l/0.3));
+}
+
+// ---------- SCENE D : delay ----------
+function sceneDelay(t){
+  const t0=T(9.3), l=t-t0;
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  // timeline track
+  x.strokeStyle='rgba(255,255,255,0.15)'; x.lineWidth=4; x.beginPath(); x.moveTo(120,900); x.lineTo(960,900); x.stroke();
+  const pos=s=>120+((Math.sin(s*1.6)+1)/2)*840;
+  const real=pos(l), seen=pos(l-0.35);
+  // real ball
+  x.fillStyle=CY; x.shadowColor=CY; x.shadowBlur=40; x.beginPath(); x.arc(real,900,56,0,7); x.fill(); x.shadowBlur=0;
+  // seen ghost
+  x.strokeStyle=WARM; x.lineWidth=6; x.setLineDash([12,10]); x.beginPath(); x.arc(seen,900,56,0,7); x.stroke(); x.setLineDash([]);
+  text('الواقع',real,790,48,CY,700); text('ما تراه',seen,1010,48,WARM,700);
+  // clock
+  const cx=W/2, cy=480, R=150; x.strokeStyle='#fff'; x.lineWidth=8; x.beginPath(); x.arc(cx,cy,R,0,7); x.stroke();
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2; x.beginPath(); x.moveTo(cx+Math.cos(a)*(R-24),cy+Math.sin(a)*(R-24)); x.lineTo(cx+Math.cos(a)*(R-8),cy+Math.sin(a)*(R-8)); x.stroke();}
+  const ang=Math.floor(l*2)/2*Math.PI - Math.PI/2; x.strokeStyle=WARM; x.lineWidth=8; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(ang)*(R-36),cy+Math.sin(ang)*(R-36)); x.stroke();
+  if(t>T(11.4)) text('متأخّر دائمًا',W/2,1200,92,'#fff',900,clamp((t-T(11.4))/0.2));
+}
+
+// ---------- SCENE E : Kanizsa (brain fills gaps) ----------
+function sceneKanizsa(t){
+  const t0=T(13.62), tf=T(15.86), l=t-t0;
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  const cx=W/2, cy=880, R=330, r=120;
+  const pts=[[0,-1],[0.866,0.5],[-0.866,0.5]].map(([a,b])=>[cx+a*R,cy+b*R]);
+  // illusory triangle glow after "يملأ الفراغات"
+  const fill=clamp((t-tf)/0.6);
+  if(fill>0){ x.save(); x.globalAlpha=fill; x.fillStyle='rgba(77,225,255,0.10)'; x.strokeStyle=CY; x.lineWidth=5; x.shadowColor=CY; x.shadowBlur=30*fill;
+    x.beginPath(); pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b)); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+  pts.forEach(([a,b],i)=>{
+    const p=outBack(clamp((l-i*0.18)/0.35)); if(p<=0) return;
+    const ang=Math.atan2(cy-b,cx-a);
+    x.save(); x.translate(a,b); x.scale(p,p); x.fillStyle='#fff';
+    x.beginPath(); x.moveTo(0,0); x.arc(0,0,r,ang+Math.PI/6,ang-Math.PI/6+Math.PI*2); x.closePath(); x.fill(); x.restore();
+  });
+  text(fill>0?'مثلث… غير موجود':'هل ترى مثلثًا؟',W/2,1290,76,fill>0?WARM:'#fff',900,clamp(l/0.3));
+}
+
+// ---------- SCENE F : blind spot ----------
+function sceneBlind(t){
+  const t0=T(17.29), tf=T(19.45), l=t-t0;
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  const cx=W/2, cy=800;
+  const fill=ease(clamp((t-tf)/0.9));
+  // dotted pattern
+  for(let gy=-9;gy<=9;gy++)for(let gx=-7;gx<=7;gx++){
+    const px=cx+gx*62+(gy%2?31:0), py=cy+gy*54; const d=Math.hypot(px-cx,py-cy); if(d>420) continue;
+    const inHole=d<190; if(inHole && Math.hypot(px-cx,py-cy)>190*fill) continue;
+    x.fillStyle=(gx+gy)%3===0?CY:'rgba(255,255,255,0.75)'; x.beginPath(); x.arc(px,py,9,0,7); x.fill();
+  }
+  // black hole fading out
+  const hole=1-fill;
+  if(hole>0){ const pulse=1+0.04*Math.sin(l*6); x.save(); x.globalAlpha=hole; x.fillStyle='#000'; x.beginPath(); x.arc(cx,cy,190*pulse,0,7); x.fill(); x.strokeStyle=WARM; x.lineWidth=5; x.setLineDash([14,12]); x.lineDashOffset=l*40; x.stroke(); x.restore(); }
+  text(fill>0.5?'دماغك رسمها':'نقطة لا ترى فيها شيئًا',W/2,1290,72,fill>0.5?CY:WARM,900,clamp(l/0.3));
+  if(t>T(20.66)){ const p=clamp((t-T(20.66))/0.3); text('ولا تلاحظ',W/2,280,96,'#fff',900,p); }
+}
+
+// ---------- SCENE G : conclusion ----------
+function sceneConclusion(t){
+  const t0=T(22.58), tb=T(23.99), tc=T(26.05), l=t-t0;
+  x.fillStyle=BG; x.fillRect(0,0,W,H);
+  brain(W/2,880,2.2,0.18,0,t);
+  if(t<tb){ const p=outBack(clamp(l/0.25)); x.save(); x.translate(W/2,860); x.scale(p,p); text('النتيجة',0,0,150,WARM,900); x.restore(); return; }
+  text('أنت لا ترى العالم',W/2,700,96,'#fff',900,clamp((t-tb)/0.2));
+  const p1=clamp((t-tb-0.6)/0.2);
+  text('كما هو',W/2,860,130,'#fff',900,p1*(t>tc?0.45:1));
+  if(t>tc){ // strike-through then the replacement
+    const s=ease(clamp((t-tc)/0.3)); x.strokeStyle='#ff4d6d'; x.lineWidth=14; x.beginPath(); x.moveTo(W/2+230,860); x.lineTo(W/2+230-460*s,860); x.stroke();
+    const p2=outBack(clamp((t-tc-0.25)/0.3)); x.save(); x.translate(W/2,1060); x.scale(p2,p2);
+    x.shadowColor=CY; x.shadowBlur=40; text('بل كما يتوقّعه',0,0,110,CY,900); x.restore();
+    text('دماغك',W/2,1200,110,CY,900,clamp((t-tc-0.6)/0.25));
+  }
+}
+
+function draw(t){
+  x.setTransform(1,0,0,1,0,0); x.globalAlpha=1;
+  if(t<T(5.13)){ const rv=clamp((t-T(4.5))/0.5); sceneIllusion(t,0,rv,false); }
+  else if(t<T(9.3)) sceneEyeBrain(t);
+  else if(t<T(13.62)) sceneDelay(t);
+  else if(t<T(17.29)) sceneKanizsa(t);
+  else if(t<T(22.58)) sceneBlind(t);
+  else if(t<T(28.57)) sceneConclusion(t);
+  else sceneIllusion(t,T(28.57),0,true);
+  vignette(); grain(t);
+  // flash on scene cuts
+  for(const s of [5.13,9.3,13.62,17.29,22.58,28.57]){const d=t-T(s); if(d>=0&&d<0.12){x.fillStyle=`rgba(255,255,255,${0.35*(1-d/0.12)})`;x.fillRect(0,0,W,H);}}
+  if(!(t>=T(23.99)&&t<T(28.57))) caption(t);
+}
+window.draw=draw;
+</script></body></html>
