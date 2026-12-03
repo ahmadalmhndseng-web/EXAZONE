@@ -46,6 +46,12 @@ Use the `storyboard` skill with 3 styles, each with a free key still. The keys c
 - **Warm music:** huashu library `gentle-story` (piano, 84 bpm). Fetch it once with `.claude/skills/huashu-motion/bin/om music build gentle-story` into `~/.cache/huashu-motion/music/tracks/`, copy it to `assets/music.mp3`, and use `music_vol` 0.18. Other moods: `om music` lists them (warm-luminance, bright-step, playful-spark…).
 - **Image limit hit (429 `free_tier_image_limit_reached`):** don't retry. Draw the photo in SVG (tray, skewers, tomatoes, bread) or use an emoji card, deliver the draft, and offer the real photo the next day.
 
+## Voices and credits
+- **Female voices:** the ElevenLabs library has no Iraqi female voice. Leen `AHbaqQt1RVWdzjGu18Q4` is soft and warm but closer to MSA. A designed Iraqi young female voice is saved as «Dina - Iraqi young female» `hOMjkgNMHVterwRVXO1D` (designed with eleven_ttv_v3). Male narrator: `27t8HdkwF7812XrcB2Ua`.
+- **Credits:** a 30 s narration costs ≈380–400 credits on eleven_v4. Check the balance before a full re-voice: a failed run reports «X credits remaining».
+- **One-word fix without re-voicing:** generate only that word (≈6 credits, no tag), trim it with `silenceremove` both ends, then splice it over the old word's window (word timings ±0.03 s). Pad with silence so later timings don't move. Confirm with faster-whisper on the region.
+- **Blueprint style** (`ads/dina/`): a grid background plus SVG strokes drawn with dashoffset; a column cracks (red path + shake), is erased and redrawn; a bridge builds over the river; a title block and a stamp. Good for engineering, education and any project «built step by step».
+
 ## Gotchas (all hit for real)
 - **Silent VO:** `-ss` after `-i` (output seeking) keeps the original timestamps, so `afade=out:st=…` silences every later segment. Always seek before `-i` and add `asetpts=PTS-STARTPTS`. The user got a video with no voice because of this. The levels check in mix.py exists for this reason.
 - **asplit deadlock:** one big filtergraph with `asplit` plus long `adelay`s hung ffmpeg for over 5 minutes. Write the segments to files and mix them as separate inputs (as mix.py does).
