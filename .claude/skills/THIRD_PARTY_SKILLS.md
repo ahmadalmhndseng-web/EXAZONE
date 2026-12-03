@@ -17,3 +17,6 @@ Own skill: `arabic-reel-studio` (Arabic talking-head reels, forced-aligned capti
 - ffmpeg-skill: `python3 .claude/skills/ffmpeg-skill/scripts/<tool>.py`; `scripts/_contract.py doctor` checks the environment.
 - video-shotcraft: Remotion template in `template/` (`npm install` there before first render); sound effects in `assets/audio/`. Demo videos, gallery and README images were not copied.
 - Updating: re-clone the upstream repo and copy the same folders.
+
+## Archived (2026-12-03)
+To cut per-message context, unused skills were moved to `video-kits/skills-archive/`: captions-overlay, edit-video, figma, hyperframes, hyperframes-cli, hyperframes-registry, hyperframes-video-beats, make-a-video, media-use, motion-doctrine, motion-showreel, remotion-to-hyperframes, reverse-any-video, slideshow, style-library, style-sampling, video-shotcraft, video-storytelling, website-to-hyperframes. Restore one with `git mv video-kits/skills-archive/<name> .claude/skills/`.

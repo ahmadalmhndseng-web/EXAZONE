@@ -1,0 +1,20 @@
+# EXAZONE: Arabic video ads & reels
+
+User writes in Arabic (Iraqi dialect). Reply in short Arabic and send finished videos with SendUserFile.
+
+## Where things are
+- `ads/<client>/`: one folder per ad (`ad.config.js` + engine, or HTML + `render.cjs`). Talabati brand: red `#CE1126`, green `#007A3D`.
+- `.claude/skills/`: active skills: `arabic-reel-studio` (speaker reels), `ai-actor-ad` (talking AI actors), `short-form-edit`, `ffmpeg-skill`, `cut-silences`, `cut-mistakes`, `gsap`. Unused HyperFrames/Herk skills are parked in `video-kits/skills-archive/` (move one back into `.claude/skills/` only when needed).
+- Scratch work (raw uploads, frames) goes in the session scratchpad, never in git.
+
+## Rules
+- Never commit videos or frames of a real person the user uploaded; keep them in the scratchpad. AI-generated assets are fine.
+- Final MP4s under 100 MB (GitHub limit): use `-crf 20 -maxrate 10M`.
+- Audio: loudnorm in a separate pass from the video graph; target ≈-14/-15 LUFS, peak ≤ -1 dBFS; one soft whoosh per cut only.
+- ElevenLabs (free plan): no video/avatar models; ~3 images/day; always `generations_count: 1`; never repeat a call to retry. Get an estimate before more than a few images.
+- Playwright render scripts must be `.cjs` (repo is `"type":"module"`).
+- Verify with a contact sheet + `ebur128` before sending.
+
+## Saving tokens
+- Read only the part of a file you need; don't re-read files after editing them.
+- Reuse existing scripts (`render.cjs`, `compose*.sh`, skill scripts) rather than rewriting pipelines.
