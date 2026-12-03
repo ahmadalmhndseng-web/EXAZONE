@@ -1,0 +1,43 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Cairo,sans-serif;background:#f6f4f2}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}.red{background:#CE1126}.wh{background:#f6f4f2}
+.ctr{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.05}
+.w{display:inline-block}
+svg.b{position:absolute;overflow:visible}svg.b path{fill:none;stroke-linecap:round}
+.pill{display:inline-flex;gap:18px;align-items:center;border-radius:999px;padding:18px 54px;font-weight:700}
+.mark{border-radius:80px;display:grid;place-items:center}
+#s1{visibility:visible}
+</style></head><body>
+<div class="sc wh" id="s1"><div class="ctr" style="top:700px;font-size:230px;color:#1d1d1d"><span class="w" id="t1">جوعان؟</span></div>
+ <svg class="b" viewBox="0 0 800 120" style="left:140px;top:1040px;width:800px;height:120px"><path id="b1" d="M780 30 C560 110 260 100 20 60" stroke="#CE1126" stroke-width="26"/></svg></div>
+<div class="sc red" id="s2"><div class="ctr" style="top:600px;font-size:200px;color:#fff"><span class="w" id="t2a">افتح</span><br><span class="w" id="t2b">طلباتي</span></div>
+ <svg class="b" viewBox="0 0 800 120" style="left:140px;top:1150px;width:800px;height:120px"><path id="b2" d="M780 30 C560 110 260 100 20 60" stroke="#fff" stroke-width="22"/></svg></div>
+<div class="sc wh" id="s3"><div class="ctr" style="top:420px;font-size:210px;line-height:1.25">
+ <span class="w" id="t3a" style="color:#1d1d1d">اختار</span><br><span class="w" id="t3b" style="color:#CE1126">اضغط</span><br><span class="w" id="t3c" style="color:#007A3D">وخلص!</span></div></div>
+<div class="sc red" id="s4"><div class="ctr" style="top:560px;font-size:210px;color:#fff"><span class="w" id="t4a">يوصلك</span><br><span class="w" id="t4b">بدقايق</span></div>
+ <svg class="b" viewBox="0 0 800 120" style="left:140px;top:1080px;width:800px;height:120px"><path id="b4" d="M780 30 C560 110 260 100 20 60" stroke="#fff" stroke-width="22"/></svg>
+ <div class="ctr" style="top:1260px"><span class="pill" id="p4" style="background:#fff;color:#007A3D;font-size:70px">✓ وصل طلبك</span></div></div>
+<div class="sc wh" id="s5">
+ <div class="ctr" style="top:520px;display:flex;justify-content:center"><div class="mark" id="m5" style="width:320px;height:320px;background:#CE1126"><svg viewBox="0 0 300 300" style="width:180px;height:180px"><path d="M60 110 H240 L222 260 H78 Z" fill="#fff"/><path d="M110 110 V80 a40 40 0 0 1 80 0 V110" stroke="#fff" stroke-width="18" fill="none"/></svg></div></div>
+ <div class="ctr" id="t5" style="top:900px;font-size:170px;color:#1d1d1d">طلباتي</div>
+ <svg class="b" viewBox="0 0 700 120" style="left:190px;top:1130px;width:700px;height:120px"><path id="b5" d="M680 30 C480 110 230 100 20 60" stroke="#CE1126" stroke-width="22"/></svg>
+ <div class="ctr" style="top:1300px"><span class="pill" id="p5" style="background:#CE1126;color:#fff;font-size:64px">حمّل التطبيق هسّه</span></div></div>
+<script src="assets/gsap.min.js"></script><script>
+window.DUR=10; const tl=gsap.timeline({paused:true});
+const sc=['s1','s2','s3','s4','s5'],cut=[0,1.59,3.23,5.95,7.59];
+sc.forEach((id,i)=>{tl.set('#'+id,{visibility:'visible'},cut[i]);if(i<4)tl.set('#'+id,{visibility:'hidden'},cut[i+1])});
+const all=['#t1','#t2a','#t2b','#t3a','#t3b','#t3c','#t4a','#t4b','#p4','#m5','#t5','#p5'];gsap.set(all,{opacity:0});
+const slam=(s,t,f={})=>tl.fromTo(s,{scale:1.9,opacity:0,filter:'blur(16px)',...f},{scale:1,x:0,y:0,opacity:1,filter:'blur(0px)',duration:.26,ease:'power4.out',immediateRender:false},t);
+const pop=(s,t)=>tl.fromTo(s,{scale:.3,opacity:0},{scale:1,opacity:1,duration:.34,ease:'back.out(2.4)',immediateRender:false},t);
+function draw(s,t,d){const p=document.querySelector(s),L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L,opacity:0});tl.set(p,{opacity:1},t);tl.to(p,{strokeDashoffset:0,duration:d,ease:'power2.inOut'},t)}
+const pulse=(s,t)=>tl.to(s,{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:'power1.inOut'},t);
+slam('#t1',.05); draw('#b1',.5,.45); pulse('#t1',1.045);
+slam('#t2a',1.59,{x:200}); slam('#t2b',2.06,{x:-200}); draw('#b2',2.3,.45); pulse('#t2b',2.681);
+slam('#t3a',3.23); slam('#t3b',3.77); slam('#t3c',4.32); pulse('#t3c',4.863); pulse('#t3c',5.408);
+slam('#t4a',5.95,{y:-120}); slam('#t4b',6.5,{y:120}); draw('#b4',6.7,.4); pop('#p4',7.045);
+pop('#m5',7.59); slam('#t5',7.75); draw('#b5',8.05,.45); pop('#p5',8.4); pulse('#m5',9.226);
+tl.to({},{duration:.01},10); window.seek=t=>tl.seek(t,false); tl.seek(0); window.ready=true;
+</script></body></html>

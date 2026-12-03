@@ -1,0 +1,39 @@
+---
+name: kinetic-app-ad
+description: Analyse a reference reel/ad the user uploads, then build an app/brand ad in that kinetic style (red/white scene flips, brush strokes drawing, pills, phone UI, delivery map, word-on-beat slams) as HTML+GSAP rendered by Playwright, with Iraqi ElevenLabs VO, music on the beat and one whoosh per cut. Use for حلل فيديو / نفس الستايل / إعلان تطبيق / موشن كلمة بكلمة / MANO style.
+---
+
+# Kinetic app ad (reference → storyboard → render)
+
+Working projects: `ads/talabati-mano/` (B: 15 s full-screen, **approved**) and `ads/talabati-mano-c/` (C: 10 s words-on-beat).
+
+## 1. Analysing a reference video (حلل فيديو)
+Run these, then give the answer as an Arabic table of time, scene, text/VO, plus style, strengths, weaknesses and how we'd use it:
+- `ffprobe` (size/fps/duration); cuts: `select='gt(scene,0.12)',showinfo` (0.3 misses soft cuts).
+- Contact sheet: `fps=1,scale=232:-1,drawtext=…pts…,tile=5x4`; crop the area of interest at full res for detail.
+- Loudness: `ebur128=peak=true`; spectrogram `showspectrumpic` (speech harmonics = VO present).
+- VO text: faster-whisper large-v3 is cached. Decode to `f32le` 16 kHz with ffmpeg first, because passing the mp4 path fails (av `metadata_errors` error):
+  `python3 -I -c "…WhisperModel('large-v3',device='cpu',compute_type='int8').transcribe(np.fromfile('a.raw',np.float32))"`.
+- instagram.com is blocked by the proxy, so ask for an upload.
+
+## 2. Storyboard gate
+Use the `storyboard` skill with 3 styles, each with a free key still. The keys come from one HTML file with `#A/#B/#C` sections, screenshotted at deviceScaleFactor 0.5. Wait for the pick. The final is done only on «اعتمد».
+
+## 3. Build
+1. **VO:** `creative_generate_speech`, eleven_v4, narrator `27t8HdkwF7812XrcB2Ua`, `generations_count:1`, with a `[energetic, fast-paced ad read]` tag. Use the returned word timings; the first 4 "words" are the tag. A 15 s ad needs ≈11 s of VO; a 10 s ad ≈6.5 s.
+2. Copy a template from `templates/` to `ads/<client>/index.html`. Copy `scripts/render.cjs` and `templates/gitignore` to `.gitignore`. Assets: `gsap.min.js` and the Cairo 700/900 woff2 (from `ads/talabati-mano/assets/`).
+3. Set the scene `cut=[…]` array and the word times:
+   - **Full ad (B):** whole VO delayed by 1 s after a logo-draw intro, and every word pops at its VO time + 1.
+   - **Words-on-beat (C):** cut the VO into phrases and place each on a music beat. City Groove from 60.3 s has beats at 0.499 + n·0.545 s (`ads/talabati-motion/assets/music.beats.json`).
+4. Quick stills: `AT=0.7,2.2,… node render.cjs check`. Full: `node render.cjs frames` (≈15 s for 450 frames).
+5. **Audio and encode:** write `mix.json` (format in the header of `scripts/mix.py`), then run `python3 -I .claude/skills/kinetic-app-ad/scripts/mix.py mix.json` from the project folder. It cuts the VO segments, adds a whoosh 0.22 s before each cut, mixes in the music at 0.22, runs loudnorm in its own pass, encodes at crf 20 / maxrate 10M, then prints per-segment levels, LUFS and silences.
+6. Verify with a contact sheet and **the mix.py checks** before SendUserFile. No segment may be SILENT, and there must be no unexpected silences.
+
+## Gotchas (all hit for real)
+- **Silent VO:** `-ss` after `-i` (output seeking) keeps the original timestamps, so `afade=out:st=…` silences every later segment. Always seek before `-i` and add `asetpts=PTS-STARTPTS`. The user got a video with no voice because of this. The levels check in mix.py exists for this reason.
+- **asplit deadlock:** one big filtergraph with `asplit` plus long `adelay`s hung ffmpeg for over 5 minutes. Write the segments to files and mix them as separate inputs (as mix.py does).
+- **Brush stroke dot:** a round linecap with full dashoffset still shows a dot. Set the path `opacity:0` and turn it on at draw time (done in `draw()` in the templates).
+- **Hook on frame 0:** the first word must slam in at about 0.05 s, not 0.5 s. A blank first frame loses the scroll.
+- GSAP: always use `immediateRender:false` on fromTo calls placed later in the timeline. Hide pop targets with `gsap.set(…,{opacity:0})` at load.
+- Latin text (App Store and similar) isn't in the Cairo Arabic subset, so it falls back to the system font. That is fine for badges.
+- Claims: «أسعار أرخص», «بدقايق», price or offer tags, and store badges must be confirmed by the user. The logo is a placeholder bag icon until the real logo arrives.
