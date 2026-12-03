@@ -24,6 +24,6 @@ ffmpeg -v error -y -i "$T1" -i "$T2" -framerate 30 -i frames_png/%05d.png -i mix
 [1:v]fps=30,tpad=stop_mode=clone:stop_duration=1,trim=0:3.3,setpts=PTS-STARTPTS,scale=w='trunc(1080*(1.08-0.06*t/3.3)/2)*2':h=-2:eval=frame,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,setsar=1[v2];\
 color=black:s=1080x1920:r=30:d=7.6,setsar=1[v3];\
 [v1][v2][v3]concat=n=3:v=1:a=0,eq=contrast=1.04:saturation=1.06[base];\
-[base][2:v]overlay=0:0:format=auto,noise=alls=7:allf=t,format=yuv420p[o]" \
-  -map "[o]" -map 3:a -t $D -r 30 -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -movflags +faststart ad_talk.mp4
+[base][2:v]overlay=0:0:format=auto,noise=alls=4:allf=t,format=yuv420p[o]" \
+  -map "[o]" -map 3:a -t $D -r 30 -c:v libx264 -crf 20 -maxrate 10M -bufsize 20M -preset medium -c:a aac -b:a 192k -movflags +faststart ad_talk.mp4
 ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ad_talk.mp4
