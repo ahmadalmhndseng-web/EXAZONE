@@ -31,3 +31,12 @@ Source github.com/alchaincyf/huashu-motion @ f4f38bfe, MIT, npm 0.6.1. Manual re
 - imagegen.py shells out to `codex exec -s workspace-write` (optional; codex not installed here).
 - The base64-reversed blob in blind_review.py is just the hidden answer key for blind A/B judging, not obfuscated code.
 - Overlaps huashu-motion: pick one per project.
+
+## greensock/gsap-skills @ aed9cfd (MIT): reviewed 2026-12-03, APPROVE
+- Official, markdown-only references. Installed gsap-core, gsap-timeline, gsap-plugins and gsap-performance (skipped react, frameworks, scrolltrigger and utils). Replaces the HyperFrames `gsap` skill, now archived.
+
+## iart-ai packs (MIT): reviewed 2026-12-03, APPROVE
+- Commits: kinetic-typography-skills 2b79c81, motion-design-skills b85e50c, tiktok-video-skills 88e7152, ad-video-skills cc80716. The motion-skills repo is only an index.
+- Markdown plus small ffprobe/screenshot scripts. No network calls except `npx playwright` inside seek-shot.sh (not installed); the only references are to Google Fonts and CDNs.
+- Installed: kinetic-typography, animation-principles, beat-sync-editing, logo-animation, motion-art-direction, shot-composition, caption-animation, ad-creative-video.
+- Skipped: remotion-video, after-effects, motion-background, color-motion, countdown, lower-thirds, short-form-video (overlaps short-form-edit), testimonial, launch-video.
