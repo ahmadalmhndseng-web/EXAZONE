@@ -11,7 +11,7 @@ Working reference project: `ads/talabati-actors/` (copy it as the starting point
 - ElevenLabs free plan: every video/avatar model (Kling, Seedance, OmniHuman, Aurora, HeyGen, VEED) is locked. Images work but the **daily image limit is ~3 images**; plan scenes around 3 photos.
 - Image node default aspect is 16:9: create nodes with `creative_add_flow_node` + `model_parameters {"aspect_ratio":"9:16","resolution":"2K","quality":"high"}`, then `creative_run_flow_nodes` with `generations_count:1`. 2K ≈ 275 credits/image (1152×2048).
 - Keep the character identical across prompts: repeat the same full description (age, hair, beard, skin, clothes, room, light). End every prompt with "No text, no logos, no watermark."
-- Speech: eleven_v4, `generations_count:1`. Narrator `27t8HdkwF7812XrcB2Ua` (مؤمل العباس); young actor `EHjxqqpt8CoDmTRHAP7P` (Osama). Results include word timings: use them for captions and cuts.
+- Speech: eleven_v4, `generations_count:1`. Narrator `27t8HdkwF7812XrcB2Ua` (مؤمل العباس) or `7GuGTyc18I5wWanLbbNq` (البزاز علي, Iraqi); young actor `EHjxqqpt8CoDmTRHAP7P` (Osama); female actor `lyCai1IuK6JS9oyYHRWs` (Zahraa Nazar, Iraqi). See the preferred voices table in CLAUDE.md. Results include word timings: use them for captions and cuts.
 - Tell the user the actors are AI-generated, not real people. Confirm before spending credits on more than the agreed images.
 
 ## Pipeline
