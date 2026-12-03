@@ -20,8 +20,8 @@ ffmpeg -v error -y -i assets/ali.mp3 -i assets/voice.mp3 -i ../talabati-v4/music
 [vo][mud][fx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.84:level=false,atrim=0:$D[a]" -map "[a]" -ac 2 mix_talk.wav
 # 2) video: talk1 (push-in) + talk2 (slow pull) + black filler, overlay graphics, film grain
 ffmpeg -v error -y -i "$T1" -i "$T2" -framerate 30 -i frames_png/%05d.png -i mix_talk.wav -filter_complex "\
-[0:v]fps=30,scale=1080:1920,tpad=stop_mode=clone:stop_duration=1,trim=0:4.1,setpts=PTS-STARTPTS,scale=w='trunc(1080*(1+0.07*t/4.1)/2)*2':h=-2:eval=frame,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,setsar=1[v1];\
-[1:v]fps=30,scale=1080:1920,tpad=stop_mode=clone:stop_duration=1,trim=0:3.3,setpts=PTS-STARTPTS,scale=w='trunc(1080*(1.08-0.06*t/3.3)/2)*2':h=-2:eval=frame,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,setsar=1[v2];\
+[0:v]fps=30,tpad=stop_mode=clone:stop_duration=1,trim=0:4.1,setpts=PTS-STARTPTS,scale=w='trunc(1080*(1.30+0.12*t/4.1)/2)*2':h=-2:eval=frame,crop=1080:1920:'min(iw-1080,max(0,iw*0.458-540))':0,setsar=1[v1];\
+[1:v]fps=30,tpad=stop_mode=clone:stop_duration=1,trim=0:3.3,setpts=PTS-STARTPTS,scale=w='trunc(1080*(1.08-0.06*t/3.3)/2)*2':h=-2:eval=frame,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.35,setsar=1[v2];\
 color=black:s=1080x1920:r=30:d=7.6,setsar=1[v3];\
 [v1][v2][v3]concat=n=3:v=1:a=0,eq=contrast=1.04:saturation=1.06[base];\
 [base][2:v]overlay=0:0:format=auto,noise=alls=7:allf=t,format=yuv420p[o]" \
