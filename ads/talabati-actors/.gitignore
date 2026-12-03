@@ -1,4 +1,6 @@
 frames/
+frames_png/
 check/
-mix.wav
-sfx.wav
+talk/
+mix*.wav
+sfx*.wav

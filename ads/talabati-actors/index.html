@@ -9,7 +9,7 @@
 @font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2)}
 :root{--red:#CE1126;--green:#007A3D;--dg:#00391D;--mint:#CFFADC}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 #stage{position:absolute;inset:0;overflow:hidden;font-family:Cairo,sans-serif}
 .scene{position:absolute;inset:0;overflow:hidden;opacity:0}
 .photo{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform-origin:50% 40%}
@@ -52,15 +52,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <body>
 <div id="stage">
   <!-- S1 -->
-  <div class="scene" id="s1"><img class="photo" src="assets/s1.png"><div class="shade"></div>
-    <div class="cap"><span class="line" id="c1a">الساعة <b>١٠</b> بالليل..</span><span class="line" id="c1b"><span class="chip">وجوعان؟</span></span></div>
+  <div class="scene hole" id="s1"><div class="shade"></div>
+    <div class="cap"><span class="line" id="c1a">الساعة <b>١٠</b> بالليل..</span><span class="line" id="c1b"><span class="chip">وأنا ميت من الجوع!</span></span></div>
   </div>
   <!-- S2 -->
-  <div class="scene" id="s2"><img class="photo" src="assets/s2.png"><div class="shade"></div>
+  <div class="scene hole" id="s2"><div class="shade"></div>
     <div id="ripple"></div>
     <div id="toast"><div class="ok"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><div class="t1">تم الطلب!</div><div class="t2">طلبك بالطريق إليك</div></div></div>
-    <div class="cap"><span class="line" id="c2a">افتح <b>طلباتي</b></span><span class="line" id="c2b"><span class="chip g">واطلب بضغطة وحدة</span></span></div>
+    <div class="cap"><span class="line" id="c2a">لحظة.. <b>طلباتي!</b></span><span class="line" id="c2b"><span class="chip g">بضغطة وحدة وخلصت</span></span></div>
   </div>
   <!-- route -->
   <div class="scene" id="route">
@@ -101,66 +101,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <div id="flash"></div>
 </div>
 <script src="assets/gsap.min.js"></script>
-<script>
-const D=15, tl=gsap.timeline({paused:true}); window.tl=tl; window.DUR=D;
-const S=(id)=>'#'+id;
-// scene windows
-const W={s1:[0,3.1],s2:[3.1,5.65],route:[5.65,8.35],s6:[8.35,10.3],cta:[10.3,D]};
-for(const [id,[a,b]] of Object.entries(W)){
-  tl.set(S(id),{opacity:1},a); if(b<D) tl.set(S(id),{opacity:0},b);
-  if(a>0){ // punch-in cut + flash
-    tl.fromTo(S(id),{scale:1.12,filter:'blur(14px)'},{scale:1,filter:'blur(0px)',duration:.32,ease:'expo.out'},a);
-    tl.fromTo('#flash',{opacity:.55},{opacity:0,duration:.22,ease:'power2.out',immediateRender:false},a);
-  }
-}
-// Ken Burns per photo
-tl.fromTo('#s1 .photo',{scale:1.02,x:0,y:0},{scale:1.16,x:-20,y:30,duration:3.1,ease:'none'},0);
-tl.fromTo('#s2 .photo',{scale:1.14,y:-30},{scale:1.04,y:10,duration:2.55,ease:'none'},3.1);
-tl.fromTo('#s6 .photo',{scale:1.05,x:30},{scale:1.15,x:-20,duration:1.95,ease:'none'},8.35);
-// caption helper: spring-in per line
-function line(sel,t,out){tl.fromTo(sel,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.38,ease:'back.out(2)'},t);
-  if(out) tl.to(sel,{opacity:0,y:-20,duration:.15},out);}
-line('#c1a',0.45); line('#c1b',2.0);
-tl.fromTo('#c1b .chip',{rotation:-6},{rotation:0,duration:.5,ease:'elastic.out(1,.4)'},2.0);
-line('#c2a',3.15); line('#c2b',4.2);
-// tap ripple + toast
-tl.set('#ripple',{left:750,top:1100},4.55);
-tl.fromTo('#ripple',{scale:.3,opacity:.9},{scale:2.2,opacity:0,duration:.55,ease:'power2.out',immediateRender:false},4.55);
-tl.fromTo('#toast',{y:-140,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(1.8)'},4.85);
-// bug (brand mark) shows during story
-tl.fromTo('#bug',{opacity:0,x:40},{opacity:1,x:0,duration:.4,ease:'power3.out'},3.2);
-tl.to('#bug',{opacity:0,duration:.2},10.2);
-// route draw + bike along path
-const P=document.getElementById('pathFill'), L=P.getTotalLength();
-gsap.set(P,{strokeDasharray:L,strokeDashoffset:L});
-tl.fromTo('#pinA',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.35,ease:'back.out(2.5)'},5.75);
-tl.fromTo('#pinB',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.35,ease:'back.out(2.5)'},5.95);
-const prog={p:0};
-tl.to(prog,{p:1,duration:2.0,ease:'power1.inOut',onUpdate:()=>{
-  P.style.strokeDashoffset=L*(1-prog.p); const q=P.getPointAtLength(L*prog.p), q2=P.getPointAtLength(Math.min(L,L*prog.p+4));
-  const ang=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI; document.getElementById('bike').setAttribute('transform',`translate(${q.x} ${q.y-36}) rotate(${Math.max(-25,Math.min(25,ang-40))})`);}},6.0);
-tl.call(()=>{},null,6.0);
-tl.fromTo('#route svg',{scale:1.0},{scale:1.08,transformOrigin:'60% 60%',duration:2.7,ease:'none'},5.65);
-tl.to('#pinB',{scale:1.35,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},8.0);
-line('#c3a',5.75); line('#c3b',7.2);
-line('#c4a',8.45); line('#c4b',9.15);
-tl.fromTo('#c4b .chip',{scale:.6},{scale:1,duration:.5,ease:'elastic.out(1,.45)'},9.15);
-// CTA
-tl.fromTo('#cta .rays',{rotation:0},{rotation:40,duration:4.7,ease:'none'},10.3);
-tl.fromTo('#cta .app',{scale:0,rotation:-20},{scale:1,rotation:0,duration:.6,ease:'back.out(2.2)'},10.35);
-tl.fromTo('#cta .name',{y:80,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(2)'},10.5);
-tl.fromTo('#cta .tag',{y:50,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},11.05);
-tl.fromTo('#cta .btn',{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.4)'},12.0);
-tl.fromTo('#cta .stores',{opacity:0},{opacity:1,duration:.4},12.4);
-tl.fromTo('#cta .hand',{opacity:0,x:120,y:120},{opacity:1,x:0,y:0,duration:.45,ease:'power3.out'},12.7);
-tl.to('#cta .hand',{scale:.85,duration:.12,yoyo:true,repeat:1},13.2);
-tl.to('#cta .btn',{scale:.94,duration:.12,yoyo:true,repeat:1},13.2);
-tl.to('#cta .btn',{scale:1.05,duration:.5,yoyo:true,repeat:3,ease:'sine.inOut'},13.5);
-// film grain (deterministic per frame)
-const g=document.getElementById('grain'), gx=g.getContext('2d'), img=gx.createImageData(540,960);
-function grain(seed){let s=seed*9301+49297;for(let i=0;i<img.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s>>23;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}gx.putImageData(img,0,0)}
-window.seek=t=>{tl.time(t); grain(Math.floor(t*30)%8+1)};
-window.ready=true; window.seek(0);
-</script>
+<script src="timeline.js"></script>
+
 </body>
 </html>
