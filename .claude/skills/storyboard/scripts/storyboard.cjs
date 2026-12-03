@@ -12,7 +12,7 @@ const img=p=>{const f=path.resolve(base,p); const ext=path.extname(f).slice(1).r
   const b=await chromium.launch(); const pg=await b.newPage({viewport:{width:1800,height:1000},deviceScaleFactor:1});
   for(const [i,s] of cfg.styles.entries()){
     const pal=s.palette||['#222','#888'];
-    const cards=s.frames.map((f,k)=>`<div class="card"><div class="ph" style="background:${pal[k%pal.length]}">${f.img?`<img src="${img(f.img)}">`:`<span>${esc(f.shot)}</span>`}<b class="n">${k+1}</b></div>
+    const cards=s.frames.map((f,k)=>`<div class="card"><div class="ph" style="background:${pal[k%pal.length]};color:${/^#[ef]/i.test(pal[k%pal.length])?"#333":"#fff"}">${f.img?`<img src="${img(f.img)}">`:`<span>${esc(f.shot)}</span>`}<b class="n">${k+1}</b></div>
       <div class="meta"><div class="t">${esc(f.t)}</div>${f.shot&&f.img?`<div class="shot">🎬 ${esc(f.shot)}</div>`:''}${f.text?`<div class="txt">📝 ${esc(f.text)}</div>`:''}${f.vo?`<div class="vo">🎙 ${esc(f.vo)}</div>`:''}</div></div>`).join('');
     await pg.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
       body{margin:0;background:#f4f1ec;font-family:'Noto Sans Arabic','DejaVu Sans',sans-serif;color:#1d1d1d;padding:40px;width:1720px}
