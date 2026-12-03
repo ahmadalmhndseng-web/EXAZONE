@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Talabati Actors Ad</title>
+<style>
+@font-face{font-family:Lalezar;src:url(assets/lalezar-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2)}
+:root{--red:#CE1126;--green:#007A3D;--dg:#00391D;--mint:#CFFADC}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:Cairo,sans-serif}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.photo{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform-origin:50% 40%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 100%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);z-index:50}
+#grain{position:absolute;inset:-50%;width:200%;height:200%;z-index:51;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60}
+/* captions */
+.cap{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;z-index:40}
+.line{display:block;font-family:Lalezar;font-size:118px;line-height:1.15;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.line b{font-weight:400;color:var(--mint)}
+.chip{display:inline-block;background:var(--red);color:#fff;font-family:Lalezar;font-size:96px;line-height:1.2;padding:4px 40px 12px;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.chip.g{background:var(--green)}
+.w{display:inline-block}
+/* brand bug */
+#bug{position:absolute;top:90px;right:70px;z-index:45;display:flex;align-items:center;gap:18px;opacity:0}
+#bug .ic{width:84px;height:84px;border-radius:22px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#bug span{font-family:Lalezar;font-size:62px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+/* order toast */
+#toast{position:absolute;left:110px;right:110px;top:330px;z-index:42;background:#fff;border-radius:34px;padding:30px 36px;display:flex;align-items:center;gap:26px;box-shadow:0 30px 70px rgba(0,0,0,.4);opacity:0}
+#toast .ok{width:96px;height:96px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+#toast .t1{font:900 50px Cairo;color:var(--dg)}
+#toast .t2{font:700 36px Cairo;color:#5a6b62}
+#ripple{position:absolute;width:160px;height:160px;border-radius:50%;border:8px solid #fff;z-index:41;opacity:0}
+/* route */
+#route{background:var(--dg)}
+#route svg{position:absolute;inset:0}
+.pinlbl{font:900 46px Cairo;fill:#fff}
+/* cta */
+#cta{background:var(--red)}
+#cta .rays{position:absolute;left:50%;top:38%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,rgba(255,255,255,0) 8deg 16deg)}
+#cta .app{position:absolute;left:50%;top:430px;width:300px;height:300px;margin-left:-150px;border-radius:76px;background:#fff;display:grid;place-items:center;box-shadow:0 40px 90px rgba(0,0,0,.3)}
+#cta .name{position:absolute;left:0;right:0;top:770px;text-align:center;font-family:Lalezar;font-size:230px;color:#fff;line-height:1}
+#cta .tag{position:absolute;left:0;right:0;top:1040px;text-align:center;font:900 76px Cairo;color:var(--mint)}
+#cta .btn{position:absolute;left:50%;top:1250px;transform:translateX(-50%);background:#fff;color:var(--red);font:900 66px Cairo;padding:26px 70px;border-radius:999px;white-space:nowrap;display:flex;gap:22px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+#cta .stores{position:absolute;left:0;right:0;top:1470px;text-align:center;font:700 40px Cairo;color:rgba(255,255,255,.85)}
+#cta .hand{position:absolute;width:120px;left:560px;top:1330px;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- S1 -->
+  <div class="scene" id="s1"><img class="photo" src="assets/s1.png"><div class="shade"></div>
+    <div class="cap"><span class="line" id="c1a">الساعة <b>١٠</b> بالليل..</span><span class="line" id="c1b"><span class="chip">وجوعان؟</span></span></div>
+  </div>
+  <!-- S2 -->
+  <div class="scene" id="s2"><img class="photo" src="assets/s2.png"><div class="shade"></div>
+    <div id="ripple"></div>
+    <div id="toast"><div class="ok"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="t1">تم الطلب!</div><div class="t2">طلبك بالطريق إليك</div></div></div>
+    <div class="cap"><span class="line" id="c2a">افتح <b>طلباتي</b></span><span class="line" id="c2b"><span class="chip g">واطلب بضغطة وحدة</span></span></div>
+  </div>
+  <!-- route -->
+  <div class="scene" id="route">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+      <defs><pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0H0V90" fill="none" stroke="rgba(207,250,220,.08)" stroke-width="3"/></pattern></defs>
+      <rect width="1080" height="1920" fill="url(#grid)"/>
+      <path id="river" d="M-80 380 C 260 520, 180 820, 520 900 S 880 1180, 1160 1260" fill="none" stroke="#0E6B8C" stroke-width="150" stroke-linecap="round" opacity=".9"/>
+      <path d="M-80 380 C 260 520, 180 820, 520 900 S 880 1180, 1160 1260" fill="none" stroke="#3FB6D9" stroke-width="10" stroke-dasharray="30 40" opacity=".5"/>
+      <text x="880" y="1010" class="pinlbl" style="font-size:40px;fill:#8fd8ef" text-anchor="middle">دجلة</text>
+      <path id="path" d="M250 560 C 420 700, 360 860, 560 960 S 760 1140, 820 1230" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 34"/>
+      <path id="pathFill" d="M250 560 C 420 700, 360 860, 560 960 S 760 1140, 820 1230" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+      <g id="pinA" transform="translate(250 560)"><circle r="46" fill="#fff"/><circle r="22" fill="#CE1126"/><text y="-80" class="pinlbl" text-anchor="middle">المطعم</text></g>
+      <g id="pinB" transform="translate(820 1230)"><circle r="56" fill="#CE1126"/><path d="M-26 6 L0 -20 L26 6 V28 H-26Z" fill="#fff"/><text y="110" class="pinlbl" text-anchor="middle">بيتك</text></g>
+      <g id="bike"><g transform="scale(1.25)">
+        <circle cx="-34" cy="22" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="36" cy="22" r="17" fill="none" stroke="#fff" stroke-width="8"/>
+        <path d="M-34 22 L-6 22 L10 -4 L36 22" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="-58" y="-46" width="46" height="40" rx="8" fill="#CE1126" stroke="#fff" stroke-width="5"/>
+        <circle cx="12" cy="-30" r="13" fill="#fff"/></g></g>
+    </svg>
+    <div class="cap" style="bottom:250px"><span class="line" id="c3a">الأكل يوصلك <b>حار</b></span><span class="line" id="c3b"><span class="chip">لباب البيت</span></span></div>
+  </div>
+  <!-- S6 -->
+  <div class="scene" id="s6"><img class="photo" src="assets/s6.png"><div class="shade"></div>
+    <div class="cap"><span class="line" id="c4a">وقعدتك صارت</span><span class="line" id="c4b"><span class="chip">أحلى</span></span></div>
+  </div>
+  <!-- CTA -->
+  <div class="scene" id="cta"><div class="rays"></div>
+    <div class="app"><svg width="190" height="190" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z" fill="#CE1126"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="#CE1126" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <div class="name">طلباتي</div>
+    <div class="tag">شنو تاكل اليوم؟</div>
+    <div class="btn"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="#CE1126" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>حمّل التطبيق هسّه</div>
+    <div class="stores">متوفر على App Store و Google Play</div>
+    <svg class="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="#fff" stroke="#00391D" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  </div>
+  <div id="bug"><div class="ic"><svg width="52" height="52" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z" fill="#fff"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>طلباتي</span></div>
+  <canvas id="grain" width="540" height="960"></canvas>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const D=15, tl=gsap.timeline({paused:true}); window.tl=tl; window.DUR=D;
+const S=(id)=>'#'+id;
+// scene windows
+const W={s1:[0,3.1],s2:[3.1,5.65],route:[5.65,8.35],s6:[8.35,10.3],cta:[10.3,D]};
+for(const [id,[a,b]] of Object.entries(W)){
+  tl.set(S(id),{opacity:1},a); if(b<D) tl.set(S(id),{opacity:0},b);
+  if(a>0){ // punch-in cut + flash
+    tl.fromTo(S(id),{scale:1.12,filter:'blur(14px)'},{scale:1,filter:'blur(0px)',duration:.32,ease:'expo.out'},a);
+    tl.fromTo('#flash',{opacity:.55},{opacity:0,duration:.22,ease:'power2.out',immediateRender:false},a);
+  }
+}
+// Ken Burns per photo
+tl.fromTo('#s1 .photo',{scale:1.02,x:0,y:0},{scale:1.16,x:-20,y:30,duration:3.1,ease:'none'},0);
+tl.fromTo('#s2 .photo',{scale:1.14,y:-30},{scale:1.04,y:10,duration:2.55,ease:'none'},3.1);
+tl.fromTo('#s6 .photo',{scale:1.05,x:30},{scale:1.15,x:-20,duration:1.95,ease:'none'},8.35);
+// caption helper: spring-in per line
+function line(sel,t,out){tl.fromTo(sel,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.38,ease:'back.out(2)'},t);
+  if(out) tl.to(sel,{opacity:0,y:-20,duration:.15},out);}
+line('#c1a',0.45); line('#c1b',2.0);
+tl.fromTo('#c1b .chip',{rotation:-6},{rotation:0,duration:.5,ease:'elastic.out(1,.4)'},2.0);
+line('#c2a',3.15); line('#c2b',4.2);
+// tap ripple + toast
+tl.set('#ripple',{left:750,top:1100},4.55);
+tl.fromTo('#ripple',{scale:.3,opacity:.9},{scale:2.2,opacity:0,duration:.55,ease:'power2.out',immediateRender:false},4.55);
+tl.fromTo('#toast',{y:-140,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(1.8)'},4.85);
+// bug (brand mark) shows during story
+tl.fromTo('#bug',{opacity:0,x:40},{opacity:1,x:0,duration:.4,ease:'power3.out'},3.2);
+tl.to('#bug',{opacity:0,duration:.2},10.2);
+// route draw + bike along path
+const P=document.getElementById('pathFill'), L=P.getTotalLength();
+gsap.set(P,{strokeDasharray:L,strokeDashoffset:L});
+tl.fromTo('#pinA',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.35,ease:'back.out(2.5)'},5.75);
+tl.fromTo('#pinB',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.35,ease:'back.out(2.5)'},5.95);
+const prog={p:0};
+tl.to(prog,{p:1,duration:2.0,ease:'power1.inOut',onUpdate:()=>{
+  P.style.strokeDashoffset=L*(1-prog.p); const q=P.getPointAtLength(L*prog.p), q2=P.getPointAtLength(Math.min(L,L*prog.p+4));
+  const ang=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI; document.getElementById('bike').setAttribute('transform',`translate(${q.x} ${q.y-36}) rotate(${Math.max(-25,Math.min(25,ang-40))})`);}},6.0);
+tl.call(()=>{},null,6.0);
+tl.fromTo('#route svg',{scale:1.0},{scale:1.08,transformOrigin:'60% 60%',duration:2.7,ease:'none'},5.65);
+tl.to('#pinB',{scale:1.35,duration:.18,yoyo:true,repeat:1,ease:'power2.out'},8.0);
+line('#c3a',5.75); line('#c3b',7.2);
+line('#c4a',8.45); line('#c4b',9.15);
+tl.fromTo('#c4b .chip',{scale:.6},{scale:1,duration:.5,ease:'elastic.out(1,.45)'},9.15);
+// CTA
+tl.fromTo('#cta .rays',{rotation:0},{rotation:40,duration:4.7,ease:'none'},10.3);
+tl.fromTo('#cta .app',{scale:0,rotation:-20},{scale:1,rotation:0,duration:.6,ease:'back.out(2.2)'},10.35);
+tl.fromTo('#cta .name',{y:80,opacity:0},{y:0,opacity:1,duration:.45,ease:'back.out(2)'},10.5);
+tl.fromTo('#cta .tag',{y:50,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'},11.05);
+tl.fromTo('#cta .btn',{scale:0,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2.4)'},12.0);
+tl.fromTo('#cta .stores',{opacity:0},{opacity:1,duration:.4},12.4);
+tl.fromTo('#cta .hand',{opacity:0,x:120,y:120},{opacity:1,x:0,y:0,duration:.45,ease:'power3.out'},12.7);
+tl.to('#cta .hand',{scale:.85,duration:.12,yoyo:true,repeat:1},13.2);
+tl.to('#cta .btn',{scale:.94,duration:.12,yoyo:true,repeat:1},13.2);
+tl.to('#cta .btn',{scale:1.05,duration:.5,yoyo:true,repeat:3,ease:'sine.inOut'},13.5);
+// film grain (deterministic per frame)
+const g=document.getElementById('grain'), gx=g.getContext('2d'), img=gx.createImageData(540,960);
+function grain(seed){let s=seed*9301+49297;for(let i=0;i<img.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s>>23;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255}gx.putImageData(img,0,0)}
+window.seek=t=>{tl.time(t); grain(Math.floor(t*30)%8+1)};
+window.ready=true; window.seek(0);
+</script>
+</body>
+</html>
