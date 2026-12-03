@@ -67,3 +67,6 @@ Then check: `ffprobe` video+audio duration equal the cut length; grab 4–6 fram
 - `loudnorm` shortens audio → compose.py pads with `apad` and trims; without it the video ends early.
 - Don't `pkill -f` patterns that match your own shell; don't pipe long renders into `tail -0`.
 - Long renders: run in background and wait for the completion notice.
+
+## Approval gate
+Before any paid generation or final render, run the `storyboard` skill: 2–3 styles, then wait for the user to pick one. Deliver the final as a draft; the project is complete only after the user explicitly approves.

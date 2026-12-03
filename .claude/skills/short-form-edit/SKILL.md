@@ -337,3 +337,6 @@ Return a playable final MP4, its absolute path, and the skill path. Keep the
 composition, assets, source and retimed transcripts, EDL, shot/event plan, audio
 stems, reference analysis, and QA evidence in the project. Clearly identify the
 final version. Never label a draft final or claim guaranteed viral performance.
+
+## Approval gate
+Before any paid generation or final render, run the `storyboard` skill: 2–3 styles, then wait for the user to pick one. Deliver the final as a draft; the project is complete only after the user explicitly approves.

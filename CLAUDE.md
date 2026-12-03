@@ -7,6 +7,9 @@ User writes in Arabic (Iraqi dialect). Reply in short Arabic and send finished v
 - `.claude/skills/`: active skills: `arabic-reel-studio` (speaker reels), `ai-actor-ad` (talking AI actors), `short-form-edit`, `ffmpeg-skill`, `cut-silences`, `cut-mistakes`, `gsap`. Unused HyperFrames/Herk skills are parked in `video-kits/skills-archive/` (move one back into `.claude/skills/` only when needed).
 - Scratch work (raw uploads, frames) goes in the session scratchpad, never in git.
 
+## Approval gate (user's standing rule)
+Every new project starts with a storyboard in 2–3 styles (`storyboard` skill), and no final render happens before the user picks a style. A project is finished only when the user explicitly approves the final video. Until then, send drafts and keep iterating.
+
 ## Rules
 - Never commit videos or frames of a real person the user uploaded; keep them in the scratchpad. AI-generated assets are fine.
 - Final MP4s under 100 MB (GitHub limit): use `-crf 20 -maxrate 10M`.

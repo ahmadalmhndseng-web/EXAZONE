@@ -28,3 +28,6 @@ Working reference project: `ads/talabati-actors/` (copy it as the starting point
 - GSAP `fromTo` renders its start state immediately: use `immediateRender:false` on flashes/ripples placed later in the timeline, otherwise a white haze covers the opening.
 - Keep pins and labels above the caption zone (bottom ~600 px).
 - Don't claim store availability or delivery times unless the user confirms.
+
+## Approval gate
+Before any paid generation or final render, run the `storyboard` skill: 2–3 styles, then wait for the user to pick one. Deliver the final as a draft; the project is complete only after the user explicitly approves.
