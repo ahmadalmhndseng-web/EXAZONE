@@ -26,7 +26,7 @@ vf=(f"[0:v]{grade},scale=w='trunc(1080*({ze})/2)*2':h='trunc(1920*({ze})/2)*2':e
 af=f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=9,apad=whole_dur={D}[vo]"; ains=["-i",a.video]; mix=["[vo]"]; k=1
 if a.sfx: ains+=["-i",a.sfx]; mix.append(f"[{k}:a]"); k+=1
 if a.music: ains+=["-stream_loop","-1","-i",a.music]; af+=f";[{k}:a]volume={a.music_db}dB[mu]"; mix.append("[mu]"); k+=1
-af+=f";{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,atrim=0:{D}[a]"
+af+=f";{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.84:level=false,atrim=0:{D}[a]"   # true-peak headroom after SFX
 mixwav=a.out+".mix.wav"
 subprocess.run(["ffmpeg","-y","-v","error"]+ains+["-filter_complex",af,"-map","[a]","-ar","48000","-ac","2",mixwav],check=True)
 # pass 2: picture + mixed audio

@@ -10,12 +10,12 @@ import json, argparse
 ap=argparse.ArgumentParser(); ap.add_argument("words"); ap.add_argument("cards"); ap.add_argument("out")
 ap.add_argument("--style",default="box",choices=["box","outline"]); ap.add_argument("--accent",default="3DE0D0")
 ap.add_argument("--neg",default="FF6B6B"); ap.add_argument("--pos",default="7CE38B")
-ap.add_argument("--size",type=int,default=80); ap.add_argument("--y",type=int,default=1420)
+ap.add_argument("--size",type=int,default=92); ap.add_argument("--y",type=int,default=1420)
 ap.add_argument("--chunk",type=int,default=3); ap.add_argument("--lead",type=float,default=0.077)
 ap.add_argument("--font",default="Cairo ExtraBold")
 a=ap.parse_args(); B="\\"
 def ts(t): t=max(t,0); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
-bgr=lambda h:f"&H00{h[4:6]}{h[2:4]}{h[0:2]}&"
+bgr=lambda h:f"&H{h[4:6]}{h[2:4]}{h[0:2]}&"   # \\c takes 6-digit BGR
 COL={"key":bgr(a.accent.lstrip('#')),"neg":bgr(a.neg.lstrip('#')),"pos":bgr(a.pos.lstrip('#'))}
 W=json.load(open(a.words,encoding="utf-8"))
 cards=[c for c in json.load(open(a.cards))["cards"] if not c.get("virtual") and not c.get("nohide")]
@@ -34,7 +34,7 @@ for k,g in enumerate(chunks):
     s=g[0]["s"]-a.lead; e=(chunks[k+1][0]["s"]-a.lead) if k+1<len(chunks) else g[-1]["e"]+0.3
     e=min(e,g[-1]["e"]+0.6)
     flag=next((f for f in ("neg","pos","key") if any(x.get(f) for x in g)),None)
-    col="{"+B+"c"+(COL[flag] if flag else "&H00FFFFFF&")+"}"
+    col="{"+B+"c"+(COL[flag] if flag else "&HFFFFFF&")+"}"
     txt=" ".join(x["w"] for x in g)
     for hs,he in hide:
         if e<=hs or s>=he: continue
