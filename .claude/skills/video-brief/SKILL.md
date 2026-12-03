@@ -30,6 +30,13 @@ Order: **brief questions → storyboard (2–3 styles) → pick → draft → «
 - If the user first wants text, still write it as narrator lines in a shot table, so «لفيديو» can follow without rewriting.
 - When it turns into a video, ask only what is still missing: logo (temporary by default) and the end line (the slogan only, or booking, or address).
 
+## Stories about a real named person (e.g. a student)
+- Ask: written or video, angle (challenge / congratulation / inspiration / light), duration plus who speaks (her own voice in first person, or a narrator).
+- Never invent personal facts (thesis title, grades, dates). Use only what the user gave and say so.
+- Never show an AI-generated face presented as that person. Styles to offer: no-face cinematic (hands, places), a drawn style (blueprint / illustration), or their real photos (scratchpad only, never git).
+- Voice: the user wants an **Iraqi** female voice. Use the designed «Dina - Iraqi young female» `hOMjkgNMHVterwRVXO1D` when credits allow, not an MSA library voice.
+- The user often answers a question with a correction instead of picking an option (e.g. «بدل اعدته ضع اكرره»). Apply the correction first, then ask the open choice again once. If they still don't pick, choose the first option and say they can switch.
+
 ## Optional (only when relevant)
 - AI actors: gender and age of the actor, location (بيت، شارع، محل).
 - Edit of footage: keep or remove the mistakes, caption style, music on or off.
