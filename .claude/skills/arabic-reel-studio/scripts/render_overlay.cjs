@@ -1,5 +1,5 @@
-// node render_overlay.js <workdir> [outdir=ov] [port=8790] -> transparent PNG sequence of overlay.html + cards.json
-const { chromium } = require('playwright'); const fs=require('fs'), path=require('path');
+// node render_overlay.cjs <workdir> [outdir=ov] [port=8790] -> transparent PNG sequence of overlay.html + cards.json
+let chromium; try{({chromium}=require('playwright'))}catch{({chromium}=require(require.resolve('playwright',{paths:[process.cwd(),process.argv[2]||'.']})))} const fs=require('fs'), path=require('path');
 (async()=>{
   const wd=path.resolve(process.argv[2]||'.'), out=path.join(wd,process.argv[3]||'ov'), port=+(process.argv[4]||8790);
   const cfg=JSON.parse(fs.readFileSync(path.join(wd,'cards.json'))); const FPS=30, N=Math.ceil(cfg.dur*FPS);

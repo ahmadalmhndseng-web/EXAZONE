@@ -43,7 +43,7 @@ Write `cards.json` (see `assets/cards.example.json`): `dur` = video length, opti
 `*word*` → accent colour, `\n` → line break. Only use numbers/quotes the speaker actually says. Floating cards sit at y≈1250 (above captions area), full-screen scenes cover the speaker — use them for quotes/dialogues, keep most of the reel on the face.
 
 ```bash
-cp <skill>/assets/overlay.html $W/ && node <skill>/scripts/render_overlay.js $W ov   # transparent PNGs
+cp <skill>/assets/overlay.html $W/ && node <skill>/scripts/render_overlay.cjs $W ov   # transparent PNGs
 ```
 
 ## 3. Captions, sound, final render
