@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Final render: colour grade + step zooms on pauses + captions + overlay PNGs + voice/sfx mix (-14..-15 LUFS).
+usage: compose.py video.mp4 words.json captions.ass ovdir out.mp4 [--sfx sfx.wav] [--music bed.wav --music-db -26]"""
+import subprocess, json, argparse
+ap=argparse.ArgumentParser()
+for k in ["video","words","ass","ov","out"]: ap.add_argument(k)
+ap.add_argument("--sfx"); ap.add_argument("--music"); ap.add_argument("--music-db",type=float,default=-26); ap.add_argument("--zoom",type=float,default=1.15)
+a=ap.parse_args()
+D=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",a.video]))
+w=json.load(open(a.words,encoding="utf-8"))
+pts=[(0.0,1.0)]; last=0.0; z=1.0
+for i in range(1,len(w)):      # alternate zoom at natural pauses, every 2.2-4 s
+    t=w[i]["s"]; gap=w[i]["s"]-w[i-1]["e"]
+    if (t-last>=2.2 and gap>=0.08) or t-last>=4.0: z=a.zoom if z==1.0 else 1.0; pts.append((round(t,2),z)); last=t
+ze=str(pts[0][1])
+for t,zz in pts[1:]: ze=f"if(gte(t,{t}),{zz},{ze})"
+grade=("hqdn3d=3:3:4:4,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
+       "curves=m='0/0 0.12/0.24 0.4/0.58 0.75/0.86 1/1',eq=contrast=1.08:saturation=1.22,"
+       "colorbalance=rs=0.02:rm=0.04:bm=-0.03:rh=0.02,unsharp=5:5:0.9:3:3:0.4")
+fc=(f"[0:v]{grade},scale=w='trunc(1080*({ze})/2)*2':h='trunc(1920*({ze})/2)*2':eval=frame,crop=1080:1920,ass={a.ass}[v];"
+    f"[v][1:v]overlay=0:0:format=auto,format=yuv420p[o];"
+    f"[0:a]loudnorm=I=-15:TP=-1.5:LRA=9,apad=whole_dur={D}[vo]")   # apad: loudnorm shortens the stream
+ins=["-i",a.video,"-framerate","30","-i",f"{a.ov}/%05d.png"]; mix=["[vo]"]; k=2
+if a.sfx: ins+=["-i",a.sfx]; mix.append(f"[{k}:a]"); k+=1
+if a.music: ins+=["-stream_loop","-1","-i",a.music]; fc+=f";[{k}:a]volume={a.music_db}dB[mu]"; mix.append("[mu]"); k+=1
+fc+=f";{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,atrim=0:{D}[a]"
+subprocess.run(["ffmpeg","-y","-v","error"]+ins+["-filter_complex",fc,"-map","[o]","-map","[a]","-t",str(D),"-r","30",
+  "-c:v","libx264","-preset","veryfast","-crf","18","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart",a.out],check=True)
+print("done ->",a.out)
