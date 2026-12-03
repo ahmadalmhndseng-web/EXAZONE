@@ -4,7 +4,7 @@ User writes in Arabic (Iraqi dialect). Reply in short Arabic and send finished v
 
 ## Where things are
 - `ads/<client>/`: one folder per ad (`ad.config.js` + engine, or HTML + `render.cjs`). Talabati brand: red `#CE1126`, green `#007A3D`.
-- `.claude/skills/`: active skills: `arabic-reel-studio` (speaker reels), `ai-actor-ad` (talking AI actors), `short-form-edit`, `ffmpeg-skill`, `cut-silences`, `cut-mistakes`, `gsap`. Unused HyperFrames/Herk skills are parked in `video-kits/skills-archive/` (move one back into `.claude/skills/` only when needed).
+- `.claude/skills/`: active skills: `arabic-reel-studio` (speaker reels), `ai-actor-ad` (talking AI actors), `short-form-edit`, `ffmpeg-skill`, `cut-silences`, `cut-mistakes`, `gsap`, `huashu-motion` (pinned 0.6.1, guide in its `EXAZONE-GUIDE.md`). Unused HyperFrames/Herk skills are parked in `video-kits/skills-archive/` (move one back into `.claude/skills/` only when needed).
 - Scratch work (raw uploads, frames) goes in the session scratchpad, never in git.
 
 ## Approval gate (user's standing rule)

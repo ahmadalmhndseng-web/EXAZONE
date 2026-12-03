@@ -20,3 +20,6 @@ Own skill: `arabic-reel-studio` (Arabic talking-head reels, forced-aligned capti
 
 ## Archived (2026-12-03)
 To cut per-message context, unused skills were moved to `video-kits/skills-archive/`: captions-overlay, edit-video, figma, hyperframes, hyperframes-cli, hyperframes-registry, hyperframes-video-beats, make-a-video, media-use, motion-doctrine, motion-showreel, remotion-to-hyperframes, reverse-any-video, slideshow, style-library, style-sampling, video-shotcraft, video-storytelling, website-to-hyperframes. Restore one with `git mv video-kits/skills-archive/<name> .claude/skills/`.
+
+## huashu-motion (installed 2026-12-03)
+Source github.com/alchaincyf/huashu-motion @ f4f38bfe, MIT, npm 0.6.1. Manual review: CAUTION (no exfiltration/credential access; on-demand downloads to ~/.cache/huashu-motion; local memory file ~/.huashu-motion). Only the skill folder is vendored; `bin/om` patched to run the pinned `huashu-motion@0.6.1` instead of an unpinned `npx --yes`.
