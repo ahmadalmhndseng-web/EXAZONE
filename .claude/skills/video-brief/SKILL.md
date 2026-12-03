@@ -25,6 +25,11 @@ Order: **brief questions → storyboard (2–3 styles) → pick → draft → «
 7. **الوعود المؤكدة** ("الوعود", multiSelect): أسعار أرخص / توصيل سريع (كم دقيقة؟) / عرض أو خصم / متوفر بـ App Store وGoogle Play. Anything left unticked is not claimed in the video.
 8. **الشعار والمواد** ("الشعار"): راح أرفع الشعار والصور / استخدم ألوان الماركة وشعار مؤقت / بدون شعار
 
+## Story requests (قصة قصيرة)
+- Ask: written only / AI-actor video / motion video; place type (e.g. عراقي ومشاوي); feeling (لمة عائلة، أصدقاء، رومانسي، قصة الشيف); duration + voice.
+- If the user first wants text, still write it as narrator lines in a shot table, so «لفيديو» can follow without rewriting.
+- When it turns into a video, ask only what is still missing: logo (temporary by default) and the end line (the slogan only, or booking, or address).
+
 ## Optional (only when relevant)
 - AI actors: gender and age of the actor, location (بيت، شارع، محل).
 - Edit of footage: keep or remove the mistakes, caption style, music on or off.

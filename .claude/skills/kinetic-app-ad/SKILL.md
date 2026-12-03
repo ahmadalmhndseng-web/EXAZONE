@@ -1,11 +1,14 @@
 ---
 name: kinetic-app-ad
-description: Analyse a reference reel/ad the user uploads, then build an app/brand ad in that kinetic style (red/white scene flips, brush strokes drawing, pills, phone UI, delivery map, word-on-beat slams) as HTML+GSAP rendered by Playwright, with Iraqi ElevenLabs VO, music on the beat and one whoosh per cut. Use for حلل فيديو / نفس الستايل / إعلان تطبيق / موشن كلمة بكلمة / MANO style.
+description: Analyse a reference reel/ad the user uploads, then build an app/brand ad or a short story video (e.g. a family story told through a group chat) in a kinetic style (red/white scene flips, brush strokes drawing, pills, phone UI, delivery map, word-on-beat slams) as HTML+GSAP rendered by Playwright, with Iraqi ElevenLabs VO, music on the beat and one whoosh per cut. Use for حلل فيديو / نفس الستايل / إعلان تطبيق / موشن كلمة بكلمة / MANO style.
 ---
 
 # Kinetic app ad (reference → storyboard → render)
 
-Working projects: `ads/talabati-mano/` (B: 15 s full-screen, **approved**) and `ads/talabati-mano-c/` (C: 10 s words-on-beat).
+Working projects (all **approved**):
+- `ads/talabati-mano/` (B: 15 s full-screen app ad).
+- `ads/talabati-mano-c/` (C: 10 s words-on-beat).
+- `ads/vaya/` (30 s restaurant story told in a family group chat).
 
 ## 1. Analysing a reference video (حلل فيديو)
 Run these, then give the answer as an Arabic table of time, scene, text/VO, plus style, strengths, weaknesses and how we'd use it:
@@ -28,6 +31,20 @@ Use the `storyboard` skill with 3 styles, each with a free key still. The keys c
 4. Quick stills: `AT=0.7,2.2,… node render.cjs check`. Full: `node render.cjs frames` (≈15 s for 450 frames).
 5. **Audio and encode:** write `mix.json` (format in the header of `scripts/mix.py`), then run `python3 -I .claude/skills/kinetic-app-ad/scripts/mix.py mix.json` from the project folder. It cuts the VO segments, adds a whoosh 0.22 s before each cut, mixes in the music at 0.22, runs loudnorm in its own pass, encodes at crf 20 / maxrate 10M, then prints per-segment levels, LUFS and silences.
 6. Verify with a contact sheet and **the mix.py checks** before SendUserFile. No segment may be SILENT, and there must be no unexpected silences.
+
+## Story videos (قصة قصيرة → فيديو), e.g. restaurant Vaya
+- **Flow:**
+  1. Brief: type, cuisine, feeling, duration.
+  2. Write the story as `story.md`: a table of shot, narrator line; about 8 lines for 30 s.
+  3. Run the storyboard with 3 styles: A realistic AI photos (costly, max 3 photos a day), B group-chat story, C warm words on embers (free).
+- **Chat story template:** `templates/chat-story-30s.html`.
+  - Scenes: chat bubbles that pop at the VO times; the dad's message «الليلة… بڤَيا» shakes; then embers + a skewer sliding in; a tray photo posted, then «🔕 آخر ظهور» and the screen dims to «سكتت التلفونات».
+  - Then laugh words floating on a warm background; «عزيمة» struck through and turned into «لمّة»; a photo card plus the Lalezar gold logo on embers.
+  - It's generic chat UI, not WhatsApp branding.
+  - The chat `.feed` needs `overflow:hidden`, or old messages climb over the header.
+- **Narrator:** eleven_v4 with `[warm, nostalgic storytelling, gentle smile]` and a `[laughs softly]` tag mid-story. A 30 s film needs ≈27 s of VO; delay it 0.5 s (`"voice_at":0.5` in mix.json, no `segs`).
+- **Warm music:** huashu library `gentle-story` (piano, 84 bpm). Fetch it once with `.claude/skills/huashu-motion/bin/om music build gentle-story` into `~/.cache/huashu-motion/music/tracks/`, copy it to `assets/music.mp3`, and use `music_vol` 0.18. Other moods: `om music` lists them (warm-luminance, bright-step, playful-spark…).
+- **Image limit hit (429 `free_tier_image_limit_reached`):** don't retry. Draw the photo in SVG (tray, skewers, tomatoes, bread) or use an emoji card, deliver the draft, and offer the real photo the next day.
 
 ## Gotchas (all hit for real)
 - **Silent VO:** `-ss` after `-i` (output seeking) keeps the original timestamps, so `afade=out:st=…` silences every later segment. Always seek before `-i` and add `asetpts=PTS-STARTPTS`. The user got a video with no voice because of this. The levels check in mix.py exists for this reason.
