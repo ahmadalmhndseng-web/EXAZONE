@@ -6,6 +6,7 @@ description: Mandatory approval gate for every video/ad/reel project in this rep
 # Storyboard gate (user rule: a project is not complete until the user approves)
 
 ## Flow
+0. **Brief first:** run the `video-brief` skill (questions) unless `ads/<client>/brief.md` already exists for this job.
 1. **Brief → 2–3 styles.** Same story, clearly different looks (e.g. سينمائي واقعي / موشن جرافيك ملوّن / بسيط فاخر). For each: name, one-line feel, palette, font, music mood, pacing.
 2. **Frames (4–6 per style)**: time, shot, on-screen text, voice line.
    - Spend no credits before approval: use placeholders, or cheap stills from our own engines (`AT=1,4,8 node render.cjs check`). Paid AI images only after the user picks a style, unless they asked otherwise.

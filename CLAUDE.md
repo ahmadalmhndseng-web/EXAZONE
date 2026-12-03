@@ -8,7 +8,7 @@ User writes in Arabic (Iraqi dialect). Reply in short Arabic and send finished v
 - Scratch work (raw uploads, frames) goes in the session scratchpad, never in git.
 
 ## Approval gate (user's standing rule)
-Every new project starts with a storyboard in 2–3 styles (`storyboard` skill), and no final render happens before the user picks a style. A project is finished only when the user explicitly approves the final video. Until then, send drafts and keep iterating.
+Every new project starts with the brief questions (`video-brief` skill: up to 2 AskUserQuestion rounds, skip what is already known), then a storyboard in 2–3 styles (`storyboard` skill), and no final render happens before the user picks a style. A project is finished only when the user explicitly approves the final video. Until then, send drafts and keep iterating.
 
 ## Rules
 - Never commit videos or frames of a real person the user uploaded; keep them in the scratchpad. AI-generated assets are fine.
