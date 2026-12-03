@@ -1,0 +1,150 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Lalezar;src:url(assets/lalezar-arabic-400-normal.woff2)}
+:root{--ch:#140d0a;--em:#E8692C;--gold:#C9962B;--cr:#F4E6D0;--chat:#efe6da;--hd:#0b5d4f;--me:#d9f5c3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Cairo,sans-serif;background:var(--chat)}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.w{display:inline-block}
+/* chat */
+.chat{background:var(--chat)}
+.hd{position:absolute;top:0;left:0;right:0;height:230px;background:var(--hd);color:#fff;display:flex;align-items:flex-end;gap:26px;padding:0 44px 34px}
+.av{width:110px;height:110px;border-radius:50%;background:#f4e6d0;display:grid;place-items:center;font-size:60px}
+.hd b{font-size:54px;font-weight:900;display:block}.hd small{font-size:32px;opacity:.85;font-weight:700}
+.feed{position:absolute;left:0;right:0;top:250px;bottom:170px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 36px;gap:18px}
+.m{max-width:780px;padding:18px 30px 22px;border-radius:30px 30px 30px 6px;font-size:54px;font-weight:700;background:#fff;box-shadow:0 3px 6px #0002;align-self:flex-start;color:#1d1d1d;line-height:1.35;transform-origin:100% 100%}
+.m .n{font-size:34px;display:block;line-height:1.3}
+.m .tm{font-size:24px;color:#999;display:block;text-align:left;margin-top:-4px}
+.m.me{background:var(--me);align-self:flex-end;border-radius:30px 30px 6px 30px;transform-origin:0 100%}
+.sep{align-self:center;background:#e1f1f8;color:#456;font-size:30px;font-weight:700;padding:8px 28px;border-radius:16px}
+.typing{align-self:flex-start;background:#fff;border-radius:30px;padding:20px 34px;font-size:34px;color:#0b5d4f;font-weight:700}
+.big{font-size:64px;font-weight:900}
+.bar{position:absolute;bottom:0;left:0;right:0;height:150px;background:#f7f7f7;display:flex;align-items:center;padding:0 30px;gap:20px}
+.bar div{flex:1;height:96px;border-radius:48px;background:#fff;color:#aaa;font-size:36px;line-height:96px;padding:0 36px}
+.react{position:absolute;font-size:46px;background:#fff;border-radius:30px;padding:2px 14px;box-shadow:0 2px 5px #0003}
+/* ember scenes */
+.dark{background:radial-gradient(ellipse at 50% 90%,#7a2e0c 0%,#2a1610 45%,var(--ch) 100%)}
+.em{position:absolute;border-radius:50%;background:#ffb35c;box-shadow:0 0 12px #ff8a3c}
+.warm{background:radial-gradient(ellipse at 50% 40%,#f7d9a8 0%,#e8a85c 60%,#b8642a 100%)}
+.cream{background:var(--cr)}
+.lg{font-family:Lalezar;color:var(--gold)}
+#s1{visibility:visible}
+</style></head><body>
+
+<!-- S1: family chat -->
+<div class="sc chat" id="s1">
+ <div class="hd"><div class="av">👨‍👩‍👧‍👦</div><div><b>العائلة ❤️</b><small id="sub">أبو علي، أم علي، علي، سارة، العمّة…</small></div></div>
+ <div class="feed" id="feed1">
+  <div class="m" id="a1"><span class="n" style="color:#c0392b">أم علي</span>نتلم الجمعة؟ 🥺<span class="tm">٤:١٠ م</span></div>
+  <div class="m" id="a2"><span class="n" style="color:#2471a3">علي</span>الأسبوع الجاي إن شاء الله<span class="tm">٤:٢٣ م</span></div>
+  <div class="sep" id="a3">الجمعة اللي بعدها</div>
+  <div class="m" id="a4"><span class="n" style="color:#c0392b">أم علي</span>هسه نتلم؟ 🥺🥺<span class="tm">٤:٠٢ م</span></div>
+  <div class="m" id="a5"><span class="n" style="color:#8e44ad">سارة</span>الأسبوع الجاي 😅<span class="tm">٤:٠٩ م</span></div>
+  <div class="typing" id="a6">أبو علي يكتب…</div>
+  <div class="m" id="a7"><span class="n" style="color:#117a65">أبو علي</span><span class="big">الليلة… بڤَيا.</span><br>محد يعتذر ❗<span class="tm">٥:٠٠ م</span></div>
+  <div class="m me" id="a8">طالع من الشغل هسه 🏃‍♂️<span class="tm">٥:٠١ م ✓✓</span></div>
+  <div class="m" id="a9"><span class="n" style="color:#8e44ad">سارة</span>جاية من الجامعة 🎓<span class="tm">٥:٠١ م</span></div>
+  <div class="m" id="a10"><span class="n" style="color:#d35400">العمّة</span>وآني هم جاية 😂😂<span class="tm">٥:٠٢ م</span></div>
+ </div>
+ <div class="bar"><div>اكتب رسالة</div></div>
+</div>
+
+<!-- S2: embers -->
+<div class="sc dark" id="s2">
+ <div id="emb2"></div>
+ <svg id="skw" viewBox="0 0 900 120" style="position:absolute;left:90px;top:1180px;width:900px;height:120px">
+  <rect x="0" y="54" width="900" height="12" rx="6" fill="#bbb"/>
+  <g id="kb"><rect x="140" y="20" width="150" height="80" rx="40" fill="#7a3b17"/><rect x="320" y="20" width="150" height="80" rx="40" fill="#8a4519"/><rect x="500" y="20" width="150" height="80" rx="40" fill="#7a3b17"/><circle cx="720" cy="60" r="42" fill="#c0392b"/></g>
+ </svg>
+ <div class="ctr" style="top:560px;color:var(--cr);font-weight:900;font-size:150px;line-height:1.2"><span class="w" id="b1">ريحة المشاوي</span><br><span class="w" id="b2" style="color:var(--em)">سبقتنا عالباب</span></div>
+</div>
+
+<!-- S3: tray photo + phones go silent -->
+<div class="sc chat" id="s3">
+ <div class="hd"><div class="av">👨‍👩‍👧‍👦</div><div><b>العائلة ❤️</b><small>٦ متصلين</small></div></div>
+ <div class="feed">
+  <div class="m" id="c1" style="padding:14px"><span class="n" style="color:#117a65;padding:0 14px">أبو علي</span>
+   <svg viewBox="0 0 700 560" style="width:700px;height:560px;border-radius:22px;display:block;background:radial-gradient(ellipse at 50% 50%,#6b3a1c,#2a1610)">
+    <defs><radialGradient id="tr" cx="50%" cy="45%"><stop offset="0" stop-color="#f1f1f1"/><stop offset=".7" stop-color="#b9b9b9"/><stop offset="1" stop-color="#7d7d7d"/></radialGradient></defs>
+    <ellipse cx="350" cy="290" rx="300" ry="230" fill="url(#tr)"/>
+    <ellipse cx="350" cy="290" rx="255" ry="190" fill="#d9c49a"/>
+    <g fill="#7a3b17"><rect x="150" y="190" width="400" height="44" rx="22"/><rect x="150" y="260" width="400" height="44" rx="22" fill="#8a4519"/><rect x="150" y="330" width="400" height="44" rx="22"/></g>
+    <g fill="#c0392b"><circle cx="190" cy="420" r="34"/><circle cx="510" cy="420" r="34"/><circle cx="350" cy="140" r="30"/></g>
+    <g fill="#f3d27a" opacity=".9"><circle cx="70" cy="90" r="60"/><circle cx="640" cy="480" r="56"/></g>
+    <g stroke="#7fbf5f" stroke-width="10" stroke-linecap="round"><path d="M260 450 l40 -20"/><path d="M400 450 l40 -24"/></g>
+   </svg>
+   <span style="display:block;padding:10px 14px 0">وصلت الصينية 😍</span><span class="tm">٨:١٢ م</span></div>
+  <div class="sep" id="c2">🔕 آخر ظهور للكل: قبل ساعتين</div>
+ </div>
+ <div class="bar"><div>اكتب رسالة</div></div>
+ <div id="dim" style="position:absolute;inset:0;background:#140d0aee;opacity:0"></div>
+ <div class="ctr" id="c3" style="top:820px;color:var(--cr);font-weight:900;font-size:140px;line-height:1.2">سكتت<br><span style="color:var(--em)">التلفونات</span></div>
+</div>
+
+<!-- S4: grandpa stories, mum's laugh -->
+<div class="sc warm" id="s4">
+ <div id="laughs"></div>
+ <div class="ctr" style="top:650px;font-weight:900;font-size:140px;color:#3a1d0c;line-height:1.3"><span class="w" id="d1">سوالف جدي</span><br><span class="w" id="d2" style="color:#fff">وضحكة أمي</span></div>
+</div>
+
+<!-- S5: not a feast, a gathering -->
+<div class="sc cream" id="s5">
+ <div class="ctr" style="top:560px;font-weight:900;font-size:110px;color:#5a4a3c">ما كانت</div>
+ <div class="ctr" style="top:720px"><span class="w" id="e1" style="position:relative;font-weight:900;font-size:190px;color:#5a4a3c">عزيمة<svg viewBox="0 0 500 60" style="position:absolute;left:-30px;right:-30px;top:45%;width:calc(100% + 60px);height:60px;overflow:visible"><path id="strike" d="M490 30 C340 10 160 50 10 30" stroke="#c0392b" stroke-width="22" fill="none" stroke-linecap="round"/></svg></span></div>
+ <div class="ctr" id="e2" style="top:1060px;font-weight:900;font-size:110px;color:#5a4a3c">كانت</div>
+ <div class="ctr" id="e3" style="top:1190px;font-weight:900;font-size:230px;color:var(--em)">لمّة</div>
+</div>
+
+<!-- S6: end -->
+<div class="sc dark" id="s6">
+ <div id="emb6"></div>
+ <div class="ctr" style="top:520px;display:flex;justify-content:center" id="f0">
+  <div style="width:560px;height:400px;border-radius:30px;background:linear-gradient(160deg,#f7d9a8,#e8a85c);display:grid;place-items:center;font-size:120px;box-shadow:0 30px 60px #0008;transform:rotate(-4deg);border:16px solid #fff">👴👵👨‍👩‍👧‍👦</div>
+ </div>
+ <div class="ctr lg" id="f1" style="top:1030px;font-size:260px;line-height:1">ڤَيا</div>
+ <div class="ctr" id="f2" style="top:1330px;color:var(--cr);font-weight:900;font-size:84px">مكان اللمّة</div>
+ <div class="ctr" id="f3" style="top:1470px;color:#c9a86a;font-weight:700;font-size:42px">مشاوي عراقية</div>
+</div>
+
+<script src="assets/gsap.min.js"></script><script>
+const O=0.5; window.DUR=30; const tl=gsap.timeline({paused:true});
+const sc=['s1','s2','s3','s4','s5','s6'],cut=[0,14.45,16.65,19.85,23.2,25.75];
+sc.forEach((id,i)=>{tl.set('#'+id,{visibility:'visible'},cut[i]);if(i<sc.length-1)tl.set('#'+id,{visibility:'hidden'},cut[i+1])});
+const msg=(s,t)=>{gsap.set(s,{display:'none'});tl.set(s,{display:'block'},t);tl.fromTo(s,{scale:.6,opacity:0,y:40},{scale:1,opacity:1,y:0,duration:.32,ease:'back.out(1.8)',immediateRender:false},t)};
+const pop=(s,t,f={})=>{gsap.set(s,{opacity:0});tl.fromTo(s,{scale:.5,opacity:0,filter:'blur(12px)',...f},{scale:1,x:0,y:0,opacity:1,filter:'blur(0px)',duration:.4,ease:'back.out(1.8)',immediateRender:false},t)};
+// S1 chat (VO + 0.5)
+msg('#a1',0.6); msg('#a2',1.9); msg('#a3',3.4); msg('#a4',3.6); msg('#a5',4.3);
+msg('#a6',5.4); tl.set('#a6',{display:'none'},7.4);
+msg('#a7',7.45); tl.fromTo('#a7',{x:-12},{x:12,duration:.05,repeat:5,yoyo:true,immediateRender:false},7.8); tl.set('#a7',{x:0},8.1);
+msg('#a8',9.45); msg('#a9',10.8); msg('#a10',12.55);
+// S2 embers + skewer
+function embers(id,n,t0,t1){const box=document.getElementById(id);for(let i=0;i<n;i++){const d=document.createElement('div');d.className='em';const s=4+Math.random()*10;d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*1080}px;top:${1300+Math.random()*700}px;opacity:${.4+Math.random()*.6}`;box.appendChild(d);
+ tl.to(d,{y:-(900+Math.random()*900),x:(Math.random()-.5)*200,opacity:0,duration:(t1-t0)*(0.6+Math.random()*.4),ease:'none'},t0+Math.random()*.6)}}
+embers('emb2',50,14.45,16.7);
+tl.fromTo('#kb',{x:-700},{x:0,duration:.6,ease:'power3.out',immediateRender:false},14.6);
+pop('#b1',14.6,{y:60}); pop('#b2',15.35,{y:60});
+tl.fromTo('#s2',{scale:1.08},{scale:1,duration:2.2,ease:'none',immediateRender:false},14.45);
+// S3 tray + silence
+msg('#c1',16.75); tl.fromTo('#c1 svg',{scale:1.15},{scale:1,duration:1,ease:'power2.out',immediateRender:false},16.75);
+msg('#c2',18.0);
+tl.to('#dim',{opacity:1,duration:.4},18.4); pop('#c3',18.5);
+// S4 laughs
+const L=document.getElementById('laughs');const words=['هههههه','😂','هههه','❤️','ههههههههه','😆','ههه','🥹'];
+for(let i=0;i<14;i++){const d=document.createElement('div');d.textContent=words[i%words.length];d.style.cssText=`position:absolute;font-weight:900;color:#fff;opacity:0;font-size:${40+Math.random()*60}px;left:${60+Math.random()*820}px;top:${200+(i%7)*230+Math.random()*80}px;transform:rotate(${(Math.random()-.5)*30}deg)`;L.appendChild(d);
+ tl.fromTo(d,{opacity:0,scale:.3},{opacity:.75,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},20.8+i*.12)}
+pop('#d1',19.95,{x:120}); pop('#d2',21.35,{x:-120});
+tl.fromTo('#s4',{scale:1},{scale:1.06,duration:3.35,ease:'none',immediateRender:false},19.85);
+// S5 strike
+const sp=document.getElementById('strike'),SL=sp.getTotalLength();gsap.set(sp,{strokeDasharray:SL,strokeDashoffset:SL,opacity:0});
+pop('#e1',23.3); tl.set(sp,{opacity:1},24.25); tl.to(sp,{strokeDashoffset:0,duration:.35,ease:'power2.inOut'},24.25);
+tl.to('#e1',{opacity:.45,duration:.3},24.6);
+pop('#e2',24.55); pop('#e3',24.95,{y:80});
+// S6 end
+embers('emb6',40,25.75,30);
+tl.fromTo('#f0',{y:300,opacity:0,rotation:8},{y:0,opacity:1,rotation:0,duration:.6,ease:'back.out(1.4)',immediateRender:false},25.8);
+pop('#f1',26.0); pop('#f2',26.9,{y:40}); pop('#f3',27.8,{y:30});
+tl.to('#f1',{scale:1.05,duration:1.2,yoyo:true,repeat:1,ease:'sine.inOut'},28);
+tl.to({},{duration:.01},30); window.seek=t=>tl.seek(t,false); tl.seek(0); window.ready=true;
+</script></body></html>

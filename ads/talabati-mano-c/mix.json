@@ -1,0 +1,2 @@
+{"dur":10,"voice":"assets/voice.mp3","segs":[[0.06,0.82,0.15],[0.84,1.98,1.59],[2.0,2.8,3.23],[2.82,3.47,3.77],[3.48,4.32,4.32],[4.33,5.76,5.95],[5.78,6.56,7.59]],
+ "cuts":[1.59,3.23,5.95,7.59],"music":"../talabati-motion/assets/music/city-groove.mp3","music_ss":60.3,"music_vol":0.22,"out":"out/talabati-mano-c.mp4"}

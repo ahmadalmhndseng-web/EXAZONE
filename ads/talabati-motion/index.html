@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-composition-variables='[
+  {"id":"hookTime","type":"string","label":"وقت الهوك","default":"الساعة ١٠ بالليل"},
+  {"id":"hookWord","type":"string","label":"كلمة الهوك","default":"جوعان؟"},
+  {"id":"openWord","type":"string","label":"افتح","default":"افتح طلباتي"},
+  {"id":"tapWord","type":"string","label":"الضغطة","default":"بضغطة وحدة"},
+  {"id":"hotWord","type":"string","label":"حار","default":"حار!"},
+  {"id":"doorWord","type":"string","label":"الباب","default":"لباب البيت"},
+  {"id":"holdA","type":"string","label":"الجلسة","default":"وقعدتك صارت"},
+  {"id":"holdB","type":"string","label":"أحلى","default":"أحلى"},
+  {"id":"brand","type":"string","label":"الاسم","default":"طلباتي"},
+  {"id":"tagline","type":"string","label":"الشعار","default":"شنو تاكل اليوم؟"},
+  {"id":"cta","type":"string","label":"الزر","default":"حمّل التطبيق هسّه"},
+  {"id":"red","type":"color","label":"أحمر","default":"#CE1126"},
+  {"id":"green","type":"color","label":"أخضر","default":"#007A3D"},
+  {"id":"mint","type":"color","label":"نعناعي","default":"#CFFADC"}
+]'>
+<head>
+<meta charset="utf-8">
+<title>Talabati Motion</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/city-groove.mp3","name":"City Groove","start":60.3,"bpm":110,"confidence":0.746,"usable":true,"looped":false,"duration":15,"beats":[0.499,1.045,1.59,2.135,2.681,3.226,3.772,4.317,4.863,5.408,5.954,6.499,7.045,7.59,8.135,8.681,9.226,9.772,10.317,10.863,11.408,11.954,12.499,13.044,13.59,14.135,14.681,15.226,15.772,16.317,16.863,17.408,17.954,18.499,19.044,19.59,20.135,20.681,21.226,21.772,22.317,22.863,23.408,23.953,24.499],"downbeats":[2.135,4.317,6.499,8.681,10.863,13.044,15.226,17.408,19.59,21.772,23.953],"sections":[{"start":0,"end":28.317,"energy":0.943}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script>
+<style id="om-fonts">
+@font-face{font-family:Lalezar;src:url(assets/fonts/lalezar-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/fonts/cairo-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format("woff2")}
+</style>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+#film{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--red);font-family:Cairo,sans-serif;direction:rtl}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+#hook{visibility:visible}
+.ph{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6))}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.4) 100%)}
+.big{position:absolute;font-family:Lalezar;color:#fff;line-height:1;white-space:nowrap}
+.chip{position:absolute;font:900 70px Cairo;color:#fff;padding:6px 40px 20px;border-radius:24px;white-space:nowrap}
+/* hook */
+#band{position:absolute;left:-240px;width:1560px;top:1150px;height:470px;background:var(--red);box-shadow:0 -24px 70px rgba(0,0,0,.35)}
+#hookWord{right:60px;top:1150px;font-size:330px;text-shadow:0 16px 0 #8f0b1a}
+#hookTime{right:100px;top:975px;background:var(--green)}
+/* order */
+#openWord{right:60px;top:200px;font-size:170px;text-shadow:0 10px 40px rgba(0,0,0,.45)}
+#openWord b{color:var(--mint);font-weight:400}
+#ripple{opacity:0;position:absolute;left:800px;top:1130px;width:150px;height:150px;border-radius:50%;border:10px solid #fff}
+#tapWord{right:0;left:0;margin:auto;width:max-content;top:1470px;background:var(--green);font-size:96px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+/* burst */
+#burst{background:var(--green)}
+.tile{position:absolute;width:420px;height:420px;border-radius:70px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.tile img{width:100%;height:100%;object-fit:cover}
+#t1{right:120px;top:260px}#t2{right:330px;top:560px}#t3{right:540px;top:300px}
+#hotSmall{right:0;left:0;text-align:center;top:1090px;font-size:110px}
+#hotWord{right:0;left:0;text-align:center;top:1250px;font-size:250px;color:var(--red);text-shadow:0 0 60px rgba(255,170,60,.85),0 14px 0 #00391D}
+#door{position:absolute;left:290px;top:300px;width:500px;height:820px;border:22px solid #fff;border-bottom:none;border-radius:250px 250px 0 0}
+#bag{position:absolute;left:340px;top:560px;width:400px;height:400px}
+#doorWord{right:0;left:0;margin:auto;width:max-content;top:1300px;background:var(--red);font-size:100px}
+/* hold */
+#holdA{right:0;left:0;text-align:center;top:1300px;font-size:140px;text-shadow:0 8px 34px rgba(0,0,0,.55)}
+#holdB{right:0;left:0;margin:auto;width:max-content;top:1480px;background:var(--red);font-size:110px}
+/* end */
+#end{background:var(--red)}
+#rays{position:absolute;left:50%;top:40%;width:2800px;height:2800px;margin:-1400px 0 0 -1400px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,rgba(255,255,255,0) 8deg 16deg)}
+#app{position:absolute;left:390px;top:420px;width:300px;height:300px;border-radius:76px;background:#fff;display:grid;place-items:center;box-shadow:0 40px 90px rgba(0,0,0,.3)}
+#brand{right:0;left:0;text-align:center;top:770px;font-size:240px}
+#tagline{position:absolute;right:0;left:0;text-align:center;top:1050px;font:900 80px Cairo;color:var(--mint)}
+#btn{position:absolute;left:0;right:0;margin:auto;width:max-content;top:1260px;background:#fff;color:var(--red);font:900 70px Cairo;padding:24px 70px 34px;border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+#hand{position:absolute;left:600px;top:1330px;width:130px}
+#sig{position:absolute;left:44px;bottom:40px;font:700 26px Cairo;color:rgba(255,255,255,.7);direction:ltr;opacity:0}
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920" data-layout-allow-occlusion>
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="15" data-track-index="8" data-volume="1"></audio>
+  <section class="sc" id="hook" data-om-id="hook">
+    <img class="ph" id="p1" src="materials/s1.png" data-om-id="photo-hungry"><div class="shade"></div>
+    <div id="band" data-om-id="band"></div>
+    <div class="chip" id="hookTime" data-om-id="hookTime" data-var-text="hookTime">الساعة ١٠ بالليل</div>
+    <div class="big" id="hookWord" data-om-id="hookWord" data-var-text="hookWord">جوعان؟</div>
+  </section>
+  <section class="sc" id="order" data-om-id="order">
+    <img class="ph" id="p2" src="materials/s2.png" data-om-id="photo-order"><div class="shade"></div>
+    <div class="big" id="openWord" data-om-id="openWord" data-om-var="openWord"></div>
+    <div id="ripple"></div>
+    <div class="chip" id="tapWord" data-om-id="tapWord" data-var-text="tapWord">بضغطة وحدة</div>
+  </section>
+  <section class="sc" id="burst" data-om-id="burst">
+    <div class="tile" id="t1" data-om-id="tile-burger"><img src="assets/tile-burger.png"></div>
+    <div class="tile" id="t2" data-om-id="tile-pizza"><img src="assets/tile-pizza.png"></div>
+    <div class="tile" id="t3" data-om-id="tile-fries"><img src="assets/tile-fries.png"></div>
+    <div class="big" id="hotSmall" data-om-id="hotSmall">الأكل يوصلك</div>
+    <div class="big" id="hotWord" data-om-id="hotWord" data-var-text="hotWord">حار!</div>
+    <div id="door" data-om-id="door"></div>
+    <svg id="bag" viewBox="0 0 24 24" data-om-id="bag"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z" fill="#CE1126" stroke="#fff" stroke-width=".8"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <div class="chip" id="doorWord" data-om-id="doorWord" data-var-text="doorWord">لباب البيت</div>
+  </section>
+  <section class="sc" id="hold" data-om-id="hold">
+    <img class="ph" id="p6" src="materials/s6.png" data-om-id="photo-friends"><div class="shade"></div>
+    <div class="big" id="holdA" data-om-id="holdA" data-var-text="holdA">وقعدتك صارت</div>
+    <div class="chip" id="holdB" data-om-id="holdB" data-var-text="holdB">أحلى</div>
+  </section>
+  <section class="sc" id="end" data-om-id="end">
+    <div id="rays"></div>
+    <div id="app" data-om-id="app-icon"><svg width="190" height="190" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3Z" fill="#CE1126"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="#CE1126" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <div class="big" id="brand" data-om-id="brand" data-var-text="brand">طلباتي</div>
+    <div id="tagline" data-om-id="tagline" data-var-text="tagline">شنو تاكل اليوم؟</div>
+    <div id="btn" data-om-id="cta" data-var-text="cta">حمّل التطبيق هسّه</div>
+    <svg id="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16" fill="#fff" stroke="#00391D" stroke-width="1.1"/></svg>
+    <div id="sig">Made with huashu-motion</div>
+  </section>
+  <div class="vig"></div>
+  <div id="flash"></div>
+</div>
+<script type="application/json" id="om-cues">{"source":"recording:voice.mp3","precision":"silence","offset":0,"duration":13.04,"words":[
+{"word":"الساعة","start":0,"end":0.571},
+{"word":"عشرة","start":0.571,"end":0.952},
+{"word":"بالليل","start":0.952,"end":1.782},
+{"word":"وجوعان","start":1.811,"end":2.382},
+{"word":"افتح","start":2.651,"end":3.055},
+{"word":"طلباتي","start":3.055,"end":3.661},
+{"word":"واطلب","start":3.691,"end":4.196},
+{"word":"بضغطة","start":4.196,"end":4.701},
+{"word":"وحدة","start":4.701,"end":5.105},
+{"word":"الأكل","start":5.322,"end":5.848},
+{"word":"يوصلك","start":5.848,"end":6.373},
+{"word":"حار","start":6.373,"end":6.688},
+{"word":"لباب","start":6.72,"end":7.14},
+{"word":"البيت","start":7.14,"end":7.666},
+{"word":"وقعدتك","start":7.904,"end":8.594},
+{"word":"صارت","start":8.594,"end":9.054},
+{"word":"أحلى","start":9.054,"end":9.514},
+{"word":"طلباتي","start":9.783,"end":10.405},
+{"word":"شنو","start":10.436,"end":10.748},
+{"word":"تاكل","start":10.748,"end":11.163},
+{"word":"اليوم","start":11.163,"end":11.681},
+{"word":"حمّل","start":11.692,"end":12.003},
+{"word":"التطبيق","start":12.003,"end":12.729},
+{"word":"هسّه","start":12.729,"end":13.04}
+]}</script>
+  <audio id="om-voice" src="assets/voice.wav" data-start="0" data-duration="13.04" data-track-index="9" data-volume="1"></audio>
+<script src="vendor/om.js"></script>
+<script>
+OM.music({ src: 'assets/music/city-groove.mp3', name: 'City Groove', start: 60.3, bpm: 110 });
+const V = OM.vars();
+document.getElementById('openWord').innerHTML = V.openWord.replace('طلباتي', '<b>طلباتي</b>');
+const B = 60 / 110, D = 15;
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+const show = (id, a, b) => { tl.set('#' + id, { visibility: 'visible' }, a); if (b < D) tl.set('#' + id, { visibility: 'hidden' }, b); };
+const T = { order: 5 * B, burst: 10 * B, hold: 15 * B, end: 18 * B };   // cuts on beats 5, 10, 15, 18
+tl.set('#hook', { visibility: 'hidden' }, T.order + .25); show('order', T.order, T.burst); show('burst', T.burst, T.hold); show('hold', T.hold, T.end); show('end', T.end, D);
+
+// HOOK: poster at frame 0 (Ali, band, time chip); «جوعان؟» slams on the word
+tl.addLabel('scene:hook', 0)
+  .fromTo('#p1', { scale: 1.06 }, { scale: 1.18, x: -20, duration: T.order, ease: 'none' }, 0)
+  .fromTo('#band', { rotation: -7, x: 0 }, { rotation: -7, x: -60, duration: T.order, ease: 'none' }, 0)
+  .fromTo('#hookTime', { rotation: -7, scale: 1 }, { rotation: -7, scale: 1.04, duration: .5 }, 0)
+  .fromTo('#hookWord', { rotation: -7, scale: 1.8, opacity: 0 }, { rotation: -7, scale: 1, opacity: 1, duration: .28, ease: 'power4.in' }, OM.sfx('thud', 1.62))
+  .fromTo('#p1', { scale: 1.12 }, { scale: 1.16, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 1.9);
+// whip to ORDER
+tl.to('#hook', { x: 1080, duration: .22, ease: 'power2.in' }, OM.sfx('whoosh', T.order - .2))
+  .addLabel('scene:order', T.order)
+  .fromTo('#order', { x: -1080 }, { x: 0, duration: .3, ease: 'expo.out' }, T.order)
+  .fromTo('#p2', { scale: 1.04 }, { scale: 1.2, duration: T.burst - T.order, ease: 'none', transformOrigin: '78% 62%' }, T.order)
+  .fromTo('#openWord', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'back.out(2)' }, 2.78)
+  .fromTo('#ripple', { scale: .3, opacity: 1 }, { scale: 2.4, opacity: 0, duration: .55, ease: 'power2.out', immediateRender: false }, OM.sfx('pop', 4.3))
+  .fromTo('#flash', { opacity: .6 }, { opacity: 0, duration: .25, immediateRender: false }, 4.3)
+  .fromTo('#tapWord', { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.6)' }, 4.32);
+// BURST: three tiles on three beats, «حار!», then the drop: bag lands in the door
+tl.addLabel('scene:burst', T.burst)
+  .fromTo('#t1', { scale: 2.2, opacity: 0, rotation: 12 }, { scale: 1, opacity: 1, rotation: 6, duration: .25, ease: 'power4.in' }, OM.sfx('hit', T.burst))
+  .fromTo('#t2', { scale: 2.2, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -5, duration: .25, ease: 'power4.in' }, T.burst + B * .5)
+  .fromTo('#t3', { scale: 2.2, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: 3, duration: .25, ease: 'power4.in' }, T.burst + B)
+  .fromTo('#hotSmall', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .3 }, 5.4)
+  .fromTo('#hotWord', { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(3)' }, 11 * B)
+  .to(['#t1', '#t2', '#t3', '#hotSmall', '#hotWord'], { y: -1500, opacity: 0, duration: .3, ease: 'power3.in', stagger: .02 }, 6.7)
+  .fromTo('#door', { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .35, ease: 'expo.out' }, 6.75)
+  .fromTo('#bag', { y: -1100, rotation: -25 }, { y: 0, rotation: 0, duration: .34, ease: 'power4.in' }, 13 * B - .34)
+  .fromTo('#bag', { scaleY: 1 }, { scaleY: .82, duration: .08, yoyo: true, repeat: 1, transformOrigin: '50% 100%', immediateRender: false }, OM.sfx('thud', 13 * B))
+  .fromTo('#doorWord', { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2.4)' }, 6.8);
+// HOLD: the stop
+tl.addLabel('scene:hold', T.hold)
+  .fromTo('#hold', { opacity: 0 }, { opacity: 1, duration: .2 }, OM.sfx('whoosh', T.hold))
+  .fromTo('#p6', { scale: 1.04 }, { scale: 1.13, duration: T.end - T.hold, ease: 'none' }, T.hold)
+  .fromTo('#holdA', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .4 }, 8.15)
+  .fromTo('#holdB', { scale: 0 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.45)' }, 9.2);
+// END: brand landing
+tl.addLabel('scene:end', T.end)
+  .fromTo('#rays', { rotation: 0 }, { rotation: 45, duration: D - T.end, ease: 'none' }, T.end)
+  .fromTo('#app', { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .6, ease: 'back.out(2.2)' }, OM.sfx('pop', 9.95))
+  .fromTo('#brand', { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'back.out(2)' }, 10.1)
+  .fromTo('#tagline', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .4 }, 10.65)
+  .fromTo('#btn', { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, 11.65)
+  .fromTo('#hand', { x: 140, y: 140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .4 }, 12.3)
+  .to('#hand', { scale: .85, duration: .12, yoyo: true, repeat: 1 }, 12.8)
+  .to('#btn', { scale: .94, duration: .12, yoyo: true, repeat: 1 }, 12.8)
+  .fromTo('#sig', { opacity: 0 }, { opacity: 1, duration: .3 }, D - 1.2)
+  .to({}, { duration: 0.01 }, D - .01);
+window.__timelines['film'] = tl;
+</script>
+</body>
+</html>

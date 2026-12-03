@@ -1,0 +1,172 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Cairo;src:url(assets/cairo-arabic-700-normal.woff2);font-weight:700}
+:root{--r:#CE1126;--g:#007A3D;--w:#f6f4f2;--k:#1d1d1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Cairo,sans-serif;background:var(--r)}
+.sc{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.red{background:var(--r)} .wh{background:var(--w)}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.w{display:inline-block}
+.big{font-weight:900;color:var(--k);line-height:1.15}
+.pill{display:inline-flex;align-items:center;gap:18px;background:var(--r);color:#fff;font-weight:700;border-radius:999px;padding:16px 46px;box-shadow:0 16px 34px #ce112640}
+svg.brush{position:absolute;overflow:visible}
+svg.brush path{fill:none;stroke-linecap:round}
+/* phone */
+.phone{position:absolute;width:430px;height:880px;border-radius:64px;background:#111;padding:16px;box-shadow:0 40px 80px #0005}
+.scr{width:100%;height:100%;border-radius:50px;background:#fff;overflow:hidden;position:relative}
+.ap-h{background:var(--r);color:#fff;font-weight:900;font-size:46px;padding:60px 30px 24px;text-align:center}
+.ap-s{margin:20px;height:60px;border-radius:30px;background:#eee;color:#999;font-size:24px;line-height:60px;padding:0 24px}
+.ap-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px}
+.ap-c{background:#f3f0ee;border-radius:24px;padding:12px;text-align:center;font-weight:700;font-size:24px;color:var(--k)}
+.ap-c img{width:100%;border-radius:18px;display:block;margin-bottom:6px}
+.splash{position:absolute;inset:0;background:var(--r);display:grid;place-items:center}
+/* logo mark */
+.mark{width:220px;height:220px;border-radius:56px;background:#fff;display:grid;place-items:center}
+.bag{width:120px;height:120px}
+/* map */
+.grid{position:absolute;inset:0;background-image:radial-gradient(#e2dedb 0 0);background:
+ repeating-linear-gradient(0deg,transparent 0 150px,#ebe7e4 150px 160px),repeating-linear-gradient(90deg,transparent 0 150px,#ebe7e4 150px 160px),var(--w)}
+.note{position:absolute;display:flex;align-items:center;gap:20px;background:#fff;border-radius:30px;padding:24px 34px;box-shadow:0 20px 50px #0002;font-weight:700;font-size:38px;color:var(--k)}
+.chk{width:56px;height:56px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:34px}
+.badge{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:18px;padding:14px 30px;font-size:30px;font-weight:700;font-family:Cairo,'DejaVu Sans',sans-serif;direction:ltr}
+#s0{visibility:visible}
+</style></head><body>
+
+<!-- S0 logo draw -->
+<div class="sc red" id="s0">
+ <svg class="brush" viewBox="0 0 300 300" style="left:390px;top:700px;width:300px;height:300px">
+  <path id="lg1" d="M60 110 H240 L222 260 H78 Z" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>
+  <path id="lg2" d="M110 110 V80 a40 40 0 0 1 80 0 V110" stroke="#fff" stroke-width="16"/>
+ </svg>
+ <div class="ctr big" id="s0t" style="top:1030px;color:#fff;font-size:110px">طلباتي</div>
+</div>
+
+<!-- S1 hungry -->
+<div class="sc wh" id="s1">
+ <img src="assets/tile-burger.png" class="orb" style="position:absolute;width:250px;left:110px;top:430px;border-radius:40px">
+ <img src="assets/tile-pizza.png" class="orb" style="position:absolute;width:230px;right:100px;top:380px;border-radius:40px">
+ <img src="assets/tile-fries.png" class="orb" style="position:absolute;width:220px;left:160px;top:1290px;border-radius:40px">
+ <img src="assets/tile-burger.png" class="orb" style="position:absolute;width:200px;right:150px;top:1320px;border-radius:40px">
+ <div class="ctr big" style="top:780px;font-size:120px"><span class="w" id="w1a">خلص الأكل</span><br><span class="w" id="w1b" style="color:var(--r)">بالبيت؟</span></div>
+ <svg class="brush" viewBox="0 0 700 120" style="left:190px;top:1100px;width:700px;height:120px"><path id="br1" d="M680 30 C500 110 250 100 20 70" stroke="#CE1126" stroke-width="22"/></svg>
+</div>
+
+<!-- S2 open app -->
+<div class="sc red" id="s2">
+ <div class="ctr big" id="w2a" style="top:300px;color:#fff;font-size:100px">افتح <span style="color:#fff">طلباتي</span></div>
+ <div class="phone" id="ph2" style="left:325px;top:560px"><div class="scr"><div class="splash" id="spl"><div class="mark"><svg class="bag" viewBox="0 0 300 300"><path d="M60 110 H240 L222 260 H78 Z" fill="#CE1126"/><path d="M110 110 V80 a40 40 0 0 1 80 0 V110" stroke="#CE1126" stroke-width="18" fill="none"/></svg></div></div></div></div>
+ <svg class="brush" viewBox="0 0 900 900" style="left:90px;top:520px;width:900px;height:900px"><path id="br2" d="M820 120 C980 420 760 860 380 860 C180 860 60 760 40 640" stroke="#fff" stroke-width="10" opacity=".85"/></svg>
+</div>
+
+<!-- S3 categories -->
+<div class="sc wh" id="s3">
+ <div class="ctr" style="top:520px;display:flex;flex-direction:column;align-items:center;gap:34px">
+  <span class="pill" id="p1" style="font-size:80px">🍔 مطاعم</span>
+  <span class="pill" id="p2" style="font-size:64px;background:var(--g);box-shadow:0 16px 34px #007a3d40">🛒 سوبرماركت</span>
+  <span class="pill" id="p3" style="font-size:64px">💊 صيدلية</span>
+ </div>
+ <div class="ctr big" id="w3" style="top:1200px;font-size:104px">كلشي <span style="color:var(--r)">بتطبيق واحد</span></div>
+ <svg class="brush" viewBox="0 0 800 100" style="left:140px;top:1360px;width:800px;height:100px"><path id="br3" d="M780 20 C560 90 260 90 20 50" stroke="#CE1126" stroke-width="20"/></svg>
+</div>
+
+<!-- S4 price + cart -->
+<div class="sc red" id="s4">
+ <div class="ctr big" style="top:230px;color:#fff;font-size:100px"><span class="w" id="w4a">أسعار أرخص</span><br><span class="w" id="w4b" style="font-size:84px">وتطلب بثواني</span></div>
+ <div class="phone" id="ph4" style="left:325px;top:640px"><div class="scr">
+  <div class="ap-h">طلباتي</div><div class="ap-s">🔍 شنو تاكل اليوم؟</div>
+  <div class="ap-g"><div class="ap-c"><img src="assets/tile-burger.png">برغر</div><div class="ap-c"><img src="assets/tile-pizza.png">بيتزا</div><div class="ap-c"><img src="assets/tile-fries.png">بطاطا</div><div class="ap-c"><img src="assets/tile-burger.png">وجبات</div></div>
+ </div></div>
+ <div class="pill" id="tag" style="position:absolute;left:150px;top:820px;background:#fff;color:var(--r);font-size:46px;transform:rotate(-8deg)">🏷️ عرض</div>
+ <div id="cart" style="position:absolute;left:290px;top:1590px;width:500px;height:120px">
+  <div class="pill" id="c1" style="position:absolute;inset:0;justify-content:center;background:#fff;color:var(--r);font-size:50px">🛒 أضف للسلة</div>
+  <div class="pill" id="c2" style="position:absolute;inset:0;justify-content:center;background:var(--g);font-size:50px;opacity:0">✓ انضاف للسلة</div>
+  <div id="c3" style="position:absolute;left:-20px;top:-26px;width:70px;height:70px;border-radius:50%;background:#111;color:#fff;font-size:40px;font-weight:900;display:grid;place-items:center;opacity:0">1</div>
+ </div>
+</div>
+
+<!-- S5 delivery map -->
+<div class="sc wh" id="s5">
+ <div class="grid"></div>
+ <div class="ctr big" style="top:260px;font-size:110px"><span class="w" id="w5a">يوصلك</span> <span class="w" id="w5b" style="color:var(--r)">بدقايق</span></div>
+ <svg class="brush" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px"><path id="route" d="M140 1700 V1450 H420 V1150 H700 V860 H900" stroke="#CE1126" stroke-width="20" stroke-linejoin="round"/></svg>
+ <div id="pin" style="position:absolute;left:860px;top:760px;font-size:90px">📍</div>
+ <div id="moto" style="position:absolute;left:0;top:0;font-size:100px;transform:translate(-50%,-50%)">🛵</div>
+ <div class="note" id="nt" style="left:200px;top:540px"><div class="chk">✓</div>وصل طلبك! بالعافية</div>
+</div>
+
+<!-- S6 logo flash -->
+<div class="sc red" id="s6">
+ <div class="ctr" style="top:700px;display:flex;justify-content:center"><div class="mark" id="m6" style="width:280px;height:280px;border-radius:70px"><svg class="bag" style="width:160px;height:160px" viewBox="0 0 300 300"><path d="M60 110 H240 L222 260 H78 Z" fill="#CE1126"/><path d="M110 110 V80 a40 40 0 0 1 80 0 V110" stroke="#CE1126" stroke-width="18" fill="none"/></svg></div></div>
+ <div class="ctr big" id="w6" style="top:1030px;color:#fff;font-size:130px">طلباتي</div>
+ <svg class="brush" viewBox="0 0 700 100" style="left:190px;top:1230px;width:700px;height:100px"><path id="br6" d="M680 20 C480 90 230 90 20 50" stroke="#fff" stroke-width="16"/></svg>
+</div>
+
+<!-- S7 end card -->
+<div class="sc wh" id="s7">
+ <div class="ctr" style="top:470px;display:flex;justify-content:center"><div style="position:relative">
+  <div class="mark" id="m7" style="width:300px;height:300px;border-radius:76px;background:var(--r)"><svg class="bag" style="width:170px;height:170px" viewBox="0 0 300 300"><path d="M60 110 H240 L222 260 H78 Z" fill="#fff"/><path d="M110 110 V80 a40 40 0 0 1 80 0 V110" stroke="#fff" stroke-width="18" fill="none"/></svg></div>
+  <svg id="spark" viewBox="-250 -250 500 500" style="position:absolute;left:-100px;top:-100px;width:500px;height:500px;overflow:visible"></svg>
+ </div></div>
+ <div class="ctr big" id="e1" style="top:830px;font-size:96px">طلباتي</div>
+ <div class="ctr" id="e2" style="top:960px;font-size:40px;font-weight:700;color:#777">مطاعم · سوبرماركت · صيدلية</div>
+ <div class="ctr big" id="e3" style="top:1060px;font-size:120px">حمّله <span style="color:var(--r)">هسّه</span></div>
+ <svg class="brush" viewBox="0 0 600 100" style="left:240px;top:1230px;width:600px;height:100px"><path id="br7" d="M580 20 C420 90 200 90 20 50" stroke="#CE1126" stroke-width="18"/></svg>
+ <div class="ctr" id="e4" style="top:1380px;display:flex;justify-content:center;gap:26px"><span class="badge"> App Store</span><span class="badge">▶ Google Play</span></div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+const O=1.0, DUR=15; window.DUR=DUR;
+const tl=gsap.timeline({paused:true});
+const sc=['s0','s1','s2','s3','s4','s5','s6','s7'], cut=[0,1.0,3.3,4.42,8.1,10.25,11.68,12.45];
+sc.forEach((id,i)=>{ tl.set('#'+id,{visibility:'visible'},cut[i]); if(i<sc.length-1) tl.set('#'+id,{visibility:'hidden'},cut[i+1]); });
+function draw(sel,t,d,ease='power2.inOut'){document.querySelectorAll(sel).forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L});tl.to(p,{strokeDashoffset:0,duration:d,ease},t)})}
+const pop=(sel,t,from={})=>tl.fromTo(sel,{scale:.4,opacity:0,filter:'blur(14px)',...from},{scale:1,opacity:1,filter:'blur(0px)',duration:.32,ease:'back.out(2.2)',immediateRender:false},t);
+gsap.set(['#s0t','#w1a','#w1b','#w2a','#p1','#p2','#p3','#w3','#w4a','#w4b','#tag','#w5a','#w5b','#nt','#w6','#e1','#e2','#e3','#e4','#c1'],{opacity:0});
+// S0
+draw('#lg1',0.05,.6); draw('#lg2',0.35,.4); pop('#s0t',.5);
+tl.to('#s0 svg',{scale:1.08,duration:.95,ease:'none',transformOrigin:'50% 50%'},0);
+// S1  (VO: خلص 1.08, بالبيت 1.72)
+tl.fromTo('.orb',{scale:0,rotation:-40},{scale:1,rotation:0,duration:.5,stagger:.07,ease:'back.out(1.8)',immediateRender:false},1.0);
+tl.to('.orb',{y:-40,rotation:8,duration:2.3,ease:'sine.inOut'},1.5);
+pop('#w1a',1.08,{x:80}); pop('#w1b',1.7,{y:60}); draw('#br1',1.85,.45);
+// S2  (افتح 2.36, طلباتي 2.68)
+tl.set('#w2a',{opacity:1},3.3);
+tl.fromTo('#w2a',{x:300,filter:'blur(18px)'},{x:0,filter:'blur(0px)',duration:.3,ease:'power3.out',immediateRender:false},3.3);
+tl.fromTo('#ph2',{y:900,rotation:12},{y:0,rotation:0,duration:.55,ease:'back.out(1.4)',immediateRender:false},3.3);
+draw('#br2',3.45,.6);
+// S3  (مطاعم 3.48→ shown at cut 4.42 via pill sequence; سوبرماركت 4.12, صيدلية 5.05, كلشي 5.72, واحد 6.6)
+tl.set('#p1',{opacity:1},4.42); tl.fromTo('#p1',{scale:.3},{scale:1,duration:.35,ease:'back.out(2.4)',immediateRender:false},4.42);
+pop('#p2',4.6); pop('#p3',5.05);
+tl.to(['#p1','#p2','#p3'],{y:-160,duration:.5,ease:'power2.inOut'},5.6);
+pop('#w3',5.72,{y:80}); draw('#br3',6.3,.5);
+// S4  (أسعار 7.16, أرخص 7.56, وتطلب 8.04, بثواني 8.6) — cut at 8.1 so show both lines staggered
+pop('#w4a',8.1,{x:120}); tl.fromTo('#ph4',{y:1000},{y:0,duration:.5,ease:'power3.out',immediateRender:false},8.1);
+tl.fromTo('#tag',{scale:0,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(3)',immediateRender:false},8.3);
+pop('#w4b',8.6,{y:50}); pop('#c1',8.7);
+tl.to('#c1',{scale:.9,duration:.08,yoyo:true,repeat:1},9.5);
+tl.to('#c2',{opacity:1,duration:.12},9.62); tl.fromTo('#c3',{scale:0,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(3)',immediateRender:false},9.7);
+// S5  (ويوصلك 9.32→cut 10.25, بدقايق 9.88)
+pop('#w5a',10.25,{x:80}); pop('#w5b',10.45,{x:-80});
+draw('#route',10.3,1.1,'power1.inOut');
+const route=document.getElementById('route'), RL=route.getTotalLength(), mo={p:0};
+tl.to(mo,{p:1,duration:1.1,ease:'power1.inOut',onUpdate:()=>{const pt=route.getPointAtLength(mo.p*RL);gsap.set('#moto',{x:pt.x,y:pt.y})}},10.3);
+tl.fromTo('#nt',{y:-60,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},11.25);
+// S6 (طلباتي 10.76 → shown at 11.68)
+tl.fromTo('#m6',{scale:0,rotation:-20},{scale:1,rotation:0,duration:.4,ease:'back.out(2)',immediateRender:false},11.68);
+pop('#w6',11.8); draw('#br6',11.95,.4);
+// S7 end (حمّله 11.56→ 12.45, هسّه)
+tl.fromTo('#m7',{scale:0},{scale:1,duration:.45,ease:'back.out(2.2)',immediateRender:false},12.45);
+pop('#e1',12.6); pop('#e3',12.75,{y:60}); draw('#br7',13.0,.45); pop('#e2',13.1); pop('#e4',13.3,{y:60});
+const sp=document.getElementById('spark');
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ l.setAttribute('x1',Math.cos(a)*170);l.setAttribute('y1',Math.sin(a)*170);l.setAttribute('x2',Math.cos(a)*215);l.setAttribute('y2',Math.sin(a)*215);
+ l.setAttribute('stroke','#CE1126');l.setAttribute('stroke-width',10);l.setAttribute('stroke-linecap','round');sp.appendChild(l);}
+tl.fromTo('#spark line',{opacity:0,scale:.6,transformOrigin:'0 0'},{opacity:1,scale:1.15,duration:.35,ease:'power2.out',immediateRender:false},12.6);
+tl.to('#spark line',{opacity:0,duration:.35},12.95);
+tl.to('#m7',{scale:1.08,duration:.18,yoyo:true,repeat:1,ease:'power1.inOut'},14.0);
+tl.to({},{duration:.01},DUR);
+window.seek=t=>tl.seek(t,false); tl.seek(0); window.ready=true;
+</script></body></html>

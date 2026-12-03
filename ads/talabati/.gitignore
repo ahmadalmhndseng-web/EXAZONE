@@ -1,0 +1,5 @@
+node_modules/
+preview/
+f*.png
+video_silent.*
+music.wav

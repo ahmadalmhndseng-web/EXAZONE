@@ -1,0 +1,5 @@
+#!/bin/sh
+# EXAZONE patch: runs the reviewed, pinned release only (upstream fell back to an unpinned `npx --yes huashu-motion`).
+# Reviewed: github.com/alchaincyf/huashu-motion @ f4f38bfe (npm 0.6.1, sha512-TXzOsX6x…). Bump only after a new review.
+export OM_CHROME="${OM_CHROME:-/opt/pw-browsers/chromium-1243/chrome-linux64/chrome}"
+exec npx --yes huashu-motion@0.6.1 "$@"
