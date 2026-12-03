@@ -23,3 +23,11 @@ To cut per-message context, unused skills were moved to `video-kits/skills-archi
 
 ## huashu-motion (installed 2026-12-03)
 Source github.com/alchaincyf/huashu-motion @ f4f38bfe, MIT, npm 0.6.1. Manual review: CAUTION (no exfiltration/credential access; on-demand downloads to ~/.cache/huashu-motion; local memory file ~/.huashu-motion). Only the skill folder is vendored; `bin/om` patched to run the pinned `huashu-motion@0.6.1` instead of an unpinned `npx --yes`.
+
+## motionmaxxing (github.com/Tejashmakwana/motionmaxxing @ 8c8ec0f, Apache-2.0): reviewed 2026-12-03, CAUTION → installed
+- install.sh only checks requirements and copies files; nothing system-wide. Installed with `--copy` (docs/media left out, 6 MB).
+- voice.py reads the ElevenLabs key from env/.env/~/.elevenlabs and sends it only to api.elevenlabs.io.
+- fetch_logo.mjs/brand.mjs fetch from api.svgl.app, cdn.jsdelivr.net and the brand URL you give them.
+- imagegen.py shells out to `codex exec -s workspace-write` (optional; codex not installed here).
+- The base64-reversed blob in blind_review.py is just the hidden answer key for blind A/B judging, not obfuscated code.
+- Overlaps huashu-motion: pick one per project.
