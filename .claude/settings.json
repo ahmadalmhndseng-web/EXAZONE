@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ffprobe *)",
+      "mcp__ElevenLabs__creative_get_flow_run_status",
+      "mcp__ElevenLabs__creative_get_model_schema",
+      "mcp__ElevenLabs__creative_list_voices",
+      "mcp__ElevenLabs__creative_get_model_guide",
+      "mcp__ElevenLabs__creative_get_available_assets",
+      "mcp__ElevenLabs__creative_get_app_run"
+    ]
+  }
+}
