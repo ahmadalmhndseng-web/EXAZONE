@@ -34,6 +34,7 @@ b{color:var(--aq)}
 .b1{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-right-radius:12px}
 .b2{align-self:flex-end;background:var(--aq);color:var(--ink);border-bottom-left-radius:12px}
 .dots{display:flex;gap:12px;opacity:0;align-self:flex-end;background:var(--ink2);padding:26px 36px;border-radius:44px}.dots i{width:20px;height:20px;border-radius:50%;background:#fff;display:block}
+.banner{left:90px;right:90px;top:150px;border-radius:36px;padding:22px 30px;background:rgba(20,18,58,.92);border:3px solid var(--aq);font-weight:900;font-size:54px;line-height:1.35;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .end .big{font-weight:900;font-size:118px;line-height:1.35}.end .sub{margin-top:36px;font-size:44px;color:var(--pe);font-weight:700}
 </style></head><body>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
@@ -47,6 +48,7 @@ const BUILD={
  compare:c=>`<div class="c cmp"><div class="p no"><span class="tg">✕ ${c.no.tag}</span><div class="m">${md(c.no.text)}</div></div><div class="p yes"><span class="tg">✓ ${c.yes.tag}</span><div class="m">${md(c.yes.text)}</div></div></div>`,
  people:c=>`<div class="c ppl"><svg width="1080" height="260" viewBox="0 0 1080 260"><line class="ln" x1="300" y1="130" x2="780" y2="130" stroke="var(--aq)" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round"/>${av(860,'var(--pe)')}${av(220,'var(--aq)')}</svg><div class="q">${md(c.text)}</div></div>`,
  chat:c=>`<div class="c scene chat">${c.tag?`<div class="tag">${c.tag}</div>`:''}<div class="bub b1"><small>${c.q.who||''}</small>${md(c.q.text)}</div><div class="dots"><i></i><i></i><i></i></div><div class="bub b2"><small>${c.a.who||''}</small>${md(c.a.text)}</div></div>`,
+ banner:c=>`<div class="c banner">${md(c.text)}</div>`,
  end:c=>`<div class="c scene end"><div class="big">${md(c.big)}</div><div class="sub">${md(c.sub)}</div></div>`,
 };
 const SCENE=new Set(['quote','chat','end']);
@@ -61,6 +63,7 @@ const SCENE=new Set(['quote','chat','end']);
     if(!last) tl.to(el,{opacity:0,duration:.25},c.out-.25); }
   else { tl.fromTo(el,{opacity:0,y:120,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.6)',immediateRender:false},c.in);
     if(!last) tl.to(el,{opacity:0,y:40,duration:.3,ease:'power2.in'},c.out-.3); }
+  if(c.type==='banner'){ tl.fromTo(el,{y:-60},{y:0,duration:.45,ease:'back.out(1.6)',immediateRender:false},c.in); }
   if(c.type==='quote'){ tl.from(q('.t'),{scale:.85,duration:.9,ease:'power2.out'},c.in); tl.fromTo(q('.ring'),{scale:.6},{scale:1.08,duration:c.out-c.in,ease:'sine.out',immediateRender:false},c.in); }
   if(c.type==='progress'){ const o={v:0},n=q('.num')[0],to=c.to??100; tl.to(q('.bar i'),{scaleX:to/100,duration:1.5,ease:'power2.out'},c.in+.35); tl.to(o,{v:to,duration:1.5,ease:'power2.out',onUpdate(){n.textContent=Math.round(o.v)+'%'}},c.in+.35); }
   if(c.type==='stat'){ const o={v:c.from||0},n=q('.n')[0]; tl.to(o,{v:c.to,duration:1.4,ease:'power2.out',onUpdate(){n.textContent=Math.round(o.v).toLocaleString('en')}},c.in+.3); }
