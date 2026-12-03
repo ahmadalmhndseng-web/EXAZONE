@@ -1,0 +1,7 @@
+node_modules/
+preview/
+*.png
+video_silent.*
+music.wav
+render.log
+ad.mp4
