@@ -23,7 +23,7 @@ Run these, then give the answer as an Arabic table of time, scene, text/VO, plus
 Use the `storyboard` skill with 3 styles, each with a free key still. The keys come from one HTML file with `#A/#B/#C` sections, screenshotted at deviceScaleFactor 0.5. Wait for the pick. The final is done only on «اعتمد».
 
 ## 3. Build
-1. **VO:** `creative_generate_speech`, eleven_v4, narrator `27t8HdkwF7812XrcB2Ua`, `generations_count:1`, with a `[energetic, fast-paced ad read]` tag. Use the returned word timings; the first 4 "words" are the tag. A 15 s ad needs ≈11 s of VO; a 10 s ad ≈6.5 s.
+1. **VO:** `creative_generate_speech`, eleven_v4, voice from the preferred voices table below (default narrator `27t8HdkwF7812XrcB2Ua`), `generations_count:1`, with a `[energetic, fast-paced ad read]` tag. Use the returned word timings; the first 4 "words" are the tag. A 15 s ad needs ≈11 s of VO; a 10 s ad ≈6.5 s.
 2. Copy a template from `templates/` to `ads/<client>/index.html`. Copy `scripts/render.cjs` and `templates/gitignore` to `.gitignore`. Assets: `gsap.min.js` and the Cairo 700/900 woff2 (from `ads/talabati-mano/assets/`).
 3. Set the scene `cut=[…]` array and the word times:
    - **Full ad (B):** whole VO delayed by 1 s after a logo-draw intro, and every word pops at its VO time + 1.
@@ -47,7 +47,16 @@ Use the `storyboard` skill with 3 styles, each with a free key still. The keys c
 - **Image limit hit (429 `free_tier_image_limit_reached`):** don't retry. Draw the photo in SVG (tray, skewers, tomatoes, bread) or use an emoji card, deliver the draft, and offer the real photo the next day.
 
 ## Voices and credits
-- **Use the preferred voices table in CLAUDE.md first.** Female: Zahraa Nazar `lyCai1IuK6JS9oyYHRWs`. Male: مؤمل العباس `27t8HdkwF7812XrcB2Ua` or البزاز علي `7GuGTyc18I5wWanLbbNq`. Young: Osama `EHjxqqpt8CoDmTRHAP7P`. The notes below are history.
+- **Preferred voices (always first; full rules in `VOICES.md` here and in the `preferred-voices` skill):**
+
+  | Voice | voice_id | Use for |
+  |---|---|---|
+  | مؤمل العباس (male narrator) | `27t8HdkwF7812XrcB2Ua` | Default narrator for ads and stories |
+  | البزاز علي (Iraqi male) | `7GuGTyc18I5wWanLbbNq` | Iraqi storytelling and ads; second male |
+  | أسامة Osama (young male) | `EHjxqqpt8CoDmTRHAP7P` | Young character or actor lines |
+  | زهراء نزار Zahraa Nazar (Iraqi female) | `lyCai1IuK6JS9oyYHRWs` | Any female voice; first-person stories |
+
+  Settings: eleven_v4, `generations_count:1`, direction tag first. Use no other voice unless the user asks. The notes below are history.
 - **Swapping a voice on a finished video:** keep the animation, add a time-warp (`WN`/`WO` anchor arrays mapping new word starts to old, with `seek=t=>tl.seek(warp(t))`), and move the whoosh cuts with the same map. See `ads/dina/index.html`.
 - **Female voices:** the ElevenLabs library has no Iraqi female voice. Leen `AHbaqQt1RVWdzjGu18Q4` is soft and warm but closer to MSA. A designed Iraqi young female voice is saved as «Dina - Iraqi young female» `hOMjkgNMHVterwRVXO1D` (designed with eleven_ttv_v3). Male narrator: `27t8HdkwF7812XrcB2Ua`.
 - **Credits:** a 30 s narration costs ≈380–400 credits on eleven_v4. Check the balance before a full re-voice: a failed run reports «X credits remaining».
