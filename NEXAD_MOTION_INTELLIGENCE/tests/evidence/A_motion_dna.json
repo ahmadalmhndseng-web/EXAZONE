@@ -1,0 +1,199 @@
+{
+  "name": "NEXAD MOTION DNA",
+  "module": "47.11 (v47.1.0)",
+  "reference": {
+    "file": "A_product_commercial.mp4",
+    "sha256": "0d1e9fc6910b946e383b0d99946c4c63f018d94d7ca40bff3073f670b55f9c30",
+    "duration_s": 8.0
+  },
+  "generated": "2026-12-08T01:36:42+00:00",
+  "status": "draft - auto-generated from measurements; review before use",
+  "library_status": "not in permanent library (requires explicit user approval via build_library.py)",
+  "principles": [
+    {
+      "id": "CAM-1",
+      "category": "Camera Language",
+      "description": "4 measured camera moves, median 0.48 s; most frequent: whip pan; camera is moving 28% of the running time",
+      "evidence_timestamps": [
+        "00:00:01.600",
+        "00:00:02.733",
+        "00:00:03.033",
+        "00:00:04.533"
+      ],
+      "technical_interpretation": "Whole-frame 2-D motion (similarity fit). pan right x1, whip pan x2, push in / zoom in x1",
+      "confidence": "high",
+      "reusability": "high - movement grammar is independent of subject matter",
+      "suggested_implementation": "Re-use the move types and durations, not the framing: animate a virtual camera (AE 3D camera / Three.js / GSAP on a wrapper) with the measured duration and easing.",
+      "limitations": "2-D measurement; pan vs truck and zoom vs dolly rely on parallax evidence only"
+    },
+    {
+      "id": "CAM-2",
+      "category": "Camera Language",
+      "description": "2 shot(s) are locked-off; motion there comes from elements",
+      "evidence_timestamps": [
+        "00:00:00.000",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "No whole-frame motion above noise floor",
+      "confidence": "high",
+      "reusability": "high",
+      "suggested_implementation": "Alternate locked-off product beats with moving-camera beats",
+      "limitations": "-"
+    },
+    {
+      "id": "MOT-1",
+      "category": "Motion Language",
+      "description": "3 element moves: scale up, translate right, translate up; 2 with overshoot (settle-back)",
+      "evidence_timestamps": [
+        "00:00:00.133",
+        "00:00:03.400",
+        "00:00:06.267"
+      ],
+      "technical_interpretation": "Silhouettes measured against clean plates in locked-off shots",
+      "confidence": "medium",
+      "reusability": "high - element choreography transfers to any product",
+      "suggested_implementation": "Entrances: translate/scale with ease-out (overshoot where measured), then hold.",
+      "limitations": "only elements in locked-off stretches are measured; overlapping camera motion hides starts"
+    },
+    {
+      "id": "EAS-1",
+      "category": "Easing Language",
+      "description": "Easing families measured: Ease In Out x2, Ease Out x2, Ease In x1, Back x1, Damped Spring x1, Linear x1",
+      "evidence_timestamps": [
+        "00:00:00.133",
+        "00:00:01.600",
+        "00:00:02.733",
+        "00:00:03.033",
+        "00:00:03.400",
+        "00:00:04.533",
+        "00:00:06.267"
+      ],
+      "technical_interpretation": "Median well-fitting Bezier: cubic-bezier(0.33, 0.44, 0.48, 0.98)",
+      "confidence": "medium",
+      "reusability": "high - easing is the most transferable part of a motion style",
+      "suggested_implementation": "CSS `cubic-bezier(0.33, 0.44, 0.48, 0.98)`; GSAP CustomEase; AE graph editor influence set from the Bezier handles",
+      "limitations": "fits are to sampled 2-D measurements, not the original keyframes"
+    },
+    {
+      "id": "TRN-1",
+      "category": "Transition Language",
+      "description": "4 cut(s); 1 other transition(s): whip pan transition x1",
+      "evidence_timestamps": [
+        "00:00:01.500",
+        "00:00:02.800",
+        "00:00:03.000",
+        "00:00:04.500",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "Cuts: isolated histogram/pixel change; gradual: dissolve/wipe models; motion-masked cuts classified with camera speed and blur",
+      "confidence": "high",
+      "reusability": "high",
+      "suggested_implementation": "See section L recipes for each transition type found",
+      "limitations": "morphs and complex 3-D transitions are only labelled 'complex' - inspect frames"
+    },
+    {
+      "id": "TYP-1",
+      "category": "Typography Language",
+      "description": "Reveal units: whole element (all glyphs at once) x1; median hold 1.27 s",
+      "evidence_timestamps": [
+        "00:00:04.533"
+      ],
+      "technical_interpretation": "Text tracks from glyph detection; content not read unless OCR available",
+      "confidence": "medium",
+      "reusability": "high - reveal grammar, not the type design",
+      "suggested_implementation": "Split text by the measured unit; stagger at the measured interval; ease-out entries; use ORIGINAL typefaces and copy",
+      "limitations": "fonts are never identified; verify every text track visually"
+    },
+    {
+      "id": "BLR-1",
+      "category": "Blur Language",
+      "description": "S2: blur rises with speed - consistent with shutter-based (optical or rendered) motion blur; S3: blur rises with speed - consistent with shutter-based (optical or rendered) motion blur; S4: blur present without matching speed - stylistic/applied blur, defocus, or blur on a moving object not captured by global motion; S5: blur present without matching speed - stylistic/applied blur, defocus, or blur on a moving object not captured by global motion",
+      "evidence_timestamps": [
+        "00:00:01.500",
+        "00:00:03.000",
+        "00:00:04.500",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "blur index vs speed correlation per scene",
+      "confidence": "medium",
+      "reusability": "medium",
+      "suggested_implementation": "Use renderer motion blur (shutter-based) rather than a fixed directional blur when blur tracked speed; add directional blur only on fast frames",
+      "limitations": "shutter angle is NOT estimated from appearance"
+    },
+    {
+      "id": "CMP-1",
+      "category": "Composition Principles",
+      "description": "Visual weight sits mostly at: centre; median negative space 0.00 of the frame",
+      "evidence_timestamps": [
+        "00:00:00.000",
+        "00:00:01.500",
+        "00:00:03.000",
+        "00:00:04.500",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "edge-density centroid and low-detail grid cells (proxies)",
+      "confidence": "low",
+      "reusability": "medium - principles only; never copy layouts",
+      "suggested_implementation": "Keep the hero near the measured anchor and keep comparable breathing room",
+      "limitations": "proxies, not semantic understanding - confirm on frames; palette is reference-specific and must not be reused as identity"
+    },
+    {
+      "id": "TIM-1",
+      "category": "Timing and Rhythm",
+      "description": "ASL 1.6 s (median 1.5 s), 37.5 shots/min",
+      "evidence_timestamps": [
+        "00:00:00.000",
+        "00:00:01.500",
+        "00:00:03.000",
+        "00:00:04.500",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "measured from scene boundaries",
+      "confidence": "high",
+      "reusability": "high",
+      "suggested_implementation": "Match the shot-length distribution in the new edit's timing grid",
+      "limitations": "-"
+    },
+    {
+      "id": "SND-1",
+      "category": "Sound Synchronization",
+      "description": "cuts on beat 4/4 (chance ~0.61); 0 visual events near 1 impacts",
+      "evidence_timestamps": [
+        "00:00:01.500",
+        "00:00:02.800",
+        "00:00:03.000",
+        "00:00:03.033",
+        "00:00:04.500",
+        "00:00:04.533",
+        "00:00:06.000",
+        "00:00:06.933"
+      ],
+      "technical_interpretation": "time proximity of measured visual and audio events",
+      "confidence": "medium",
+      "reusability": "high",
+      "suggested_implementation": "Place cuts / element landings on the beat grid; put impacts on landings and whooshes across fast moves",
+      "limitations": "association by timing only - causality is not proven"
+    },
+    {
+      "id": "EDT-1",
+      "category": "Editing Rhythm",
+      "description": "shots lengthen toward the end (decelerating); durations 1.5, 1.5, 1.5, 1.5, 2.0 s",
+      "evidence_timestamps": [
+        "00:00:00.000",
+        "00:00:01.500",
+        "00:00:03.000",
+        "00:00:04.500",
+        "00:00:06.000"
+      ],
+      "technical_interpretation": "linear trend of shot lengths",
+      "confidence": "medium",
+      "reusability": "high",
+      "suggested_implementation": "Reproduce the curve of shot lengths, not the shots",
+      "limitations": "short pieces give weak trends"
+    }
+  ],
+  "excluded_identity_elements": {
+    "rule": "never transfer: logos, brand names, product designs, characters, distinctive artwork, exact scene layouts, copy/text content, colour palette as identity, music",
+    "items_found": "VISUAL REVIEW REQUIRED - list the reference's identity elements here"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "cards": [
+    {
+      "name": "character stagger reveal",
+      "parameters": "40-60 ms per character, each char slide 20-40 % of cap height + fade, easeOutCubic",
+      "use_for": "short Latin words; avoid per-char on Arabic joined text"
+    },
+    {
+      "name": "line stagger",
+      "parameters": "lines enter 0.3-0.5 s apart from below, easeOutQuart",
+      "use_for": "statements, multi-line supers"
+    },
+    {
+      "name": "tracking expansion",
+      "parameters": "letter-spacing +5-20 % over hold, linear or easeOutSine",
+      "use_for": "luxury titles"
+    },
+    {
+      "name": "scale pop",
+      "parameters": "0 -> 1 with easeOutBack (overshoot about 10 %), 8-12 frames",
+      "use_for": "punchy single words"
+    },
+    {
+      "name": "mask reveal RTL",
+      "parameters": "matte right-to-left over word, 10-16 frames easeInOutCubic",
+      "use_for": "Arabic supers keeping letter joins intact"
+    }
+  ]
+}

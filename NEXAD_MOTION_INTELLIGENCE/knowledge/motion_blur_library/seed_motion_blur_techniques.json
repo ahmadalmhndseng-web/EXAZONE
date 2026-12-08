@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "cards": [
+    {
+      "name": "speed-matched shutter blur",
+      "parameters": "enable on all fast moves; shutter chosen by eye as creative choice",
+      "use_for": "realistic motion"
+    },
+    {
+      "name": "directional smear on whip",
+      "parameters": "blur only at peak velocity frames, axis = motion",
+      "use_for": "transitions"
+    },
+    {
+      "name": "radial zoom blur",
+      "parameters": "at scale peak of zoom transitions only",
+      "use_for": "impact moments"
+    }
+  ]
+}

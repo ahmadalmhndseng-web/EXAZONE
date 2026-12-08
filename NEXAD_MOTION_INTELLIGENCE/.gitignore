@@ -1,0 +1,13 @@
+# analysis outputs and media are never committed (sources stay where the user keeps them)
+analysis/
+__pycache__/
+*.pyc
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.npy
+knowledge/_staging/*.json
+tests/test_results.json

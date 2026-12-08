@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "cards": [
+    {
+      "name": "cut on downbeat",
+      "parameters": "hard cut exactly on beat; outgoing shot still moving",
+      "use_for": "fast commercials"
+    },
+    {
+      "name": "zoom transition",
+      "parameters": "outgoing scale to 3-4x + radial blur, cut at peak, incoming 0.3->1x easeOutExpo, whoosh 6-10 frames before",
+      "use_for": "high energy"
+    },
+    {
+      "name": "cross dissolve",
+      "parameters": "12-36 frames linear opacity; best on slow/static shots",
+      "use_for": "luxury, time passing"
+    },
+    {
+      "name": "dip to black",
+      "parameters": "fade out 8-15 frames, hold 2-6 frames, fade in; easeInOutSine",
+      "use_for": "chapter break, ending"
+    },
+    {
+      "name": "directional mask wipe",
+      "parameters": "matte travels in motion direction, feather 2-4 % W, 8-14 frames easeInOutCubic",
+      "use_for": "graphic packages"
+    }
+  ]
+}

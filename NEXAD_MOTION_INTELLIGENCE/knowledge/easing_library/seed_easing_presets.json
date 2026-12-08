@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "presets": [
+    {
+      "name": "linear",
+      "group": "Linear",
+      "css": "linear",
+      "gsap": "none",
+      "use": "opacity fades, continuous drift, mechanical motion"
+    },
+    {
+      "name": "easeInQuad",
+      "group": "Ease In",
+      "css": "cubic-bezier(0.11, 0, 0.5, 0)",
+      "gsap": "power1.in",
+      "use": "exits, accelerating out of frame"
+    },
+    {
+      "name": "easeInCubic",
+      "group": "Ease In",
+      "css": "cubic-bezier(0.32, 0, 0.67, 0)",
+      "gsap": "power2.in",
+      "use": "exits, accelerating out of frame"
+    },
+    {
+      "name": "easeInQuart",
+      "group": "Ease In",
+      "css": "cubic-bezier(0.5, 0, 0.75, 0)",
+      "gsap": "power3.in",
+      "use": "exits, accelerating out of frame"
+    },
+    {
+      "name": "easeInExpo",
+      "group": "Exponential",
+      "css": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "gsap": "expo.in",
+      "use": ""
+    },
+    {
+      "name": "easeOutQuad",
+      "group": "Ease Out",
+      "css": "cubic-bezier(0.5, 1, 0.89, 1)",
+      "gsap": "power1.out",
+      "use": "entrances, settling into place"
+    },
+    {
+      "name": "easeOutCubic",
+      "group": "Ease Out",
+      "css": "cubic-bezier(0.33, 1, 0.68, 1)",
+      "gsap": "power2.out",
+      "use": "entrances, settling into place"
+    },
+    {
+      "name": "easeOutQuart",
+      "group": "Ease Out",
+      "css": "cubic-bezier(0.25, 1, 0.5, 1)",
+      "gsap": "power3.out",
+      "use": "entrances, settling into place"
+    },
+    {
+      "name": "easeOutExpo",
+      "group": "Exponential",
+      "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "gsap": "expo.out",
+      "use": ""
+    },
+    {
+      "name": "easeInOutSine",
+      "group": "Ease In Out",
+      "css": "cubic-bezier(0.37, 0, 0.63, 1)",
+      "gsap": "sine.inOut",
+      "use": "camera moves, position changes on screen"
+    },
+    {
+      "name": "easeInOutQuad",
+      "group": "Ease In Out",
+      "css": "cubic-bezier(0.45, 0, 0.55, 1)",
+      "gsap": "power1.inOut",
+      "use": "camera moves, position changes on screen"
+    },
+    {
+      "name": "easeInOutCubic",
+      "group": "Ease In Out",
+      "css": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "gsap": "power2.inOut",
+      "use": "camera moves, position changes on screen"
+    },
+    {
+      "name": "easeInOutQuart",
+      "group": "Ease In Out",
+      "css": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "gsap": "power3.inOut",
+      "use": "camera moves, position changes on screen"
+    },
+    {
+      "name": "easeInOutExpo",
+      "group": "Exponential",
+      "css": "cubic-bezier(0.87, 0, 0.13, 1)",
+      "gsap": "expo.inOut",
+      "use": ""
+    },
+    {
+      "name": "easeOutBack",
+      "group": "Back",
+      "css": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "gsap": "back.out(1.7)",
+      "use": "playful pops, UI/product reveals"
+    },
+    {
+      "name": "easeInBack",
+      "group": "Back",
+      "css": "cubic-bezier(0.36, 0, 0.66, -0.56)",
+      "gsap": "back.in(1.7)",
+      "use": "playful pops, UI/product reveals"
+    },
+    {
+      "name": "easeOutElastic",
+      "group": "Elastic",
+      "css": null,
+      "gsap": "elastic.out(1, 0.3)",
+      "use": "energetic logo/sticker hits - use sparingly"
+    },
+    {
+      "name": "dampedSpring",
+      "group": "Spring",
+      "css": "(no single cubic-bezier; use linear() with sampled points or a spring() in Remotion/GSAP)",
+      "gsap": "CustomEase / elastic.out(1, 0.5)",
+      "use": "physical settle; measured when overshoot oscillates"
+    }
+  ]
+}

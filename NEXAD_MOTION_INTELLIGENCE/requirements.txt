@@ -1,0 +1,8 @@
+# NEXAD Motion Intelligence (Module 47)
+# System: ffmpeg + ffprobe >= 4.4  (apt-get install ffmpeg | brew install ffmpeg | winget install ffmpeg)
+numpy>=1.24
+opencv-python-headless>=4.8
+pillow>=10.0
+# Optional:
+# pytesseract>=0.3.10      # + system tesseract-ocr (apt-get install tesseract-ocr tesseract-ocr-ara) -> OCR of on-screen text
+# openai-whisper           # speech transcription (otherwise only speech-like regions are reported)

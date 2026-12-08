@@ -1,0 +1,44 @@
+{
+  "name": "NEXAD MOTION DNA",
+  "module": "47.11",
+  "reference": {
+    "file": "",
+    "sha256": "",
+    "duration_s": 0
+  },
+  "generated": "ISO-8601 timestamp",
+  "status": "draft - auto-generated from measurements; review before use",
+  "library_status": "not in permanent library (requires explicit user approval via build_library.py)",
+  "principles": [
+    {
+      "id": "CAM-1",
+      "category": "Camera Language",
+      "description": "",
+      "evidence_timestamps": [
+        0.0
+      ],
+      "technical_interpretation": "",
+      "confidence": "low | medium | high",
+      "reusability": "low | medium | high",
+      "suggested_implementation": "",
+      "limitations": ""
+    }
+  ],
+  "excluded_identity_elements": {
+    "rule": "never transfer: logos, brand names, product designs, characters, distinctive artwork, exact scene layouts, copy/text content, colour palette as identity, music",
+    "items_found": "VISUAL REVIEW REQUIRED - list the reference's identity elements here"
+  },
+  "_categories": [
+    "Camera Language",
+    "Motion Rhythm",
+    "Easing Behavior",
+    "Transition Language",
+    "Typography Language",
+    "Motion Blur Usage",
+    "Depth and Parallax",
+    "Composition Logic",
+    "Timing and Pacing",
+    "Sound Synchronization",
+    "Editing Rhythm"
+  ]
+}

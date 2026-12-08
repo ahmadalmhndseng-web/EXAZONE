@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "cards": [
+    {
+      "name": "slow push-in",
+      "parameters": "scale 1.00 -> 1.06-1.12 over 3-5 s, easeInOutSine; parallax only if real depth",
+      "use_for": "luxury, reveal of detail, emotional beat"
+    },
+    {
+      "name": "motivated pan",
+      "parameters": "0.2-0.5 W over 1.5-2.5 s, easeInOutCubic, start/end on composed frames",
+      "use_for": "follow action, reveal second subject"
+    },
+    {
+      "name": "whip pan hide-cut",
+      "parameters": "accelerate to >= 3 W/s in 4-6 frames, directional blur, cut at peak, decelerate same direction",
+      "use_for": "energy, scene change on beat"
+    },
+    {
+      "name": "2.5D truck",
+      "parameters": "3-4 layers at speed ratios about 0.2/0.5/1.0, single null drives all, easeInOutQuad",
+      "use_for": "depth from flat artwork"
+    },
+    {
+      "name": "pedestal / crane reveal",
+      "parameters": "vertical 0.3-0.6 H with parallax, easeInOutCubic, 2-3 s",
+      "use_for": "establishing, product hero"
+    },
+    {
+      "name": "dutch roll settle",
+      "parameters": "5-15 deg roll resolving to 0 with easeOutCubic or spring",
+      "use_for": "dynamic title moment"
+    }
+  ]
+}

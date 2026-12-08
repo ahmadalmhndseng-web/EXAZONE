@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "kind": "seed technique card",
+    "source": "generic motion-design practice (not from a reference video)",
+    "module": "47"
+  },
+  "cards": [
+    {
+      "name": "rule-of-thirds subject + type space",
+      "parameters": "subject on one third, negative space opposite for supers",
+      "use_for": "product + headline"
+    },
+    {
+      "name": "centred symmetry",
+      "parameters": "symmetric layout, slow push, minimal palette",
+      "use_for": "luxury / premium"
+    },
+    {
+      "name": "vertical stack 9:16",
+      "parameters": "subject centre, headline upper third, CTA lower third clear of UI safe zones",
+      "use_for": "Reels/TikTok"
+    },
+    {
+      "name": "depth layering",
+      "parameters": "foreground element partly out of focus/fast, midground subject, slow background",
+      "use_for": "2.5D depth"
+    }
+  ]
+}
