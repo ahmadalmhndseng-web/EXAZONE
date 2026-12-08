@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Original 30 s calm-tech bed at 96 BPM, synthesised from scratch (numpy only).
 Warm electric-piano chords (Fmaj7-Em7-Dm7-Cmaj7), soft kick/clap/shaker, sub bass,
-clock ticks under the hook counter, soft whooshes on every section change, a chime on each step,
-a gentle riser into the answer. usage: python3 music.py out.wav"""
+a gentle riser into the answer. Motion sound effects are in sfx.py. usage: python3 music.py out.wav"""
 import sys, wave
 import numpy as np
 
@@ -100,19 +99,8 @@ for i in range(int(DUR / BEAT)):
     if i % 2 == 1: add(clap(), tb, 0.8 * soft)
     for k in (0, 1, 2, 3): add(shaker(), tb + k * BEAT / 4, (0.9 if k % 2 else 0.5) * soft, pan=0.35 if k % 2 else -0.35)
 
-# hook: clock ticks accelerating under the counter (0.55-2.05 s), then a soft hit
-tk = 0.55
-while tk < 2.05:
-    add(tick(), tk, 0.6, pan=0.2)
-    tk += 0.16 - 0.11 * (tk - 0.55) / 1.5          # interval shrinks from 160 ms to 50 ms
-add(chime(88), 2.05, 0.9); add(kick(), 2.05, 0.5)
-
-# section transitions: whoosh into each section, chime on each step
-for k, t0 in SEC.items():
-    add(whoosh(0.55), t0 - 0.4, 0.55, pan=-0.2)
-    if k.startswith("s"): add(chime(84 if k in ("s1", "s3") else 86), t0 + 0.2, 0.7, pan=0.25)
+# motion sound effects (ticks, whooshes, chimes) live in sfx.py
 add(riser(SEC["ans"] - 22.5), 22.5, 0.6)
-add(chime(91), SEC["ans"], 0.8); add(chime(84), SEC["ans"] + 0.05, 0.5)
 
 fade = np.clip((DUR - tt) / (DUR - END), 0, 1) * np.clip(tt / 0.05, 0, 1)
 mix = np.stack([L * fade, R * fade], 1); mix = np.tanh(1.05 * mix); mix /= np.max(np.abs(mix)) / 10 ** (-1 / 20)
