@@ -1,0 +1,7 @@
+{
+  "name": "nexad-motion-render",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic three.js shot renderer with true shutter motion blur (NEXAD)",
+  "dependencies": { "three": "0.170.0" }
+}
