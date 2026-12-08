@@ -1,0 +1,6 @@
+node_modules/
+out/
+draft/
+*.wav
+*.mp4
+render.log
