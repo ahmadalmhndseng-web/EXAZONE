@@ -1,9 +1,9 @@
 ---
-name: nexad-motion-render
+name: modelA1
 description: NEXAD motion render engine - designs and renders original 3D motion shots to MP4 in code (three.js + headless Chromium + ffmpeg) with true shutter motion blur and per-frame ground truth, then verifies the motion. Use when the user asks to make, render or prototype a camera move (wide shot, push-in, orbit around a product), a seamless multi-scene transition with no cut, kinetic typography (letter-by-letter reveal, word morph), physically correct motion blur, or a damped tracking shot that follows a moving object without shake - or asks for a product/3D motion video, a shot test, a camera previs, or "حركة كاميرا / انتقالات / نص متحرك / موشن بلور / تتبع".
 ---
 
-# NEXAD Motion Render
+# modelA1 — NEXAD Motion Render
 
 This skill writes a shot as code, renders it deterministically to H.264, and checks its motion against the renderer's own ground truth. It companions **nexad-motion-intelligence** (Module 47): Module 47 *analyses* reference videos, and this skill *produces* original shots from what was learned.
 

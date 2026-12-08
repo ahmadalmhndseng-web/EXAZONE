@@ -1,9 +1,9 @@
 ---
-description: Design, render and verify an original motion shot (NEXAD Motion Render)
+description: Design, render and verify an original motion shot (modelA1 - NEXAD Motion Render)
 argument-hint: BRIEF (e.g. "wide shot, push in, orbit the product, 8 s")
 ---
 
-Follow `.claude/skills/nexad-motion-render/SKILL.md`.
+Follow `.claude/skills/modelA1/SKILL.md`.
 
 Brief: $ARGUMENTS
 
