@@ -11,3 +11,5 @@ __pycache__/
 *.npy
 knowledge/_staging/*.json
 tests/test_results.json
+production_tests/node_modules/
+production_tests/out/
