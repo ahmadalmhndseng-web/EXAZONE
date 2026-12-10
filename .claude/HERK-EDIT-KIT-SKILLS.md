@@ -15,3 +15,10 @@ cd herk-edit-kit && npm ci && npm run setup
 ```
 
 Requires Node 22+ and FFmpeg. Paid services (ElevenLabs, Kie.ai) need your own keys in the kit's `.env`.
+
+## ad-studio-keem
+
+`.claude/skills/ad-studio-keem/` is copied from the organization's own Claude skill of the same name.
+It builds Arabic or English 9:16 motion-graphics ads in 10 styles from one `ad.config.js`:
+`bash .claude/skills/ad-studio-keem/scripts/ad.sh new|preview|render <dir>`.
+It needs Node (gsap and fonts are installed by `new`), Playwright with Chromium, ffmpeg, and Python with numpy.
