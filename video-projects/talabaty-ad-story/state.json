@@ -1,8 +1,8 @@
 {
   "project": "talabaty-ad-story",
   "created": "2026-12-11T21:16:49.761Z",
-  "updated": "2026-12-11T21:16:49.846Z",
-  "current": "brief",
+  "updated": "2026-12-11T21:17:28.894Z",
+  "current": "script",
   "paused": false,
   "log": [
     {
@@ -10,20 +10,31 @@
       "stage": "brief",
       "event": "submitted",
       "note": "BRIEF.md"
+    },
+    {
+      "t": "2026-12-11T21:17:28.852Z",
+      "stage": "brief",
+      "event": "APPROVE"
+    },
+    {
+      "t": "2026-12-11T21:17:28.894Z",
+      "stage": "script",
+      "event": "submitted",
+      "note": "SCRIPT.md"
     }
   ],
   "stages": {
     "brief": {
-      "status": "awaiting_approval",
+      "status": "approved",
       "revision": 0,
       "artifact": "BRIEF.md",
       "hash": "661ddd0f92e0f710"
     },
     "script": {
-      "status": "pending",
+      "status": "awaiting_approval",
       "revision": 0,
-      "artifact": null,
-      "hash": null
+      "artifact": "SCRIPT.md",
+      "hash": "155aa4b259c1c318"
     },
     "storyboard": {
       "status": "pending",
