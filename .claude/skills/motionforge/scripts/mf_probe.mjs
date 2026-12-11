@@ -12,7 +12,7 @@ if (flags.env) {
     ok: true, platform: process.platform, node: process.version,
     ffmpeg: ver('ffmpeg', ['-version']), ffprobe: ver('ffprobe', ['-version']),
     python: ver('python', ['--version']) || ver('python3', ['--version']),
-    hyperframes: 'run `npx hyperframes doctor` for the engine check',
+    hyperframes: 'run `npx --yes hyperframes@0.10.35 doctor` for the engine check',
   });
   process.exit(0);
 }

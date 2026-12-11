@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // MOTIONFORGE learning library: local, file-based, searched via a small index (never load it whole).
 // This stores documented project knowledge. It is NOT model training.
-// Usage: node mf_library.mjs <cmd> [flags]   (library root: --lib dir | MF_LIB | ./video-projects/_library)
+// Usage: node mf_library.mjs <cmd> [flags]   (library root: --lib dir | ./video-projects/_library)
 //   init
 //   seed                                         import bundled starter presets (idempotent)
 //   search [--type T] [--kind K] [--tags a,b] [--q text] [--min-rating N] [--limit 3]
@@ -21,13 +21,20 @@ import { out, die, parseArgs } from './mf_lib.mjs';
 const VF = ['worked', 'failed', 'styles', 'minutes', 'lib', 'type', 'kind', 'tags', 'q', 'min-rating', 'limit', 'name', 'summary', 'rating', 'ref', 'body', 'body-file', 'project', 'note'];
 const { _, flags } = parseArgs(process.argv.slice(2), VF);
 const [cmd, ...pos] = _;
-const root = path.resolve(flags.lib || process.env.MF_LIB || path.join('video-projects', '_library'));
+const root = path.resolve(flags.lib || path.join('video-projects', '_library'));
 const indexFile = path.join(root, 'index.json');
 const TYPES = ['style', 'preset', 'template', 'project'];
 const KINDS = ['motion', 'transitions', 'camera', 'typography', 'sound'];
 const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'item';
 const tagsOf = (s) => (s ? String(s).split(',').map((x) => x.trim().toLowerCase()).filter(Boolean) : []);
 const ensure = () => { for (const d of ['projects', 'styles', 'templates', ...KINDS.map((k) => path.join('presets', k))]) fs.mkdirSync(path.join(root, d), { recursive: true }); if (!fs.existsSync(indexFile)) fs.writeFileSync(indexFile, '[]'); };
+// Path safety: library files must stay inside the library root; --body-file must be a small file inside the current folder.
+const inside = (base, target) => { const rel = path.relative(base, path.resolve(base, target)); return rel && !rel.startsWith('..') && !path.isAbsolute(rel); };
+const safeBodyFile = (f) => {
+  const abs = path.resolve(f); if (!inside(process.cwd(), abs)) die('--body-file must be inside the current folder', 2);
+  if (!fs.existsSync(abs) || fs.statSync(abs).size > 20 * 1024) die('--body-file must exist and be <= 20 KB', 2);
+  return fs.readFileSync(abs, 'utf8');
+};
 const loadIndex = () => { if (!fs.existsSync(indexFile)) die(`no library at ${root}. Run: init`); return JSON.parse(fs.readFileSync(indexFile, 'utf8')); };
 const saveIndex = (ix) => fs.writeFileSync(indexFile, JSON.stringify(ix, null, 1));
 const dirFor = (e) => (e.type === 'preset' ? path.join('presets', e.kind) : e.type === 'project' ? 'projects' : e.type + 's');
@@ -64,7 +71,7 @@ switch (cmd) {
     const body = [flags.worked && `Worked: ${flags.worked}`, flags.failed && `Did not work: ${flags.failed}`, flags.minutes && `Time: ${flags.minutes} min`].filter(Boolean).join('\n');
     const dup = ix.find((x) => x.type === 'project' && x.name === flags.project);
     if (dup && !flags.update) die(`card for ${flags.project} already exists (${dup.id}); use --update`, 2);
-    if (dup) { ix.splice(ix.indexOf(dup), 1); try { fs.unlinkSync(path.join(root, dup.path)); } catch {} }
+    if (dup) { ix.splice(ix.indexOf(dup), 1); if (inside(root, dup.path)) { try { fs.unlinkSync(path.resolve(root, dup.path)); } catch {} } }
     const e = addEntry(ix, { type: 'project', name: flags.project, summary: flags.summary + (flags.worked ? ' | ' + flags.worked : ''), tags: tagsOf(flags.styles), rating, body, source: 'card' });
     saveIndex(ix); out({ ok: true, ...compact(e) }); break;
   }
@@ -87,10 +94,10 @@ switch (cmd) {
       }).filter((x) => x.rel > 0).sort((a, b) => b.s - a.s).slice(0, limit);
     out({ ok: true, count: scored.length, note: 'unrated = not yet tested in a real project', results: scored.map((x) => compact(x.e)) }); break;
   }
-  case 'show': { const e = loadIndex().find((x) => x.id === pos[0]); if (!e) die(`no entry ${pos[0]}`); out({ ok: true, ...compact(e), content: fs.readFileSync(path.join(root, e.path), 'utf8') }); break; }
+  case 'show': { const e = loadIndex().find((x) => x.id === pos[0]); if (!e) die(`no entry ${pos[0]}`); if (!inside(root, e.path)) die('entry path escapes the library', 2); out({ ok: true, ...compact(e), content: fs.readFileSync(path.join(root, e.path), 'utf8') }); break; }
   case 'add': {
     ensure(); const ix = loadIndex();
-    const body = flags['body-file'] ? fs.readFileSync(flags['body-file'], 'utf8') : flags.body;
+    const body = flags['body-file'] ? safeBodyFile(flags['body-file']) : flags.body;
     const rating = flags.rating ? Number(flags.rating) : null; if (rating !== null && !(rating >= 1 && rating <= 5)) die('rating is 1-5');
     const dup = ix.find((x) => x.type === flags.type && (x.kind || null) === (flags.kind || null) && x.name.toLowerCase() === String(flags.name || '').toLowerCase());
     if (dup && !flags.update) die(`already exists: ${dup.id}. Use rate/--update instead of adding a duplicate`, 2);

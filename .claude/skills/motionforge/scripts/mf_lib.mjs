@@ -40,7 +40,7 @@ export function fileKey(file) {
 }
 
 export function cacheDir(flags, key) {
-  const root = flags.cache || process.env.MF_CACHE || path.join(process.cwd(), '.mf-cache');
+  const root = flags.cache || path.join(process.cwd(), '.mf-cache');
   const d = path.join(root, key); fs.mkdirSync(d, { recursive: true }); return d;
 }
 

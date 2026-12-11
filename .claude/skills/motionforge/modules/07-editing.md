@@ -4,7 +4,7 @@ Applies to footage the user supplied (talking head, restaurant clips, product sh
 
 ## edit-plan stage (analysis only, cheap)
 1. `mf_probe.mjs` + `mf_keyframes.mjs` on each clip; rate shots by looking at keyframes only. Reject shaky/dark/blurry shots with a reason.
-2. Talking footage: transcript first (`npx hyperframes transcribe <file>` or ElevenLabs transcribe, which spends credits: ask first). Then dry-run: `cut-silences.mjs <transcript.json>` and `find-cut-candidates.mjs <transcript.json>` list proposed cuts, they do not render.
+2. Talking footage: transcript first (`npx --yes hyperframes@0.10.35 transcribe <file>` or ElevenLabs transcribe, which spends credits: ask first). Then dry-run: `cut-silences.mjs <transcript.json>` and `find-cut-candidates.mjs <transcript.json>` list proposed cuts, they do not render.
 3. Write `EDIT-PLAN.md`: shot order with in/out times, cuts to remove (with reason), overlays/captions from the storyboard, zooms/punch-ins, music + SFX points, target length. `submit --artifact EDIT-PLAN.md`, STOP.
 
 ## edit stage (after APPROVE; first run `guard final-edit`)

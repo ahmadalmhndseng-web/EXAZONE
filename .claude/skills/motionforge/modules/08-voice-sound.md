@@ -6,7 +6,7 @@ Gate: `guard voiceover` must pass (script APPROVED) before ANY voice generation.
 | Option | Cost | Notes |
 |---|---|---|
 | User's own recording | free | best; transcribe + clean, never regenerate |
-| HyperFrames TTS (`npx hyperframes tts ...`) | free, local | needs Python + kokoro-onnx. VERIFIED: the voice list has NO Arabic (en, es, fr, ja, zh), so not an option for Arabic |
+| HyperFrames TTS (`npx --yes hyperframes@0.10.35 tts ...`) | free, local | needs Python + kokoro-onnx. VERIFIED: the voice list has NO Arabic (en, es, fr, ja, zh), so not an option for Arabic |
 | ElevenLabs MCP | paid credits | ask the user before each generation; one take; confirm voice choice first; never retry a generation to "fix" it |
 Read `.claude/skills/hyperframes/references/tts.md` for voice selection. Deliver a short sample line for approval before the full read when using paid TTS.
 

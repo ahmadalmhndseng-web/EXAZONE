@@ -20,7 +20,7 @@ const GUARDS = {
 
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
-const projectDir = flag('--project') || process.env.MF_PROJECT || '.';
+const projectDir = flag('--project') || '.';
 const artifactArg = flag('--artifact');
 const alsoArg = flag('--also');   // comma list of extra files/dirs whose hash is bound to the approval (e.g. comp)
 const quoteArg = flag('--quote');  // the user's own words that authorise this approval (required for approve)
