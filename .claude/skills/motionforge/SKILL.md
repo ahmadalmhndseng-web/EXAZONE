@@ -1,0 +1,59 @@
+---
+name: motionforge
+description: MOTIONFORGE AI - one unified video production studio (ads, restaurant/commercial, corporate, Reels, kinetic typography, motion graphics, raw edit, reference analysis, storyboard, voice-over, sound). Orchestrates the existing HyperFrames-based skills through approval-gated stages. Use for any video project, or when the user types /mf, APPROVE, REVISE, REJECT or PAUSE during a project.
+---
+
+# MOTIONFORGE AI
+
+One skill, one pipeline. It does not duplicate other skills; it routes to them and enforces approvals.
+Engine: HyperFrames + FFmpeg. Scripts are Node only (Windows-safe). Keep replies short; reports <= 8 lines unless asked.
+
+## Project state
+Each project lives in `video-projects/<slug>/` with `state.json`, managed ONLY by:
+`node .claude/skills/motionforge/scripts/mf_state.mjs <cmd> --project video-projects/<slug>`
+Commands: `init <slug>`, `status`, `submit [--artifact file]`, `approve`, `revise <note>`, `reject <note>`, `pause`, `resume`, `guard <action>`.
+
+## Stages (in order)
+brief -> script -> storyboard -> motion -> edit-plan -> edit -> qc -> export
+
+Work runs automatically INSIDE the current stage. When it is done: `submit --artifact <file>`, show a short summary, and STOP for the user.
+User replies map to: APPROVE -> `approve` (then start next stage) | REVISE <note> -> `revise` | REJECT -> `reject` | PAUSE -> `pause`.
+Never call `approve` yourself and never infer approval from silence or "looks good, continue" style hints unless the user clearly said APPROVE.
+
+## Hard gates (run `guard` first, stop if exit code is 2)
+| Before doing | Run | Needs approved |
+|---|---|---|
+| voice-over / TTS | `guard voiceover` | script |
+| animating scenes, final render | `guard animate` / `guard render` | storyboard |
+| final cut of footage | `guard final-edit` | edit-plan |
+| any final export | `guard export` | qc (and the user's final APPROVE) |
+If an approved file changes afterwards, approval is revoked automatically; report it.
+
+## Commands
+`/mf new <name>` init + brief interview | `/mf status` | `/mf next` run current stage | `/mf analyze <video>` | `/mf learn` | `/mf qc`
+
+## Routing (open only what the stage needs)
+| Need | Use existing skill |
+|---|---|
+| Brief / interview, storyboard template | `make-a-video` (references/) |
+| Compose, animate, render | `hyperframes`, `hyperframes-cli`, `gsap` |
+| Styles, cards | `style-library` (currently broken, see Known issues) |
+| Camera, one-world storytelling | `video-storytelling` |
+| Beat grid, music, SFX, mix | `motion-showreel` scripts |
+| Reference analysis | `motion-showreel/scripts/analyze-reference.mjs` |
+| Raw footage: silences / mistakes | `cut-silences`, `cut-mistakes` |
+| Reels / short ads | `short-form-edit` |
+| Site-to-video | `website-to-hyperframes` |
+| Arabic captions / RTL | `majed-video:video-ad-editor` references |
+
+## Token rules
+Load one reference at a time; prefer scripts that return JSON; analyze keyframes not full video; cache analysis; no web research unless needed; no sub-agents unless truly parallel.
+
+## Learning (documentation, not model training)
+Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Library arrives in roadmap step 5.
+
+## Status of this skill
+Implemented: state machine + gates (step 1). Planned: probe/keyframe/qc scripts (2), modules/ (3-4), learning library (5).
+
+## Known issues
+`style-library` references `GUIDE.md` and `registry.json`, which do not exist in the repo. Do not rely on it until fixed.
