@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(assets/fonts/cairo-arabic-900-normal.woff2);font-weight:900}
+html,body{margin:0;background:#000;overflow:hidden}
+svg{display:block;width:1080px;height:1080px}
+.scene{display:none}
+text{font-family:Cairo,sans-serif;font-weight:900}
+</style></head><body>
+<svg id="stage" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="skyO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5A233"/><stop offset="1" stop-color="#FFE2A0"/></linearGradient>
+  <linearGradient id="skyT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63C9EA"/><stop offset="1" stop-color="#47DAA6"/></linearGradient>
+  <linearGradient id="roomG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e8ea"/><stop offset="1" stop-color="#9ea1a8"/></linearGradient>
+  <radialGradient id="burstG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".55" stop-color="#FFC84A"/><stop offset="1" stop-color="#F58B1E"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+  <filter id="mb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0 0" id="mbBlur"/></filter>
+</defs>
+<g id="root"></g>
+<rect width="1080" height="1080" fill="url(#vig)" pointer-events="none"/>
+<rect id="flash" width="1080" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const R='#D9102B', RD='#8E0A1D', K='#0C0C0E', W='#F8F5EE', G1='#B9BCC3', G2='#8D929B', OR='#F5A233', SK='#F3B48C', SKD='#D9916B', TL='#4FD2B8', BL='#63C9EA', YL='#FFC84A';
+const BEAT=0.5, T_END=15;
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const root=$('#root');
+function scene(id,inner){const g=document.createElementNS(NS,'g');g.id=id;g.setAttribute('class','scene');g.innerHTML=inner;root.appendChild(g);return g;}
+
+/* ---------- reusable art ---------- */
+function sparkle(x,y,s,c=W,id=''){return `<path class="sp ${id}" transform="translate(${x} ${y}) scale(${s})" d="M0 -20 Q2 -2 20 0 Q2 2 0 20 Q-2 2 -20 0 Q-2 -2 0 -20Z" fill="${c}"/>`;}
+function cloud(x,y,s,c=W){return `<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0 40 Q-10 10 30 14 Q40 -22 90 0 Q120 -26 160 10 Q210 6 205 40 Z"/>`;}
+function wheel(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K}"/><circle cx="${cx}" cy="${cy}" r="${r*.52}" fill="${G1}"/><ellipse cx="${cx-r*.12}" cy="${cy-r*.12}" rx="${r*.2}" ry="${r*.14}" fill="#fff"/>`;}
+/* side-view car, box 0..400 x 0..150, faces right */
+function car(c,dark,win='#fff',extra=''){return `<g>
+ <path d="M12 104 Q10 84 44 78 L112 74 L150 22 Q160 10 190 10 L290 10 Q322 12 338 56 L368 66 Q398 72 398 100 L398 114 L12 114Z" fill="${c}"/>
+ <path d="M12 98 L398 92 L398 114 L12 114Z" fill="${dark}"/>
+ <path d="M134 68 L160 28 Q166 20 188 20 L214 20 L214 68Z" fill="${win}"/><path d="M226 68 L226 20 L286 20 Q304 22 316 68Z" fill="${win}"/>
+ <path d="M60 86 L370 84" stroke="${K}" stroke-width="3" opacity=".5"/>
+ <circle cx="386" cy="84" r="9" fill="#fff"/><rect x="14" y="84" width="10" height="9" fill="${YL}"/>
+ ${wheel(104,118,32)}${wheel(306,118,32)}${extra}</g>`;}
+function pine(x,y,s,c=K){return `<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0 -120 L28 -70 L12 -70 L38 -26 L14 -26 L44 20 L-44 20 L-14 -26 L-38 -26 L-12 -70 L-28 -70Z"/>`;}
+
+/* faces: centered at 0,0, head radius 100 */
+function face(o={}){
+ const {eyes='open',mouth='smile',skin=SK,hair=K,brow=0,hat=false,gray=false,blush=false,sleepy=0,look=0}=o;
+ const hc=gray?'#EDEDED':hair;
+ const eye=(x)=>{
+  if(eyes==='closed') return `<path d="M${x-22} 0 Q${x} 16 ${x+22} 0" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(eyes==='happy') return `<path d="M${x-22} 8 Q${x} -16 ${x+22} 8" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  return `<ellipse cx="${x}" cy="0" rx="24" ry="${24-sleepy}" fill="#fff"/><circle cx="${x+look}" cy="${sleepy*0.4}" r="${11}" fill="${K}"/>${sleepy?`<path d="M${x-26} ${-26+sleepy*1.5} Q${x} ${-30+sleepy*1.6} ${x+26} ${-26+sleepy*1.5} L${x+26} ${-6+ -sleepy*0.2} L${x-26} ${-6-sleepy*0.2}Z" fill="${skin}" stroke="${K}" stroke-width="4"/>`:''}`;};
+ const m={smile:`<path d="M-30 52 Q0 82 30 52" stroke="${K}" stroke-width="6" fill="#fff" stroke-linejoin="round"/>`,
+  flat:`<path d="M-24 60 L24 58" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`,
+  grin:`<path d="M-36 48 Q0 96 36 48Z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-30 52 L30 52" stroke="${K}" stroke-width="4"/>`,
+  open:`<ellipse cx="0" cy="62" rx="22" ry="26" fill="${K}"/><ellipse cx="0" cy="72" rx="12" ry="9" fill="#E8647A"/>`,
+  frown:`<path d="M-26 70 Q0 46 26 70" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>`}[mouth];
+ const hair_=hat?`<path d="M-104 -20 Q-100 -118 0 -120 Q100 -118 104 -20 Z" fill="#FFD23F" stroke="${K}" stroke-width="4"/><path d="M-30 -112 Q40 -150 150 -70 L120 -48 Q60 -80 -10 -82Z" fill="#FFB800" stroke="${K}" stroke-width="4"/>`
+  :`<path d="M-106 -10 C-122 -90 -60 -150 20 -148 C100 -146 132 -100 110 -20 C96 -70 50 -88 -10 -84 C-60 -80 -92 -60 -106 -10Z" fill="${hc}"/>`;
+ return `<g>
+ <ellipse cx="-102" cy="12" rx="16" ry="24" fill="${skin}"/><ellipse cx="102" cy="12" rx="16" ry="24" fill="${skin}"/>
+ <ellipse cx="0" cy="8" rx="100" ry="112" fill="${skin}"/>
+ <path d="M-100 30 Q-96 100 0 118 Q96 100 100 30 Q90 80 0 96 Q-90 80 -100 30Z" fill="${SKD}" opacity=".35"/>
+ ${hair_}
+ <g transform="translate(0 -6)">${eye(-44)}${eye(44)}</g>
+ <path d="M-68 ${-44+brow} L-22 ${-52-brow}" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M68 ${-44+brow} L22 ${-52-brow}" stroke="${K}" stroke-width="9" stroke-linecap="round"/>
+ <path d="M-6 6 Q10 30 -6 38" stroke="${SKD}" stroke-width="6" fill="none" stroke-linecap="round"/>
+ ${blush?`<ellipse cx="-66" cy="44" rx="18" ry="10" fill="#FF7A8A" opacity=".5"/><ellipse cx="66" cy="44" rx="18" ry="10" fill="#FF7A8A" opacity=".5"/>`:''}
+ ${m}</g>`;}
+function body(shirt=W,tie=true,suit='#B9BCC3'){return `<g>
+ <path d="M-190 260 Q-170 130 -70 112 L70 112 Q170 130 190 260Z" fill="${suit}" stroke="${K}" stroke-width="4"/>
+ <path d="M-62 112 L0 190 L62 112 L40 104 L0 124 L-40 104Z" fill="${shirt}"/>
+ ${tie?`<path d="M-14 128 L14 128 L22 250 L0 270 L-22 250Z" fill="${K}"/>`:''}</g>`;}
+
+/* ---------- SCENE 1: bedroom 0-2s ---------- */
+scene('s1',`
+<rect width="1080" height="1080" fill="${K}"/>
+<g id="s1cam">
+ <path d="M-40 260 L260 80 L1120 60 L1120 640 L-40 640Z" fill="${R}"/>
+ <path d="M260 80 L720 70 L560 120 L300 118Z" fill="${RD}" opacity=".7"/>
+ <path d="M-40 640 L1120 640 L1120 1120 L-40 1120Z" fill="${K}"/>
+ <path d="M80 800 L420 770 L360 830 L120 850Z" fill="${R}" opacity=".9"/>
+ <!-- bedside table -->
+ <rect x="60" y="470" width="260" height="230" fill="${RD}" stroke="${K}" stroke-width="5"/>
+ <rect x="86" y="580" width="208" height="86" fill="${R}" stroke="${K}" stroke-width="5"/><rect x="150" y="620" width="80" height="10" rx="5" fill="${K}"/>
+ <g id="clk"><rect x="96" y="376" width="190" height="96" rx="12" fill="#101012" stroke="#2a2a2e" stroke-width="5"/>
+  <text id="clkTxt" x="191" y="445" text-anchor="middle" style="font-family:'Courier New',monospace;font-weight:700;font-size:64px" fill="#FF3050">4:59</text>
+  <g id="alarmLines" opacity="0"><path d="M60 360 L84 372M52 410 L80 412M300 360 L276 372M310 410 L282 412" stroke="${YL}" stroke-width="6" stroke-linecap="round"/></g></g>
+ <!-- pillow + man -->
+ <ellipse cx="500" cy="700" rx="200" ry="64" fill="${W}" stroke="${K}" stroke-width="5"/>
+ <g id="manUp" opacity="0" transform="translate(500 850)"><g transform="scale(.8)">${body(W,false,W)}</g></g>
+ <g id="man" transform="translate(500 640)">
+  <g id="manRot"><g transform="scale(.8)"><g id="faceClosed">${face({eyes:'closed',mouth:'flat'})}</g><g id="faceOpen" opacity="0">${face({eyes:'open',mouth:'open',sleepy:12,brow:-5})}</g></g></g>
+ </g>
+ <g id="blanket"><path d="M360 960 C440 800 560 770 700 800 C820 830 940 740 1180 780 L1180 1120 L360 1120Z" fill="${R}" stroke="${K}" stroke-width="6"/>
+   <path d="M470 900 C560 850 640 860 720 900" stroke="${K}" stroke-width="6" fill="none" opacity=".6"/><path d="M800 930 C880 890 980 900 1060 940" stroke="${K}" stroke-width="6" fill="none" opacity=".6"/></g>
+ <g id="zz"><text x="660" y="500" font-size="70" fill="${W}" style="font-family:Cairo">z</text><text x="720" y="440" font-size="94" fill="${W}">Z</text></g>
+</g>`);
+
+/* ---------- SCENE 2: traffic jam 2-3.5s ---------- */
+(function(){
+ let cars='';
+ const pts=[[40,980,1.0],[380,930,0.95],[760,900,1.0],[180,800,.72],[520,770,.7],[840,760,.66],[120,670,.5],[430,650,.48],[700,640,.46],[250,570,.34],[560,556,.33]];
+ pts.forEach((p,i)=>{const s=p[2]*0.9; cars+=`<g transform="translate(${p[0]} ${p[1]-150*s}) scale(${s})">${car(G1,G2)}</g>`;});
+ let hills=`<path d="M-40 560 Q200 330 520 440 Q780 520 1120 330 L1120 700 L-40 700Z" fill="${R}"/><path d="M-40 560 Q200 330 520 440 Q780 520 1120 330 L1120 400 Q780 560 520 520 Q200 420 -40 640Z" fill="${RD}" opacity=".55"/>`;
+ let city=''; for(let i=0;i<14;i++){const x=470+i*40; const h=14+((i*37)%30); city+=`<rect x="${x}" y="${478-h}" width="${18+(i%3)*8}" height="${h}" fill="${K}"/>`;}
+ scene('s2',`
+ <rect width="1080" height="1080" fill="url(#skyO)"/>
+ ${cloud(80,90,1.6,'#fff')}${cloud(620,60,1.3,'#fff')}${cloud(380,180,.8,'#fff')}
+ <g id="s2cam">
+  ${hills}${city}${pine(90,560,2.2)}${pine(990,430,1.1)}
+  <path d="M-60 1100 L-60 880 Q300 640 680 610 Q930 590 1140 470 L1140 560 Q960 700 760 740 Q420 780 330 1100Z" fill="${W}"/>
+  <path d="M-60 1000 L-60 880 Q300 640 680 610 Q930 590 1140 470 L1140 500 Q900 640 680 650 Q320 690 -60 1000Z" fill="${G1}" opacity=".35"/>
+  <g id="jam">${cars}</g>
+  <g id="redCar" transform="translate(330 660) scale(.46)">${car(R,RD,'#FFD679')}</g>
+ </g>`);
+})();
+
+/* ---------- SCENE 3: close-up driver 3.5-5s ---------- */
+scene('s3',`
+<rect width="1080" height="1080" fill="url(#skyO)"/>
+<path d="M-40 150 Q220 40 460 130 Q540 60 700 100 Q900 20 1120 140 L1120 300 L-40 300Z" fill="#fff" opacity=".9"/>
+<g id="s3cam">
+ <g transform="translate(300 220)"><rect width="760" height="420" fill="${G2}"/><rect x="40" y="40" width="680" height="340" fill="${G1}"/><path d="M60 80 L120 60" stroke="#fff" stroke-width="8"/></g>
+ <g transform="rotate(-11 540 700)">
+  <path d="M-80 820 L1160 640 L1160 1160 L-80 1160Z" fill="${R}"/>
+  <path d="M-80 880 L1160 700 L1160 760 L-80 940Z" fill="${K}"/>
+  <path d="M130 560 L360 270 Q400 230 470 230 L860 250 Q930 262 960 330 L1020 560Z" fill="${R}" stroke="${K}" stroke-width="6"/>
+  <path d="M200 548 L388 316 Q410 290 450 290 L560 292 L560 548Z" fill="#FFE0A0" stroke="${K}" stroke-width="5"/>
+  <path d="M590 548 L590 292 L840 306 Q880 316 900 360 L930 548Z" fill="#FFD679" stroke="${K}" stroke-width="5"/>
+  <g id="drv" transform="translate(760 440) scale(.62)">${face({eyes:'open',mouth:'flat',sleepy:14,brow:-6,look:6})}<g transform="translate(0 0)">${body(W,true)}</g></g>
+  <path d="M590 548 L590 292" stroke="${K}" stroke-width="10"/>
+  <path d="M610 304 L640 304 L640 548 L610 548Z" fill="${R}" opacity="0"/>
+  <path d="M130 560 L1020 560 L1060 640 L100 660Z" fill="${R}" stroke="${K}" stroke-width="6"/>
+  <ellipse cx="330" cy="760" rx="150" ry="150" fill="${K}"/><ellipse cx="330" cy="760" rx="86" ry="86" fill="${G1}"/><ellipse cx="300" cy="730" rx="26" ry="18" fill="#fff"/>
+  <ellipse cx="1010" cy="660" rx="56" ry="50" fill="#fff" stroke="${K}" stroke-width="5"/>
+ </g>
+</g>
+<g id="zzz3"><text x="820" y="200" font-size="64" fill="${K}">Z</text><text x="880" y="150" font-size="86" fill="${K}">Z</text></g>
+${sparkle(0,0,0.001)}`);
+
+/* ---------- SCENE 4: arrival 5-6s ---------- */
+scene('s4',`
+<rect width="1080" height="1080" fill="url(#skyO)"/>
+${cloud(60,110,1.8,'#fff')}${cloud(640,160,1.4,'#fff')}${cloud(760,40,.9,'#fff')}
+<g id="s4cam">
+ <path d="M-40 760 L1120 700 L1120 1120 L-40 1120Z" fill="${W}"/>
+ <path d="M-40 700 L1120 660 L1120 720 L-40 770Z" fill="${K}"/>
+ <path d="M900 480 L960 440 L1090 440 L1090 700 L900 700Z" fill="${K}"/>
+ <!-- cafe -->
+ <g id="cafe"><path d="M300 500 L1000 470 L1000 700 L300 700Z" fill="${R}" stroke="${K}" stroke-width="6"/>
+  <path d="M280 470 L1020 440 L1000 505 L300 535Z" fill="${W}" stroke="${K}" stroke-width="5"/>
+  <path d="M300 535 L1000 505" stroke="${R}" stroke-width="8"/>
+  <path d="M330 570 L560 565 L560 690 L330 690Z" fill="#FFE0A0" stroke="${K}" stroke-width="5"/>
+  <path d="M620 560 L960 550 L960 690 L620 690Z" fill="#FFD679" stroke="${K}" stroke-width="5"/>
+  <text x="790" y="620" text-anchor="middle" font-size="64" fill="${K}">رَشفة</text>
+  <path d="M600 560 L600 690" stroke="${K}" stroke-width="8"/></g>
+ <g transform="translate(200 40)"><rect x="40" y="260" width="20" height="500" fill="${G2}" stroke="${K}" stroke-width="4"/>
+  <rect x="-20" y="190" width="150" height="100" rx="16" fill="${R}" stroke="${K}" stroke-width="6"/><text x="55" y="262" text-anchor="middle" font-size="54" fill="#fff" stroke="${K}" stroke-width="2">رشفة</text></g>
+ <g id="car4" transform="translate(-440 560) scale(1.1)">${car(R,RD,'#FFD679')}</g>
+</g>`);
+
+/* ---------- panel helper ---------- */
+let panelN=0;
+function panel(pts,bg,content,cls){
+ const id='pc'+(panelN++);
+ return `<g class="pan ${cls}"><clipPath id="${id}"><polygon points="${pts}"/></clipPath>
+  <g clip-path="url(#${id})"><rect width="1080" height="1080" fill="${bg}"/>${content}</g>
+  <polygon points="${pts}" fill="none" stroke="${K}" stroke-width="4"/></g>`;
+}
+/* ---------- SCENE 5: comic panels 6-7.5s ---------- */
+scene('s5',`
+<rect width="1080" height="1080" fill="${K}"/>
+<path d="M120 940 L980 880 L1000 1000 L100 1060Z" fill="${R}"/>
+${panel('40,60 1040,40 1040,330 40,350',R,`<g transform="translate(540 240) scale(2.6)"><g transform="translate(0 0)">${face({eyes:'open',mouth:'flat',sleepy:16,brow:-4})}</g></g>`,'p5a')}
+${panel('60,390 520,370 470,640 20,650',OR,`<g transform="translate(260 560) scale(1.5)">${face({eyes:'open',mouth:'grin',hat:true,blush:true})}</g>${sparkle(100,430,2)}`,'p5b')}
+${panel('560,380 1030,360 1020,640 510,650',BL,`<g transform="translate(790 560) scale(2.2)"><path d="M-80 20 Q-40 -60 0 -50 Q50 -70 90 20Z" fill="#E8A33E" stroke="${K}" stroke-width="4"/><path d="M-50 -10 Q0 -40 50 -10" stroke="#B36B1A" stroke-width="4" fill="none"/></g>${sparkle(980,430,2.4)}`,'p5c')}
+${panel('90,680 560,670 540,820 70,830',TL,`<g transform="translate(300 790)"><path d="M-130 0 L-40 -40 L130 -20 L130 60 L-130 60Z" fill="${SK}" stroke="${K}" stroke-width="4"/><path d="M-130 -30 L-50 -50 L-50 70 L-130 70Z" fill="${G1}" stroke="${K}" stroke-width="4"/></g>`,'p5d')}
+`);
+
+/* ---------- SCENE 6: hero 7.5-10.5s ---------- */
+(function(){
+ let spikes=''; const n=18; let d='';
+ for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2; const r=(i%2? 190: 420)+((i*53)%40); d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1);} d+='Z';
+ const cup=`<g id="cup" transform="translate(-170 -30)">
+  <path d="M-80 -150 L80 -150 L62 150 L-62 150Z" fill="#241214" stroke="${K}" stroke-width="5"/>
+  <path d="M-72 -150 L72 -150 L70 -118 L-70 -118Z" fill="#3a1d20"/>
+  <path d="M-68 100 L68 100 L62 150 L-62 150Z" fill="${W}"/>
+  <rect x="-46" y="-70" width="92" height="82" rx="10" fill="${R}" stroke="#fff" stroke-width="4"/><text x="0" y="-8" text-anchor="middle" font-size="70" fill="#fff">ر</text>
+  <path id="steam1" d="M-30 -170 Q-50 -210 -20 -240 Q10 -270 -20 -300" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path id="steam2" d="M26 -170 Q6 -210 36 -240 Q66 -270 36 -300" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+ const cro=`<g id="cro" transform="translate(185 -25)">
+  <path d="M-130 20 Q-120 -90 0 -100 Q120 -90 130 20 Q60 60 0 50 Q-60 60 -130 20Z" fill="#E8A33E" stroke="${K}" stroke-width="5"/>
+  <path d="M-96 -2 Q0 -50 96 -2" stroke="#B36B1A" stroke-width="6" fill="none"/><path d="M-60 -50 Q0 -80 60 -50" stroke="#B36B1A" stroke-width="6" fill="none"/>
+  <path d="M-120 24 Q0 70 120 24 L110 52 Q0 100 -110 52Z" fill="#FFD23F" stroke="${K}" stroke-width="5"/></g>`;
+ const hand=(sx)=>`<g transform="scale(${sx} 1)"><path d="M-100 330 L-80 120 Q-60 60 0 60 L110 70 L130 330Z" fill="${G1}" stroke="${K}" stroke-width="5"/>
+  <path d="M-96 150 L110 150 L114 108 L-94 100Z" fill="${G2}" opacity=".5"/>
+  <path d="M-110 70 Q-120 -2 -50 -14 L90 -10 Q140 0 130 50 Q120 76 60 78 L-60 80Z" fill="${SK}" stroke="${K}" stroke-width="5"/>
+  ${[0,1,2,3].map(i=>`<rect x="${-96+i*38}" y="${-52+(i%3===1?-8:0)}" width="32" height="70" rx="16" fill="${SK}" stroke="${K}" stroke-width="4" transform="rotate(${14-i*3} ${-80+i*38} 10)"/>`).join('')}
+  <ellipse cx="108" cy="22" rx="20" ry="46" fill="${SK}" stroke="${K}" stroke-width="4" transform="rotate(34 108 22)"/></g>`;
+ scene('s6',`
+ <rect width="1080" height="1080" fill="${R}"/>
+ <g id="s6cam">
+  <g id="shards"><polygon id="sh1" points="0,0 330,0 0,230" fill="${K}"/><polygon id="sh2" points="1080,1080 1080,780 760,1080" fill="${K}"/><polygon id="sh3" points="1080,0 1080,260 800,0" fill="#fff"/><polygon id="sh4" points="0,1080 0,760 260,1080" fill="#fff"/></g>
+  <g id="lines" stroke="${W}" stroke-width="3" opacity=".55"><path d="M120 120 L280 260M960 150 L820 290M90 700 L250 640M990 760 L840 690"/></g>
+  <g id="burst" transform="translate(540 440)"><path d="${d}" fill="url(#burstG)" transform="scale(.9)"/></g>
+  <g id="handL" transform="translate(345 730) rotate(-4)">${hand(1)}</g><g id="handR" transform="translate(745 735) rotate(4)">${hand(-1)}</g>
+  <g id="item" transform="translate(540 625)">${cup}${cro}</g>
+ </g>`);
+})();
+
+/* ---------- SCENE 7: recap panels 10.5-12s ---------- */
+scene('s7',`
+<rect width="1080" height="1080" fill="${K}"/>
+${panel('40,40 520,30 480,520 20,500',R,`<g transform="translate(270 300) scale(1.9)">${face({eyes:'closed',mouth:'grin',blush:true})}</g>`,'p7a')}
+${panel('560,60 1040,50 1030,330 540,340','#D9D9DE',`<g transform="translate(800 -10) scale(1.5)">${body(W,true)}</g>`,'p7b')}
+${panel('30,550 500,540 540,760 10,780',BL,`<g transform="translate(270 700) scale(1.4)">${face({eyes:'happy',mouth:'smile',hat:true,blush:true})}</g>`,'p7c')}
+${panel('560,380 1040,370 1050,780 540,790',R,`<g transform="translate(800 590) scale(1.7)">${face({eyes:'happy',mouth:'smile',gray:true,skin:'#E9AA86'})}</g>`,'p7d')}
+${panel('40,810 1040,800 1040,1050 40,1050','#EDEDED',`<g transform="translate(540 740) scale(1.4)">${body(W,true)}</g>`,'p7e')}
+<g id="sp7">${sparkle(120,120,2.6)}${sparkle(940,420,2.2)}${sparkle(510,520,1.6)}${sparkle(160,640,2)}${sparkle(980,760,1.8)}</g>
+`);
+
+/* ---------- SCENE 8: drive-away 12-13s ---------- */
+scene('s8',`
+<rect width="1080" height="1080" fill="url(#skyT)"/>
+${cloud(60,90,1.8,'#fff')}${cloud(700,200,1.3,'#fff')}
+<g id="s8cam">
+ <path d="M-60 1120 L-60 720 Q300 600 700 640 Q960 660 1140 600 L1140 1120Z" fill="${W}"/>
+ <path d="M-60 780 Q300 660 700 700 Q960 720 1140 660 L1140 700 Q960 770 700 760 Q300 720 -60 830Z" fill="${G1}" opacity=".5"/>
+ <path d="M-60 1120 L-60 960 Q400 900 1140 940 L1140 1120Z" fill="${R}"/>
+ <path d="M-60 960 Q400 900 1140 940 L1140 980 Q400 940 -60 1000Z" fill="${K}"/>
+ ${pine(120,640,1.6)}${pine(980,600,1.2)}
+ <g id="car8" transform="translate(300 590) scale(1.05)">${car(R,RD,'#FFD679')}<g transform="translate(236 14) scale(.34)">${face({eyes:'open',mouth:'smile',hat:false,blush:true})}</g></g>
+ <g id="sp8">${sparkle(300,560,1.8)}${sparkle(780,520,1.4)}${sparkle(540,470,1)}</g>
+</g>`);
+
+/* ---------- SCENE 9: end card 13-15s ---------- */
+scene('s9',`
+<rect width="1080" height="1080" fill="url(#skyT)"/>
+${cloud(40,120,2,'#fff')}${cloud(600,700,2.2,'#fff')}${cloud(420,60,1,'#fff')}
+<g id="signG" transform="translate(790 440)">
+ <rect x="-14" y="150" width="28" height="520" fill="${G2}" stroke="${K}" stroke-width="5"/><rect x="-14" y="150" width="28" height="520" fill="none"/>
+ <path d="M-14 330 L14 330 L14 380 L-14 380Z M-14 430 L14 430 L14 480 L-14 480Z M-14 530 L14 530 L14 580 L-14 580Z" fill="${K}"/>
+ <g id="signBox"><rect x="-150" y="-70" width="300" height="220" rx="26" fill="${K}" transform="translate(10 10)"/><rect x="-150" y="-70" width="300" height="220" rx="26" fill="${R}" stroke="#fff" stroke-width="8"/>
+ <text x="9" y="94" text-anchor="middle" font-size="132" fill="${K}">رشفة</text><text x="0" y="86" text-anchor="middle" font-size="132" fill="#fff">رشفة</text></g>
+</g>
+<clipPath id="tagClip"><rect id="tagRect" x="600" y="400" width="0" height="260"/></clipPath>
+<g id="tag" clip-path="url(#tagClip)"><text x="600" y="500" text-anchor="end" font-size="88" fill="${K}">ابدأ يومك</text><text x="600" y="610" text-anchor="end" font-size="88" fill="${K}">من هنا.</text></g>
+<g id="sp9">${sparkle(150,420,1.6)}${sparkle(300,260,1.1)}</g>
+`);
+
+/* ------------- TIMELINE ------------- */
+const SC=[['s1',0,2],['s2',2,3.5],['s3',3.5,5],['s4',5,6],['s5',6,7.5],['s6',7.5,10.5],['s7',10.5,12],['s8',12,13],['s9',13,15]];
+const FLASH=[[7.5,.18,.9],[8.0,.14,.55],[8.5,.14,.55],[9.0,.14,.55],[9.5,.14,.55],[10.0,.14,.6],[13.0,.2,.7]];
+const tl=gsap.timeline({paused:true});
+const flash=$('#flash');
+function show(t){SC.forEach(([id,a,b])=>{$('#'+id).style.display=(t>=a-1e-4&&t<b-1e-4)?'block':'none';});}
+const drv={t:0};
+tl.fromTo(drv,{t:0},{t:T_END,duration:T_END,ease:'none',onUpdate:()=>{show(drv.t);
+  // flash layer pure function of time: pulses on given times
+  let f=0; FLASH.forEach(([ft,fd,fa])=>{const u=(drv.t-ft)/fd; if(u>=0&&u<1) f=Math.max(f,fa*(1-u));});
+  flash.setAttribute('opacity',f.toFixed(3));
+}},0);
+
+/* S1 */
+tl.set('#manRot',{rotation:-84,svgOrigin:'0 0'},0);
+tl.to('#clk',{x:6,duration:.05,repeat:9,yoyo:true,ease:'none'},.5);
+tl.set('#alarmLines',{opacity:1},.5); tl.set('#alarmLines',{opacity:0},1.3);
+tl.add(()=>{$('#clkTxt').textContent='5:00'},.5);
+tl.add(()=>{$('#clkTxt').textContent='4:59'},0);
+tl.set('#faceClosed',{opacity:0},1.0); tl.set('#faceOpen',{opacity:1},1.0);
+tl.to('#manRot',{rotation:0,duration:.5,ease:'back.out(1.7)',svgOrigin:'0 0'},1.0);
+tl.fromTo('#man',{y:640},{y:470,duration:.5,ease:'back.out(1.7)'},1.0);
+tl.set('#manUp',{opacity:1},1.0); tl.fromTo('#manUp',{y:850},{y:690,duration:.5,ease:'back.out(1.7)'},1.0);
+tl.to('#blanket',{x:500,y:300,rotation:14,duration:.5,ease:'power3.in',svgOrigin:'700 900'},1.0);
+tl.fromTo('#zz',{opacity:0,y:0},{opacity:1,y:-30,duration:.5},.1); tl.to('#zz',{opacity:0,duration:.2},1.0);
+tl.fromTo('#s1cam',{scale:1.0,svgOrigin:'540 540'},{scale:1.1,duration:2,ease:'power1.inOut'},0);
+
+/* S2 */
+tl.fromTo('#jam',{x:0},{x:-30,duration:1.5,ease:'none'},2);
+tl.fromTo('#s2cam',{scale:1,svgOrigin:'420 740'},{scale:2.7,duration:1.5,ease:'power2.in'},2);
+
+/* S3 */
+tl.fromTo('#s3cam',{scale:1.02,svgOrigin:'540 600'},{scale:1.14,duration:1.5,ease:'none'},3.5);
+tl.fromTo('#drv',{y:440},{y:440,duration:.01},3.5);
+tl.to('#drv',{rotation:-4,duration:.4,yoyo:true,repeat:3,ease:'sine.inOut',svgOrigin:'760 520'},3.5);
+tl.fromTo('#zzz3',{opacity:0,y:20},{opacity:1,y:-30,duration:1.2,ease:'power1.out'},3.6);
+
+/* S4 */
+tl.fromTo('#car4',{x:-440},{x:480,duration:.8,ease:'power3.out'},5);
+tl.to('#car4',{scaleX:1.04,scaleY:.95,svgOrigin:'700 700',duration:.12,yoyo:true,repeat:1},5.7);
+tl.fromTo('#s4cam',{scale:1.1,svgOrigin:'540 600'},{scale:1,duration:1,ease:'power2.out'},5);
+
+/* S5 panels */
+['p5a','p5b','p5c','p5d'].forEach((c,i)=>{
+ tl.fromTo('.'+c,{scale:0,rotation:-6,opacity:0,svgOrigin:'540 540'},{scale:1,rotation:0,opacity:1,duration:.28,ease:'back.out(1.6)'},6+i*.25);
+ tl.fromTo('.'+c,{y:0},{y:-12,duration:.6,ease:'none'},6.4+i*.25);
+});
+
+/* S6 hero */
+for(let i=0;i<6;i++){const t0=7.5+i*BEAT;
+ tl.fromTo('#burst',{scale:.78,rotation:i*9},{scale:1.08,rotation:i*9+10,duration:.5,ease:'power3.out',svgOrigin:'540 440'},t0);
+ tl.fromTo('#item',{scale:.92},{scale:1,duration:.4,ease:'back.out(2)',svgOrigin:'540 625'},t0);
+ tl.fromTo('#handL',{y:760},{y:730,duration:.35,ease:'back.out(2)'},t0);
+ tl.fromTo('#handR',{y:765},{y:735,duration:.35,ease:'back.out(2)'},t0);
+}
+tl.fromTo('#sh1',{x:-300,y:-200},{x:0,y:0,duration:.35,ease:'power3.out'},7.5);
+tl.fromTo('#sh2',{x:300,y:200},{x:0,y:0,duration:.35,ease:'power3.out'},7.5);
+tl.fromTo('#sh3',{x:300,y:-200},{x:0,y:0,duration:.35,ease:'power3.out'},8.0);
+tl.fromTo('#sh4',{x:-300,y:200},{x:0,y:0,duration:.35,ease:'power3.out'},8.0);
+tl.to('#sh1',{x:-40,y:-30,duration:.5,yoyo:true,repeat:3},8.5);
+tl.fromTo('#steam1',{y:0,opacity:.9},{y:-30,opacity:0,duration:.9,repeat:3,ease:'none'},7.5);
+tl.fromTo('#steam2',{y:0,opacity:.9},{y:-34,opacity:0,duration:.9,repeat:3,ease:'none'},7.8);
+tl.fromTo('#s6cam',{scale:1.0,svgOrigin:'540 540'},{scale:1.1,duration:3,ease:'power1.in'},7.5);
+
+/* S7 */
+['p7a','p7b','p7c','p7d','p7e'].forEach((c,i)=>{
+ tl.fromTo('.'+c,{scale:0,opacity:0,svgOrigin:'540 540'},{scale:1,opacity:1,duration:.26,ease:'back.out(1.8)'},10.5+i*.18);
+ tl.fromTo('.'+c,{y:6},{y:-8,duration:1.0,ease:'none'},10.7+i*.18);
+});
+tl.fromTo('#sp7 .sp',{scale:0,opacity:0},{scale:2.2,opacity:1,duration:.3,yoyo:true,repeat:5,stagger:.12,transformOrigin:'center',ease:'power2.out'},10.6);
+
+/* S8 */
+tl.fromTo('#car8',{x:300},{x:1000,duration:1,ease:'power2.in'},12);
+tl.fromTo('#s8cam',{scale:1,svgOrigin:'540 700'},{scale:1.18,duration:1,ease:'power1.in'},12);
+tl.fromTo('#car8',{opacity:1},{opacity:1,duration:.01},12);
+tl.to('#sp8 .sp',{opacity:0,scale:2,duration:.4,stagger:.15,transformOrigin:'center'},12.2);
+
+/* S9 */
+tl.fromTo('#signG',{y:320,opacity:0},{y:440,opacity:1,duration:.45,ease:'back.out(1.6)'},13.0);
+tl.fromTo('#signBox',{rotation:-6,svgOrigin:'0 40'},{rotation:0,duration:.6,ease:'elastic.out(1,.4)'},13.1);
+tl.fromTo('#tagRect',{attr:{width:0,x:600}},{attr:{width:560,x:40},duration:.9,ease:'steps(14)'},13.7);
+tl.fromTo('#sp9 .sp',{scale:0,opacity:0},{scale:2,opacity:1,duration:.3,yoyo:true,repeat:5,stagger:.2,transformOrigin:'center'},13.4);
+tl.to('#s9',{opacity:0,duration:.3,ease:'none'},14.7);
+tl.set('#s9',{opacity:1},12.9);
+
+window.seek=(t)=>{tl.seek(t,false);};
+show(0); tl.seek(0,false);
+document.fonts.ready.then(()=>{window.READY=true;});
+</script></body></html>
