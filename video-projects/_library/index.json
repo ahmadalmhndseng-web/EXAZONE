@@ -1,0 +1,634 @@
+[
+ {
+  "id": "preset-camera-push-in-slow",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Push-in slow",
+  "tags": [
+   "luxury",
+   "product",
+   "reveal",
+   "restaurant",
+   "cinematic"
+  ],
+  "rating": null,
+  "summary": "emphasis, luxury, product reveal. scale 1.0 to 1.08 over the beat, ease-in-out.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-push-in-slow.md"
+ },
+ {
+  "id": "preset-camera-pull-out-reveal",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Pull-out reveal",
+  "tags": [
+   "reveal",
+   "ending",
+   "cinematic",
+   "corporate"
+  ],
+  "rating": null,
+  "summary": "context reveal, endings. scale 1.12 to 1.0.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-pull-out-reveal.md"
+ },
+ {
+  "id": "preset-camera-whip-pan",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Whip pan",
+  "tags": [
+   "energetic",
+   "reel",
+   "transition",
+   "social"
+  ],
+  "rating": null,
+  "summary": "energetic cut between scenes. x translate plus motion blur, 6-10 frames.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-whip-pan.md"
+ },
+ {
+  "id": "preset-camera-parallax-drift",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Parallax drift",
+  "tags": [
+   "depth",
+   "layered",
+   "corporate",
+   "offer"
+  ],
+  "rating": null,
+  "summary": "depth on layered artwork. layers move at 0.3x / 0.6x / 1x speed.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-parallax-drift.md"
+ },
+ {
+  "id": "preset-camera-punch-in-on-beat",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Punch-in on beat",
+  "tags": [
+   "reel",
+   "kinetic",
+   "beat",
+   "music",
+   "social"
+  ],
+  "rating": null,
+  "summary": "reels and kinetic type, music-driven. scale 1.0 to 1.06 for 6 frames on the beat.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-punch-in-on-beat.md"
+ },
+ {
+  "id": "preset-camera-orbit-tilt",
+  "type": "preset",
+  "kind": "camera",
+  "name": "Orbit tilt",
+  "tags": [
+   "tech",
+   "product",
+   "3d"
+  ],
+  "rating": null,
+  "summary": "tech and product turns. rotateY/rotateX about +-6 degrees.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/camera/preset-camera-orbit-tilt.md"
+ },
+ {
+  "id": "style-palette-bold-energetic",
+  "type": "style",
+  "kind": null,
+  "name": "Palette bold-energetic",
+  "tags": [
+   "social",
+   "launch",
+   "energetic",
+   "reel",
+   "restaurant",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Product launches, social media, announcements, high-energy content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/bold-energetic.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-bold-energetic.md"
+ },
+ {
+  "id": "style-palette-clean-corporate",
+  "type": "style",
+  "kind": null,
+  "name": "Palette clean-corporate",
+  "tags": [
+   "corporate",
+   "explainer",
+   "clean",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Explainers, tutorials, presentations, professional content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/clean-corporate.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-clean-corporate.md"
+ },
+ {
+  "id": "style-palette-dark-premium",
+  "type": "style",
+  "kind": null,
+  "name": "Palette dark-premium",
+  "tags": [
+   "luxury",
+   "cinematic",
+   "tech",
+   "dark",
+   "finance",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Tech, finance, luxury, cinematic content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/dark-premium.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-dark-premium.md"
+ },
+ {
+  "id": "style-palette-jewel-rich",
+  "type": "style",
+  "kind": null,
+  "name": "Palette jewel-rich",
+  "tags": [
+   "luxury",
+   "events",
+   "rich",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Luxury, events, sophisticated, high-end content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/jewel-rich.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-jewel-rich.md"
+ },
+ {
+  "id": "style-palette-monochrome",
+  "type": "style",
+  "kind": null,
+  "name": "Palette monochrome",
+  "tags": [
+   "kinetic",
+   "dramatic",
+   "typography",
+   "serious",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Dramatic, typography-focused, serious content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/monochrome.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-monochrome.md"
+ },
+ {
+  "id": "style-palette-nature-earth",
+  "type": "style",
+  "kind": null,
+  "name": "Palette nature-earth",
+  "tags": [
+   "organic",
+   "wellness",
+   "outdoor",
+   "food",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Sustainability, outdoor, organic, wellness content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/nature-earth.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-nature-earth.md"
+ },
+ {
+  "id": "style-palette-neon-electric",
+  "type": "style",
+  "kind": null,
+  "name": "Palette neon-electric",
+  "tags": [
+   "gaming",
+   "nightlife",
+   "neon",
+   "tech",
+   "social",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Gaming, tech, nightlife, Gen Z content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/neon-electric.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-neon-electric.md"
+ },
+ {
+  "id": "style-palette-pastel-soft",
+  "type": "style",
+  "kind": null,
+  "name": "Palette pastel-soft",
+  "tags": [
+   "fashion",
+   "beauty",
+   "lifestyle",
+   "soft",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Fashion, beauty, lifestyle, wellness content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/pastel-soft.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-pastel-soft.md"
+ },
+ {
+  "id": "style-palette-warm-editorial",
+  "type": "style",
+  "kind": null,
+  "name": "Palette warm-editorial",
+  "tags": [
+   "story",
+   "documentary",
+   "warm",
+   "narrative",
+   "palette"
+  ],
+  "rating": null,
+  "summary": "Storytelling, documentaries, case studies, narrative content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "ref": ".claude/skills/hyperframes/palettes/warm-editorial.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "styles/style-palette-warm-editorial.md"
+ },
+ {
+  "id": "preset-transitions-css-3d-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS 3d transitions",
+  "tags": [
+   "transition",
+   "3d"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family '3d'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-3d.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-3d-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-blur-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS blur transitions",
+  "tags": [
+   "transition",
+   "blur"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'blur'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-blur.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-blur-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-cover-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS cover transitions",
+  "tags": [
+   "transition",
+   "cover"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'cover'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-cover.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-cover-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-destruction-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS destruction transitions",
+  "tags": [
+   "transition",
+   "destruction"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'destruction'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-destruction.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-destruction-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-dissolve-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS dissolve transitions",
+  "tags": [
+   "transition",
+   "dissolve"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'dissolve'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-dissolve.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-dissolve-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-distortion-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS distortion transitions",
+  "tags": [
+   "transition",
+   "distortion"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'distortion'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-distortion.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-distortion-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-grid-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS grid transitions",
+  "tags": [
+   "transition",
+   "grid"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'grid'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-grid.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-grid-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-light-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS light transitions",
+  "tags": [
+   "transition",
+   "light"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'light'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-light.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-light-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-mechanical-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS mechanical transitions",
+  "tags": [
+   "transition",
+   "mechanical"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'mechanical'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-mechanical.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-mechanical-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-other-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS other transitions",
+  "tags": [
+   "transition",
+   "other"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'other'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-other.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-other-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-push-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS push transitions",
+  "tags": [
+   "transition",
+   "push"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'push'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-push.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-push-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-radial-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS radial transitions",
+  "tags": [
+   "transition",
+   "radial"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'radial'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-radial.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-radial-transitions.md"
+ },
+ {
+  "id": "preset-transitions-css-scale-transitions",
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS scale transitions",
+  "tags": [
+   "transition",
+   "scale"
+  ],
+  "rating": null,
+  "summary": "HyperFrames CSS transition family 'scale'. Open only this file when needed; hard rules are in catalog.md.",
+  "ref": ".claude/skills/hyperframes/references/transitions/css-scale.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/transitions/preset-transitions-css-scale-transitions.md"
+ },
+ {
+  "id": "preset-sound-social-mix-levels",
+  "type": "preset",
+  "kind": "sound",
+  "name": "Social mix levels",
+  "tags": [
+   "mix",
+   "social",
+   "reel",
+   "loudness",
+   "voice"
+  ],
+  "rating": null,
+  "summary": "Master -14 LUFS, true peak <= -1 dBTP, music bed -18 to -20 LUFS under VO, duck 6-8 dB, 1.5s music fade-out.",
+  "ref": null,
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/sound/preset-sound-social-mix-levels.md"
+ },
+ {
+  "id": "preset-typography-arabic-safe-kinetic-type",
+  "type": "preset",
+  "kind": "typography",
+  "name": "Arabic-safe kinetic type",
+  "tags": [
+   "arabic",
+   "rtl",
+   "kinetic",
+   "captions",
+   "typography"
+  ],
+  "rating": null,
+  "summary": "Max 2 font families, RTL-capable font, dir=rtl, <=3 short lines, hold phrase >=0.6s, animate in 0.25-0.4s, check glyph shaping in a still.",
+  "ref": ".claude/skills/hyperframes/references/typography.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/typography/preset-typography-arabic-safe-kinetic-type.md"
+ },
+ {
+  "id": "preset-motion-standard-entrance-exit-easing",
+  "type": "preset",
+  "kind": "motion",
+  "name": "Standard entrance/exit easing",
+  "tags": [
+   "easing",
+   "timing",
+   "general"
+  ],
+  "rating": null,
+  "summary": "Ease out for entrances, ease in for exits, 0.25-0.6s per move, stagger 0.04-0.08s, max 2 simultaneous focal motions.",
+  "ref": ".claude/skills/hyperframes/references/motion-principles.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "presets/motion/preset-motion-standard-entrance-exit-easing.md"
+ },
+ {
+  "id": "template-template-restaurant-ad",
+  "type": "template",
+  "kind": null,
+  "name": "Template restaurant-ad",
+  "tags": [
+   "restaurant",
+   "food",
+   "ad",
+   "reel",
+   "9:16"
+  ],
+  "rating": null,
+  "summary": "MOTIONFORGE beat structure for restaurant-ad.",
+  "ref": ".claude/skills/motionforge/templates/restaurant-ad.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "templates/template-template-restaurant-ad.md"
+ },
+ {
+  "id": "template-template-cinematic-ad",
+  "type": "template",
+  "kind": null,
+  "name": "Template cinematic-ad",
+  "tags": [
+   "cinematic",
+   "ad",
+   "brand"
+  ],
+  "rating": null,
+  "summary": "MOTIONFORGE beat structure for cinematic-ad.",
+  "ref": ".claude/skills/motionforge/templates/cinematic-ad.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "templates/template-template-cinematic-ad.md"
+ },
+ {
+  "id": "template-template-corporate",
+  "type": "template",
+  "kind": null,
+  "name": "Template corporate",
+  "tags": [
+   "corporate",
+   "explainer",
+   "16:9"
+  ],
+  "rating": null,
+  "summary": "MOTIONFORGE beat structure for corporate.",
+  "ref": ".claude/skills/motionforge/templates/corporate.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "templates/template-template-corporate.md"
+ },
+ {
+  "id": "template-template-reel",
+  "type": "template",
+  "kind": null,
+  "name": "Template reel",
+  "tags": [
+   "reel",
+   "short",
+   "social",
+   "9:16"
+  ],
+  "rating": null,
+  "summary": "MOTIONFORGE beat structure for reel.",
+  "ref": ".claude/skills/motionforge/templates/reel.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "templates/template-template-reel.md"
+ },
+ {
+  "id": "template-template-kinetic-type",
+  "type": "template",
+  "kind": null,
+  "name": "Template kinetic-type",
+  "tags": [
+   "kinetic",
+   "typography",
+   "captions"
+  ],
+  "rating": null,
+  "summary": "MOTIONFORGE beat structure for kinetic-type.",
+  "ref": ".claude/skills/motionforge/templates/kinetic-type.md",
+  "source": "seed",
+  "created": "2026-12-11",
+  "path": "templates/template-template-kinetic-type.md"
+ }
+]
