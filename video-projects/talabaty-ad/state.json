@@ -1,8 +1,8 @@
 {
   "project": "talabaty-ad",
   "created": "2026-12-11T20:37:56.333Z",
-  "updated": "2026-12-11T20:48:40.228Z",
-  "current": "motion",
+  "updated": "2026-12-11T20:54:55.115Z",
+  "current": "edit-plan",
   "paused": false,
   "log": [
     {
@@ -55,6 +55,17 @@
       "stage": "motion",
       "event": "submitted",
       "note": "preview/preview.mp4"
+    },
+    {
+      "t": "2026-12-11T20:54:19.337Z",
+      "stage": "motion",
+      "event": "APPROVE"
+    },
+    {
+      "t": "2026-12-11T20:54:55.115Z",
+      "stage": "edit-plan",
+      "event": "submitted",
+      "note": "EDIT-PLAN.md"
     }
   ],
   "stages": {
@@ -77,16 +88,16 @@
       "hash": "5aff312c6555e0ea"
     },
     "motion": {
-      "status": "awaiting_approval",
+      "status": "approved",
       "revision": 0,
       "artifact": "preview/preview.mp4",
       "hash": "710186140b8fb82a"
     },
     "edit-plan": {
-      "status": "pending",
+      "status": "awaiting_approval",
       "revision": 0,
-      "artifact": null,
-      "hash": null
+      "artifact": "EDIT-PLAN.md",
+      "hash": "b8eacb844edb59cf"
     },
     "edit": {
       "status": "pending",
