@@ -1,28 +1,21 @@
 ---
 name: style-library
-description: Select, customize, or extend the project's reusable motion-graphics card library and style templates. Use for choosing a visual style, adding a card, building a new style pack, or reusing a template in a HyperFrames video.
+description: Choose a visual style (palette, type, motion feel) for a HyperFrames video from the local MOTIONFORGE style presets. Use for picking or extending a style. The upstream card catalog is NOT installed in this repo.
 ---
 
-# Reuse the style library
+# Style library (local edition)
 
-Read `style-library/GUIDE.md`, then `style-library/registry.json`. Filter by
-style, tier, and purpose before opening individual cards. Read the selected
-style's `DESIGN.md`, `tokens.css`, and manifest slot limits.
+**Status:** the original upstream version of this skill needed `GUIDE.md`, `registry.json`, `style-templates/` and `scripts/style-library/*` from the herk-edit-kit repository. Those files were never copied here (see `.claude/HERK-EDIT-KIT-SKILLS.md`), so the card catalog and templates are unavailable. This file was rewritten so the skill no longer points at missing paths. The upstream LICENSE in this folder still applies to the original work.
 
-For an overlay, preserve transparency outside the card and the speaker's face.
-For a takeover, use an opaque background. Copy the chosen card into the video's
-`compositions/`, localize its CSS, fonts, and GSAP dependency, fill its named
-`data-slot` values, and wire its timing using the HyperFrames skill. Copying a
-card without its relative dependencies does not produce a complete asset.
+## What to use instead
+Search the MOTIONFORGE library (small, indexed, never load it whole):
 
-Use `style-templates/` for a whole-scene starting point. A media template may
-require the student's own `assets/source.mp4`; check its README before rendering.
+```
+node .claude/skills/motionforge/scripts/mf_library.mjs search --type style --q "<mood words>" --limit 3
+node .claude/skills/motionforge/scripts/mf_library.mjs show <id>
+```
 
-The catalog contains draft resources, not a promise that every card has passed
-rendered QA. Lint and render the selected card at actual project resolution,
-inspect its hero frame and transition, and check slot text at its maximum length.
+Available now: 9 palette styles (bold-energetic, clean-corporate, dark-premium, jewel-rich, monochrome, nature-earth, neon-electric, pastel-soft, warm-editorial) plus motion/transition/camera/typography/sound presets. Copy the chosen palette tokens into the project's `DESIGN.md`, declare fonts with `@font-face` from local files, then build with the `hyperframes` skill. Add your own with `mf_library.mjs add --type style ...` (duplicates are refused unless `--update`).
 
-When adding a style, use `node scripts/style-library/new-style.mjs 03 my-style "My Style"`, then
-complete its design tokens, manifest, and cards. Run
-`node scripts/style-library/build-registry.mjs` after manifest changes. Keep
-project-specific copy in the project, leaving reusable library cards generic.
+## Restoring the upstream card catalog (needs the user's approval)
+Clone herk-edit-kit and copy its `style-library/`, `style-templates/` and `scripts/style-library/` into the repo. Do not download anything without asking. Cards are draft resources: lint, render and inspect each at real resolution before use.

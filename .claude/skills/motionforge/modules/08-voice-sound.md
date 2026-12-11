@@ -10,6 +10,14 @@ Gate: `guard voiceover` must pass (script APPROVED) before ANY voice generation.
 | ElevenLabs MCP | paid credits | ask the user before each generation; one take; confirm voice choice first; never retry a generation to "fix" it |
 Read `.claude/skills/hyperframes/references/tts.md` for voice selection. Deliver a short sample line for approval before the full read when using paid TTS.
 
+## Audio toolkit (`mf_audio.mjs`, local, free, never generates voice)
+1. `plan-init <dir>/audio-plan.json`, then fill `vo`, `music`, `sfx`.
+2. Human VO: `import-vo rec.m4a vo.wav --lufs -16` (trims silence ends, two-pass loudness).
+3. Music: user-supplied only; the plan needs `source`, `license`, `proof` (URL or receipt). `music-check` / `mix` refuse otherwise. `bpm <file>` gives a local tempo estimate (verify by ear; half/double possible).
+4. `mix audio-plan.json out.wav --length 20 --lufs -14`: VO + ducked music + SFX, two-pass loudness. Refuses to overwrite.
+5. Paid/TTS provider choices stay in the plan (`vo.provider`); sample one line first, never regenerate to "fix".
+6. Arabic: add tashkeel to the script for TTS, use a 1-line sample first; captions are HTML text with `@font-face` Cairo (RTL), timings from a transcript.
+
 ## Sound design
 - Layers: music bed (-18 to -20 LUFS under VO), VO (-14 LUFS master target for social), SFX (transitions, hits, UI ticks) on beat or on visual impact.
 - SFX kits: `sfx.mjs kit.json <out-dir>` in motion-showreel uses ElevenLabs sound generation (PAID, needs ELEVENLABS_API_KEY; it is NOT synthesized locally). Free fallback: simple FFmpeg tones/noise (basic quality) or user-supplied sounds. Mixing: `mix.mjs --bed ... --events events.json --out master.wav --lufs -14`.

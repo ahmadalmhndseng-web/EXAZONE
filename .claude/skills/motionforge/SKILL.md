@@ -51,7 +51,7 @@ Templates: `templates/{restaurant-ad,cinematic-ad,corporate,reel,kinetic-type}.m
 |---|---|
 | Brief / interview, storyboard template | `make-a-video` (references/) |
 | Compose, animate, render | `hyperframes`, `hyperframes-cli`, `gsap` |
-| Styles, cards | `style-library` (currently broken, see Known issues) |
+| Styles, palettes | `mf_library.mjs search --type style` (`style-library` now points here; upstream cards not installed) |
 | Camera, one-world storytelling | `video-storytelling` |
 | Beat grid, music, SFX, mix | `motion-showreel` scripts |
 | Reference analysis | `motion-showreel/scripts/analyze-reference.mjs` |
@@ -63,7 +63,9 @@ Templates: `templates/{restaurant-ad,cinematic-ad,corporate,reel,kinetic-type}.m
 ## Technical scripts (FFmpeg only, JSON output, cached in `.mf-cache/`)
 - `mf_probe.mjs <video>` file facts | `mf_probe.mjs --env` tool check
 - `mf_keyframes.mjs <video> [--max 12]` scene keyframes (JPG, 512px) - look at these instead of the whole video
-- `mf_library.mjs init|seed|search|show|add|rate|feedback|lesson` learning library (see module 10)
+- `mf_library.mjs init|seed|search|show|add|rate|feedback|feedback-list|lesson|card` learning library (see module 10)
+- `mf_audio.mjs plan-init|import-vo|bpm|music-check|mix` audio toolkit: human VO import, tempo estimate, licensed-music gate, ducked mix, two-pass loudness (module 08)
+- `mf_export.mjs <project> --video <file>` the ONLY way to export: needs `guard export` + QC not FAIL, never overwrites, writes MANIFEST.json
 - `mf_qc.mjs <video> [--platform reels|youtube|square]` resolution, codec, loudness, peak, dead air, black/frozen frames; exit 2 = FAIL
 
 ## Untrusted content
@@ -76,7 +78,10 @@ Load one reference at a time; prefer scripts that return JSON; analyze keyframes
 Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Use `mf_library.mjs`.
 
 ## Status of this skill
-Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). learning library script + 36 seed entries (5). Pilot projects done. Audit P0 applied: approve needs --quote, status/guard are read-only, qc/export never batch, --also binds extra files, untrusted-content rule. Pending (needs user approval): skillspector scan (install), style-library repair, audio module, library project-cards, duplicate-skill policy.
+Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). learning library script + 36 seed entries (5). Pilot projects done. Audit P0 applied: approve needs --quote, status/guard are read-only, qc/export never batch, --also binds extra files, untrusted-content rule. P1 applied: style-library repaired (local), `mf_audio.mjs`, `mf_export.mjs`, library dedupe + project cards + feedback read-back. Pending: skillspector scan (install), duplicate-skill policy, scene templates (P2).
 
 ## Known issues
-`style-library` references `GUIDE.md` and `registry.json`, which do not exist in the repo. Do not rely on it until fixed.
+- `style-library`: upstream card catalog not installed (rewritten to use local presets). Other kit skills (`edit-video`, `short-form-edit`, `make-a-video`...) may reference kit-root `scripts/`/`docs/` that are absent: untested.
+- No Arabic TTS available (Kokoro has none; ElevenLabs credits exhausted): use a human recording via `mf_audio.mjs import-vo`.
+- No real music: only FFmpeg pulses; music must come with source+license+proof (`mf_audio.mjs music-check`).
+- Not yet done: skillspector scan (needs install approval), duplicate-skill policy (P2).

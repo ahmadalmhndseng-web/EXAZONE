@@ -10,12 +10,15 @@
 //   rate <id> <1-5> [--note text]
 //   feedback <text> [--project slug]
 //   lesson <text>                                (lessons.md is capped at 20 lines)
+//   card --project slug --summary S [--worked t] [--failed t] [--styles a,b] [--rating N] [--minutes N] [--update]   project card (closes a project)
+//   feedback-list [--project slug] [--limit 5]   read back the latest user feedback
+//   add never duplicates: same type+kind+name is refused unless --update
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { out, die, parseArgs } from './mf_lib.mjs';
 
-const VF = ['lib', 'type', 'kind', 'tags', 'q', 'min-rating', 'limit', 'name', 'summary', 'rating', 'ref', 'body', 'body-file', 'project', 'note'];
+const VF = ['worked', 'failed', 'styles', 'minutes', 'lib', 'type', 'kind', 'tags', 'q', 'min-rating', 'limit', 'name', 'summary', 'rating', 'ref', 'body', 'body-file', 'project', 'note'];
 const { _, flags } = parseArgs(process.argv.slice(2), VF);
 const [cmd, ...pos] = _;
 const root = path.resolve(flags.lib || process.env.MF_LIB || path.join('video-projects', '_library'));
@@ -43,7 +46,28 @@ function addEntry(ix, e) {
   ix.push(entry); return entry;
 }
 
+const FB_CAP = 200; // feedback.jsonl keeps only the newest 200 lines so it can never bloat context
+function appendFeedback(o) {
+  const f = path.join(root, 'feedback.jsonl'); const lines = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean) : [];
+  lines.push(JSON.stringify(o)); fs.writeFileSync(f, lines.slice(-FB_CAP).join('\n') + '\n');
+}
+
 switch (cmd) {
+  case 'feedback-list': {
+    const f = path.join(root, 'feedback.jsonl'); const limit = Number(flags.limit) || 5;
+    const rows = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((x) => !flags.project || x.project === flags.project) : [];
+    out({ ok: true, count: Math.min(rows.length, limit), results: rows.slice(-limit).map((x) => ({ t: x.t.slice(0, 10), project: x.project || x.id || null, text: String(x.text).slice(0, 200) })) }); break;
+  }
+  case 'card': {
+    ensure(); if (!flags.project || !flags.summary) die('usage: card --project <slug> --summary <text> [--worked t] [--failed t] [--styles a,b] [--rating 1-5] [--minutes N] [--update]');
+    const ix = loadIndex(); const rating = flags.rating ? Number(flags.rating) : null; if (rating !== null && !(rating >= 1 && rating <= 5)) die('rating is 1-5');
+    const body = [flags.worked && `Worked: ${flags.worked}`, flags.failed && `Did not work: ${flags.failed}`, flags.minutes && `Time: ${flags.minutes} min`].filter(Boolean).join('\n');
+    const dup = ix.find((x) => x.type === 'project' && x.name === flags.project);
+    if (dup && !flags.update) die(`card for ${flags.project} already exists (${dup.id}); use --update`, 2);
+    if (dup) { ix.splice(ix.indexOf(dup), 1); try { fs.unlinkSync(path.join(root, dup.path)); } catch {} }
+    const e = addEntry(ix, { type: 'project', name: flags.project, summary: flags.summary + (flags.worked ? ' | ' + flags.worked : ''), tags: tagsOf(flags.styles), rating, body, source: 'card' });
+    saveIndex(ix); out({ ok: true, ...compact(e) }); break;
+  }
   case 'init': ensure(); fs.existsSync(path.join(root, 'lessons.md')) || fs.writeFileSync(path.join(root, 'lessons.md'), ''); out({ ok: true, root, entries: loadIndex().length }); break;
   case 'seed': {
     ensure(); const ix = loadIndex();
@@ -68,6 +92,9 @@ switch (cmd) {
     ensure(); const ix = loadIndex();
     const body = flags['body-file'] ? fs.readFileSync(flags['body-file'], 'utf8') : flags.body;
     const rating = flags.rating ? Number(flags.rating) : null; if (rating !== null && !(rating >= 1 && rating <= 5)) die('rating is 1-5');
+    const dup = ix.find((x) => x.type === flags.type && (x.kind || null) === (flags.kind || null) && x.name.toLowerCase() === String(flags.name || '').toLowerCase());
+    if (dup && !flags.update) die(`already exists: ${dup.id}. Use rate/--update instead of adding a duplicate`, 2);
+    if (dup) { dup.summary = String(flags.summary || dup.summary).slice(0, 200); dup.tags = tagsOf(flags.tags).length ? tagsOf(flags.tags) : dup.tags; if (rating !== null) dup.rating = rating; fs.writeFileSync(path.join(root, dup.path), `# ${dup.name}\n\n${dup.summary}\n\n${body ? body + '\n' : ''}\nTags: ${dup.tags.join(', ')}\n`); saveIndex(ix); out({ ok: true, updated: true, ...compact(dup) }); break; }
     const e = addEntry(ix, { type: flags.type, kind: flags.kind, name: flags.name, summary: flags.summary, tags: tagsOf(flags.tags), rating, ref: flags.ref, body });
     saveIndex(ix); out({ ok: true, ...compact(e) }); break;
   }
@@ -75,12 +102,12 @@ switch (cmd) {
     const ix = loadIndex(); const e = ix.find((x) => x.id === pos[0]); const r = Number(pos[1]);
     if (!e) die(`no entry ${pos[0]}`); if (!(r >= 1 && r <= 5)) die('usage: rate <id> <1-5> [--note text]');
     e.rating = r; saveIndex(ix);
-    if (flags.note) fs.appendFileSync(path.join(root, 'feedback.jsonl'), JSON.stringify({ t: new Date().toISOString(), id: e.id, rating: r, text: flags.note }) + '\n');
+    if (flags.note) appendFeedback({ t: new Date().toISOString(), id: e.id, rating: r, text: flags.note });
     out({ ok: true, id: e.id, rating: r }); break;
   }
   case 'feedback': {
     ensure(); const text = pos.join(' '); if (!text) die('usage: feedback <text> [--project slug]');
-    fs.appendFileSync(path.join(root, 'feedback.jsonl'), JSON.stringify({ t: new Date().toISOString(), project: flags.project || null, text }) + '\n'); out({ ok: true }); break;
+    appendFeedback({ t: new Date().toISOString(), project: flags.project || null, text }); out({ ok: true }); break;
   }
   case 'lesson': {
     ensure(); const f = path.join(root, 'lessons.md'); const text = pos.join(' ').trim(); if (!text) die('usage: lesson <text>');

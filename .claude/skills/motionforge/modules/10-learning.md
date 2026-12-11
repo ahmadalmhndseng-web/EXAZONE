@@ -14,3 +14,6 @@ All access goes through `node .claude/skills/motionforge/scripts/mf_library.mjs`
 ## Write (after export, only with the user's OK)
 Commands: `add --type project|style|preset|template --name .. --summary .. --tags a,b [--kind ..] [--rating N] [--ref path]`, `rate <id> <1-5> --note "user's words"`, `feedback "text" --project slug`, `lesson "text"` (refuses past 20 lines: consolidate first).
 Propose a short record: project summary, final style/presets used, what the user approved/rejected (quote their words), what worked, what to avoid next time, rating if given. Save approved reusable pieces as presets (name, parameters, one-line use case). Never save client private data beyond what the user allows; never store credentials or API keys.
+
+## Project card (close of every project, after export, with the user's OK)
+`mf_library.mjs card --project <slug> --summary "<one line>" --worked "<what worked>" --failed "<what did not>" --styles a,b --rating N --minutes N` (`--update` to revise). Read back at the next brief: `search --type project --q "<words>" --limit 3` and `feedback-list --project <slug> --limit 5`. `add` refuses duplicates (same type+kind+name) unless `--update`; `feedback.jsonl` keeps only the newest 200 lines.
