@@ -1,0 +1,65 @@
+{
+  "project": "talabaty-ad-bold",
+  "created": "2026-12-11T21:32:08.918Z",
+  "updated": "2026-12-11T21:32:08.962Z",
+  "current": "brief",
+  "paused": false,
+  "log": [
+    {
+      "t": "2026-12-11T21:32:08.962Z",
+      "stage": "brief",
+      "event": "submitted",
+      "note": "BRIEF.md"
+    }
+  ],
+  "stages": {
+    "brief": {
+      "status": "awaiting_approval",
+      "revision": 0,
+      "artifact": "BRIEF.md",
+      "hash": "0e9a3c6ea5dcfcc3"
+    },
+    "script": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "storyboard": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "motion": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "edit-plan": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "edit": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "qc": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    },
+    "export": {
+      "status": "pending",
+      "revision": 0,
+      "artifact": null,
+      "hash": null
+    }
+  }
+}
