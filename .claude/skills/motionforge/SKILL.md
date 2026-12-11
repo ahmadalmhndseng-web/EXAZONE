@@ -62,16 +62,17 @@ Templates: `templates/{restaurant-ad,cinematic-ad,corporate,reel,kinetic-type}.m
 ## Technical scripts (FFmpeg only, JSON output, cached in `.mf-cache/`)
 - `mf_probe.mjs <video>` file facts | `mf_probe.mjs --env` tool check
 - `mf_keyframes.mjs <video> [--max 12]` scene keyframes (JPG, 512px) - look at these instead of the whole video
+- `mf_library.mjs init|seed|search|show|add|rate|feedback|lesson` learning library (see module 10)
 - `mf_qc.mjs <video> [--platform reels|youtube|square]` resolution, codec, loudness, peak, dead air, black/frozen frames; exit 2 = FAIL
 
 ## Token rules
 Load one reference at a time; prefer scripts that return JSON; analyze keyframes not full video; cache analysis; no web research unless needed; no sub-agents unless truly parallel.
 
 ## Learning (documentation, not model training)
-Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Library arrives in roadmap step 5.
+Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Use `mf_library.mjs`.
 
 ## Status of this skill
-Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). Planned: learning library script `mf_library.mjs` (5).
+Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). learning library script + 36 seed entries (5). Next: pilot project (6), cleanup of duplicate skills (7), safety review (8).
 
 ## Known issues
 `style-library` references `GUIDE.md` and `registry.json`, which do not exist in the repo. Do not rely on it until fixed.

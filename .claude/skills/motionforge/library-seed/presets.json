@@ -1,0 +1,440 @@
+[
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Push-in slow",
+  "summary": "emphasis, luxury, product reveal. scale 1.0 to 1.08 over the beat, ease-in-out.",
+  "tags": [
+   "luxury",
+   "product",
+   "reveal",
+   "restaurant",
+   "cinematic"
+  ],
+  "body": "Use: emphasis, luxury, product reveal\nParameters: scale 1.0 to 1.08 over the beat, ease-in-out\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Pull-out reveal",
+  "summary": "context reveal, endings. scale 1.12 to 1.0.",
+  "tags": [
+   "reveal",
+   "ending",
+   "cinematic",
+   "corporate"
+  ],
+  "body": "Use: context reveal, endings\nParameters: scale 1.12 to 1.0\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Whip pan",
+  "summary": "energetic cut between scenes. x translate plus motion blur, 6-10 frames.",
+  "tags": [
+   "energetic",
+   "reel",
+   "transition",
+   "social"
+  ],
+  "body": "Use: energetic cut between scenes\nParameters: x translate plus motion blur, 6-10 frames\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Parallax drift",
+  "summary": "depth on layered artwork. layers move at 0.3x / 0.6x / 1x speed.",
+  "tags": [
+   "depth",
+   "layered",
+   "corporate",
+   "offer"
+  ],
+  "body": "Use: depth on layered artwork\nParameters: layers move at 0.3x / 0.6x / 1x speed\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Punch-in on beat",
+  "summary": "reels and kinetic type, music-driven. scale 1.0 to 1.06 for 6 frames on the beat.",
+  "tags": [
+   "reel",
+   "kinetic",
+   "beat",
+   "music",
+   "social"
+  ],
+  "body": "Use: reels and kinetic type, music-driven\nParameters: scale 1.0 to 1.06 for 6 frames on the beat\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "preset",
+  "kind": "camera",
+  "name": "Orbit tilt",
+  "summary": "tech and product turns. rotateY/rotateX about +-6 degrees.",
+  "tags": [
+   "tech",
+   "product",
+   "3d"
+  ],
+  "body": "Use: tech and product turns\nParameters: rotateY/rotateX about +-6 degrees\nRule: use ONE camera idea per video for consistency."
+ },
+ {
+  "type": "style",
+  "name": "Palette bold-energetic",
+  "summary": "Product launches, social media, announcements, high-energy content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "social",
+   "launch",
+   "energetic",
+   "reel",
+   "restaurant",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/bold-energetic.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette clean-corporate",
+  "summary": "Explainers, tutorials, presentations, professional content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "corporate",
+   "explainer",
+   "clean",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/clean-corporate.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette dark-premium",
+  "summary": "Tech, finance, luxury, cinematic content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "luxury",
+   "cinematic",
+   "tech",
+   "dark",
+   "finance",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/dark-premium.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette jewel-rich",
+  "summary": "Luxury, events, sophisticated, high-end content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "luxury",
+   "events",
+   "rich",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/jewel-rich.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette monochrome",
+  "summary": "Dramatic, typography-focused, serious content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "kinetic",
+   "dramatic",
+   "typography",
+   "serious",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/monochrome.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette nature-earth",
+  "summary": "Sustainability, outdoor, organic, wellness content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "organic",
+   "wellness",
+   "outdoor",
+   "food",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/nature-earth.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette neon-electric",
+  "summary": "Gaming, tech, nightlife, Gen Z content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "gaming",
+   "nightlife",
+   "neon",
+   "tech",
+   "social",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/neon-electric.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette pastel-soft",
+  "summary": "Fashion, beauty, lifestyle, wellness content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "fashion",
+   "beauty",
+   "lifestyle",
+   "soft",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/pastel-soft.md"
+ },
+ {
+  "type": "style",
+  "name": "Palette warm-editorial",
+  "summary": "Storytelling, documentaries, case studies, narrative content. Colors live in the referenced HyperFrames palette file (not copied).",
+  "tags": [
+   "story",
+   "documentary",
+   "warm",
+   "narrative",
+   "palette"
+  ],
+  "ref": ".claude/skills/hyperframes/palettes/warm-editorial.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS 3d transitions",
+  "summary": "HyperFrames CSS transition family '3d'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "3d"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-3d.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS blur transitions",
+  "summary": "HyperFrames CSS transition family 'blur'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "blur"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-blur.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS cover transitions",
+  "summary": "HyperFrames CSS transition family 'cover'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "cover"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-cover.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS destruction transitions",
+  "summary": "HyperFrames CSS transition family 'destruction'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "destruction"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-destruction.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS dissolve transitions",
+  "summary": "HyperFrames CSS transition family 'dissolve'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "dissolve"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-dissolve.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS distortion transitions",
+  "summary": "HyperFrames CSS transition family 'distortion'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "distortion"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-distortion.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS grid transitions",
+  "summary": "HyperFrames CSS transition family 'grid'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "grid"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-grid.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS light transitions",
+  "summary": "HyperFrames CSS transition family 'light'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "light"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-light.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS mechanical transitions",
+  "summary": "HyperFrames CSS transition family 'mechanical'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "mechanical"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-mechanical.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS other transitions",
+  "summary": "HyperFrames CSS transition family 'other'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "other"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-other.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS push transitions",
+  "summary": "HyperFrames CSS transition family 'push'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "push"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-push.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS radial transitions",
+  "summary": "HyperFrames CSS transition family 'radial'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "radial"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-radial.md"
+ },
+ {
+  "type": "preset",
+  "kind": "transitions",
+  "name": "CSS scale transitions",
+  "summary": "HyperFrames CSS transition family 'scale'. Open only this file when needed; hard rules are in catalog.md.",
+  "tags": [
+   "transition",
+   "scale"
+  ],
+  "ref": ".claude/skills/hyperframes/references/transitions/css-scale.md"
+ },
+ {
+  "type": "preset",
+  "kind": "sound",
+  "name": "Social mix levels",
+  "summary": "Master -14 LUFS, true peak <= -1 dBTP, music bed -18 to -20 LUFS under VO, duck 6-8 dB, 1.5s music fade-out.",
+  "tags": [
+   "mix",
+   "social",
+   "reel",
+   "loudness",
+   "voice"
+  ],
+  "body": "Verified by mf_qc.mjs (loudness and true-peak checks). Leave 2-3 frames of silence before a hit so it lands."
+ },
+ {
+  "type": "preset",
+  "kind": "typography",
+  "name": "Arabic-safe kinetic type",
+  "summary": "Max 2 font families, RTL-capable font, dir=rtl, <=3 short lines, hold phrase >=0.6s, animate in 0.25-0.4s, check glyph shaping in a still.",
+  "tags": [
+   "arabic",
+   "rtl",
+   "kinetic",
+   "captions",
+   "typography"
+  ],
+  "ref": ".claude/skills/hyperframes/references/typography.md"
+ },
+ {
+  "type": "preset",
+  "kind": "motion",
+  "name": "Standard entrance/exit easing",
+  "summary": "Ease out for entrances, ease in for exits, 0.25-0.6s per move, stagger 0.04-0.08s, max 2 simultaneous focal motions.",
+  "tags": [
+   "easing",
+   "timing",
+   "general"
+  ],
+  "ref": ".claude/skills/hyperframes/references/motion-principles.md"
+ },
+ {
+  "type": "template",
+  "name": "Template restaurant-ad",
+  "summary": "MOTIONFORGE beat structure for restaurant-ad.",
+  "tags": [
+   "restaurant",
+   "food",
+   "ad",
+   "reel",
+   "9:16"
+  ],
+  "ref": ".claude/skills/motionforge/templates/restaurant-ad.md"
+ },
+ {
+  "type": "template",
+  "name": "Template cinematic-ad",
+  "summary": "MOTIONFORGE beat structure for cinematic-ad.",
+  "tags": [
+   "cinematic",
+   "ad",
+   "brand"
+  ],
+  "ref": ".claude/skills/motionforge/templates/cinematic-ad.md"
+ },
+ {
+  "type": "template",
+  "name": "Template corporate",
+  "summary": "MOTIONFORGE beat structure for corporate.",
+  "tags": [
+   "corporate",
+   "explainer",
+   "16:9"
+  ],
+  "ref": ".claude/skills/motionforge/templates/corporate.md"
+ },
+ {
+  "type": "template",
+  "name": "Template reel",
+  "summary": "MOTIONFORGE beat structure for reel.",
+  "tags": [
+   "reel",
+   "short",
+   "social",
+   "9:16"
+  ],
+  "ref": ".claude/skills/motionforge/templates/reel.md"
+ },
+ {
+  "type": "template",
+  "name": "Template kinetic-type",
+  "summary": "MOTIONFORGE beat structure for kinetic-type.",
+  "tags": [
+   "kinetic",
+   "typography",
+   "captions"
+  ],
+  "ref": ".claude/skills/motionforge/templates/kinetic-type.md"
+ }
+]
