@@ -1,0 +1,112 @@
+[
+ {
+  "file": "tick.wav",
+  "t": 0.1,
+  "gain": 0.5
+ },
+ {
+  "file": "tick.wav",
+  "t": 0.16,
+  "gain": 0.55
+ },
+ {
+  "file": "tick.wav",
+  "t": 0.22,
+  "gain": 0.6
+ },
+ {
+  "file": "tick.wav",
+  "t": 0.28,
+  "gain": 0.65
+ },
+ {
+  "file": "tick.wav",
+  "t": 0.34,
+  "gain": 0.7
+ },
+ {
+  "file": "tick.wav",
+  "t": 0.4,
+  "gain": 0.75
+ },
+ {
+  "file": "hit.wav",
+  "t": 1.0,
+  "gain": 0.9
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 1.75,
+  "gain": 0.9
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 5.75,
+  "gain": 0.9
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 9.75,
+  "gain": 0.9
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 14.75,
+  "gain": 0.9
+ },
+ {
+  "file": "tick.wav",
+  "t": 2.5,
+  "gain": 0.8
+ },
+ {
+  "file": "tick.wav",
+  "t": 3.0,
+  "gain": 0.8
+ },
+ {
+  "file": "tick.wav",
+  "t": 3.5,
+  "gain": 0.8
+ },
+ {
+  "file": "tick.wav",
+  "t": 4.0,
+  "gain": 0.8
+ },
+ {
+  "file": "click.wav",
+  "t": 7.0,
+  "gain": 1.0
+ },
+ {
+  "file": "ding.wav",
+  "t": 7.5,
+  "gain": 0.8
+ },
+ {
+  "file": "whoosh_long.wav",
+  "t": 10.5,
+  "gain": 0.8
+ },
+ {
+  "file": "click.wav",
+  "t": 13.0,
+  "gain": 0.7
+ },
+ {
+  "file": "pop.wav",
+  "t": 13.3,
+  "gain": 0.9
+ },
+ {
+  "file": "slam.wav",
+  "t": 15.5,
+  "gain": 1.0
+ },
+ {
+  "file": "pop.wav",
+  "t": 16.0,
+  "gain": 0.9
+ }
+]
