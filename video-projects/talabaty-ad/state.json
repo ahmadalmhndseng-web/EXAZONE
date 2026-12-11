@@ -1,7 +1,7 @@
 {
   "project": "talabaty-ad",
   "created": "2026-12-11T20:37:56.333Z",
-  "updated": "2026-12-11T21:10:47.276Z",
+  "updated": "2026-12-11T21:15:23.635Z",
   "current": "qc",
   "paused": false,
   "log": [
@@ -88,6 +88,18 @@
       "stage": "qc",
       "event": "submitted",
       "note": "candidate/talabaty-ad_v1_9x16.mp4"
+    },
+    {
+      "t": "2026-12-11T21:14:05.172Z",
+      "stage": "qc",
+      "event": "REVISE",
+      "note": "style change requested by user: clean/official (clean-corporate palette); storyboard style section superseded"
+    },
+    {
+      "t": "2026-12-11T21:15:23.635Z",
+      "stage": "qc",
+      "event": "submitted",
+      "note": "candidate/talabaty-ad_v2_clean_9x16.mp4"
     }
   ],
   "stages": {
@@ -129,9 +141,9 @@
     },
     "qc": {
       "status": "awaiting_approval",
-      "revision": 0,
-      "artifact": "candidate/talabaty-ad_v1_9x16.mp4",
-      "hash": "406914a60a6a5a36"
+      "revision": 1,
+      "artifact": "candidate/talabaty-ad_v2_clean_9x16.mp4",
+      "hash": "4b01b1d7e7435c06"
     },
     "export": {
       "status": "pending",
