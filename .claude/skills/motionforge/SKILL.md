@@ -33,8 +33,17 @@ If an approved file changes afterwards, approval is revoked automatically; repor
 `/mf new <name>` init + brief interview | `/mf status` | `/mf next` run current stage | `/mf analyze <video>` | `/mf learn` | `/mf qc`
 
 ## Modules (open ONLY the one for the current stage)
-brief -> `modules/01-director.md` | reference given -> `modules/02-reference.md` | script -> `modules/03-script.md` | storyboard -> `modules/04-storyboard.md`
-(05-10 not written yet: motion, camera/music, editing, voice/sound, qc, learning. Until then use the routing table below.)
+| Stage | Module |
+|---|---|
+| brief | `modules/01-director.md` (+ `templates/<type>.md`) |
+| reference given | `modules/02-reference.md` |
+| script | `modules/03-script.md` |
+| storyboard | `modules/04-storyboard.md` (+ `06-camera-music.md`) |
+| motion | `modules/05-motion.md` (+ `06`, `08`) |
+| edit-plan / edit | `modules/07-editing.md` (+ `08`) |
+| qc | `modules/09-qc.md` |
+| any stage: reuse / save learning | `modules/10-learning.md` |
+Templates: `templates/{restaurant-ad,cinematic-ad,corporate,reel,kinetic-type}.md`.
 
 ## Routing (open only what the stage needs)
 | Need | Use existing skill |
@@ -62,7 +71,7 @@ Load one reference at a time; prefer scripts that return JSON; analyze keyframes
 Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Library arrives in roadmap step 5.
 
 ## Status of this skill
-Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-04 (3). Planned: modules 05-10 (4), learning library (5).
+Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). Planned: learning library script `mf_library.mjs` (5).
 
 ## Known issues
 `style-library` references `GUIDE.md` and `registry.json`, which do not exist in the repo. Do not rely on it until fixed.
