@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family:'Cairo'; src:url('assets/fonts/cairo-arabic-900-normal.woff2') format('woff2'); font-weight:900; font-style:normal; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#111111; font-family:'Cairo', sans-serif; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; }
+      .scene { position:absolute; top:0; left:0; width:1080px; height:1920px; overflow:hidden; }
+      #s1 { z-index:1; } #s2 { z-index:2; opacity:0; } #s3 { z-index:3; opacity:0; } #s4 { z-index:4; opacity:0; } #s5 { z-index:5; opacity:0; }
+      .cam { position:absolute; top:0; left:0; width:1080px; height:1920px; }
+      .cam svg { position:absolute; top:0; left:0; width:1080px; height:1920px; overflow:visible; }
+      .txt { position:absolute; top:352px; left:120px; width:660px; height:150px; line-height:150px; border-radius:75px; background:rgba(17,17,17,0.92); text-align:center; font-weight:900; font-size:80px; letter-spacing:-0.03em; color:#FFFFFF; white-space:nowrap; z-index:10; }
+      svg text { font-family:'Cairo', sans-serif; font-weight:900; }
+      #endcard { position:absolute; inset:0; background:#FFFFFF; opacity:0; z-index:5; }
+      #endname { position:absolute; left:120px; width:660px; top:600px; text-align:center; font-weight:900; font-size:190px; line-height:1.1; color:#111111; letter-spacing:-0.03em; }
+      #endbtn { position:absolute; left:150px; width:600px; top:900px; height:170px; border-radius:85px; background:#B5121B; box-shadow:0 14px 0 #111111; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:84px; color:#FFFFFF; }
+
+      .cam svg rect:not([stroke]), .cam svg circle:not([stroke]), .cam svg path:not([stroke]), .cam svg polygon:not([stroke]), .cam svg ellipse:not([stroke]) { stroke:#111111; stroke-width:7px; stroke-linejoin:round; }
+      #spill, #phoneglow, #halo, #bagglow, #lamphalo, #stars *, #far *, #lanes *, #floor1, #moon, #apphead, #meal * { stroke:none !important; }
+      .txt { border:6px solid #FF9F1C; }
+      #endcard { background:#111111 !important; } #endname { color:#FFFFFF !important; } #endbtn { background:#FF9F1C !important; color:#111111 !important; box-shadow:0 14px 0 #E63946 !important; }
+      .swipe { position:absolute; top:-200px; left:-400px; width:1900px; height:2320px; z-index:30; transform:translateX(-2400px) skewX(-14deg); pointer-events:none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+
+      <!-- S1: fridge 0-3 -->
+      <div id="s1" class="scene">
+        <div id="cam1" class="cam"><svg viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#111111"/>
+          <rect id="floor1" y="1400" width="1080" height="520" fill="#1E1E24"/>
+          <polygon id="spill" points="490,1400 810,1400 1000,1920 200,1920" fill="#FFF3B0" opacity="0.22"/>
+          <g id="fridge">
+            <rect x="470" y="470" width="360" height="930" rx="28" fill="#FFFFFF"/>
+            <rect x="490" y="490" width="320" height="890" fill="#FFF3B0"/>
+            <rect x="490" y="760" width="320" height="14" fill="#FF9F1C"/>
+            <rect x="490" y="1040" width="320" height="14" fill="#FF9F1C"/>
+            <ellipse id="lemon" cx="650" cy="1012" rx="38" ry="28" fill="#FF9F1C"/>
+            <g id="frdoor"><rect x="470" y="470" width="360" height="930" rx="28" fill="#EEEEEE" stroke="#BBBBBB" stroke-width="8"/><rect x="780" y="900" width="14" height="150" rx="7" fill="#BBBBBB"/></g>
+          </g>
+          <g id="p1" transform="translate(300,1400) scale(1.55)"></g>
+        </svg></div>
+        <div class="txt" id="t1">ثلاجة فاضية؟</div>
+      </div>
+
+      <!-- S2: phone 3-7 -->
+      <div id="s2" class="scene">
+        <div id="cam2" class="cam"><svg viewBox="0 0 1080 1920">
+          <g id="sofa">
+            <rect width="1080" height="1920" fill="#2EC4B6"/>
+            <rect y="1450" width="1080" height="470" fill="#1E1E24"/>
+            <rect x="110" y="900" width="680" height="420" rx="70" fill="#FF9F1C"/>
+            <rect x="110" y="1150" width="680" height="260" rx="50" fill="#E6820A"/>
+            <rect x="90" y="1050" width="70" height="360" rx="35" fill="#E6820A"/>
+            <rect x="740" y="1050" width="70" height="360" rx="35" fill="#E6820A"/>
+            <ellipse id="phoneglow" cx="590" cy="880" rx="210" ry="170" fill="#FF9F1C" opacity="0.22"/>
+            <g id="p2" transform="translate(440,1170) scale(1.4)"></g>
+          </g>
+          <g id="phoneUI" opacity="0">
+            <rect width="1080" height="1920" fill="#111111"/>
+            <g transform="translate(0,120)">
+            <rect x="140" y="380" width="620" height="1160" rx="80" fill="#FFFFFF" stroke="#3D405B" stroke-width="14"/>
+            <text id="apphead" x="450" y="520" text-anchor="middle" font-size="64" fill="#111111">طلباتي</text>
+            <g id="card1"><rect x="190" y="590" width="520" height="200" rx="40" fill="#FF9F1C"/><circle cx="290" cy="690" r="46" fill="#E63946"/><text x="450" y="712" text-anchor="middle" style="direction:ltr" font-size="60" fill="#111111">برجر</text></g>
+            <g id="card2"><rect x="190" y="820" width="520" height="200" rx="40" fill="#FF9F1C"/><circle cx="290" cy="920" r="46" fill="#FFD166"/><text x="450" y="942" text-anchor="middle" style="direction:ltr" font-size="60" fill="#111111">شاورما</text></g>
+            <g id="card3"><rect x="190" y="1050" width="520" height="200" rx="40" fill="#E63946"/><circle cx="290" cy="1150" r="46" fill="#FFFFFF"/><text x="450" y="1172" text-anchor="middle" style="direction:ltr" font-size="60" fill="#FFFFFF">بيتزا</text></g>
+            <circle id="thumb" cx="560" cy="940" r="50" fill="#FFD5C2" stroke="#E0A58C" stroke-width="6"/>
+            <g id="okbadge"><circle cx="450" cy="1380" r="62" fill="#FF9F1C"/><path d="M420 1380 L444 1404 L482 1358" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g></g>
+        </svg></div>
+        <div class="txt" id="t2">افتح طلباتي</div>
+      </div>
+
+      <!-- S3: city 7-11 -->
+      <div id="s3" class="scene">
+        <div id="cam3" class="cam"><svg viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#0B1026"/>
+          <circle id="halo" cx="720" cy="560" r="170" fill="#FAF0CA" opacity="0.14"/>
+          <circle id="moon" cx="720" cy="560" r="90" fill="#FAF0CA"/>
+          <g id="stars" fill="#FAF0CA" opacity="0.8"><circle cx="150" cy="520" r="4"/><circle cx="330" cy="470" r="3"/><circle cx="520" cy="620" r="3"/><circle cx="930" cy="760" r="4"/><circle cx="90" cy="800" r="3"/><circle cx="420" cy="860" r="3"/></g>
+          <g id="far" transform="translate(-1200,0)"><g fill="#24305E">
+            <rect x="0" y="1000" width="180" height="500"/><rect x="200" y="900" width="220" height="600"/><rect x="440" y="1060" width="170" height="440"/><rect x="630" y="940" width="230" height="560"/><rect x="880" y="1080" width="190" height="420"/><rect x="1090" y="920" width="210" height="580"/><rect x="1320" y="1030" width="200" height="470"/><rect x="1540" y="960" width="230" height="540"/><rect x="1790" y="1070" width="190" height="430"/><rect x="2000" y="930" width="220" height="570"/><rect x="2240" y="1020" width="260" height="480"/></g></g>
+          <g id="mid" transform="translate(-1200,0)"><g fill="#1E1E24">
+            <rect x="0" y="1120" width="260" height="400"/><rect x="290" y="1020" width="240" height="500"/><rect x="560" y="1140" width="300" height="380"/><rect x="890" y="1040" width="250" height="480"/><rect x="1170" y="1130" width="280" height="390"/><rect x="1480" y="1030" width="260" height="490"/><rect x="1770" y="1150" width="300" height="370"/><rect x="2100" y="1060" width="280" height="460"/></g>
+            <g fill="#FF9F1C"><rect x="340" y="1080" width="38" height="52"/><rect x="420" y="1080" width="38" height="52"/><rect x="950" y="1100" width="38" height="52"/><rect x="1030" y="1100" width="38" height="52"/><rect x="1540" y="1090" width="38" height="52"/><rect x="1900" y="1210" width="38" height="52"/><rect x="2170" y="1120" width="38" height="52"/></g></g>
+          <rect y="1440" width="1080" height="480" fill="#111111"/>
+          <g id="lanes" transform="translate(-600,0)" fill="#FFFFFF" opacity="0.8"><rect x="0" y="1650" width="160" height="16"/><rect x="300" y="1650" width="160" height="16"/><rect x="600" y="1650" width="160" height="16"/><rect x="900" y="1650" width="160" height="16"/><rect x="1200" y="1650" width="160" height="16"/><rect x="1500" y="1650" width="160" height="16"/><rect x="1800" y="1650" width="160" height="16"/></g>
+          <g id="scooterwrap"><g id="scooter" transform="translate(450,1560) scale(1.6)">
+            <circle id="bagglow" cx="-70" cy="-210" r="95" fill="#FFD166" opacity="0.3"/>
+            <g id="swh1"><circle cx="-110" cy="-52" r="52" fill="#3D405B" stroke="#FFFFFF" stroke-width="7"/><circle cx="-110" cy="-52" r="16" fill="#FFFFFF"/><rect x="-114" y="-98" width="8" height="24" fill="#FFFFFF"/></g>
+            <g id="swh2"><circle cx="110" cy="-52" r="52" fill="#3D405B" stroke="#FFFFFF" stroke-width="7"/><circle cx="110" cy="-52" r="16" fill="#FFFFFF"/><rect x="106" y="-98" width="8" height="24" fill="#FFFFFF"/></g>
+            <path d="M-130,-62 L-100,-130 L0,-130 L40,-62 Z" fill="#E63946"/>
+            <path d="M40,-62 L90,-170 L130,-170 L140,-62 Z" fill="#E63946"/>
+            <rect x="-120" y="-200" width="110" height="90" rx="12" fill="#FFD166"/><rect x="-120" y="-170" width="110" height="12" fill="#E63946"/>
+            <rect x="20" y="-300" width="70" height="140" rx="30" fill="#3D405B"/><circle cx="55" cy="-330" r="36" fill="#FFD5C2"/><path d="M19,-336 A36,36 0 0 1 91,-336 L100,-332 L19,-332Z" fill="#2EC4B6"/>
+          </g></g>
+        </svg></div>
+        <div class="txt" id="t3">طلبك في الطريق</div>
+      </div>
+
+      <!-- S4: door 11-16 -->
+      <div id="s4" class="scene">
+        <div id="cam4" class="cam"><svg viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#FF9F1C"/>
+          <rect y="1420" width="1080" height="500" fill="#E6820A"/>
+          <rect id="outside" x="300" y="420" width="300" height="1000" fill="#0B1026"/>
+          <g id="frdoor4"><rect x="300" y="420" width="300" height="1000" fill="#B5121B" stroke="#111111" stroke-width="8"/><circle cx="560" cy="940" r="14" fill="#FF9F1C"/></g>
+          <rect id="frame4" x="284" y="404" width="332" height="1016" fill="none" stroke="#111111" stroke-width="16"/>
+          <g id="bell" transform="translate(720,760)"><path d="M-30,0 Q-30,-46 0,-46 Q30,-46 30,0 Z" fill="#FF9F1C"/><circle cx="0" cy="10" r="9" fill="#111111"/></g>
+          <path id="ring1" d="M-52,-20 Q-70,0 -52,20" transform="translate(720,760)" fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" opacity="0"/>
+          <g id="courier" transform="translate(470,1420) scale(-1.45,1.45)"></g>
+          <g id="p4" transform="translate(190,1420) scale(1.5)"></g>
+          <g id="bag" transform="translate(395,1190)"><path d="M0,0 H90 L100,120 H-10 Z" fill="#FFD166"/><path d="M20,0 V-20 Q45,-50 70,-20 V0" fill="none" stroke="#B5121B" stroke-width="10" stroke-linecap="round"/></g>
+        </svg></div>
+      </div>
+
+      <!-- S5: table 16-20 -->
+      <div id="s5" class="scene">
+        <div id="cam5" class="cam"><svg viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#111111"/>
+          <circle id="lamphalo" cx="450" cy="520" r="420" fill="#FF9F1C" opacity="0.22"/>
+          <rect x="440" y="150" width="20" height="260" fill="#3D405B"/><path d="M340,430 Q450,300 560,430 Z" fill="#FF9F1C"/>
+          <polygon id="burst" points="620,780 680,1010 860,860 770,1090 1010,1110 780,1210 900,1400 680,1300 620,1520 560,1300 340,1400 460,1210 230,1110 470,1090 380,860 560,1010" fill="#FFD166"/>
+          <g id="p5" transform="translate(270,1280) scale(1.5)"></g>
+          <rect id="tabletop" x="100" y="1200" width="700" height="60" rx="14" fill="#E63946"/><rect x="180" y="1260" width="40" height="460" fill="#FF9F1C"/><rect x="680" y="1260" width="40" height="460" fill="#FF9F1C"/>
+          <g id="meal" transform="translate(620,1190)">
+            <ellipse cx="0" cy="8" rx="170" ry="22" fill="#FFFFFF"/>
+            <g transform="scale(0.34) translate(-390,-545)">
+              <path d="M70 455 H710 V490 Q710 545 655 545 H125 Q70 545 70 490 Z" fill="#E63946"/><rect x="60" y="355" width="660" height="100" rx="50" fill="#3D405B"/>
+              <path d="M70 330 H710 V355 L640 405 L580 355 H210 L150 405 L70 355 Z" fill="#FF9F1C"/><rect x="80" y="285" width="620" height="52" rx="26" fill="#B5121B"/>
+              <path d="M70 235 Q70 40 390 40 Q710 40 710 235 Z" fill="#E63946"/></g>
+          </g>
+        </svg></div>
+        <div id="endcard"><div id="endname">طلباتي</div><div id="endbtn">حمّل الآن</div></div>
+      </div>
+      <div id="swR" class="swipe" style="background:#E63946"></div><div id="swK" class="swipe" style="background:#111111"></div>
+      <audio id="sfx" src="assets/audio/sfx-master.wav" data-start="0" data-duration="20" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script>
+      /* ---------- characters (flat SVG built before the timeline; deterministic) ---------- */
+      function person(o) {
+        const sw = o.sweater || '#E63946', skin = '#FFD5C2', dk = '#3D405B', id = o.id;
+        const eyes = o.eyes === 'two' ? '<circle cx="12" cy="-432" r="5" fill="#3D405B"/><circle cx="34" cy="-432" r="5" fill="#3D405B"/>' : '<circle cx="24" cy="-432" r="5" fill="#3D405B"/>';
+        const legs = o.sit
+          ? `<rect x="-10" y="-125" width="190" height="46" rx="23" fill="${dk}"/><rect x="140" y="-125" width="44" height="125" rx="20" fill="${dk}"/>`
+          : `<rect x="-40" y="-160" width="36" height="160" rx="14" fill="${dk}"/><rect x="6" y="-160" width="36" height="160" rx="14" fill="${dk}"/>`;
+        const torso = o.sit ? `<g transform="rotate(8 0 -120)"><rect x="-52" y="-340" width="104" height="230" rx="44" fill="${sw}"/></g>` : `<rect x="-52" y="-370" width="104" height="230" rx="44" fill="${sw}"/>`;
+        const head = `<g id="${id}head" transform="translate(${o.sit?14:0},${o.sit?34:0})"><circle cx="0" cy="-430" r="54" fill="${skin}"/><path d="M-56,-432 A56,56 0 0 1 56,-432 Q30,-476 0,-470 Q-30,-476 -56,-432Z" fill="${o.cap ? '#2EC4B6' : dk}"/>${eyes}<path id="${id}flat" d="M14,-404 h24" stroke="#3D405B" stroke-width="5" stroke-linecap="round" fill="none" opacity="${o.smile ? 0 : 1}"/><path id="${id}smile" d="M10,-408 q16,20 32,0" stroke="#3D405B" stroke-width="5" stroke-linecap="round" fill="none" opacity="${o.smile ? 1 : 0}"/></g>`;
+        const arm = o.sit
+          ? `<g id="${id}arm" transform="translate(20,-300) rotate(-40)"><rect x="-14" y="0" width="28" height="140" rx="14" fill="${sw}"/><circle cx="0" cy="146" r="17" fill="${skin}"/></g><rect x="104" y="-258" width="44" height="76" rx="8" fill="#FFFFFF" transform="rotate(-14 126 -220)"/>`
+          : `<g id="${id}arm" transform="translate(0,-340)"><rect x="-14" y="0" width="28" height="150" rx="14" fill="${sw}"/><circle cx="0" cy="156" r="17" fill="${skin}"/></g>`;
+        return `<g id="${id}body">${legs}${torso}${arm}${head}</g>`;
+      }
+      document.getElementById('p1').innerHTML = person({ id: 'a', sweater: '#E63946' });
+      document.getElementById('p2').innerHTML = person({ id: 'b', sit: true });
+      document.getElementById('p4').innerHTML = person({ id: 'c', eyes: 'two' });
+      document.getElementById('courier').innerHTML = person({ id: 'd', sweater: '#3D405B', cap: true });
+      document.getElementById('p5').innerHTML = person({ id: 'e', eyes: 'two', smile: true });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = { out: 'power3.out', io: 'power2.inOut', sine: 'sine.inOut' };
+
+      /* ======== S1 fridge (0-3) ======== */
+      tl.fromTo('#cam1', { scale: 1.5, transformOrigin: '65% 50%' }, { scale: 1, duration: 3.0, ease: E.io }, 0);
+      tl.from('#fridge', { opacity: 0, y: 50, duration: 0.5, ease: E.out }, 0.1);
+      tl.from('#floor1', { opacity: 0, duration: 0.4, ease: E.out }, 0.1);
+      tl.from('#p1', { x: -320, opacity: 0, duration: 1.0, ease: E.out }, 0.3);
+      tl.to('#frdoor', { scaleX: 0.1, svgOrigin: '470 940', duration: 0.7, ease: E.io }, 0.7);
+      tl.from('#spill', { opacity: 0, duration: 0.6, ease: E.out }, 1.0);
+      tl.from('#lemon', { scale: 0, svgOrigin: '650 1012', duration: 0.4, ease: E.out }, 1.2);
+      tl.from('#t1', { y: -60, opacity: 0, duration: 0.6, ease: E.out }, 0.6);
+      tl.to('#abody', { y: 10, duration: 0.5, ease: E.sine, yoyo: true, repeat: 1 }, 1.5);
+
+      /* ======== T1 push slide (2.8 -> 3.2) ======== */
+      /* ======== S2 phone (3-7) ======== */
+      tl.from('#sofa', { opacity: 0, duration: 0.4, ease: E.out }, 3.0);
+      tl.from('#p2', { y: '+=140', opacity: 0, duration: 0.6, ease: E.out }, 3.25);
+      tl.from('#phoneglow', { opacity: 0, duration: 0.6, ease: E.out }, 3.5);
+      tl.from('#t2', { y: -60, opacity: 0, duration: 0.5, ease: E.out }, 3.35);
+      tl.to('#bbody', { y: 8, duration: 0.5, ease: E.sine, yoyo: true, repeat: 1 }, 3.9);
+      tl.fromTo('#cam2', { scale: 1, transformOrigin: '590px 890px' }, { scale: 2.6, duration: 0.8, ease: 'power2.in' }, 4.5);
+      tl.set('#sofa', { opacity: 0 }, 5.3);
+      tl.set('#phoneUI', { opacity: 1 }, 5.3);
+      tl.set('#cam2', { scale: 1, transformOrigin: '450px 900px' }, 5.3);
+      tl.from('#phoneUI', { scale: 1.12, transformOrigin: '450px 900px', duration: 0.3, ease: E.out }, 5.3);
+      tl.from('#apphead', { opacity: 0, y: -20, duration: 0.3, ease: E.out }, 5.4);
+      ['#card1', '#card2', '#card3'].forEach((id, i) => tl.from(id, { x: 140, opacity: 0, duration: 0.35, ease: E.out }, 5.45 + i * 0.2));
+      tl.from('#thumb', { x: 260, y: 360, opacity: 0, duration: 0.7, ease: E.io }, 5.6);
+      tl.to('#thumb', { scale: 0.8, svgOrigin: '560 940', duration: 0.12, ease: 'power2.in', yoyo: true, repeat: 1 }, 6.3);
+      tl.to('#card2', { scale: 1.05, svgOrigin: '450 920', duration: 0.25, ease: E.out }, 6.35);
+      tl.from('#okbadge', { scale: 0, svgOrigin: '450 1380', duration: 0.4, ease: E.out }, 6.5);
+
+      /* ======== T2 zoom through (6.5 -> 7.1) ======== */
+      tl.to('#cam2', { scale: 3.2, transformOrigin: '450px 1380px', duration: 0.55, ease: 'power2.in' }, 6.5);
+      tl.set('#s3', { opacity: 1 }, 6.6);
+      tl.fromTo('#s3', { opacity: 0, scale: 1.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.5, ease: E.out }, 6.6);
+      tl.set('#s2', { opacity: 0 }, 7.1);
+
+      /* ======== S3 city (7-11) ======== */
+      tl.from('#moon', { y: -60, opacity: 0, duration: 0.7, ease: E.out }, 7.1);
+      tl.from('#halo', { opacity: 0, duration: 0.7, ease: E.out }, 7.2);
+      tl.from('#t3', { y: -60, opacity: 0, duration: 0.5, ease: E.out }, 7.2);
+      tl.from('#scooterwrap', { x: 520, opacity: 0, duration: 0.9, ease: E.out }, 7.15);
+      tl.fromTo('#far', { x: -1200 }, { x: -1000, duration: 3.9, ease: 'none' }, 7.1);
+      tl.fromTo('#mid', { x: -1200 }, { x: -750, duration: 3.9, ease: 'none' }, 7.1);
+      tl.fromTo('#lanes', { x: -600 }, { x: 600, duration: 3.9, ease: 'none' }, 7.1);
+      tl.to('#swh1', { rotation: -1800, svgOrigin: '-110 -52', duration: 3.9, ease: 'none' }, 7.1);
+      tl.to('#swh2', { rotation: -1800, svgOrigin: '110 -52', duration: 3.9, ease: 'none' }, 7.1);
+      tl.to('#scooterwrap', { y: 7, duration: 0.25, ease: E.sine, yoyo: true, repeat: 13 }, 7.4);
+      tl.to('#bagglow', { opacity: 0.55, duration: 0.5, ease: E.sine, yoyo: true, repeat: 5 }, 7.4);
+
+      /* ======== T3 push slide (10.8 -> 11.2) ======== */
+      /* ======== S4 door (11-16) ======== */
+      tl.fromTo('#cam4', { scale: 1, transformOrigin: '50% 55%' }, { scale: 1.1, duration: 4.8, ease: 'power1.inOut' }, 11.2);
+      tl.from('#frame4', { opacity: 0, duration: 0.4, ease: E.out }, 11.25);
+      tl.from('#frdoor4', { opacity: 0, duration: 0.4, ease: E.out }, 11.25);
+      tl.from('#bell', { opacity: 0, duration: 0.4, ease: E.out }, 11.3);
+      tl.to('#bell', { rotation: 14, svgOrigin: '720 714', duration: 0.12, ease: E.sine, yoyo: true, repeat: 7 }, 11.6);
+      tl.fromTo('#ring1', { opacity: 0 }, { opacity: 1, duration: 0.15, ease: E.out, yoyo: true, repeat: 5 }, 11.6);
+      tl.from('#p4', { x: -330, opacity: 0, duration: 0.9, ease: E.out }, 12.0);
+      tl.to('#frdoor4', { scaleX: 0.1, svgOrigin: '300 920', duration: 0.5, ease: E.io }, 12.8);
+      tl.from('#courier', { x: '+=140', opacity: 0, duration: 0.5, ease: E.out }, 13.0);
+      tl.from('#bag', { opacity: 0, y: '+=40', duration: 0.4, ease: E.out }, 13.1);
+      tl.to('#bag', { x: 265, duration: 0.5, ease: E.io }, 13.9);
+      tl.set('#cflat', { opacity: 0 }, 14.2);
+      tl.set('#csmile', { opacity: 1 }, 14.2);
+
+      /* ======== T4 blur crossfade (15.75 -> 16.25) ======== */
+      tl.set('#s5', { opacity: 1 }, 15.75);
+      tl.fromTo('#s5', { opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: E.out }, 15.75);
+      tl.to('#s4', { filter: 'blur(10px)', duration: 0.5, ease: E.out }, 15.75);
+      tl.set('#s4', { opacity: 0 }, 16.25);
+
+      /* ======== S5 table + end card (16-20) ======== */
+      tl.from('#lamphalo', { opacity: 0, duration: 0.6, ease: E.out }, 16.1);
+      tl.from('#tabletop', { y: 60, opacity: 0, duration: 0.5, ease: E.out }, 16.2);
+      tl.from('#p5', { y: '+=120', opacity: 0, duration: 0.6, ease: E.out }, 16.25);
+      tl.from('#meal', { scale: 0.6, opacity: 0, svgOrigin: '620 1190', duration: 0.5, ease: E.out }, 16.5);
+      tl.to('#ebody', { y: 8, duration: 0.45, ease: E.sine, yoyo: true, repeat: 2 }, 16.9);
+      tl.to('#endcard', { opacity: 1, duration: 0.3, ease: E.out }, 17.5);
+      tl.from('#endname', { y: 50, opacity: 0, duration: 0.5, ease: E.out }, 17.6);
+      tl.from('#endbtn', { y: 80, opacity: 0, duration: 0.5, ease: E.out }, 17.9);
+
+
+      function swipe(id, t, mid, hideId, showId) {
+        tl.fromTo(id, { x: -2400 }, { x: 0, duration: 0.2, ease: 'power3.in' }, t);
+        tl.set(hideId, { opacity: 0 }, mid);
+        tl.set(showId, { opacity: 1 }, mid);
+        tl.to(id, { x: 2400, duration: 0.2, ease: 'power3.out' }, mid);
+      }
+      swipe('#swR', 2.8, 3.0, '#s1', '#s2');
+      swipe('#swK', 10.8, 11.0, '#s3', '#s4');
+      tl.fromTo('#cam1', { rotation: -4 }, { rotation: 0, duration: 3.0, ease: E.io }, 0);
+      tl.fromTo('#cam2', { rotation: 3 }, { rotation: 0, duration: 1.5, ease: E.out }, 3.0);
+      tl.fromTo('#cam3', { rotation: -3 }, { rotation: 1.5, duration: 3.8, ease: 'none' }, 7.1);
+      tl.fromTo('#cam4', { rotation: 3 }, { rotation: 0, duration: 1.2, ease: E.out }, 11.0);
+      [[0.7,'#s1'],[3.2,'#s2'],[6.4,'#s2'],[8.4,'#s3'],[9.4,'#s3'],[11.6,'#s4'],[13.9,'#s4'],[16.5,'#s5']].forEach(([t,id]) =>
+        tl.fromTo(id, { scale: 1.06, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.22, ease: 'power2.out' }, t));
+      tl.from('#burst', { scale: 0, rotation: -40, svgOrigin: '620 1190', duration: 0.45, ease: E.out }, 16.45);
+      tl.to('#burst', { rotation: 12, svgOrigin: '620 1190', duration: 3, ease: 'none' }, 16.9);
+
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

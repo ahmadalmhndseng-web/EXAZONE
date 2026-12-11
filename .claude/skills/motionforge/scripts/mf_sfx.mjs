@@ -20,6 +20,8 @@ const SOUNDS = { // name: [duration, aevalsrc expression, extra audio filters]
   ding:  [0.7, '0.6*sin(2*PI*1318*t)*exp(-6*t)+0.3*sin(2*PI*1976*t)*exp(-9*t)', 'volume=0.8'],
   whoosh: [0.5, '(random(0)-0.5)*2', 'lowpass=f=3500,highpass=f=300,afade=t=in:d=0.25,afade=t=out:st=0.25:d=0.25,volume=0.55'],
   whoosh_long: [2.3, '(random(0)-0.5)*2', 'lowpass=f=2600,highpass=f=250,afade=t=in:d=1.4,afade=t=out:st=1.5:d=0.8,volume=0.4'],
+  kick:  [0.25, 'sin(2*PI*(55+120*exp(-30*t))*t)*exp(-12*t)', 'volume=0.9'],
+  hat:   [0.05, '(random(0)-0.5)*exp(-90*t)*2', 'highpass=f=6000,volume=0.5'],
   hum:   [1.2, '0.35*sin(2*PI*100*t)+0.12*sin(2*PI*200*t)', 'afade=t=in:d=0.2,afade=t=out:st=0.8:d=0.4,volume=0.5'],
   engine: [3.8, '0.5*sin(2*PI*(62+6*sin(2*PI*5*t))*t)+0.15*(random(0)-0.5)', 'lowpass=f=420,afade=t=in:d=0.6,afade=t=out:st=2.8:d=1.0,volume=0.45'],
   doorbell: [1.4, '0.5*sin(2*PI*880*t)*exp(-4*t)+0.4*sin(2*PI*698*t)*exp(-4*(t-0.45))*gt(t\\,0.45)', 'volume=0.8'],
