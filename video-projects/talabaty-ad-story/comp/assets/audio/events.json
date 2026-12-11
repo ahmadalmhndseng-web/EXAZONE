@@ -1,0 +1,92 @@
+[
+ {
+  "file": "hum.wav",
+  "t": 0.7,
+  "gain": 0.7
+ },
+ {
+  "file": "pop.wav",
+  "t": 1.2,
+  "gain": 0.7
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 2.8,
+  "gain": 0.8
+ },
+ {
+  "file": "tick.wav",
+  "t": 5.45,
+  "gain": 0.6
+ },
+ {
+  "file": "tick.wav",
+  "t": 5.65,
+  "gain": 0.6
+ },
+ {
+  "file": "tick.wav",
+  "t": 5.85,
+  "gain": 0.6
+ },
+ {
+  "file": "click.wav",
+  "t": 6.4,
+  "gain": 0.8
+ },
+ {
+  "file": "ding.wav",
+  "t": 6.5,
+  "gain": 0.7
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 6.5,
+  "gain": 0.8
+ },
+ {
+  "file": "engine.wav",
+  "t": 7.1,
+  "gain": 0.7
+ },
+ {
+  "file": "whoosh.wav",
+  "t": 10.8,
+  "gain": 0.8
+ },
+ {
+  "file": "doorbell.wav",
+  "t": 11.6,
+  "gain": 0.8
+ },
+ {
+  "file": "creak.wav",
+  "t": 12.8,
+  "gain": 0.7
+ },
+ {
+  "file": "pop.wav",
+  "t": 13.9,
+  "gain": 0.8
+ },
+ {
+  "file": "ding.wav",
+  "t": 14.2,
+  "gain": 0.4
+ },
+ {
+  "file": "pop.wav",
+  "t": 16.5,
+  "gain": 0.8
+ },
+ {
+  "file": "hit.wav",
+  "t": 17.5,
+  "gain": 0.6
+ },
+ {
+  "file": "pop.wav",
+  "t": 17.9,
+  "gain": 0.8
+ }
+]
