@@ -46,6 +46,11 @@ If an approved file changes afterwards, approval is revoked automatically; repor
 | Site-to-video | `website-to-hyperframes` |
 | Arabic captions / RTL | `majed-video:video-ad-editor` references |
 
+## Technical scripts (FFmpeg only, JSON output, cached in `.mf-cache/`)
+- `mf_probe.mjs <video>` file facts | `mf_probe.mjs --env` tool check
+- `mf_keyframes.mjs <video> [--max 12]` scene keyframes (JPG, 512px) - look at these instead of the whole video
+- `mf_qc.mjs <video> [--platform reels|youtube|square]` resolution, codec, loudness, peak, dead air, black/frozen frames; exit 2 = FAIL
+
 ## Token rules
 Load one reference at a time; prefer scripts that return JSON; analyze keyframes not full video; cache analysis; no web research unless needed; no sub-agents unless truly parallel.
 
@@ -53,7 +58,7 @@ Load one reference at a time; prefer scripts that return JSON; analyze keyframes
 Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Library arrives in roadmap step 5.
 
 ## Status of this skill
-Implemented: state machine + gates (step 1). Planned: probe/keyframe/qc scripts (2), modules/ (3-4), learning library (5).
+Implemented: state machine + gates (1), probe/keyframes/qc scripts (2). Planned: modules/ (3-4), learning library (5).
 
 ## Known issues
 `style-library` references `GUIDE.md` and `registry.json`, which do not exist in the repo. Do not rely on it until fixed.
