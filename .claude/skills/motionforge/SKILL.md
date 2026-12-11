@@ -60,11 +60,25 @@ Templates: `templates/{restaurant-ad,cinematic-ad,corporate,reel,kinetic-type}.m
 | Site-to-video | `website-to-hyperframes` |
 | Arabic captions / RTL | `majed-video:video-ad-editor` references |
 
+## External providers (other skills: inspected, NOT merged, NOT deleted)
+They use different engines, so they cannot share a HyperFrames composition. Use one only as a separate, user-approved provider, with its own input/output, and read its safety note first.
+| Provider | Use only when | Safety note (verified in source) |
+|---|---|---|
+| `motion-ad-maker`, `ad-studio` | user wants a quick config-based Arabic ad in their 5/10 preset styles, outside HyperFrames. `ad-studio` is the superset: prefer it | `ad.sh` runs `rm -rf preview`; needs Playwright |
+| `arabic-reels-editor` | raw Arabic talking-head footage to reel (whisper captions) | installs pip packages with `--break-system-packages`: ask first |
+| `majed-video:video-ad-editor` (+5 thin sibling skills) | thumbnails, podcast, 3D device mockups, review reels | `00_setup.sh` uses curl, chmod, sudo apt, rm -rf: NEVER run it without reading and asking; 32 MB of demo mp4s |
+| `alansari-motion` | user names a library ID (M-xxx, CS-xx...) | data only |
+| `talking-head-reels` | editorial talking-head reel (Python+FFmpeg) | needs Higgsfield for generated footage (paid) |
+| `short-form-video` | NOT routed: legacy May Shorts examples. Use `short-form-edit` | none |
+Default for motion/ads/story is always HyperFrames via this skill. Never run a third-party setup script or installer on your own.
+
 ## Technical scripts (FFmpeg only, JSON output, cached in `.mf-cache/`)
 - `mf_probe.mjs <video>` file facts | `mf_probe.mjs --env` tool check
 - `mf_keyframes.mjs <video> [--max 12]` scene keyframes (JPG, 512px) - look at these instead of the whole video
 - `mf_library.mjs init|seed|search|show|add|rate|feedback|feedback-list|lesson|card` learning library (see module 10)
 - `mf_audio.mjs plan-init|import-vo|bpm|music-check|mix` audio toolkit: human VO import, tempo estimate, licensed-music gate, ducked mix, two-pass loudness (module 08)
+- `mf_mux.mjs <video> <audio> <out.mp4>` replace/attach audio WITHOUT re-rendering (video stream copied; seconds instead of ~50s). Mix at TP <= -2 dBTP so AAC stays under -1.
+- `templates/scenes/scene-kit.js` reusable `MF.person / MF.swipe / MF.pulses` + README (proven scene layouts in talabaty-ad-bold)
 - `mf_export.mjs <project> --video <file>` the ONLY way to export: needs `guard export` + QC not FAIL, never overwrites, writes MANIFEST.json
 - `mf_qc.mjs <video> [--platform reels|youtube|square]` resolution, codec, loudness, peak, dead air, black/frozen frames; exit 2 = FAIL
 
@@ -78,10 +92,10 @@ Load one reference at a time; prefer scripts that return JSON; analyze keyframes
 Project records and presets are stored locally and read back on later projects. Claude does not retrain itself. Use `mf_library.mjs`.
 
 ## Status of this skill
-Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). learning library script + 36 seed entries (5). Pilot projects done. Audit P0 applied: approve needs --quote, status/guard are read-only, qc/export never batch, --also binds extra files, untrusted-content rule. P1 applied: style-library repaired (local), `mf_audio.mjs`, `mf_export.mjs`, library dedupe + project cards + feedback read-back. Pending: skillspector scan (install), duplicate-skill policy, scene templates (P2).
+Implemented: state machine + gates (1), probe/keyframes/qc scripts (2), modules 01-10 and 5 templates (3-4). learning library script + 36 seed entries (5). Pilot projects done. Audit P0 applied: approve needs --quote, status/guard are read-only, qc/export never batch, --also binds extra files, untrusted-content rule. P1 applied (style-library local, mf_audio, mf_export, library cards). P2 applied: external-provider policy, scene kit, mf_mux (no-rerender audio). Pending: skillspector scan (needs install approval).
 
 ## Known issues
 - `style-library`: upstream card catalog not installed (rewritten to use local presets). Other kit skills (`edit-video`, `short-form-edit`, `make-a-video`...) may reference kit-root `scripts/`/`docs/` that are absent: untested.
 - No Arabic TTS available (Kokoro has none; ElevenLabs credits exhausted): use a human recording via `mf_audio.mjs import-vo`.
 - No real music: only FFmpeg pulses; music must come with source+license+proof (`mf_audio.mjs music-check`).
-- Not yet done: skillspector scan (needs install approval), duplicate-skill policy (P2).
+- Not yet done: skillspector scan (needs install approval). Skill-list token cost: disabling unused plugin skills per project is a settings change (not done).

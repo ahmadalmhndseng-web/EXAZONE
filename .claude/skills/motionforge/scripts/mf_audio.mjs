@@ -20,7 +20,7 @@ const TEMPLATE = {
   vo: { file: null, provider: 'human|elevenlabs|edge-tts|other', status: 'none|recorded|approved-sample|final' },
   music: { file: null, source: '', license: '', proof: '', bpm: null },
   sfx: { file: null },
-  mix: { lufs: -14, tp: -1.5, length: 20, music_gain_db: -18, duck_db: 8 },
+  mix: { lufs: -14, tp: -2, length: 20, music_gain_db: -18, duck_db: 8 },
 };
 const loadPlan = (p) => { if (!p || !fs.existsSync(p)) die(`plan not found: ${p}`); return { plan: JSON.parse(fs.readFileSync(p, 'utf8')), dir: path.dirname(path.resolve(p)) }; };
 const abs = (dir, f) => (f ? path.resolve(dir, f) : null);

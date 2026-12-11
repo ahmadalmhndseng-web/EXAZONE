@@ -14,7 +14,7 @@ Read `.claude/skills/hyperframes/references/tts.md` for voice selection. Deliver
 1. `plan-init <dir>/audio-plan.json`, then fill `vo`, `music`, `sfx`.
 2. Human VO: `import-vo rec.m4a vo.wav --lufs -16` (trims silence ends, two-pass loudness).
 3. Music: user-supplied only; the plan needs `source`, `license`, `proof` (URL or receipt). `music-check` / `mix` refuse otherwise. `bpm <file>` gives a local tempo estimate (verify by ear; half/double possible).
-4. `mix audio-plan.json out.wav --length 20 --lufs -14`: VO + ducked music + SFX, two-pass loudness. Refuses to overwrite.
+4. `mix audio-plan.json out.wav --length 20 --lufs -14`: VO + ducked music + SFX, two-pass loudness (TP -2 so AAC stays under -1). Refuses to overwrite. Audio-only change after a render: `mf_mux.mjs video.mp4 mix.wav out.mp4` (no re-render).
 5. Paid/TTS provider choices stay in the plan (`vo.provider`); sample one line first, never regenerate to "fix".
 6. Arabic: add tashkeel to the script for TTS, use a 1-line sample first; captions are HTML text with `@font-face` Cairo (RTL), timings from a transcript.
 
