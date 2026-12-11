@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .mf-cache/
+
+# secrets
+.env
+.env.*
