@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "talabatey-hook-12s-registered",
+  "project_id": "talabatey-hook-12s",
+  "event": "registered",
+  "at": "2026-12-15T21:20:43Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

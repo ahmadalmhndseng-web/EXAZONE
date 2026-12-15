@@ -1,0 +1,254 @@
+{
+  "schema": "quality_report/1",
+  "id": "talabatey-hook-12s-talabatey-hook-12s-60fps-2026-12-15",
+  "project_id": "talabatey-hook-12s",
+  "render_path": "talabatey-hook-12s/renders/talabatey-hook-12s-60fps.mp4",
+  "created_at": "2026-12-15T21:20:44Z",
+  "media": {
+    "duration_s": 12.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "loudness": {
+    "integrated_lufs": -13.83,
+    "true_peak_dbtp": -1.06,
+    "lra": 1.2,
+    "target_lufs": -14.0,
+    "pass": true
+  },
+  "contact_sheet": "talabatey-hook-12s/renders/qa/contact.png",
+  "issues": [],
+  "verdict": "needs_review",
+  "policy": "default",
+  "checks": {
+    "placeholders": {
+      "status": "pass",
+      "summary": "no placeholder text"
+    },
+    "media": {
+      "status": "pass",
+      "summary": "1080x1920 @ 60.0 fps, h264/aac"
+    },
+    "loudness": {
+      "status": "pass",
+      "summary": "-13.83 LUFS, TP -1.06 dBTP (target -14.0 ±1.0, TP <= -1.0)",
+      "value": -13.83
+    },
+    "black": {
+      "status": "pass",
+      "summary": "no black frames"
+    },
+    "freeze": {
+      "status": "pass",
+      "summary": "only the final hold is still (1.42 s)",
+      "items": [
+        {
+          "start": 10.58,
+          "end": 12.0,
+          "seconds": 1.42,
+          "end_hold": true
+        }
+      ]
+    },
+    "silence": {
+      "status": "pass",
+      "summary": "sound throughout"
+    },
+    "hook": {
+      "status": "pass",
+      "summary": "content on frame 0, first move at 0.1 s",
+      "value": 0.1,
+      "items": [
+        {
+          "first_move_s": 0.1,
+          "frame0_contrast": 0.165
+        }
+      ]
+    },
+    "rhythm": {
+      "status": "skipped",
+      "summary": "sound too dense to tell (a random cut would land on a sound 80% of the time)",
+      "value": 1.0
+    },
+    "interrupt": {
+      "status": "pass",
+      "summary": "11 visual changes, longest stretch without one 1.9 s (limit 4.0 s)",
+      "value": 1.9,
+      "items": [
+        {
+          "events_s": [
+            0.0,
+            1.3,
+            1.8,
+            2.7,
+            3.4,
+            4.1,
+            5.1,
+            7.0,
+            7.5,
+            8.5,
+            9.5
+          ]
+        }
+      ]
+    },
+    "safe_zone": {
+      "status": "warn",
+      "summary": "3 text block(s) under the 9:16 UI zones",
+      "value": 3.0,
+      "items": [
+        {
+          "block": "t2",
+          "text": "كلهابضغطة",
+          "zone": "top",
+          "first_s": 8.5,
+          "last_s": 8.5,
+          "max_px": 22,
+          "rect": [
+            163,
+            208,
+            573,
+            125
+          ],
+          "worst_s": 8.5
+        },
+        {
+          "block": "plateLabel",
+          "text": "تم",
+          "zone": "top",
+          "first_s": 8.6,
+          "last_s": 8.6,
+          "max_px": 125,
+          "rect": [
+            355,
+            105,
+            190,
+            190
+          ],
+          "worst_s": 8.6
+        },
+        {
+          "block": "t3",
+          "text": "بالطريق",
+          "zone": "top",
+          "first_s": 9.6,
+          "last_s": 9.6,
+          "max_px": 219,
+          "rect": [
+            114,
+            11,
+            601,
+            209
+          ],
+          "worst_s": 9.6
+        }
+      ]
+    },
+    "readability": {
+      "status": "warn",
+      "summary": "9 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)",
+      "value": 9.0,
+      "items": [
+        {
+          "block": "b0",
+          "text": "🍕",
+          "start": 0,
+          "shown_s": 0.5,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "b4",
+          "text": "🥗",
+          "start": 0.5,
+          "shown_s": 0.5,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "b5",
+          "text": "🌮",
+          "start": 0.8,
+          "shown_s": 0.5,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "f2",
+          "text": "🍔",
+          "start": 2.8,
+          "shown_s": 0.3,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "f3",
+          "text": "🍜",
+          "start": 3.1,
+          "shown_s": 0.3,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "f4",
+          "text": "🍣",
+          "start": 3.4,
+          "shown_s": 0.3,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "pinB",
+          "text": "🏠",
+          "start": 8.6,
+          "shown_s": 0.1,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "b17",
+          "text": "حمّل",
+          "start": 9.7,
+          "shown_s": 0.2,
+          "need_s": 0.65,
+          "words": 1
+        },
+        {
+          "block": "b18",
+          "text": "الآن",
+          "start": 9.7,
+          "shown_s": 0.2,
+          "need_s": 0.65,
+          "words": 1
+        }
+      ]
+    }
+  },
+  "rubric": {
+    "hook": 10,
+    "technical": 8
+  },
+  "rubric_pending": [
+    "concept",
+    "composition",
+    "typography",
+    "motion_craft",
+    "transitions",
+    "colour",
+    "sound_design",
+    "brand_cta"
+  ],
+  "warnings": [
+    "safe_zone: 3 text block(s) under the 9:16 UI zones",
+    "readability: 9 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)"
+  ],
+  "evidence": [
+    "talabatey-hook-12s/renders/qa/safe-zone-1.png",
+    "talabatey-hook-12s/renders/qa/safe-zone-2.png",
+    "talabatey-hook-12s/renders/qa/safe-zone-3.png"
+  ],
+  "report": "talabatey-hook-12s/renders/qa/report.md"
+}

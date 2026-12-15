@@ -1,0 +1,34 @@
+{
+  "schema": "creative_style/1",
+  "id": "style-talabatey-hook-12s",
+  "name": "talabatey-hook-12s (measured)",
+  "palette": {
+    "c1": "#130F0C",
+    "c2": "#271A13",
+    "c3": "#F5EBDD",
+    "c4": "#4E4D4D",
+    "c5": "#38B0E6",
+    "c6": "#CB8F5C"
+  },
+  "source_analysis": "va-talabatey-hook-12s--talabatey-hook-12s-60fps",
+  "measured": {
+    "changes_per_min": 25.0,
+    "hook_s": 2.2,
+    "motion_energy": 0.772,
+    "brightness": 0.126,
+    "contrast": 0.174,
+    "saturation": 0.406
+  },
+  "tags": [
+    "2d"
+  ],
+  "provenance": {
+    "source": "project talabatey-hook-12s: va-talabatey-hook-12s--talabatey-hook-12s-60fps + fonts/fonts.css + events.js",
+    "author": "agent",
+    "created_at": "2026-12-15T21:21:08Z"
+  },
+  "sound": {
+    "mood": "uplift",
+    "bpm": 120
+  }
+}

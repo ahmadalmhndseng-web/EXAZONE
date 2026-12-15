@@ -1,0 +1,115 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-talabatey-hook-12s--talabatey-hook-12s-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "talabatey-hook-12s"
+  },
+  "source": "talabatey-hook-12s/renders/talabatey-hook-12s-60fps.mp4",
+  "duration_s": 12.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.2,
+      "energy": 1.669
+    },
+    {
+      "start": 2.2,
+      "end": 4.3,
+      "energy": 1.068,
+      "boundary": "cut"
+    },
+    {
+      "start": 4.3,
+      "end": 5.1,
+      "energy": 0.421,
+      "boundary": "cut"
+    },
+    {
+      "start": 5.1,
+      "end": 8.5,
+      "energy": 0.152,
+      "boundary": "cut"
+    },
+    {
+      "start": 8.5,
+      "end": 9.7,
+      "energy": 1.557,
+      "boundary": "soft"
+    },
+    {
+      "start": 9.7,
+      "end": 12.0,
+      "energy": 0.275,
+      "boundary": "cut"
+    }
+  ],
+  "palette": [
+    "#130F0C",
+    "#271A13",
+    "#F5EBDD",
+    "#4E4D4D",
+    "#38B0E6",
+    "#CB8F5C"
+  ],
+  "palette_share": [
+    0.591,
+    0.325,
+    0.028,
+    0.019,
+    0.018,
+    0.018
+  ],
+  "look": {
+    "brightness": 0.126,
+    "contrast": 0.174,
+    "saturation": 0.406
+  },
+  "motion": {
+    "energy_per_s": [
+      0.477,
+      1.733,
+      3.145,
+      0.418,
+      0.453,
+      0.217,
+      0.044,
+      0.118,
+      1.572,
+      0.951,
+      0.136,
+      0.003
+    ],
+    "mean": 0.772,
+    "peak_t": 1.8
+  },
+  "pacing": {
+    "cuts_per_min": 20.0,
+    "changes_per_min": 25.0,
+    "avg_shot_s": 2.0,
+    "hook_s": 2.2
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T21:21:05Z",
+  "source_sha256": "80a84cd7d5e8e33dfbc4c1c1b8b22462e6e502a0db25b50a2130d1ac0fcd247a",
+  "audio": {
+    "onsets_per_min": 189.8,
+    "bpm_confidence": 1.133,
+    "bpm": 120.0,
+    "integrated_lufs": -13.83,
+    "true_peak_dbtp": -1.06
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-talabatey-hook-12s--talabatey-hook-12s-60fps/keyframes.png"
+}

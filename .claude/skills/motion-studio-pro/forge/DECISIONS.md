@@ -298,3 +298,11 @@ add a new one that supersedes it.
 - **Context:** The swapped Cairo weights were fixed in the shared font set (D-034), but the six delivered projects carry their own copies. The user was asked whether to fix them and render v2 files and answered "لا اريد تخطى" (skip it).
 - **Decision:** No change to those projects and no v2 renders for this reason. New projects get the corrected fonts.
 - **Consequences:** Re-rendering an old project from source would still use its old Cairo copies; the delivered MP4s are unaffected.
+
+## D-043 — talabatey-hook-12s: a 12 s hook for «طلباتي» from the research brief
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The user asked for web research (Eyecandy, Motionographer, Godly, Ads of the World) for a food-delivery app named «طلباتي», then «ابدي ببناء المشهد كامل بـ HyperFrames». The research could read search results only: the sites' pages were blocked by the session network, so techniques come from search summaries.
+- **Decision:** `talabatey-hook-12s/` (kinetic-promo template, friendly pairing Tajawal): argument hook → Whip Transition (1.6 s) → Flash Cut of five foods on one plate (2.4–4.2 s) → Match Cut, the plate becomes the order button (4.2–5.5 s) → phone UI → push to a route map with a constant-speed courier → zoom to the end card. Only the app name was given, so there are no prices, offers, phone numbers or handles; foods and faces are Noto Color Emoji stand-ins for real footage. The end card starts at 9.6 s because HyperFrames wants a closing line on screen 2 s. HyperFrames check: 0 errors, 0 layout/contrast/craft warnings (one nested_structure lint warning, accepted as before). Safe areas follow HyperFrames' own zones (bottom limit about 1280 px, left about 150 px), stricter than `config/qa.json`.
+- **QA (forge qa):** hook 10, technical 8, -13.83 LUFS; pattern interrupt passes (longest stretch 1.9 s). Remaining warnings are intended: the emoji bubbles (0.5 s) and flash-cut foods (0.3 s) are not read text, and the safe-zone/pin hits are mid-transition frames of the push (8.5–9.6 s).
+- **Consequences:** Status `in_production` until the user reviews it; real footage and the brand's own colours and logo replace the stand-ins.
