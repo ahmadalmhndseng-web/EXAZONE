@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="events.js"></script>
+    <style>
+      @font-face { font-family: "Cairo"; font-weight: 400; src: url("fonts/Cairo-400.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 700; src: url("fonts/Cairo-700.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 900; src: url("fonts/Cairo-900.ttf") format("truetype"); }
+      :root {
+        --bg: #fff5f4;
+        --ink: #22151a;
+        --muted: #6b555b;
+        --red: #e93946;
+        --red-text: #d42736;
+        --yellow: #ffd23f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Cairo", sans-serif; color: var(--ink); }
+      #stage { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+
+      /* background */
+      .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+      #glow1 { width: 1300px; height: 1300px; left: -120px; top: -620px; background: radial-gradient(circle, rgba(233, 57, 70, 0.30) 0%, rgba(233, 57, 70, 0) 62%); }
+      #glow2 { width: 1600px; height: 1100px; left: -260px; top: 1180px; background: radial-gradient(ellipse, rgba(233, 57, 70, 0.26) 0%, rgba(233, 57, 70, 0) 65%); }
+      #floor-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 980px; perspective: 760px; perspective-origin: 50% 0%; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%); }
+      #floor { position: absolute; left: 50%; top: 120px; width: 3000px; height: 2400px; margin-left: -1500px; transform-origin: 50% 0%; transform: rotateX(74deg);
+        background-image: radial-gradient(circle, rgba(233, 57, 70, 0.6) 2.2px, rgba(233, 57, 70, 0) 3px); background-size: 24px 24px; }
+      #floor2 { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255, 150, 140, 0.5) 1.6px, rgba(255, 150, 140, 0) 2.4px); background-size: 24px 24px; background-position: 12px 12px; }
+      .ring { position: absolute; left: 50%; top: 520px; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; border: 10px solid rgba(233, 57, 70, 0.55); opacity: 0; }
+
+      /* layout: everything readable sits in the platforms' shared safe area */
+      #content { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(92px, 186px) scale(0.68); }
+      #heads { position: absolute; left: 0; right: 0; top: 200px; height: 330px; direction: rtl; }
+      .hl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .l1 { font-size: 92px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+      .l2 { font-size: 140px; font-weight: 900; line-height: 1.12; white-space: nowrap; }
+      .w { display: inline-block; margin: 0 12px; }
+      .acc { color: var(--red-text); }
+      #cam { position: absolute; inset: 0; }
+
+      /* shell */
+      #shell { position: absolute; left: 540px; top: 1110px; width: 260px; height: 260px; border-radius: 64px; overflow: hidden;
+        background: radial-gradient(circle at 50% 45%, #ff8f97 0%, #f1505c 50%, #e93946 100%);
+        box-shadow: 0 60px 120px -30px rgba(120, 20, 30, 0.42), 0 20px 40px -20px rgba(120, 20, 30, 0.35); }
+      #shell-dark { position: absolute; inset: 0; background: #1e1214; opacity: 0; }
+      #shell-white { position: absolute; inset: 0; background: #fffdfc; opacity: 0; }
+      .fill { position: absolute; inset: 0; opacity: 0; }
+      .fill img { width: 104%; height: 104%; margin: -2% 0 0 -2%; object-fit: cover; display: block; }
+      #F0 { opacity: 1; }
+      .layer { position: absolute; left: 50%; top: 50%; opacity: 0; }
+
+      .chip { position: absolute; left: 540px; top: 1110px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 40px; overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(120, 20, 30, 0.45); }
+      .chip img { width: 104%; height: 104%; margin: -2% 0 0 -2%; object-fit: cover; display: block; }
+
+      /* L1 phone with the real app screen */
+      #L1 { width: 560px; height: 980px; margin: -490px 0 0 -280px; padding: 14px; }
+      #screen { position: relative; width: 532px; height: 952px; border-radius: 58px; overflow: hidden; background: #fff; }
+      #screenImg { position: absolute; left: 0; top: 0; width: 532px; height: 931px; transform-origin: 400px 224px; }
+      #screen .island { position: absolute; top: 14px; left: 50%; width: 140px; height: 34px; margin-left: -70px; border-radius: 20px; background: #000; }
+      .hop { position: absolute; width: 112px; height: 112px; border-radius: 30px; border: 6px solid var(--yellow); opacity: 0; box-shadow: 0 0 24px rgba(255, 210, 63, 0.8); }
+      #subPill { position: absolute; left: 50%; top: 600px; transform: translateX(-50%); }
+
+      /* subscription strike */
+      #sub { position: absolute; left: 50%; top: 1460px; direction: rtl; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 999px;
+        padding: 18px 46px; font-size: 54px; font-weight: 900; color: var(--ink); box-shadow: 0 24px 50px -16px rgba(120, 20, 30, 0.45); white-space: nowrap; opacity: 0; }
+      #strike { position: absolute; left: 30px; right: 30px; top: 50%; height: 10px; margin-top: -5px; background: var(--red); border-radius: 6px; transform-origin: 100% 50%; }
+      #free { position: absolute; left: 50%; top: 1460px; direction: rtl; background: var(--yellow); border-radius: 18px; padding: 14px 44px; font-size: 60px; font-weight: 900;
+        color: var(--ink); white-space: nowrap; opacity: 0; box-shadow: 0 24px 50px -16px rgba(120, 90, 0, 0.45); }
+
+      /* L3 50% */
+      .burst { position: absolute; left: 540px; top: 1110px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; border: 10px solid var(--yellow); opacity: 0; }
+      .conf { position: absolute; left: 540px; top: 1110px; width: 34px; height: 34px; border-radius: 8px; opacity: 0; }
+      #cheap { position: absolute; left: 540px; top: 1455px; direction: rtl; background: #fff; color: var(--red-text); border-radius: 18px; padding: 12px 40px;
+        font-size: 62px; font-weight: 900; white-space: nowrap; opacity: 0; box-shadow: 0 24px 50px -16px rgba(120, 20, 30, 0.4); }
+
+      /* L4 order card */
+      #L4 { width: 760px; height: 860px; margin: -430px 0 0 -380px; padding: 40px 44px; direction: rtl; display: flex; flex-direction: column; gap: 16px; }
+      .ohead { display: flex; align-items: center; gap: 20px; font-size: 60px; font-weight: 900; color: var(--ink); }
+      .ohead .badge { width: 80px; height: 80px; border-radius: 22px; overflow: hidden; }
+      .ohead .badge img { width: 104%; height: 104%; margin: -2% 0 0 -2%; display: block; }
+      .chips { display: flex; gap: 14px; }
+      .fchip { padding: 6px 26px; border-radius: 999px; border: 2px solid #f0d6d8; font-size: 42px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+      .fchip.on { border-color: var(--red); color: var(--red-text); background: #ffeef0; }
+      .item { display: flex; align-items: center; gap: 22px; padding: 10px 14px; border-radius: 26px; background: #fff6f6; }
+      .item .th { width: 84px; height: 84px; border-radius: 26px; overflow: hidden; flex-shrink: 0; }
+      .item .th img { width: 104%; height: 104%; margin: -2% 0 0 -2%; display: block; }
+      .item .nm { font-size: 46px; font-weight: 900; flex: 1; }
+      .item .q { font-size: 42px; font-weight: 700; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+      .sum { display: flex; justify-content: space-between; align-items: center; font-size: 44px; font-weight: 700; color: var(--muted); padding: 0 10px; }
+      .sum b { color: var(--red-text); font-weight: 900; }
+      #order { position: relative; margin-top: auto; flex-shrink: 0; height: 104px; border-radius: 999px; background: var(--red); color: #fff; font-size: 54px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; }
+      #order span { position: absolute; }
+      #orderDone { opacity: 0; }
+      #orderRing { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+      #cursor { position: absolute; left: 400px; top: 760px; width: 80px; height: 80px; opacity: 0; }
+
+      /* L5 delivery map */
+      #L5 { width: 760px; height: 760px; margin: -380px 0 0 -380px; direction: rtl; }
+      #map { position: absolute; inset: 0; background: #fbf1ea; }
+      #map .blk { position: absolute; background: #f3e1d6; border-radius: 22px; }
+      #routeSvg { position: absolute; left: 0; top: 0; }
+      #scoot { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 40px; overflow: hidden; box-shadow: 0 20px 40px -14px rgba(0,0,0,0.35); }
+      #scoot img { width: 104%; height: 104%; margin: -2% 0 0 -2%; display: block; }
+      .pin { position: absolute; width: 90px; height: 90px; margin: -90px 0 0 -45px; }
+      #eta { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); white-space: nowrap; display: flex; gap: 14px; align-items: center;
+        background: #fff; border-radius: 999px; padding: 12px 40px; font-size: 46px; font-weight: 900; color: var(--ink); box-shadow: 0 16px 30px -12px rgba(120, 20, 30, 0.3); }
+      #eta span { display: inline-block; }
+      #etaDone { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--red-text); opacity: 0; }
+
+      /* L6 end card */
+      #L6 { width: 860px; height: 860px; margin: -430px 0 0 -430px; padding: 60px; direction: rtl; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+      .logoTile { width: 230px; height: 230px; border-radius: 56px; overflow: hidden; box-shadow: 0 24px 50px -16px rgba(233, 57, 70, 0.6); }
+      .logoTile img { width: 100%; height: 100%; display: block; }
+      .tag { font-size: 64px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+      .serv { font-size: 44px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .cta { margin-top: 8px; padding: 18px 64px; border-radius: 999px; background: var(--red); color: #fff; font-size: 58px; font-weight: 900; white-space: nowrap;
+        box-shadow: 0 20px 40px -14px rgba(233, 57, 70, 0.7); }
+      .perk { font-size: 44px; font-weight: 700; color: var(--red-text); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="25" data-track-index="0">
+        <div class="glow" id="glow1" data-layout-allow-overflow></div>
+        <div class="glow" id="glow2" data-layout-allow-overflow></div>
+        <div id="floor-wrap" data-layout-allow-overflow><div id="floor"><div id="floor2"></div><div id="rings"></div></div></div>
+
+        <div id="content">
+          <div id="heads">
+            <div class="hl" id="h0">
+              <div class="l1"><span class="w">جوعان؟</span></div>
+              <div class="l2"><span class="w">شنو</span><span class="w acc">تطلب؟</span></div>
+            </div>
+            <div class="hl" id="h1">
+              <div class="l1" style="font-size:78px"><span class="w">مطاعم</span><span class="w">•</span><span class="w">ماركت</span><span class="w">•</span><span class="w">حلويات</span></div>
+              <div class="l2"><span class="w">بتطبيق</span><span class="w acc">واحد</span></div>
+            </div>
+            <div class="hl" id="h2">
+              <div class="l1"><span class="w">بدون</span><span class="w">اشتراك</span></div>
+              <div class="l2"><span class="w">ولا</span><span class="w acc">برو!</span></div>
+            </div>
+            <div class="hl" id="h3">
+              <div class="l1"><span class="w">خصم</span><span class="w">يوصل</span></div>
+              <div class="l2"><span class="w acc">50%</span></div>
+            </div>
+            <div class="hl" id="h4">
+              <div class="l1"><span class="w">اختار…</span></div>
+              <div class="l2"><span class="w acc">واطلب</span><span class="w">بضغطة</span></div>
+            </div>
+            <div class="hl" id="h5">
+              <div class="l1"><span class="w">يوصلك</span></div>
+              <div class="l2"><span class="w acc">لباب</span><span class="w">البيت</span></div>
+            </div>
+            <div class="hl" id="h6">
+              <div class="l1"><span class="w">حمّل</span></div>
+              <div class="l2"><span class="w acc">طلباتي</span></div>
+            </div>
+          </div>
+
+          <div id="cam">
+            <div class="chip" id="chip1"><img src="assets/off50.png" alt="" /></div>
+            <div class="chip" id="chip2"><img src="assets/cart.png" alt="" /></div>
+            <div class="chip" id="chip3"><img src="assets/donut.png" alt="" /></div>
+            <div class="chip" id="chip4"><img src="assets/icecream.png" alt="" /></div>
+
+            <div class="burst" id="bu1"></div><div class="burst" id="bu2"></div><div class="burst" id="bu3"></div>
+            <div id="confs"></div>
+
+            <div id="shell">
+              <div id="shell-dark"></div>
+              <div id="shell-white"></div>
+              <div class="fill" id="F0"><img src="assets/burger.png" alt="" /></div>
+              <div class="fill" id="F3"><img src="assets/off50.png" alt="" /></div>
+              <div class="fill" id="Flogo"><img src="assets/logo.png" alt="" /></div>
+
+              <!-- phone with the real home screen -->
+              <div class="layer" id="L1">
+                <div id="screen">
+                  <img id="screenImg" src="assets/screen_home.png" alt="" />
+                  <div class="hop" id="hop0" style="left:418px;top:380px"></div>
+                  <div class="hop" id="hop1" style="left:306px;top:380px"></div>
+                  <div class="hop" id="hop2" style="left:194px;top:380px"></div>
+                  <div class="hop" id="hop3" style="left:82px;top:380px"></div>
+                  <div class="island"></div>
+                </div>
+              </div>
+
+              <!-- order card -->
+              <div class="layer" id="L4">
+                <div class="ohead"><div class="badge"><img src="assets/basket.png" alt="" /></div><span>سلّتك</span></div>
+                <div class="chips"><span class="fchip on">خصومات</span><span class="fchip">توصيل مجاني</span></div>
+                <div class="item" id="it1"><div class="th"><img src="assets/burger.png" alt="" /></div><span class="nm">وجبة برغر</span><span class="q">×2</span></div>
+                <div class="item" id="it2"><div class="th"><img src="assets/icecream.png" alt="" /></div><span class="nm">آيس كريم</span><span class="q">×1</span></div>
+                <div class="item" id="it3"><div class="th"><img src="assets/donut.png" alt="" /></div><span class="nm">دونات</span><span class="q">×3</span></div>
+                <div class="sum" id="sum"><span>الخصم</span><b>50%</b></div>
+                <div id="order"><div id="orderRing"></div><span id="orderTxt">اطلب الآن</span><span id="orderDone">✓ تم الطلب</span></div>
+                <svg id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#22151a" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+
+              <!-- delivery map -->
+              <div class="layer" id="L5">
+                <div id="map">
+                  <div class="blk" style="left:40px;top:40px;width:250px;height:300px"></div>
+                  <div class="blk" style="left:440px;top:290px;width:280px;height:170px"></div>
+                  <div class="blk" style="left:180px;top:470px;width:160px;height:160px"></div>
+                  <div class="blk" style="left:440px;top:510px;width:280px;height:120px"></div>
+                </div>
+                <svg id="routeSvg" width="760" height="760" viewBox="0 0 760 760">
+                  <path d="M120 600 L120 420 L390 420 L390 230 L640 230 L640 150" fill="none" stroke="#f3cfc9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path id="route" d="M120 600 L120 420 L390 420 L390 230 L640 230 L640 150" fill="none" stroke="#e93946" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1080" stroke-dashoffset="1080"/>
+                </svg>
+                <svg class="pin" id="pinHome" style="left:640px;top:150px" viewBox="0 0 24 24"><path d="M12 23s-8-7.6-8-13a8 8 0 0 1 16 0c0 5.4-8 13-8 13z" fill="#e93946"/><path d="M8 11l4-3.4 4 3.4v4H8z" fill="#fff"/></svg>
+                <div id="scoot"><img src="assets/scooter.png" alt="" /></div>
+                <div id="eta"><span id="etaTxt">طلبك بالطريق…</span><span id="etaDone">✓ وصل طلبك!</span></div>
+              </div>
+
+              <!-- end card -->
+              <div class="layer" id="L6">
+                <div class="logoTile" id="e1"><img src="assets/logo.png" alt="طلباتي" /></div>
+                <div class="tag" id="e2">كل طلباتك بمكان واحد</div>
+                <div class="serv" id="e3">مطاعم • ماركت • حلويات • توصيلة</div>
+                <div class="cta" id="e4">حمّل التطبيق الآن</div>
+                <div class="perk" id="e5">بدون اشتراك • خصم 50%</div>
+              </div>
+            </div>
+
+            <div id="sub"><span>اشتراك شهري</span><div id="strike"></div></div>
+            <div id="free">✓ بدون اشتراك</div>
+            <div id="cheap">توصيل أرخص!</div>
+          </div>
+        </div>
+      </div>
+      <audio id="music" data-start="0" data-duration="25" data-track-index="1" src="audio/mix.wav" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const EV = window.EV;
+      const tl = gsap.timeline({ paused: true });
+
+      // deterministic repeated DOM
+      const rings = document.getElementById("rings");
+      EV.hit.forEach((t, i) => { const r = document.createElement("div"); r.className = "ring"; r.id = "ring" + i; rings.appendChild(r); });
+      const confs = document.getElementById("confs");
+      const confCols = ["#ffd23f", "#e93946", "#ffffff", "#ff8f97"];
+      for (let i = 0; i < 14; i++) {
+        const c = document.createElement("div"); c.className = "conf"; c.id = "cf" + i;
+        c.style.background = confCols[i % 4]; if (i % 3 === 0) c.style.borderRadius = "50%";
+        confs.appendChild(c);
+      }
+
+      gsap.set("#shell", { xPercent: -50, yPercent: -50, transformPerspective: 1800 });
+      gsap.set(["#sub", "#free", "#cheap"], { xPercent: -50, yPercent: -50 });
+      gsap.set(".chip", { scale: 0, opacity: 0 });
+
+      const SHELL = {
+        tile: { width: 260, height: 260, borderRadius: 64 },
+        phone: { width: 560, height: 980, borderRadius: 72 },
+        big: { width: 540, height: 540, borderRadius: 120 },
+        order: { width: 760, height: 860, borderRadius: 56 },
+        map: { width: 760, height: 760, borderRadius: 56 },
+        logo: { width: 280, height: 280, borderRadius: 70 },
+        end: { width: 860, height: 860, borderRadius: 60 },
+      };
+      const morph = (t, s, dur = 0.55, ease = "expo.inOut") => tl.to("#shell", { ...SHELL[s], duration: dur, ease }, t - 0.32);
+      const layerOut = (sel, t) => tl.to(sel, { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.24, ease: "power2.in" }, t - 0.3);
+      const layerIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.06, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, t - 0.06);
+      const fade = (sel, t, v, d = 0.35) => tl.to(sel, { opacity: v, duration: d, ease: "power1.inOut" }, t);
+      function headIn(id, t) {
+        tl.fromTo(`#${id} .w`, { y: 70, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out", stagger: 0.06 }, t - 0.04);
+        tl.fromTo(`#${id} .acc`, { scale: 1.35 }, { scale: 1, duration: 0.55, ease: "back.out(2.2)" }, t + 0.05);
+      }
+      const headOut = (id, t) => tl.to(`#${id} .w`, { y: -50, opacity: 0, filter: "blur(10px)", duration: 0.26, ease: "power2.in", stagger: 0.02 }, t - 0.32);
+
+      // ambient + beat reactions
+      tl.fromTo("#glow1", { scale: 1, opacity: 0.85 }, { scale: 1.12, opacity: 1, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#glow2", { scale: 1.08 }, { scale: 0.95, duration: 5, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);
+      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px -480px", duration: 25, ease: "none" }, 0);
+      tl.fromTo("#floor2", { backgroundPosition: "12px 12px" }, { backgroundPosition: "12px -468px", duration: 25, ease: "none" }, 0);
+      EV.hit.forEach((t, i) => {
+        tl.fromTo("#ring" + i, { scale: 0.15, opacity: 0.95 }, { scale: 5.5, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: false }, t);
+        tl.fromTo("#floor", { y: -26 }, { y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)", immediateRender: false }, t);
+        tl.fromTo("#cam", { scale: 1.035 }, { scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
+      });
+
+      // ===== 0:00 HOOK — the burger tile =====
+      tl.fromTo("#h0 .l1 .w", { y: 70, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.2);
+      tl.fromTo("#h0 .l2 .w", { opacity: 0, scale: 2, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.12 }, 0.97);
+      tl.fromTo("#shell", { scale: 0.82 }, { scale: 1, duration: 0.6, ease: "elastic.out(1.1, 0.4)" }, 0.3);
+      const chipPos = [[-330, -150, -12], [-350, 130, 9], [330, -150, 11], [350, 130, -9]];
+      chipPos.forEach(([x, y, r], i) => {
+        tl.to("#chip" + (i + 1), { x, y, rotation: r, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.7)" }, 0.55 + i * 0.1);
+        tl.to("#chip" + (i + 1), { y: y - 16, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.3 + i * 0.05);
+      });
+      [1.5, 2.0, 2.5].forEach((t) => tl.fromTo("#shell", { scale: 1.07 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, t));
+
+      // ===== 0:03 the tile grows into the phone: the real app =====
+      headOut("h0", 3.0);
+      [1, 2, 3, 4].forEach((n, i) => tl.to("#chip" + n, { x: 0, y: 0, scale: 0.3, rotation: 0, opacity: 0, duration: 0.4, ease: "power3.in" }, 2.6 + i * 0.04));
+      fade("#shell-dark", 2.75, 1, 0.4);
+      tl.to("#F0", { opacity: 0, duration: 0.3, ease: "power2.in" }, 2.72);
+      morph(3.0, "phone");
+      headIn("h1", 3.0);
+      layerIn("#L1", 3.05);
+      tl.fromTo("#screenImg", { y: 40 }, { y: 0, duration: 1.2, ease: "power3.out" }, 3.05);
+      [4.0, 4.5, 5.0, 5.5].forEach((t, i) => {
+        tl.fromTo("#hop" + i, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, t - 0.02);
+        tl.to("#hop" + i, { opacity: 0, duration: 0.15, ease: "power1.in" }, t + 0.38);
+      });
+
+      // ===== 0:06 no subscription — push into the app's own banner =====
+      headOut("h1", 6.0);
+      headIn("h2", 6.0);
+      tl.to("#screenImg", { scale: 1.32, y: 40, duration: 0.6, ease: "expo.inOut" }, 5.7);
+      tl.fromTo("#sub", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2.4)" }, 6.97);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, 7.45);
+      tl.to("#sub", { y: 260, rotation: 22, opacity: 0, duration: 0.5, ease: "power2.in" }, 7.9);
+      tl.fromTo("#free", { opacity: 0, scale: 0.3, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.5, ease: "back.out(2.6)" }, 8.47);
+      tl.to("#screenImg", { scale: 1.26, duration: 1.2, ease: "sine.inOut" }, 8.4);
+
+      // ===== 0:10 the phone collapses into the 50% tile =====
+      headOut("h2", 10.0);
+      tl.to("#free", { opacity: 0, scale: 0.7, duration: 0.25, ease: "power2.in" }, 9.7);
+      layerOut("#L1", 10.0);
+      fade("#shell-dark", 9.75, 0, 0.35);
+      morph(10.0, "big");
+      tl.fromTo("#F3", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 9.95);
+      headIn("h3", 10.0);
+      ["#bu1", "#bu2", "#bu3"].forEach((b, i) => tl.fromTo(b, { scale: 0.3, opacity: 1 }, { scale: 1.7, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 11.0 + i * 0.12));
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2, d = 360 + (i % 3) * 70;
+        tl.fromTo("#cf" + i, { x: 0, y: 0, opacity: 1, scale: 0.4, rotation: 0 },
+          { x: Math.cos(a) * d, y: Math.sin(a) * d * 0.8 + 60, opacity: 0, scale: 1, rotation: 200 + i * 20, duration: 1.2, ease: "power3.out", immediateRender: false }, 11.0);
+      }
+      tl.fromTo("#cheap", { opacity: 0, scale: 0.3, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.5, ease: "back.out(2.6)" }, 11.47);
+      [12.0, 12.5, 13.0].forEach((t) => tl.fromTo("#shell", { scale: 1.05 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, t));
+
+      // ===== 0:14 the tile opens into the order card =====
+      headOut("h3", 14.0);
+      tl.to("#cheap", { opacity: 0, y: 40, duration: 0.25, ease: "power2.in" }, 13.7);
+      tl.to("#F3", { opacity: 0, duration: 0.25, ease: "power2.in" }, 13.72);
+      fade("#shell-white", 13.72, 1, 0.3);
+      morph(14.0, "order");
+      headIn("h4", 14.0);
+      layerIn("#L4", 14.05);
+      tl.from("#L4 .ohead, #L4 .chips", { x: 60, opacity: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 14.15);
+      ["#it1", "#it2", "#it3"].forEach((it, i) => tl.from(it, { x: 120, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 14.48 + i * 0.25));
+      tl.from("#sum", { y: 30, opacity: 0, duration: 0.35, ease: "power2.out" }, 15.48);
+      tl.from("#order", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, 15.97);
+      tl.fromTo("#cursor", { opacity: 0, x: 140, y: 140 }, { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "power3.inOut" }, 16.3);
+      tl.to("#cursor", { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 16.95);
+      tl.to("#order", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 16.95);
+      tl.fromTo("#orderRing", { scale: 0.3, opacity: 1 }, { scale: 5, opacity: 0, duration: 0.7, ease: "power2.out", immediateRender: false }, 17.0);
+      tl.to("#orderTxt", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, 17.05);
+      tl.fromTo("#orderDone", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 17.15);
+      tl.to("#cursor", { opacity: 0, x: 60, y: 80, duration: 0.35, ease: "power2.in" }, 17.3);
+
+      // ===== 0:18 the card becomes the delivery map =====
+      headOut("h4", 18.0);
+      layerOut("#L4", 18.0);
+      morph(18.0, "map");
+      headIn("h5", 18.0);
+      layerIn("#L5", 18.05);
+      tl.from("#map .blk", { scale: 0.6, opacity: 0, duration: 0.35, stagger: 0.05, ease: "power3.out" }, 18.1);
+      tl.to("#route", { strokeDashoffset: 0, duration: 2.0, ease: "none" }, 18.4);
+      const pts = [[120, 600], [120, 420], [390, 420], [390, 230], [640, 230], [640, 150]];
+      tl.set("#scoot", { x: pts[0][0], y: pts[0][1] }, 0);
+      const segT = [0.36, 0.5, 0.36, 0.48, 0.15];
+      let tt = 18.4;
+      for (let i = 1; i < pts.length; i++) {
+        tl.to("#scoot", { x: pts[i][0], y: pts[i][1], duration: segT[i - 1], ease: "none" }, tt);
+        tt += segT[i - 1];
+      }
+      tl.from("#scoot", { scale: 0, duration: 0.35, ease: "back.out(2.4)" }, 18.2);
+      tl.from("#pinHome", { y: -80, opacity: 0, duration: 0.45, ease: "bounce.out" }, 18.5);
+      tl.from("#eta", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 18.6);
+      tl.to("#etaTxt", { opacity: 0, duration: 0.15 }, 20.4);
+      tl.fromTo("#etaDone", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 20.47);
+      tl.fromTo("#pinHome", { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 20.5);
+
+      // ===== 0:21 fold into the logo, then flip into the end card =====
+      headOut("h5", 21.0);
+      layerOut("#L5", 21.0);
+      fade("#shell-white", 20.75, 0, 0.3);
+      morph(21.0, "logo");
+      tl.fromTo("#Flogo", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 20.95);
+      tl.to("#shell", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 21.5);
+      tl.to("#shell", { rotationY: 90, duration: 0.25, ease: "power2.in" }, 22.0);
+      tl.set("#Flogo", { opacity: 0 }, 22.25);
+      tl.set("#shell-white", { opacity: 1 }, 22.25);
+      tl.set("#L6", { opacity: 1 }, 22.25);
+      tl.set("#shell", { rotationY: -90 }, 22.25);
+      tl.to("#shell", { rotationY: 0, duration: 0.3, ease: "power2.out" }, 22.25);
+      tl.to("#shell", { ...SHELL.end, duration: 0.5, ease: "expo.out" }, 22.25);
+      headIn("h6", 22.5);
+      tl.from("#e1", { scale: 0, rotation: -25, duration: 0.5, ease: "back.out(2.2)" }, 22.35);
+      tl.from("#e2", { y: 40, opacity: 0, duration: 0.45, ease: "expo.out" }, 22.5);
+      tl.from("#e3", { y: 30, opacity: 0, duration: 0.4, ease: "power3.out" }, 22.62);
+      tl.from("#e4", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(2.4)" }, 22.78);
+      tl.from("#e5", { y: 20, opacity: 0, duration: 0.35, ease: "power2.out" }, 22.88);
+      tl.to("#e4", { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.0);
+      tl.to("#e4", { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
