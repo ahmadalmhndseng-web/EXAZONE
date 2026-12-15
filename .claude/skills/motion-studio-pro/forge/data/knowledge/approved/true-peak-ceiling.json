@@ -1,0 +1,36 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "true-peak-ceiling",
+  "candidate_id": "true-peak-ceiling",
+  "statement": "Master every delivered video to -14 LUFS with a true peak of at most -1.0 dBTP (config/qa.json loudness); a peak above 0 dBFS clips on playback. All 11 recorded renders in the project records are at or below -1.0 dBTP.",
+  "category": "sound",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T21:54:52Z",
+  "approval_note": "اعتمد true-peak-ceiling",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_true_peak_ceiling"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T21:54:52Z",
+  "evidence": [
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_true_peak_ceiling"
+    },
+    {
+      "kind": "project",
+      "ref": "talabatey-hook-12s",
+      "note": "-1.06 dBTP"
+    },
+    {
+      "kind": "project",
+      "ref": "cinematic-headline",
+      "note": "-1.0 dBTP"
+    }
+  ]
+}

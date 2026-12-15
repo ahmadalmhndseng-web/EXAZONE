@@ -29,7 +29,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_true_peak_ceiling"
   },
@@ -38,5 +38,5 @@
     "provenance": "3 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_true_peak_ceiling: OK"
   },
-  "checked_at": "2026-12-15T21:45:11Z"
+  "checked_at": "2026-12-15T21:54:52Z"
 }

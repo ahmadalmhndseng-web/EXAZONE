@@ -26,6 +26,11 @@ Each rule passed quality, provenance and executability checks and was approved b
 - **hide-world-under-endcard**: Once a full-frame end card covers the scene, hide the world layer (tl.set("#world, #fx", {visibility: "hidden"}, tE + 0.75)); text left underneath is reported as occluded by the check.  
   _check: `tests/test_knowledge_rules.py::Rules::test_hide_world_under_endcard` · approved 2026-12-15_
 
+## sound
+
+- **true-peak-ceiling**: Master every delivered video to -14 LUFS with a true peak of at most -1.0 dBTP (config/qa.json loudness); a peak above 0 dBFS clips on playback. All 11 recorded renders in the project records are at or below -1.0 dBTP.  
+  _check: `tests/test_knowledge_rules.py::Rules::test_true_peak_ceiling` · approved 2026-12-15_
+
 ## typography
 
 - **arabic-word-split-only**: Arabic text is animated per word, never per letter: splitting breaks the joined letter forms. MK.split ignores by:"char" when the text matches the ARABIC range in motion-kit.js, and no project splits textContent by character itself.  
