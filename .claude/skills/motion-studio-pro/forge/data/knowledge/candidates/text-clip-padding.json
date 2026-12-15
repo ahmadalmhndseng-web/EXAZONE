@@ -27,7 +27,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_text_clip_padding"
   },
@@ -36,5 +36,5 @@
     "provenance": "3 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_text_clip_padding: OK"
   },
-  "checked_at": "2026-12-15T21:02:25Z"
+  "checked_at": "2026-12-15T21:07:55Z"
 }

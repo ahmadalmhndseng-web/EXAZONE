@@ -23,7 +23,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_arabic_word_split_only"
   },
@@ -32,5 +32,5 @@
     "provenance": "2 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_arabic_word_split_only: OK"
   },
-  "checked_at": "2026-12-15T21:02:30Z"
+  "checked_at": "2026-12-15T21:07:55Z"
 }

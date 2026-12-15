@@ -11,8 +11,15 @@ Each rule passed quality, provenance and executability checks and was approved b
 
 ## motion
 
+- **no-linear-reveals**: Never fade an element in or out (opacity to or from 0, longer than 0.15 s) on ease "none"/"linear"; linear is only for constant-speed motion: scrolls, marquees, playheads, rotation loops, MK.shake segments and blinks with repeat.  
+  _check: `tests/test_knowledge_rules.py::Rules::test_no_linear_reveals` · approved 2026-12-15_
 - **textin-slam-return-time**: MK.textIn(...,{style:'slam'}) returns at + (n-1)*stagger + 0.7, but slam tweens last 0.32 s, so the returned end time is 0.38 s late. Chain the next beat on at + (n-1)*0.09 + 0.32 (or fix the kit and re-verify every project that uses slam).  
   _check: `tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time` · approved 2026-12-15_
+
+## pacing
+
+- **pattern-interrupt-4s**: A short-form video needs a pattern interrupt (a cut or a new motion burst) at least every 4.0 s; qa_deep.check_interrupts warns on a longer stretch, ignoring ambient drift and the last 1.5 s end card. All 7 renders in the repo pass (longest stretch 2.7-4.0 s).  
+  _check: `tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s` · approved 2026-12-15_
 
 ## qa
 
@@ -21,5 +28,9 @@ Each rule passed quality, provenance and executability checks and was approved b
 
 ## typography
 
+- **arabic-word-split-only**: Arabic text is animated per word, never per letter: splitting breaks the joined letter forms. MK.split ignores by:"char" when the text matches the ARABIC range in motion-kit.js, and no project splits textContent by character itself.  
+  _check: `tests/test_knowledge_rules.py::Rules::test_arabic_word_split_only` · approved 2026-12-15_
 - **caption-readability-floor**: A caption chunk must stay on screen at least 0.4 s + 0.25 s per word (MK.captions need(n)); this always clears the HyperFrames line_unread floor of about 0.375 s + 0.225 s per word.  
   _check: `tests/test_knowledge_rules.py::Rules::test_caption_floor` · approved 2026-12-15_
+- **text-clip-padding**: A word filled with a text-clipped gradient (background-clip: text) needs vertical padding of about 0.18 em above and 0.38 em below, cancelled by equal negative margins; without it the dots under ي and above ق are clipped away (seen in cinematic-headline: سينمائي read as سينمائى).  
+  _check: `tests/test_knowledge_rules.py::Rules::test_text_clip_padding` · approved 2026-12-15_

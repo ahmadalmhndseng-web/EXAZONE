@@ -1,0 +1,34 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "text-clip-padding",
+  "candidate_id": "text-clip-padding",
+  "statement": "A word filled with a text-clipped gradient (background-clip: text) needs vertical padding of about 0.18 em above and 0.38 em below, cancelled by equal negative margins; without it the dots under ي and above ق are clipped away (seen in cinematic-headline: سينمائي read as سينمائى).",
+  "category": "typography",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T21:07:55Z",
+  "approval_note": "اعتمد القواعد الأربعة كلها",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_text_clip_padding"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T21:07:55Z",
+  "evidence": [
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_text_clip_padding"
+    },
+    {
+      "kind": "project",
+      "ref": "cinematic-headline"
+    },
+    {
+      "kind": "qa_report",
+      "ref": "cinematic-headline-cinematic-headline-60fps-2026-12-15"
+    }
+  ]
+}

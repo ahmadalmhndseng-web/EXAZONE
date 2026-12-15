@@ -1,0 +1,30 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "arabic-word-split-only",
+  "candidate_id": "arabic-word-split-only",
+  "statement": "Arabic text is animated per word, never per letter: splitting breaks the joined letter forms. MK.split ignores by:\"char\" when the text matches the ARABIC range in motion-kit.js, and no project splits textContent by character itself.",
+  "category": "typography",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T21:07:55Z",
+  "approval_note": "اعتمد القواعد الأربعة كلها",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_arabic_word_split_only"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T21:07:55Z",
+  "evidence": [
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_arabic_word_split_only"
+    },
+    {
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js"
+    }
+  ]
+}

@@ -28,7 +28,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s"
   },
@@ -37,5 +37,5 @@
     "provenance": "3 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s: OK"
   },
-  "checked_at": "2026-12-15T21:02:30Z"
+  "checked_at": "2026-12-15T21:07:55Z"
 }

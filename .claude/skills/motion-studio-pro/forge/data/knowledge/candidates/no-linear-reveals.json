@@ -23,7 +23,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_no_linear_reveals"
   },
@@ -32,5 +32,5 @@
     "provenance": "2 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_no_linear_reveals: OK"
   },
-  "checked_at": "2026-12-15T21:02:25Z"
+  "checked_at": "2026-12-15T21:07:55Z"
 }

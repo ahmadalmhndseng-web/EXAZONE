@@ -1,0 +1,30 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "no-linear-reveals",
+  "candidate_id": "no-linear-reveals",
+  "statement": "Never fade an element in or out (opacity to or from 0, longer than 0.15 s) on ease \"none\"/\"linear\"; linear is only for constant-speed motion: scrolls, marquees, playheads, rotation loops, MK.shake segments and blinks with repeat.",
+  "category": "motion",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T21:07:55Z",
+  "approval_note": "اعتمد القواعد الأربعة كلها",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_no_linear_reveals"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T21:07:55Z",
+  "evidence": [
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_no_linear_reveals"
+    },
+    {
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js"
+    }
+  ]
+}
