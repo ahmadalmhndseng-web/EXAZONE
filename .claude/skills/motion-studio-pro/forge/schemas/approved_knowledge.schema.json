@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/approved_knowledge.schema.json",
+  "title": "Knowledge approved by the user after all three checks passed",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "approved_knowledge/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "candidate_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quality",
+        "provenance",
+        "executability"
+      ],
+      "properties": {
+        "quality": {
+          "const": "pass"
+        },
+        "provenance": {
+          "const": "pass"
+        },
+        "executability": {
+          "const": "pass"
+        }
+      }
+    },
+    "approved_by": {
+      "const": "user"
+    },
+    "approved_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "implementation_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "candidate_id",
+    "statement",
+    "verification",
+    "approved_by",
+    "approved_at"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/keyframe_spec.schema.json",
+  "title": "Keyframe track for one target",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "keyframe_spec/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "t",
+          "props"
+        ],
+        "properties": {
+          "t": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+          },
+          "anchor": {
+            "type": "string",
+            "pattern": "^@[^#+\\-]+(#\\d+)?([+\\-][0-9.]+)?$"
+          },
+          "props": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "ease": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "target",
+    "keys"
+  ]
+}

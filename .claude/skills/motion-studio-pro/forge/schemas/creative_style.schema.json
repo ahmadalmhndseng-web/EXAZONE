@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/creative_style.schema.json",
+  "title": "Visual + sonic style",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "creative_style/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/hex"
+      },
+      "minProperties": 2
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latin": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "motion_language": {
+      "type": "string"
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mood": {
+          "type": "string"
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "do": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dont": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "palette",
+    "provenance"
+  ]
+}

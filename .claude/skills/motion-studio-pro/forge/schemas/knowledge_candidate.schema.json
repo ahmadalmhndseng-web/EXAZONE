@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/knowledge_candidate.schema.json",
+  "title": "Proposed knowledge (never used as rule until approved)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "knowledge_candidate/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "motion",
+        "camera",
+        "typography",
+        "color",
+        "sound",
+        "voice",
+        "pacing",
+        "qa",
+        "pipeline",
+        "copy"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ref"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "project",
+              "reference",
+              "test",
+              "render",
+              "qa_report"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quality",
+        "provenance",
+        "executability"
+      ],
+      "properties": {
+        "quality": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/check"
+        },
+        "provenance": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/check"
+        },
+        "executability": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/check"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "rejected",
+        "approved"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "statement",
+    "category",
+    "evidence",
+    "provenance",
+    "checks",
+    "status"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "properties": {
+              "quality": {
+                "const": "pass"
+              },
+              "provenance": {
+                "const": "pass"
+              },
+              "executability": {
+                "const": "pass"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

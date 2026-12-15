@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/camera_signature.schema.json",
+  "title": "Camera move",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "camera_signature/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "enum": [
+        "2d",
+        "3d"
+      ]
+    },
+    "move": {
+      "enum": [
+        "static",
+        "push",
+        "pull",
+        "pan",
+        "tilt",
+        "orbit",
+        "dolly",
+        "crane",
+        "snap_zoom",
+        "shake",
+        "handheld",
+        "rack_focus"
+      ]
+    },
+    "fov": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 180
+    },
+    "ease": {
+      "type": "string"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "t"
+        ],
+        "properties": {
+          "t": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+          },
+          "position": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/vec3"
+          },
+          "target": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/vec3"
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "fov": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "dimension",
+    "move",
+    "provenance"
+  ]
+}

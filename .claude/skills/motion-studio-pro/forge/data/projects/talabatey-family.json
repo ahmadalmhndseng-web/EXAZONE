@@ -1,0 +1,67 @@
+{
+  "schema": "project/1",
+  "id": "talabatey-family",
+  "name": "talabatey-family",
+  "path": "talabatey-family",
+  "status": "delivered",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "2d",
+  "engines": {
+    "audio": {
+      "kind": "legacy",
+      "path": "talabatey-family/tools/make_audio.py",
+      "sha256": "f646d969a4e9dab21d05abad7acb76947fcb42d4f21d15234ec4d282a4202fc9",
+      "note": "Frozen original engine: reproduces the delivered audio bit-for-bit. Do not edit; new work uses the canonical engine.",
+      "golden_output": "talabatey-family/audio/mix.wav",
+      "golden_sha256": "dc08966504f268aaee6d07cc2634b2901e341d42e1cbc59cb3041fa783cd6acf"
+    },
+    "voice": {
+      "kind": "legacy",
+      "path": "talabatey-family/tools/make_vo.py",
+      "sha256": "a05095dd28b410300c63599fc98e4c15912b0f48adefd3da4a7529cb0022a39a",
+      "note": "Frozen original; superseded by the skill's scripts/make_vo.py"
+    },
+    "mix": {
+      "kind": "legacy",
+      "path": "talabatey-family/tools/mix_vo.py",
+      "sha256": "bc14232753dacd4e4e3c05c94468f937f5a077cac05219ac1c66a574ef8e7868",
+      "note": "Frozen original; superseded by the skill's scripts/mix_vo.py"
+    }
+  },
+  "renders": [
+    {
+      "path": "talabatey-family/renders/talabatey-family-60fps.mp4",
+      "sha256": "b8ac24b65da3e95a0f1deca30a2d05c7a20e0aaa79d2edf7b83b88a7e4a4113b",
+      "tracked_in_git": true,
+      "duration_s": 26.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -14.07,
+      "true_peak_dbtp": -1.25
+    },
+    {
+      "path": "talabatey-family/renders/talabatey-family-vo-60fps.mp4",
+      "sha256": "340e64989625a5787cde750d3e4d6b09763e067ad19acb7fa6f0fdad893d0eb4",
+      "tracked_in_git": true,
+      "duration_s": 26.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -15.03,
+      "true_peak_dbtp": -1.0
+    }
+  ],
+  "created_at": "2026-12-15T17:43:27Z",
+  "duration_s": 26,
+  "client": "طلباتي",
+  "dialect": "iraqi",
+  "tags": [
+    "food-delivery",
+    "voiceover",
+    "chat-story"
+  ]
+}

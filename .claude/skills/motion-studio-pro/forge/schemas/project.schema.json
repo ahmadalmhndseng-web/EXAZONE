@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/project.schema.json",
+  "title": "Production project",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "project/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "path": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "client": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in_production",
+        "delivered",
+        "archived"
+      ]
+    },
+    "aspect": {
+      "enum": [
+        "9:16",
+        "1:1",
+        "4:5",
+        "16:9"
+      ]
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration_s": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+    },
+    "language": {
+      "enum": [
+        "ar",
+        "en"
+      ]
+    },
+    "dialect": {
+      "type": "string"
+    },
+    "template": {
+      "type": "string"
+    },
+    "dimension": {
+      "enum": [
+        "2d",
+        "3d"
+      ]
+    },
+    "mood": {
+      "type": "string"
+    },
+    "engines": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "canonical",
+                "canonical_at_commit",
+                "legacy",
+                "none"
+              ]
+            },
+            "path": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "golden_output": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "golden_sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "note": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,40}$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "legacy"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "sha256"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "canonical_at_commit"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "commit"
+                ]
+              }
+            }
+          ]
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "canonical",
+                "canonical_at_commit",
+                "legacy",
+                "none"
+              ]
+            },
+            "path": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "golden_output": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "golden_sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "note": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,40}$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "legacy"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "sha256"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "canonical_at_commit"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "commit"
+                ]
+              }
+            }
+          ]
+        },
+        "mix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "canonical",
+                "canonical_at_commit",
+                "legacy",
+                "none"
+              ]
+            },
+            "path": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "golden_output": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+            },
+            "golden_sha256": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+            },
+            "note": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,40}$"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "legacy"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "sha256"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "canonical_at_commit"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "path",
+                  "commit"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "renders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+          },
+          "fps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "integrated_lufs": {
+            "type": "number"
+          },
+          "true_peak_dbtp": {
+            "type": "number"
+          },
+          "sha256": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+          },
+          "tracked_in_git": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "path",
+    "status",
+    "aspect",
+    "engines"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/transition_preset.schema.json",
+  "title": "Scene transition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "transition_preset/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "cut",
+        "wipe",
+        "iris",
+        "push",
+        "zoom",
+        "whip",
+        "morph",
+        "glitch",
+        "fade",
+        "match"
+      ]
+    },
+    "duration_s": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+    },
+    "ease": {
+      "type": "string"
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fn"
+      ],
+      "properties": {
+        "fn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "kind",
+    "implementation",
+    "provenance"
+  ]
+}

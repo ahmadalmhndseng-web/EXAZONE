@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "dar-coffee-demo-registered",
+  "project_id": "dar-coffee-demo",
+  "event": "registered",
+  "at": "2026-12-15T17:43:26Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

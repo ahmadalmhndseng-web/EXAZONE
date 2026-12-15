@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "motion-ad-registered",
+  "project_id": "motion-ad",
+  "event": "registered",
+  "at": "2026-12-15T17:43:27Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

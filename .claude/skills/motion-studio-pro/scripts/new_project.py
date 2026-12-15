@@ -23,13 +23,16 @@ for p in ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"]:
     if Path(p).exists():
         shutil.copy(p, dest / "fonts" / "NotoColorEmoji.ttf"); break
 else:
-    out = subprocess.run(["fc-list"], capture_output=True, text=True).stdout
+    try:                                  # fc-list is Linux/macOS only; on Windows just warn
+        out = subprocess.run(["fc-list"], capture_output=True, text=True).stdout
+    except (FileNotFoundError, OSError):
+        out = ""
     hit = [l.split(":")[0] for l in out.splitlines() if "ColorEmoji" in l]
     if hit: shutil.copy(hit[0], dest / "fonts" / "NotoColorEmoji.ttf")
     else: print("!! no colour-emoji font found; avoid emoji or install fonts-noto-color-emoji")
-(dest / "meta.json").write_text(json.dumps({"id": name, "name": name}, indent=2))
+(dest / "meta.json").write_text(json.dumps({"id": name, "name": name}, indent=2), encoding="utf-8")
 pk = dest / "package.json"
-d = json.loads(pk.read_text()); d["name"] = name; pk.write_text(json.dumps(d, indent=2))
+d = json.loads(pk.read_text(encoding="utf-8")); d["name"] = name; pk.write_text(json.dumps(d, indent=2), encoding="utf-8")
 for sub in ["assets", "audio/vo", "renders"]:
     (dest / sub).mkdir(parents=True, exist_ok=True)
 print(f"scaffolded {tpl} -> {dest}")

@@ -10,7 +10,7 @@ CA = "/root/.ccr/ca-bundle.crt"
 ctx = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
 root = Path(sys.argv[1]).resolve(); fdir = root / "fonts"; fdir.mkdir(parents=True, exist_ok=True)
 css_path = fdir / "fonts.css"
-css = css_path.read_text() if css_path.exists() else ""
+css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
 
 def get(url):
     # no browser UA on purpose: Google then serves one plain TTF per weight
@@ -31,5 +31,5 @@ for spec in sys.argv[2:]:
         if rule not in css:
             css += rule + "\n"
         print("ok", name)
-css_path.write_text(css)
+css_path.write_text(css, encoding="utf-8")
 print("wrote", css_path)

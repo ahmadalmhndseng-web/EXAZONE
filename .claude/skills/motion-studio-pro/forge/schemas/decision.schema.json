@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/decision.schema.json",
+  "title": "Architecture decision record",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "decision/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^D-\\d{3}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/date"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consequences": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^D-\\d{3}$"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "date",
+    "status",
+    "context",
+    "decision"
+  ]
+}

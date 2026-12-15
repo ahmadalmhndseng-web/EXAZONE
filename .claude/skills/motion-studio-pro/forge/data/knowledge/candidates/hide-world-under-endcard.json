@@ -1,0 +1,23 @@
+{
+  "schema": "knowledge_candidate/1",
+  "id": "hide-world-under-endcard",
+  "statement": "Hide the scene layer after a full-frame end card covers it; text left underneath is reported as occluded.",
+  "category": "qa",
+  "evidence": [
+    {
+      "kind": "project",
+      "ref": "vo-explainer template"
+    }
+  ],
+  "provenance": {
+    "source": "vo-explainer check errors",
+    "author": "agent",
+    "created_at": "2026-12-15T17:50:00Z"
+  },
+  "checks": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pending"
+  },
+  "status": "pending"
+}

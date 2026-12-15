@@ -1,0 +1,10 @@
+{
+  "schema": "provider_usage/1",
+  "id": "image-generation-2026-12-15",
+  "provider": "image-generation",
+  "capability": "image",
+  "status": "unavailable",
+  "checked_at": "2026-12-15T17:50:00Z",
+  "method": "audit 2026-12-15",
+  "notes": "No image-generation provider verified in this environment."
+}

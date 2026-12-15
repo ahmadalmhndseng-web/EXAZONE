@@ -1,0 +1,58 @@
+{
+  "schema": "project/1",
+  "id": "ac-filter-3d",
+  "name": "ac-filter-3d",
+  "path": "ac-filter-3d",
+  "status": "delivered",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "3d",
+  "engines": {
+    "audio": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/make_audio.py",
+      "golden_sha256": "bdcc5b55fde0f654beea11bb72bc2b80ef68d2f9353e7d3b7e83ce6a490bc395",
+      "note": "Same events.js/words.js as ac-filter, same music bed."
+    },
+    "voice": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/make_vo.py"
+    },
+    "mix": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/mix_vo.py"
+    }
+  },
+  "renders": [
+    {
+      "path": "ac-filter-3d/renders/ac-filter-3d-30fps.mp4",
+      "sha256": "eea0d9d164b6eb37792ed86112bb5eb2041eb45313af9864845495d4a52b7e95",
+      "tracked_in_git": true,
+      "duration_s": 34.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "integrated_lufs": -14.49,
+      "true_peak_dbtp": -1.34
+    }
+  ],
+  "created_at": "2026-12-15T17:43:24Z",
+  "duration_s": 34,
+  "mood": "tension",
+  "dialect": "iraqi",
+  "placeholders": [
+    "شركة الصيانة",
+    "07XX XXX XXXX",
+    "@yourhandle"
+  ],
+  "tags": [
+    "awareness",
+    "voiceover",
+    "three.js"
+  ],
+  "credits": [
+    "Head scan: Lee Perry-Smith by Infinite-Realities, CC BY 3.0."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/video_analysis.schema.json",
+  "title": "Analysis of one video (reference or own render)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "video_analysis/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "reference",
+            "project"
+          ]
+        },
+        "id": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "duration_s": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "width": {
+      "type": "integer"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end"
+        ],
+        "properties": {
+          "start": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+          },
+          "end": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+          },
+          "description": {
+            "type": "string"
+          },
+          "camera_signature_id": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+          },
+          "motion_signature_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+            }
+          },
+          "transition_id": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/hex"
+      }
+    },
+    "typography": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cuts_per_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "avg_shot_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hook_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "integrated_lufs": {
+          "type": "number"
+        },
+        "true_peak_dbtp": {
+          "type": "number"
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "has_voice": {
+          "type": "boolean"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "created_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "subject",
+    "method",
+    "created_at"
+  ]
+}

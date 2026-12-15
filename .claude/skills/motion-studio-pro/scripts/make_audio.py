@@ -25,10 +25,10 @@ import numpy as np
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 SR = 48000
-ev = json.loads(re.search(r"\{.*\}", (ROOT / "events.js").read_text(), re.S).group(0))
+ev = json.loads(re.search(r"\{.*\}", (ROOT / "events.js").read_text(encoding="utf-8"), re.S).group(0))
 # "@word", "@word#1" (2nd occurrence), "@word+0.1" -> absolute time from words.js (voice-led timing)
 _wp = ROOT / "words.js"
-WORDS = json.loads(re.search(r"\[.*\]", _wp.read_text(), re.S).group(0)) if _wp.exists() else []
+WORDS = json.loads(re.search(r"\[.*\]", _wp.read_text(encoding="utf-8"), re.S).group(0)) if _wp.exists() else []
 _strip = lambda x: re.sub(r"[\u064B-\u0652\u0640«»\"'.,!?؟،؛:…()]", "", str(x))
 
 

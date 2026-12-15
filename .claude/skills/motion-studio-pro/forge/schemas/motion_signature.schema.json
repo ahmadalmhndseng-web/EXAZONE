@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/motion_signature.schema.json",
+  "title": "Reusable motion pattern",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "motion_signature/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "entrance",
+        "exit",
+        "emphasis",
+        "loop",
+        "transition",
+        "camera",
+        "text"
+      ]
+    },
+    "duration_s": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+    },
+    "ease": {
+      "type": "string"
+    },
+    "stagger_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prop"
+        ],
+        "properties": {
+          "prop": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {},
+          "to": {}
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fn"
+      ],
+      "properties": {
+        "fn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "object"
+        },
+        "file": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+        }
+      }
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "category",
+    "implementation",
+    "provenance"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "provider_usage/1",
+  "id": "video-generation-2026-12-15",
+  "provider": "video-generation",
+  "capability": "video",
+  "status": "unavailable",
+  "checked_at": "2026-12-15T17:50:00Z",
+  "method": "audit 2026-12-15",
+  "notes": "No video-generation provider verified in this environment."
+}

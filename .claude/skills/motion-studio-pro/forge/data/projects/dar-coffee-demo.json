@@ -1,0 +1,50 @@
+{
+  "schema": "project/1",
+  "id": "dar-coffee-demo",
+  "name": "dar-coffee-demo",
+  "path": "dar-coffee-demo",
+  "status": "delivered",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "2d",
+  "engines": {
+    "audio": {
+      "kind": "canonical_at_commit",
+      "path": ".claude/skills/motion-studio-pro/scripts/make_audio.py",
+      "commit": "5c22cf69eb60569abdb10a35129e2ff80ffe2699",
+      "golden_output": "dar-coffee-demo/audio/mix.wav",
+      "golden_sha256": "cf94ca38c48524d33aea3f5ddff5e0c19d31cf39da2321d1ea7db9d9e81c57f7",
+      "note": "Made by an earlier canonical make_audio.py; the current one sounds different. Pinned to the commit that reproduces the delivered mix bit-for-bit."
+    },
+    "voice": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/make_vo.py"
+    },
+    "mix": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/mix_vo.py"
+    }
+  },
+  "renders": [
+    {
+      "path": "dar-coffee-demo/renders/dar-coffee-demo-60fps.mp4",
+      "sha256": "f360fd38ce07bd719f261d5b5e96c7f407d44af61c4462c8afb9676be23468b9",
+      "tracked_in_git": true,
+      "duration_s": 18.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -14.65,
+      "true_peak_dbtp": -1.06
+    }
+  ],
+  "created_at": "2026-12-15T17:43:25Z",
+  "duration_s": 18,
+  "mood": "uplift",
+  "tags": [
+    "demo",
+    "cafe"
+  ]
+}

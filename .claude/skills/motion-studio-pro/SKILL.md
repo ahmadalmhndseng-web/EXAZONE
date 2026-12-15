@@ -68,6 +68,13 @@ Read `renders/qa/contact.png`, then score with `references/qa-rubric.md` (10 cri
 ### 8. Deliver
 Send the MP4 (SendUserFile, display render). In the reply: what the ad does scene by scene (short), the rubric score with the one or two weakest points, the facts/placeholders the user must confirm, which voice/music was used, and 2–3 concrete next options (another concept, other formats, per-character voices, captions version). Commit the project if working in a repo.
 
+## Project records and audio engines (forge/)
+`forge/` holds the system's data layer: schemas, one JSON record per project, the decisions log and tests (`forge/README.md`).
+- After delivering a new project: `python forge/forge.py scan`, then `python forge/forge.py validate`.
+- Regenerate an old project's music with `python forge/forge.py audio <project>`, not by calling a script directly: it runs the engine pinned to that project, so delivered audio never changes by accident.
+- Changed `scripts/make_audio.py`? Run `python forge/forge.py verify-engines`. Every project must still pass.
+- Record any architectural change as a new entry in `forge/DECISIONS.md`.
+
 ## Known gotchas (each cost a re-render once)
 - Entrance `fromTo` must keep `immediateRender:true` (default) or the element shows early.
 - Arabic is split by words only; `…` in TTS = long silence; ZWJ emoji break; numbers in RTL need `unicode-bidi:isolate`.

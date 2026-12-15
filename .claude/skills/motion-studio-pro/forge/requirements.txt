@@ -1,0 +1,3 @@
+# MOTIONFORGE data layer: validation only. Everything else uses the standard library.
+jsonschema>=4.18
+referencing>=0.30

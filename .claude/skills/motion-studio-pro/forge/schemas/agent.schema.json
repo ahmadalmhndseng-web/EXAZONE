@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/agent.schema.json",
+  "title": "Agent definition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "agent/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "active",
+        "retired"
+      ]
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "may_publish": {
+      "const": false,
+      "description": "No agent publishes automatically"
+    },
+    "may_spend": {
+      "const": false,
+      "description": "No agent purchases services automatically"
+    },
+    "may_delete_sources": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "role",
+    "status"
+  ]
+}

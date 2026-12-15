@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/quality_report.schema.json",
+  "title": "QA result for one render",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "quality_report/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "render_path": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "created_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "duration_s": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "video_codec": {
+          "type": "string"
+        },
+        "audio_codec": {
+          "type": "string"
+        }
+      }
+    },
+    "loudness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "integrated_lufs": {
+          "type": "number"
+        },
+        "true_peak_dbtp": {
+          "type": "number"
+        },
+        "lra": {
+          "type": "number"
+        },
+        "target_lufs": {
+          "type": "number"
+        },
+        "pass": {
+          "type": "boolean"
+        }
+      }
+    },
+    "hyperframes_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "contact_sheet": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "needs_review"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "project_id",
+    "render_path",
+    "created_at",
+    "verdict"
+  ]
+}

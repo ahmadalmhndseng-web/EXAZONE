@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/reference.schema.json",
+  "title": "Reference material (study only by default)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "reference/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "video",
+        "image",
+        "pdf",
+        "audio",
+        "url"
+      ]
+    },
+    "path": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "sha256": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "usage"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "usage": {
+          "enum": [
+            "study_only",
+            "reusable_with_credit",
+            "owned_by_user"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "analysed",
+        "rejected"
+      ]
+    },
+    "provenance": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "kind",
+    "license",
+    "status",
+    "provenance"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "path"
+      ]
+    },
+    {
+      "required": [
+        "url"
+      ]
+    }
+  ]
+}

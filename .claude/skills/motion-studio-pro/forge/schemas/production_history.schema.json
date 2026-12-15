@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/production_history.schema.json",
+  "title": "One event in a project's life",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "production_history/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "event": {
+      "enum": [
+        "created",
+        "voice_generated",
+        "audio_generated",
+        "checked",
+        "rendered",
+        "qa",
+        "delivered",
+        "revised",
+        "committed",
+        "registered"
+      ]
+    },
+    "at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "details": {
+      "type": "string"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "project_id",
+    "event",
+    "at"
+  ]
+}

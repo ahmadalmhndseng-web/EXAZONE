@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/task.schema.json",
+  "title": "Pipeline task",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "task/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "stage": {
+      "enum": [
+        "brief",
+        "direction",
+        "design",
+        "scaffold",
+        "sound",
+        "voice",
+        "check",
+        "render",
+        "qa",
+        "deliver",
+        "analyse",
+        "knowledge"
+      ]
+    },
+    "status": {
+      "enum": [
+        "todo",
+        "running",
+        "blocked",
+        "done",
+        "failed"
+      ]
+    },
+    "agent_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+      }
+    },
+    "started_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "finished_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "stage",
+    "status"
+  ]
+}

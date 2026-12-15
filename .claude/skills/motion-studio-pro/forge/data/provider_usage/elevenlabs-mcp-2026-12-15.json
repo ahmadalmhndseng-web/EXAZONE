@@ -1,0 +1,10 @@
+{
+  "schema": "provider_usage/1",
+  "id": "elevenlabs-mcp-2026-12-15",
+  "provider": "elevenlabs-mcp",
+  "capability": "tts",
+  "status": "no_credits",
+  "checked_at": "2026-12-15T17:50:00Z",
+  "method": "observed in session: generation returned charging_failed",
+  "notes": "Connector is connected but the account has no credits. Never retry a charged call; use edge-tts (ar-IQ-BasselNeural) meanwhile."
+}

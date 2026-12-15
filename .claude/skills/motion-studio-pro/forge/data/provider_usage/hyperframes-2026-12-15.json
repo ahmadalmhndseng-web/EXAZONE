@@ -1,0 +1,9 @@
+{
+  "provider": "hyperframes",
+  "capability": "render",
+  "status": "available",
+  "method": "npx on PATH (version pinned in skill: 0.10.46)",
+  "schema": "provider_usage/1",
+  "id": "hyperframes-2026-12-15",
+  "checked_at": "2026-12-15T17:44:43Z"
+}

@@ -15,7 +15,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 root = Path(args[0] if args else ".").resolve()
 duck_db = float(sys.argv[sys.argv.index("--duck-db") + 1]) if "--duck-db" in sys.argv else 9.0
 SR = 48000
-ev = json.loads(re.search(r"\{.*\}", (root / "events.js").read_text(), re.S).group(0))
+ev = json.loads(re.search(r"\{.*\}", (root / "events.js").read_text(encoding="utf-8"), re.S).group(0))
 
 def read(p):
     w = wave.open(str(p)); ch = w.getnchannels(); assert w.getframerate() == SR, p
@@ -27,11 +27,11 @@ N = len(music)
 vo = np.zeros(N, np.float32); act = np.zeros(N, np.float32)
 WORDS = []
 plc = root / "audio" / "vo" / "placement.json"
-VO_AT = json.loads(plc.read_text()) if plc.exists() else {k: v for k, v in ev.get("vo", {}).items() if not isinstance(v, str)}
+VO_AT = json.loads(plc.read_text(encoding="utf-8")) if plc.exists() else {k: v for k, v in ev.get("vo", {}).items() if not isinstance(v, str)}
 for k, t in VO_AT.items():
     wj = root / "audio" / "vo" / f"{k}.words.json"
     if wj.exists():
-        for i, w in enumerate(json.loads(wj.read_text())):
+        for i, w in enumerate(json.loads(wj.read_text(encoding="utf-8"))):
             WORDS.append({"w": w["w"], "t": round(t + w["t"], 3), "d": w["d"], "k": w.get("k", False), "line": k, "i": i})
     p = root / "audio" / "vo" / f"{k}.wav"
     if not p.exists():
@@ -55,7 +55,7 @@ mix = music * duck[:, None] + hp[:, None] * 1.05
 peak = float(np.abs(mix).max())
 if peak > 0.97:
     mix *= 0.97 / peak
-(root / "words.js").write_text("window.WORDS = " + json.dumps(WORDS, ensure_ascii=False) + ";\n")
+(root / "words.js").write_text("window.WORDS = " + json.dumps(WORDS, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(f"words.js: {len(WORDS)} timed words")
 out = root / "audio" / "final.wav"
 with wave.open(str(out), "wb") as w:

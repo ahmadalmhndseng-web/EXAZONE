@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "talabatey-family-registered",
+  "project_id": "talabatey-family",
+  "event": "registered",
+  "at": "2026-12-15T17:43:29Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

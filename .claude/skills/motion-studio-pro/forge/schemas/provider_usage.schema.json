@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/provider_usage.schema.json",
+  "title": "Provider availability / usage record (never stores credentials)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "provider_usage/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability": {
+      "enum": [
+        "tts",
+        "music",
+        "sfx",
+        "image",
+        "video",
+        "llm",
+        "transcription",
+        "fonts",
+        "render"
+      ]
+    },
+    "status": {
+      "enum": [
+        "available",
+        "unavailable",
+        "no_key",
+        "no_credits",
+        "blocked_network",
+        "not_installed"
+      ]
+    },
+    "checked_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "method": {
+      "type": "string"
+    },
+    "calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "provider",
+    "capability",
+    "status",
+    "checked_at"
+  ],
+  "propertyNames": {
+    "not": {
+      "pattern": "(?i)(api[_-]?key|token|secret|password|credential|authorization)"
+    }
+  }
+}

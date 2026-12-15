@@ -25,7 +25,7 @@ import edge_tts
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 only = set(sys.argv[2:])
-cfg = json.loads((root / "vo_script.json").read_text())
+cfg = json.loads((root / "vo_script.json").read_text(encoding="utf-8"))
 out = root / "audio" / "vo"; out.mkdir(parents=True, exist_ok=True)
 TAIL = "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 PUNCT = "،,.!?؟؛:…\"'«»()"
@@ -66,7 +66,7 @@ async def one(key, ln):
     for i, w in enumerate(words):
         w["t"] = round(w["t"] - start, 3); w["d"] = round(w["d"], 3)
         w["k"] = toks[i][1] if same else (w["w"].strip(PUNCT) in kws)
-    (out / f"{key}.words.json").write_text(json.dumps(words, ensure_ascii=False))
+    (out / f"{key}.words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
     d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)]))
     print(f"{key}\t{d:.2f}s\t{len(words)} words\t{clean}")
 
@@ -82,7 +82,7 @@ def place():
     evp = root / "events.js"
     if not evp.exists():
         return
-    ev = json.loads(re.search(r"\{.*\}", evp.read_text(), re.S).group(0))
+    ev = json.loads(re.search(r"\{.*\}", evp.read_text(encoding="utf-8"), re.S).group(0))
     gap = ev.get("vo_gap", 0.35)
     placed, words, end = {}, [], None
     for k, v in ev.get("vo", {}).items():
@@ -94,11 +94,11 @@ def place():
         placed[k] = round(t, 3); end = t + d
         wj = out / f"{k}.words.json"
         if wj.exists():
-            for i, w in enumerate(json.loads(wj.read_text())):
+            for i, w in enumerate(json.loads(wj.read_text(encoding="utf-8"))):
                 words.append({"w": w["w"], "t": round(t + w["t"], 3), "d": w["d"], "k": w.get("k", False), "line": k, "i": i})
         print(f"  {k} at {t:6.2f}s -> {end:6.2f}s")
-    (out / "placement.json").write_text(json.dumps(placed))
-    (root / "words.js").write_text("window.WORDS = " + json.dumps(words, ensure_ascii=False) + ";\n")
+    (out / "placement.json").write_text(json.dumps(placed), encoding="utf-8")
+    (root / "words.js").write_text("window.WORDS = " + json.dumps(words, ensure_ascii=False) + ";\n", encoding="utf-8")
     if end is not None:
         print(f"VO ends at {end:.2f}s -> set duration >= {end + 2.5:.1f}s (end card hold) in events.js and index.html")
 

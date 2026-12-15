@@ -1,0 +1,9 @@
+{
+  "provider": "edge-tts",
+  "capability": "tts",
+  "status": "available",
+  "method": "package import check (network not probed)",
+  "schema": "provider_usage/1",
+  "id": "edge-tts-2026-12-15",
+  "checked_at": "2026-12-15T17:44:43Z"
+}

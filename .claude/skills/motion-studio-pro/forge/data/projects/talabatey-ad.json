@@ -1,0 +1,41 @@
+{
+  "schema": "project/1",
+  "id": "talabatey-ad",
+  "name": "talabatey-ad",
+  "path": "talabatey-ad",
+  "status": "delivered",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "2d",
+  "engines": {
+    "audio": {
+      "kind": "legacy",
+      "path": "talabatey-ad/tools/make_audio.py",
+      "sha256": "f4e4e6b237f9dc4d362f38c5d73ed6e3796ce9285ac50d6218a20393a1351cad",
+      "note": "Frozen original engine: reproduces the delivered audio bit-for-bit. Do not edit; new work uses the canonical engine.",
+      "golden_output": "talabatey-ad/audio/mix.wav",
+      "golden_sha256": "90dd22b1904fe2b92580d64bbf0920506fc649922ac0ff48dad7f2fe8ba4d509"
+    }
+  },
+  "renders": [
+    {
+      "path": "talabatey-ad/renders/talabatey-ad-60fps.mp4",
+      "sha256": "fe353ccd00af0fb10a087bbe385200a30b4003e59585f8556c964b0b67697e1f",
+      "tracked_in_git": true,
+      "duration_s": 25.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -13.11,
+      "true_peak_dbtp": -1.01
+    }
+  ],
+  "created_at": "2026-12-15T17:43:27Z",
+  "duration_s": 25,
+  "client": "طلباتي",
+  "tags": [
+    "food-delivery"
+  ]
+}
