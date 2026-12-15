@@ -283,5 +283,115 @@
     for (let i = 0; i < total * fps; i++) tl.set(el, { backgroundPosition: `${Math.floor(r() * 240)}px ${Math.floor(r() * 240)}px` }, i / fps);
   };
 
+  /* ---------- Disney principles (anticipation, follow-through) ---------- */
+  // Anticipation: pull back a little against the direction, then go (with a slight overshoot).
+  // MK.anticipate(tl, "#card", 3.0, {x: 0, y: -120, scale: 1.1, amt: 0.15, dur: 0.6})
+  MK.anticipate = function (tl, sel, at, o = {}) {
+    const amt = o.amt == null ? 0.15 : o.amt, pre = o.pre || 0.18, d = o.dur || 0.6;
+    const back = {};
+    if (o.x != null) back.x = -o.x * amt;
+    if (o.y != null) back.y = -o.y * amt;
+    if (o.scale != null) back.scale = 1 - (o.scale - 1) * 0.6;
+    if (o.rotation != null) back.rotation = -o.rotation * amt;
+    if (o.squash !== false) back.scaleY = 0.94;
+    tl.to(sel, Object.assign({ duration: pre, ease: "power2.out", immediateRender: false }, back), at);
+    const go = { duration: d, ease: o.ease || "back.out(1.4)", scaleY: 1, immediateRender: false };
+    ["x", "y", "scale", "rotation"].forEach((k) => { if (o[k] != null) go[k] = o[k]; });
+    tl.to(sel, go, at + pre);
+    return at + pre + d;
+  };
+  // Follow-through / overlapping action: after the body stops at `at`, its parts keep moving and settle late.
+  // MK.follow(tl, "#card .badge, #card .ribbon", 3.6, {rotation: 14, y: -18, lag: 0.06})
+  MK.follow = function (tl, sel, at, o = {}) {
+    tl.fromTo($(sel), { rotation: o.rotation == null ? 12 : o.rotation, y: o.y == null ? -14 : o.y },
+      { rotation: 0, y: 0, duration: o.dur || 0.9, ease: "elastic.out(1, 0.4)", stagger: o.lag == null ? 0.06 : o.lag, immediateRender: false }, at);
+  };
+
+  /* ---------- light & gaze: lead the eye ---------- */
+  // A dark overlay with a moving soft hole of light. keys: [{at, x, y, r, dur}] (px in host)
+  MK.spotlight = function (tl, host, keys, o = {}) {
+    const h = one(host), k0 = keys[0];
+    const L = document.createElement("div");
+    L.className = "mk-spot";
+    L.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:${o.z || 30};opacity:0;` +
+      `--sx:${k0.x}px;--sy:${k0.y}px;--sr:${k0.r || 260}px;` +
+      `background:radial-gradient(circle var(--sr) at var(--sx) var(--sy), rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, ${o.color || "rgba(10,6,20,"}${o.dim || 0.62}) 100%);`;
+    h.appendChild(L);
+    tl.to(L, { opacity: 1, duration: 0.4, ease: "power2.out" }, k0.at);
+    keys.slice(1).forEach((k) => tl.to(L, { "--sx": k.x + "px", "--sy": k.y + "px", "--sr": (k.r || 260) + "px", duration: k.dur || 0.6, ease: MK.ease.move }, k.at));
+    if (o.off != null) tl.to(L, { opacity: 0, duration: 0.4, ease: "power2.in" }, o.off);
+    return L;
+  };
+  // Dim everything that is not the subject (cheap videos light everything the same).
+  MK.focus = function (tl, focusSel, othersSel, at, o = {}) {
+    const d = o.dur || 0.45;
+    tl.to(othersSel, { opacity: o.dim == null ? 0.3 : o.dim, filter: `blur(${o.blur == null ? 2 : o.blur}px)`, duration: d, ease: "power2.out", immediateRender: false }, at);
+    if (focusSel) tl.to(focusSel, { scale: o.scale || 1.04, duration: d, ease: "power2.out", immediateRender: false }, at);
+    if (o.until != null) {
+      tl.to(othersSel, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.inOut", immediateRender: false }, o.until);
+      if (focusSel) tl.to(focusSel, { scale: 1, duration: d, ease: "power2.inOut", immediateRender: false }, o.until);
+    }
+  };
+
+  /* ---------- voice-synced captions & timing ---------- */
+  // window.WORDS comes from words.js (written by mix_vo.py): [{w, t, d, k, line, i}]
+  const norm = (w) => String(w).replace(/[ً-ْـ«»"'.,!?؟،؛:…()]/g, "");
+  // time of the n-th spoken word containing `word` (diacritics/punctuation ignored); +offset
+  MK.at = function (word, n = 0, offset = 0) {
+    const W = window.WORDS || [], q = norm(word);
+    let hits = W.filter((x) => norm(x.w) === q);                 // exact word first
+    if (!hits.length) hits = W.filter((x) => norm(x.w).includes(q)); // then inside a word (والصوت ⊃ الصوت)
+    if (!hits[n]) { console.warn("MK.at: word not found", word, n); return 0; }
+    return hits[n].t + offset;
+  };
+  MK.lineStart = (key) => ((window.WORDS || []).find((w) => w.line === key) || { t: 0 }).t;
+  MK.lineEnd = function (key) { const L = (window.WORDS || []).filter((w) => w.line === key); return L.length ? L[L.length - 1].t + L[L.length - 1].d : 0; };
+  // Word-by-word captions: chunks of up to `max` words in a pill; spoken words light up, keywords get a box.
+  // MK.captions(tl, "#caps", WORDS, {max: 3, gap: 0.45, top: 300})
+  MK.captions = function (tl, host, words, o = {}) {
+    const h = one(host), max = o.max || 3, gapBreak = o.gap || 0.45;
+    const chunks = []; let cur = [];
+    (words || []).forEach((w, i) => {
+      const prev = words[i - 1];
+      const brk = cur.length >= max || (prev && (w.line !== prev.line || w.t - (prev.t + prev.d) > gapBreak));
+      if (brk && cur.length) { chunks.push(cur); cur = []; }
+      cur.push(w);
+    });
+    if (cur.length) chunks.push(cur);
+    // readability floor: a pill must stay ~0.5s + 0.3s/word; merge too-short chunks with the next one of the same line
+    const cap = o.maxMerge || max + 2;
+    for (let i = 0; i < chunks.length - 1; i++) {
+      const c = chunks[i], n = chunks[i + 1];
+      const need = 0.5 + 0.3 * c.length, have = n[0].t - c[0].t;
+      if (have < need && n[0].line === c[0].line && c.length + n.length <= cap) { chunks.splice(i, 2, c.concat(n)); i--; }
+    }
+    chunks.forEach((c, ci) => {
+      const pill = document.createElement("div");
+      pill.className = o.className || "mk-cap";
+      pill.style.cssText = `position:absolute;left:0;right:0;top:${o.top == null ? 300 : o.top}px;display:flex;justify-content:center;opacity:0;visibility:hidden;`;
+      const inner = document.createElement("div"); inner.className = "mk-cap-in" + (c.length > max ? " mk-cap-long" : ""); pill.appendChild(inner);
+      c.forEach((w, wi) => {
+        const s = document.createElement("span");
+        s.className = "mk-w" + (w.k ? " mk-kw" : ""); s.textContent = w.w; s.style.isolation = "isolate";
+        inner.appendChild(s);
+        if (wi < c.length - 1) inner.appendChild(document.createTextNode(" "));
+        tl.fromTo(s, { opacity: o.dimWord == null ? 0.32 : o.dimWord }, { opacity: 1, duration: 0.08, ease: "none" }, Math.max(0, w.t - 0.02));
+        if (w.k) {
+          const box = document.createElement("i"); box.className = "mk-kwbox"; s.prepend(box);
+          tl.fromTo(box, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "expo.out" }, w.t);
+        }
+      });
+      h.appendChild(pill);
+      const tIn = Math.max(0, c[0].t - 0.06);
+      const next = chunks[ci + 1];
+      const last = c[c.length - 1];
+      const tOut = next && next[0].t - (last.t + last.d) < 0.8 ? Math.max(tIn + 0.2, next[0].t - 0.06) : last.t + last.d + 0.35;
+      tl.set(pill, { visibility: "visible" }, tIn);
+      tl.fromTo(pill, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "power2.out" }, tIn);
+      tl.set(pill, { opacity: 0, visibility: "hidden" }, tOut);
+    });
+    return chunks.length;
+  };
+
   window.MK = MK;
 })();

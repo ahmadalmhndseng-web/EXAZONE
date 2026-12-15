@@ -9,6 +9,7 @@ Each concept is a proven ad structure. Pick by the client's goal, write the beat
 | 3 | **Problem → solution split** — left/top "قبل" grey & slow, "بعد" colour & fast | cleaning, clinics, gyms, software | kinetic-promo |
 | 4 | **Phone walkthrough** — phone rises, screens slide in, taps (press ripple), result | apps, e-commerce, booking | kinetic-promo + phone markup |
 | 5 | **Offer countdown** — big number counts, timer, stamps, urgency | sales, Black Friday, Ramadan offers | kinetic-promo (S4 extended) |
+| 13 | **Voice-led explainer** — one persistent subject; the VO names a problem, then each idea is *shown* on the subject the moment it is said; captions word-by-word with keyword boxes; end card on the brand name | services, education, B2B, anything that needs explaining | vo-explainer |
 | 6 | **Listicle** — "٣ أسباب…" numbered cards on beats | education, services, comparisons | kinetic-promo (S3 pattern) |
 | 7 | **Notification storm** — lock screen fills with notifications, product calms it | apps, banks, productivity | registry `notification-cascade` |
 | 8 | **Testimonial card** — quote types in, stars fill, face/name, logo | trust, clinics, courses | kinetic-promo + MK.count for stars |

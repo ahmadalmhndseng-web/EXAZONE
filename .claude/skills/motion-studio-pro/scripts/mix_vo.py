@@ -1,7 +1,8 @@
 """Lay the voiceover clips over the music bed with ducking.
 Inputs : <project>/audio/mix.wav (from make_audio.py), <project>/audio/vo/<key>.wav
          placement from events.js  "vo": {"vo1": 0.4, ...}  (seconds)
-Output : <project>/audio/final.wav  (the file index.html plays).
+Output : <project>/audio/final.wav  (the file index.html plays)
+         <project>/words.js  window.WORDS = [{w, t (absolute s), d, k (keyword), line, i}] for captions/timing.
 With no "vo" key (or no clips) it just copies the music, so final.wav always exists.
 Usage  : python3 -I mix_vo.py <project> [--duck-db 9] [--lufs -14]
 The result is loudness-normalised (default -14 LUFS, true peak -1.5 dBTP) for social platforms.
@@ -24,7 +25,14 @@ def read(p):
 music = read(root / "audio" / "mix.wav")
 N = len(music)
 vo = np.zeros(N, np.float32); act = np.zeros(N, np.float32)
-for k, t in ev.get("vo", {}).items():
+WORDS = []
+plc = root / "audio" / "vo" / "placement.json"
+VO_AT = json.loads(plc.read_text()) if plc.exists() else {k: v for k, v in ev.get("vo", {}).items() if not isinstance(v, str)}
+for k, t in VO_AT.items():
+    wj = root / "audio" / "vo" / f"{k}.words.json"
+    if wj.exists():
+        for i, w in enumerate(json.loads(wj.read_text())):
+            WORDS.append({"w": w["w"], "t": round(t + w["t"], 3), "d": w["d"], "k": w.get("k", False), "line": k, "i": i})
     p = root / "audio" / "vo" / f"{k}.wav"
     if not p.exists():
         print("missing", p); continue
@@ -47,6 +55,8 @@ mix = music * duck[:, None] + hp[:, None] * 1.05
 peak = float(np.abs(mix).max())
 if peak > 0.97:
     mix *= 0.97 / peak
+(root / "words.js").write_text("window.WORDS = " + json.dumps(WORDS, ensure_ascii=False) + ";\n")
+print(f"words.js: {len(WORDS)} timed words")
 out = root / "audio" / "final.wav"
 with wave.open(str(out), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

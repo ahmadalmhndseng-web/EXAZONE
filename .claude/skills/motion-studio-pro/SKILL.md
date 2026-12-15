@@ -19,25 +19,32 @@ Collect or assume: client & product, goal (awareness / offer / download / bookin
 ### 2. Concept + beat sheet
 Read `references/concepts.md`, pick the concept that serves the goal (offer → kinetic promo with a big S4; app → chat story or phone walkthrough; luxury → slow kinetic with `luxury` mood). Write a beat sheet (time · on screen · sound) on the 120 BPM grid (beat 0.5s, bar 2s): hook on frame 0, product on the drop, offer on a bar line, end card ≥ 2.5s. For bigger jobs, show the beat sheet to the user before building.
 
+### 2b. Direction (what separates studio work from "AI-looking" motion)
+Cheap motion is a thousand safe defaults: linear moves, everything equally lit, silence. Before building, decide three things per beat:
+- **Movement** — eased, never linear; big moves get *anticipation* (pull back before they go, `MK.anticipate`) and *follow-through* (parts keep moving after the body stops, `MK.follow`).
+- **Light** — the eye goes to the brightest, sharpest thing. Pick ONE focus per moment and dim/blur the rest (`MK.spotlight`, `MK.focus`).
+- **Sound** — every accent has a sound, placed on the word or frame it belongs to (`"@word"` refs in events.js). Sound is half the experience.
+
 ### 3. Design system
 Read `references/design-system.md`. Set the `:root` tokens (dark/light/accent/accent-ink/ink, fonts), choose a type pairing (download with `scripts/get_fonts.py`), keep text inside the safe column. Plan light/dark scene rhythm.
 
 ### 4. Scaffold & build
 ```bash
-python3 -I SKILL_DIR/scripts/new_project.py <dest> --template kinetic-promo   # or chat-story
+python3 -I SKILL_DIR/scripts/new_project.py <dest> --template kinetic-promo   # or chat-story / vo-explainer
 python3 -I SKILL_DIR/scripts/get_fonts.py <dest> "Lalezar:400" "Tajawal:500,800"   # optional
 ```
 - `kinetic-promo`: 5 scenes (hook → hero → features → offer → end card), one hero move each, five different transitions, grain + vignette. Replace copy, tokens, product art, times (`T` object). Delete or duplicate scenes as the beat sheet requires.
 - `chat-story`: the family-group chat ad (see `references/concept-chat-story.md`).
+- `vo-explainer`: **voice-led** ad — the voiceover is the spine. Write `vo_script.json` (mark keywords with `*word*`), run `make_vo.py`, and every move, caption and SFX is placed on spoken words (`MK.at("word")`, `MK.captions`, `"@word"` in events.js). Change the script → re-run → the picture follows. Order for this template: make_vo → make_audio → mix_vo.
 - Animate with `vendor/motion-kit.js` (`references/motion-kit.md`): `MK.textIn` (mask/rise/slam/pop), `MK.panelWipe/whip/zoomThrough/push/irisIn`, `MK.count`, `MK.burst/ring/flash/shake/shine/underline`, `MK.camera/drift/parallax`, `MK.grain`. Read `references/motion-language.md` for the eases, timing table and restraint rules — they are what makes it look expensive.
 - Need something the kit lacks (phone UI flows, notification stacks, number wheels, shader transitions)? See `references/registry.md` (448 HyperFrames blocks; mind the offline GSAP caveat).
 - Product art: client photos/logo in `assets/`; never redraw a client logo. Without assets, build clean vector shapes in CSS/SVG (the demo coffee cup) rather than clip-art.
 
 ### 5. Sound
-Edit `events.js` (`mood`, `bpm`, `drop`, `end`, SFX times matching every visual accent), then:
+Edit `events.js` (`mood`, `bpm`, `drop`, `end`, SFX times matching every visual accent; any time may be `"@word"`, `"@word#1"` (2nd occurrence) or `"@word+0.1"` once words.js exists), then:
 ```bash
-python3 -I SKILL_DIR/scripts/make_audio.py <dest>      # original music + SFX → audio/mix.wav
-python3 -I SKILL_DIR/scripts/make_vo.py <dest>         # optional Arabic VO (edge-tts) → audio/vo/*.wav
+python3 -I SKILL_DIR/scripts/make_vo.py <dest>         # optional Arabic VO (edge-tts) → audio/vo/*.wav + word timings → words.js
+python3 -I SKILL_DIR/scripts/make_audio.py <dest>      # original music + SFX (resolves @word refs) → audio/mix.wav
 python3 -I SKILL_DIR/scripts/mix_vo.py <dest>          # ducking + -14 LUFS → audio/final.wav (always run)
 ```
 Voiceover options (ElevenLabs first if it has credits, free neural voices as fallback), dialect writing rules and slot fitting: `references/audio-and-voice.md`.
@@ -63,6 +70,8 @@ Send the MP4 (SendUserFile, display render). In the reply: what the ad does scen
 ## Known gotchas (each cost a re-render once)
 - Entrance `fromTo` must keep `immediateRender:true` (default) or the element shows early.
 - Arabic is split by words only; `…` in TTS = long silence; ZWJ emoji break; numbers in RTL need `unicode-bidi:isolate`.
+- A caption chunk must stay ≥ 0.5s + 0.3s/word (`line_unread`); `MK.captions` merges short chunks automatically.
+- Full-frame end card covering the world: hide the world once covered (`tl.set("#world",{visibility:"hidden"})`) or check reports every hidden text as occluded.
 - Frame 0 must already show the hook (check flags `first_frame_empty`).
 - White text on saturated orange/red fails contrast — darken the bg or use dark text.
 - CDNs may be blocked: fonts and GSAP are local; registry blocks need their GSAP src replaced.

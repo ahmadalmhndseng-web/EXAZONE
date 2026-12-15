@@ -32,6 +32,17 @@ Loaded as `vendor/motion-kit.js` after gsap. Global `MK`. Every function takes t
 | `MK.underline(tl, sel, at, {color, dir})` | marker stroke under a line (`dir:"rtl"` default) |
 | `MK.shine(tl, sel, at)` | glossy light sweep (logos, buttons, cards) |
 
+## Direction: movement, light (added from studio practice)
+| `MK.anticipate(tl, sel, at, {x, y, scale, rotation, amt, pre, dur, ease, squash})` | wind-up opposite to the move (`pre` s, `amt` of the distance) then the move; squash on by default |
+| `MK.follow(tl, sel, at, {rotation, y, lag, dur})` | follow-through: secondary parts overshoot and settle elastically after the main body stops (badges, tags, buttons) |
+| `MK.spotlight(tl, host, [{at, x, y, r, dur}], {dim, color, z, off})` | dark overlay with a moving soft light hole; keys move it; `off` = time it fades away |
+| `MK.focus(tl, focusSel, othersSel, at, {dim, blur, scale, until})` | dims + blurs everything but the focus element |
+
+## Voice sync (needs words.js from make_vo.py / mix_vo.py)
+| `MK.at(word, n=0, offset=0)` | time the n-th occurrence of `word` is spoken (diacritics/punctuation ignored) — place every move with it, never with hard-coded seconds. Exact word wins, else substring. **Repeated words (بس، هسه) need `n`** — check the snapshot that the move lands on the right line |
+| `MK.lineStart(key)` / `MK.lineEnd(key)` | start/end of a VO line |
+| `MK.captions(tl, host, WORDS, {max:3, gap:0.45, top:300, dimWord, maxMerge})` | word-by-word pills: spoken words light up, `*keywords*` get a box (`.mk-kwbox`). Template CSS styles `.mk-cap-in`, `.mk-w`, `.mk-kw`, `.mk-kwbox`, `.mk-cap-long`. Too-short chunks merge (readability floor). |
+
 ## Camera & texture
 | `MK.camera(tl, worldSel, [{at, x, y, scale, rotation, dur, ease}])` | keyframed camera on a world layer |
 | `MK.drift(tl, sel, at, dur, {from, to, x})` | slow continuous push |

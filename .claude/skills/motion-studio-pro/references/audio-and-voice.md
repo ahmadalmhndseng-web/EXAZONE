@@ -39,5 +39,9 @@ Keep it under ~3 sounds per second; layer `riser → boom + flash` for the bigge
    - **Free fallback**: `pip install edge-tts` then `python3 -I scripts/make_vo.py <project>` (voices: ar-IQ-BasselNeural / ar-IQ-RanaNeural, ar-SA-HamedNeural / ZariyahNeural, ar-EG-ShakirNeural / SalmaNeural, ar-KW-FahedNeural, ar-AE-HamdanNeural, ar-JO-TaimNeural, ar-LB-RamiNeural…). Regenerate one line: `make_vo.py <project> vo3`.
 4. `python3 -I scripts/mix_vo.py <project>` → ducks music −9 dB under the voice, high-passes the voice, loudness-normalises to **−14 LUFS / −1.5 dBTP** (Instagram/TikTok/YouTube target) → `audio/final.wav` (what index.html plays). Run it even without VO.
 
+## Word timings & sync
+`make_vo.py` records every spoken word (edge-tts WordBoundary) → `audio/vo/<key>.words.json` and, after placement, `words.js` (`window.WORDS=[{w,t,d,k,line,i}]`, absolute seconds). In `vo_script.json` wrap keywords in `*…*` (they get caption boxes, `k:true`). In events.js `"vo"` entries can be numbers or `"auto"` (previous line end + `vo_gap`). SFX/drop/end accept `"@word"`, `"@word#n"`, `"@word±s"`. The script prints where the VO ends → set duration ≥ that + 2.5s.
+ElevenLabs takes no word timings: transcribe the downloaded VO (`creative_transcribe_audio`) or keep numeric times.
+
 ## Verify
 `scripts/qa.sh <project> <video>` prints integrated loudness and true peak: expect ≈ −14 LUFS, TP ≤ −1 dBTP.

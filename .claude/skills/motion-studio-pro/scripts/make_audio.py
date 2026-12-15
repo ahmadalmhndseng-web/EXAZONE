@@ -13,6 +13,7 @@ events.js keys
   SFX lists (seconds): hit, boom, whoosh, swish, riser*, pop, tick, blip,
                        snip, ding, click, shimmer, glitch, type
   *riser times are where the riser ENDS (it builds up to that moment).
+  Any time may be a word reference from words.js: "@بالإخراج", "@صح#1" (2nd hit), "@عرضك-0.2".
 """
 import json, re, sys, wave
 from pathlib import Path
@@ -21,6 +22,30 @@ import numpy as np
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 SR = 48000
 ev = json.loads(re.search(r"\{.*\}", (ROOT / "events.js").read_text(), re.S).group(0))
+# "@word", "@word#1" (2nd occurrence), "@word+0.1" -> absolute time from words.js (voice-led timing)
+_wp = ROOT / "words.js"
+WORDS = json.loads(re.search(r"\[.*\]", _wp.read_text(), re.S).group(0)) if _wp.exists() else []
+_strip = lambda x: re.sub(r"[\u064B-\u0652\u0640«»\"'.,!?؟،؛:…()]", "", str(x))
+
+
+def resolve(v):
+    if not isinstance(v, str):
+        return v
+    m = re.match(r"@([^#+\-]+)(?:#(\d+))?([+\-][0-9.]+)?$", v.strip())
+    if not m:
+        raise SystemExit(f"bad time ref {v}")
+    hits = [w for w in WORDS if _strip(m.group(1)) in _strip(w["w"])]
+    n = int(m.group(2) or 0)
+    if len(hits) <= n:
+        raise SystemExit(f"word not found in words.js: {v} (run make_vo.py first)")
+    return hits[n]["t"] + float(m.group(3) or 0)
+
+
+for _k, _v in list(ev.items()):
+    if isinstance(_v, list):
+        ev[_k] = [resolve(x) for x in _v]
+    elif _k in ("drop", "end") and isinstance(_v, str):
+        ev[_k] = resolve(_v)
 MOOD = ev.get("mood", "groove")
 DUR = ev["duration"] + 1.5
 N = int(DUR * SR)

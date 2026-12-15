@@ -1,5 +1,5 @@
 """Scaffold a HyperFrames ad project from a skill template.
-Usage: python3 -I new_project.py <dest> --template kinetic-promo|chat-story [--name my-ad]
+Usage: python3 -I new_project.py <dest> --template kinetic-promo|chat-story|vo-explainer [--name my-ad]
 Copies the template + shared fonts/vendor, the colour-emoji font, writes meta.json/package.json.
 """
 import json, shutil, subprocess, sys
