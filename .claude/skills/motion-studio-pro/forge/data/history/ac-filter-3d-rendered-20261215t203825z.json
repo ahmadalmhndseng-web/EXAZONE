@@ -1,0 +1,11 @@
+{
+  "schema": "production_history/1",
+  "id": "ac-filter-3d-rendered-20261215t203825z",
+  "project_id": "ac-filter-3d",
+  "event": "rendered",
+  "at": "2026-12-15T20:38:25Z",
+  "details": "ac-filter-3d/renders/ac-filter-3d-30fps-v2.mp4: v2: 3D labels clamped inside the 9:16 safe area (the filter label was cut at the right edge 10.5-11.7 s)",
+  "artifacts": [
+    "ac-filter-3d/renders/ac-filter-3d-30fps-v2.mp4"
+  ]
+}
