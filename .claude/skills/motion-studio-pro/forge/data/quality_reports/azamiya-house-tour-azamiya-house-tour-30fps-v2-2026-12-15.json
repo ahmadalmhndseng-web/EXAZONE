@@ -1,0 +1,122 @@
+{
+  "schema": "quality_report/1",
+  "id": "azamiya-house-tour-azamiya-house-tour-30fps-v2-2026-12-15",
+  "project_id": "azamiya-house-tour",
+  "render_path": "azamiya-house-tour/renders/azamiya-house-tour-30fps-v2.mp4",
+  "created_at": "2026-12-15T23:50:52Z",
+  "media": {
+    "duration_s": 65.77,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "loudness": {
+    "integrated_lufs": -14.03,
+    "true_peak_dbtp": -2.93,
+    "lra": 7.4,
+    "target_lufs": -14.0,
+    "pass": true
+  },
+  "contact_sheet": "azamiya-house-tour/renders/qa/contact.png",
+  "issues": [],
+  "verdict": "needs_review",
+  "policy": "default",
+  "checks": {
+    "placeholders": {
+      "status": "pass",
+      "summary": "no placeholder text"
+    },
+    "media": {
+      "status": "pass",
+      "summary": "1080x1920 @ 30.0 fps, h264/aac"
+    },
+    "loudness": {
+      "status": "pass",
+      "summary": "-14.03 LUFS, TP -2.93 dBTP (target -14.0 ±1.0, TP <= -1.0)",
+      "value": -14.03
+    },
+    "black": {
+      "status": "pass",
+      "summary": "no black frames"
+    },
+    "freeze": {
+      "status": "pass",
+      "summary": "nothing frozen"
+    },
+    "silence": {
+      "status": "pass",
+      "summary": "sound throughout"
+    },
+    "hook": {
+      "status": "pass",
+      "summary": "content on frame 0, first move at 0.1 s",
+      "value": 0.1,
+      "items": [
+        {
+          "first_move_s": 0.1,
+          "frame0_contrast": 0.199
+        }
+      ]
+    },
+    "rhythm": {
+      "status": "pass",
+      "summary": "12/13 visual changes land on a sound (chance 56%)",
+      "value": 0.923,
+      "items": [
+        {
+          "off_sound_s": [
+            22.7
+          ],
+          "chance": 0.564
+        }
+      ]
+    },
+    "interrupt": {
+      "status": "warn",
+      "summary": "30 visual changes, longest stretch without one 5.2 s (limit 4.0 s)",
+      "value": 5.2,
+      "items": [
+        {
+          "from_s": 8.4,
+          "gap_s": 4.4
+        },
+        {
+          "from_s": 29.3,
+          "gap_s": 5.2
+        },
+        {
+          "from_s": 34.5,
+          "gap_s": 4.3
+        }
+      ]
+    },
+    "safe_zone": {
+      "status": "pass",
+      "summary": "all readable text inside the 9:16 safe area"
+    },
+    "readability": {
+      "status": "pass",
+      "summary": "every text block stays long enough to read (rule caption-readability-floor)"
+    }
+  },
+  "rubric": {
+    "hook": 10,
+    "technical": 10
+  },
+  "rubric_pending": [
+    "concept",
+    "composition",
+    "typography",
+    "motion_craft",
+    "transitions",
+    "colour",
+    "sound_design",
+    "brand_cta"
+  ],
+  "warnings": [
+    "interrupt: 30 visual changes, longest stretch without one 5.2 s (limit 4.0 s)"
+  ],
+  "report": "azamiya-house-tour/renders/qa/report.md"
+}

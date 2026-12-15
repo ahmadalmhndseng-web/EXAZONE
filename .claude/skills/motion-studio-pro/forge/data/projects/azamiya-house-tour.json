@@ -26,6 +26,17 @@
       "fps": 30.0,
       "integrated_lufs": -14.01,
       "true_peak_dbtp": -2.93
+    },
+    {
+      "path": "azamiya-house-tour/renders/azamiya-house-tour-30fps-v2.mp4",
+      "sha256": "03a41308997fc11715a9aff2d30f863fab56eea88b44241c441848dfdf0a697f",
+      "tracked_in_git": false,
+      "duration_s": 65.767,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "integrated_lufs": -14.03,
+      "true_peak_dbtp": -2.93
     }
   ],
   "created_at": "2026-12-15T23:07:53Z"
