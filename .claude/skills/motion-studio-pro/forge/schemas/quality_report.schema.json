@@ -106,6 +106,65 @@
         "fail",
         "needs_review"
       ]
+    },
+    "checks": {
+      "type": "object",
+      "description": "Deep QA (forge/qa_deep.py): one entry per check.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "summary"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "pass",
+              "warn",
+              "fail",
+              "skipped"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rubric_pending": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Rubric criteria only a person can score."
+    },
+    "report": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "policy": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+      }
     }
   },
   "required": [

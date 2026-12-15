@@ -124,20 +124,41 @@ def look(frames: np.ndarray) -> dict:
             "saturation": round(float(np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0).mean()), 3)}
 
 
-def audio_features(video: Path) -> dict:
-    sr, hop = 22050, 512
-    r = _run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"])
+SR, HOP = 22050, 512
+
+
+def _flux(video: Path):
+    """Mono audio, its spectral flux and the frames per second of the flux curve, or None without audio."""
+    r = _run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"])
     a = np.frombuffer(r.stdout, np.float32)
-    if r.returncode or len(a) < sr:
-        return {}
-    n = len(a) // hop
-    spec = np.abs(np.fft.rfft(a[:n * hop].reshape(n, hop) * np.hanning(hop), axis=1))
-    flux = np.r_[0.0, np.maximum(0, np.diff(np.log1p(spec), axis=0)).sum(1)]
-    fr = sr / hop
-    # onsets: flux peaks well above the local level
+    if r.returncode or len(a) < SR:
+        return None
+    n = len(a) // HOP
+    spec = np.abs(np.fft.rfft(a[:n * HOP].reshape(n, HOP) * np.hanning(HOP), axis=1))
+    return a, np.r_[0.0, np.maximum(0, np.diff(np.log1p(spec), axis=0)).sum(1)], SR / HOP
+
+
+def _onsets(flux: np.ndarray, fr: float) -> list[int]:
+    """Flux peaks well above the local level, at least 0.1 s apart (indices into flux)."""
+    n = len(flux)
     thr = np.convolve(flux, np.ones(43) / 43, "same") * 1.6 + flux.std() * 0.5
     on = [i for i in range(1, n - 1) if flux[i] > thr[i] and flux[i] >= flux[i - 1] and flux[i] >= flux[i + 1]]
-    on = [i for j, i in enumerate(on) if j == 0 or i - on[j - 1] > 0.1 * fr]
+    return [i for j, i in enumerate(on) if j == 0 or i - on[j - 1] > 0.1 * fr]
+
+
+def onset_times(video: Path) -> list[float]:
+    """Audio onsets (hits, whooshes, word starts) in seconds; [] without audio."""
+    f = _flux(video)
+    return [] if f is None else [round(i / f[2], 3) for i in _onsets(f[1], f[2])]
+
+
+def audio_features(video: Path) -> dict:
+    f = _flux(video)
+    if f is None:
+        return {}
+    a, flux, fr = f
+    sr = SR
+    on = _onsets(flux, fr)
     # tempo: comb over the onset autocorrelation (beat + 2x + 4x lag) beats the half-tempo trap of a single peak
     f = flux - flux.mean()
     ac = np.correlate(f, f, "full")[len(f) - 1:]

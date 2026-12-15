@@ -1,0 +1,102 @@
+{
+  "schema": "quality_report/1",
+  "id": "motion-ad-motion-ad-montage-60fps-2026-12-15",
+  "project_id": "motion-ad",
+  "render_path": "motion-ad/renders/motion-ad-montage-60fps.mp4",
+  "created_at": "2026-12-15T19:41:31Z",
+  "media": {
+    "duration_s": 25.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "loudness": {
+    "integrated_lufs": -13.28,
+    "true_peak_dbtp": -1.6,
+    "lra": 1.9,
+    "target_lufs": -14.0,
+    "pass": true
+  },
+  "contact_sheet": "motion-ad/renders/qa/contact.png",
+  "issues": [],
+  "verdict": "needs_review",
+  "policy": "default",
+  "checks": {
+    "media": {
+      "status": "pass",
+      "summary": "1080x1920 @ 60.0 fps, h264/aac"
+    },
+    "loudness": {
+      "status": "pass",
+      "summary": "-13.28 LUFS, TP -1.6 dBTP (target -14.0 ±1.0, TP <= -1.0)",
+      "value": -13.28
+    },
+    "black": {
+      "status": "pass",
+      "summary": "no black frames"
+    },
+    "freeze": {
+      "status": "pass",
+      "summary": "nothing frozen"
+    },
+    "silence": {
+      "status": "pass",
+      "summary": "sound throughout"
+    },
+    "hook": {
+      "status": "pass",
+      "summary": "content on frame 0, first move at 0.1 s",
+      "value": 0.1,
+      "items": [
+        {
+          "first_move_s": 0.1,
+          "frame0_contrast": 0.055
+        }
+      ]
+    },
+    "rhythm": {
+      "status": "skipped",
+      "summary": "sound too dense to tell (a random cut would land on a sound 80% of the time)",
+      "value": 0.571
+    },
+    "safe_zone": {
+      "status": "pass",
+      "summary": "all readable text inside the 9:16 safe area"
+    },
+    "readability": {
+      "status": "warn",
+      "summary": "1 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)",
+      "value": 1.0,
+      "items": [
+        {
+          "block": "buyDone",
+          "text": "✓ تم الطلب",
+          "start": 17.3,
+          "shown_s": 0.6,
+          "need_s": 1.15,
+          "words": 3
+        }
+      ]
+    }
+  },
+  "rubric": {
+    "hook": 10,
+    "technical": 9
+  },
+  "rubric_pending": [
+    "concept",
+    "composition",
+    "typography",
+    "motion_craft",
+    "transitions",
+    "colour",
+    "sound_design",
+    "brand_cta"
+  ],
+  "warnings": [
+    "readability: 1 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)"
+  ],
+  "report": "motion-ad/renders/qa/report.md"
+}

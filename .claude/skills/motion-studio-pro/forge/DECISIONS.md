@@ -200,3 +200,24 @@ add a new one that supersedes it.
 - **Context:** The four candidates of D-024 passed quality, provenance and executability. The user replied "1234 اعتمد".
 - **Decision:** Approved portrait-fov-3d, caption-readability-floor, hide-world-under-endcard and textin-slam-return-time (`knowledge approve ... --said "1234 اعتمد"`, which re-ran all checks first). As announced in D-024, the SKILL.md caption gotcha now matches the approved rule (0.4 s + 0.25 s per word instead of 0.5 + 0.3). Approving the slam rule records the known gap; motion-kit.js is NOT changed, because fixing it is a separate decision (it could shift the timing of delivered projects on re-render).
 - **Consequences:** `references/approved-knowledge.md` lists the four rules and the skill reads it before designing. `knowledge revalidate` re-runs their checks.
+
+## D-029 — Deep QA measures what the rubric asks a person to spot
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 8. `forge qa` only made a contact sheet and measured loudness; the rubric's mechanical items (blank frames, frozen picture, hook, text under the app UI, captions too short to read, cuts off the sound) were left to the eye.
+- **Decision:** `forge/qa_deep.py`, run by `forge qa` (and so by the pipeline's qa stage): ffmpeg blackdetect / freezedetect / silencedetect in one decode; hook and rhythm from the existing analysis engine (`analysis.onset_times` was split out of `audio_features`, whose output is unchanged); safe zones and reading time from `tools/probe_layout.cjs`, which plays the project's own `window.__timelines` in headless Chromium every 0.1 s and records where readable text is. Thresholds live in `config/qa.json` (schema `qa_policy/1`); the reading-time floor is the approved rule `caption-readability-floor` (0.4 s + 0.25 s/word). Results go into the quality report as optional fields (`checks`, `warnings`, `rubric`, `rubric_pending`, `evidence`, `report`), so older reports stay valid; `renders/qa/report.md` is the human-readable version and `safe-zone-N.png` frames show the worst offenders. `--quick` keeps the old behaviour; `--no-layout` skips Chromium.
+- **Consequences:** Only two rubric criteria are scored by machine (hook, technical); the other eight stay `rubric_pending` for a person. The verdict is still `fail` or `needs_review`, never `pass` (D-027).
+
+## D-030 — QA thresholds were calibrated on the seven delivered renders
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** First runs flagged things that are design, not defects.
+- **Decision:** Motion threshold for the hook 0.15 (slow camera pushes measure 0.2–0.3, a still frame ~0.03–0.1). Silence or a frozen picture that runs to the end is the end card (pass, noted). Black under 0.3 s mid-video is a dip inside a transition (warn); longer, or at the start, fails. Text cut by the frame edge (scrolling out, marquees, giant background type) is not judged. Rhythm is judged against chance (share of the timeline within ±0.15 s of an onset) and skipped when chance is above 60 %, which is the case for every delivered render with a dense SFX/drum bed — so on those projects the check honestly says it cannot tell. Safe zones (top 12 %, bottom 20 %, left 5 %, right 11 % for 9:16) are a conservative guide, not measured from the apps.
+- **Consequences:** Findings on delivered work, left for the user to decide (nothing was changed): talabatey-family-vo is -15.03 LUFS (fail); dar-coffee-demo has a 0.15 s dip to black at 6.2 s; talabatey-family's chat scrolls under the top UI zone and its typing indicators/member line change faster than the reading floor; ac-filter and ac-filter-3d show "مو عادي" for 0.7 s (floor 0.9 s); ac-filter-3d puts labels near the top-left corner; talabatey-ad shows "✓ وصل طلبك!" for 0.3 s.
+
+## D-031 — QA output folders are not committed
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Contact sheets are ~4 MB each and rebuilt by every QA run; ac-filter and ac-filter-3d already ignored their `renders/`.
+- **Decision:** The root `.gitignore` ignores `*/renders/qa/`. The quality report JSON (in `forge/data/quality_reports/`) is the committed record; it holds every measured value.
+- **Consequences:** Paths to contact sheets and evidence frames in a report point at files that exist only where QA ran; re-run `forge qa` to rebuild them.

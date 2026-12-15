@@ -16,6 +16,7 @@ Score each criterion 0–10 from the contact sheet (`scripts/qa.sh`), targeted s
 | 10 | **Technical** | 1080×1920 60fps h264+aac, −14 LUFS, check: 0 errors, safe areas respected | wrong size, clipping audio, text in UI zones |
 
 ## Mechanical checks (must all pass)
+- `forge.py qa` measures most of these (and scores hook + technical); its `report.md` lists what it found.
 - `npx hyperframes check`: 0 errors. Acceptable warnings: nested_structure, emoji contrast false positives, decoration marked `data-layout-ignore`.
 - ffprobe: expected size/fps/duration, audio stream present.
 - Loudness −15…−13 LUFS, true peak ≤ −1 dBTP.

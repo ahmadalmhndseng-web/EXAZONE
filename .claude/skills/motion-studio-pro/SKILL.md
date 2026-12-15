@@ -63,7 +63,7 @@ Read the contact sheet image the snapshot prints. Look for: elements visible bef
 npx --yes hyperframes@0.10.46 render --fps 60 --quality high --output renders/<name>-60fps.mp4   # ~3 min for 20s
 bash SKILL_DIR/scripts/qa.sh <dest> renders/<name>-60fps.mp4      # contact sheet every 0.5s + streams + loudness
 ```
-Read `renders/qa/contact.png`, then score with `references/qa-rubric.md` (10 criteria × 10). Ship at ≥ 80 with no criterion < 6; otherwise fix the weakest criterion and re-render.
+Run `python SKILL_DIR/forge/forge.py qa <dest> renders/<name>-60fps.mp4 --record` for the measured checks (black/frozen frames, silence, hook, text under the app UI, reading time, cuts vs sound; report in `renders/qa/report.md`, worst safe-zone frames in `renders/qa/safe-zone-N.png`). Fix every ❌, look at every ⚠️. Read `renders/qa/contact.png`, then score with `references/qa-rubric.md` (10 criteria × 10). Ship at ≥ 80 with no criterion < 6; otherwise fix the weakest criterion and re-render.
 
 ### 8. Deliver
 Send the MP4 (SendUserFile, display render). In the reply: what the ad does scene by scene (short), the rubric score with the one or two weakest points, the facts/placeholders the user must confirm, which voice/music was used, and 2–3 concrete next options (another concept, other formats, per-character voices, captions version). Commit the project if working in a repo.

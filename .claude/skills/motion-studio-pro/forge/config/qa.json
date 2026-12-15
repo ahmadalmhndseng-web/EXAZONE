@@ -1,0 +1,62 @@
+{
+  "schema": "qa_policy/1",
+  "id": "default",
+  "notes": "Thresholds of forge qa. Safe zones are a conservative union of the UI that Reels, TikTok and Shorts lay over a 9:16 video (title bar, caption and buttons); they are guidance, not measured from the apps. Calibrated on the delivered renders (DECISIONS D-029..).",
+  "safe_zones": {
+    "9:16": {
+      "top": 0.12,
+      "bottom": 0.2,
+      "left": 0.05,
+      "right": 0.11
+    },
+    "default": {
+      "top": 0.05,
+      "bottom": 0.05,
+      "left": 0.05,
+      "right": 0.05
+    }
+  },
+  "layout": {
+    "step_s": 0.1,
+    "min_overlap_px": 12,
+    "min_opacity": 0.5
+  },
+  "readability": {
+    "rule": "caption-readability-floor",
+    "base_s": 0.4,
+    "per_word_s": 0.25,
+    "tolerance_s": 0.1
+  },
+  "black": {
+    "min_s": 0.1,
+    "pixel_threshold": 0.1,
+    "picture_threshold": 0.98,
+    "edge_s": 0.2,
+    "fail_s": 0.3
+  },
+  "freeze": {
+    "noise": 0.003,
+    "warn_s": 2.5
+  },
+  "silence": {
+    "noise_db": -45,
+    "warn_s": 1.0
+  },
+  "hook": {
+    "blank_contrast": 0.02,
+    "motion_threshold": 0.15,
+    "first_move_by_s": 1.0,
+    "late_move_s": 1.5
+  },
+  "rhythm": {
+    "tolerance_s": 0.15,
+    "min_cuts": 4,
+    "margin_over_chance": 0.1,
+    "max_chance": 0.6
+  },
+  "loudness": {
+    "target_lufs": -14.0,
+    "tolerance_lu": 1.0,
+    "max_true_peak_dbtp": -1.0
+  }
+}

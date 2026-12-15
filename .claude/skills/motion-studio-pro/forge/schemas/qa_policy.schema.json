@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/qa_policy.schema.json",
+  "title": "Thresholds of forge qa",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "safe_zones",
+    "layout",
+    "readability",
+    "black",
+    "freeze",
+    "silence",
+    "hook",
+    "rhythm",
+    "loudness"
+  ],
+  "properties": {
+    "schema": {
+      "const": "qa_policy/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "safe_zones": {
+      "type": "object",
+      "required": [
+        "default"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "properties": {
+          "top": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "bottom": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "left": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "right": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_s",
+        "min_overlap_px",
+        "min_opacity"
+      ],
+      "properties": {
+        "step_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "min_overlap_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "readability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "base_s",
+        "per_word_s",
+        "tolerance_s"
+      ],
+      "properties": {
+        "rule": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+        },
+        "base_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "per_word_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tolerance_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "black": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_s",
+        "pixel_threshold",
+        "picture_threshold",
+        "edge_s",
+        "fail_s"
+      ],
+      "properties": {
+        "min_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pixel_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "picture_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "edge_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fail_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "freeze": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noise",
+        "warn_s"
+      ],
+      "properties": {
+        "noise": {
+          "type": "number",
+          "minimum": 0
+        },
+        "warn_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "silence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noise_db",
+        "warn_s"
+      ],
+      "properties": {
+        "noise_db": {
+          "type": "number"
+        },
+        "warn_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blank_contrast",
+        "motion_threshold",
+        "first_move_by_s",
+        "late_move_s"
+      ],
+      "properties": {
+        "blank_contrast": {
+          "type": "number",
+          "minimum": 0
+        },
+        "motion_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "first_move_by_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "late_move_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tolerance_s",
+        "min_cuts",
+        "margin_over_chance",
+        "max_chance"
+      ],
+      "properties": {
+        "tolerance_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_cuts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "margin_over_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_chance": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "loudness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_lufs",
+        "tolerance_lu",
+        "max_true_peak_dbtp"
+      ],
+      "properties": {
+        "target_lufs": {
+          "type": "number"
+        },
+        "tolerance_lu": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_true_peak_dbtp": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

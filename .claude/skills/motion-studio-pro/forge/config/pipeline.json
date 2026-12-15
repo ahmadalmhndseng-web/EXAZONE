@@ -26,7 +26,7 @@
      "outputs": ["renders/*.mp4"],
      "command": ["{npx}", "--yes", "hyperframes@0.10.46", "render", "--fps", "{fps}", "--quality", "high",
                  "--output", "renders/{name}-{fps}fps.mp4"], "gate": {"type": "outputs_exist"}, "long": true},
-    {"id": "qa", "title": "QA: contact sheet + loudness", "kind": "auto", "agent": "qa-reviewer", "needs": ["render"],
+    {"id": "qa", "title": "QA: contact sheet, loudness + deep checks", "kind": "auto", "agent": "qa-reviewer", "needs": ["render"],
      "inputs": ["renders/*.mp4"], "outputs": [],
      "command": ["{py}", "{forge}", "qa", "{project}", "{latest_render}", "--record"], "gate": {"type": "qa_verdict"}},
     {"id": "review", "title": "User review", "kind": "human", "agent": "user", "needs": ["qa"],

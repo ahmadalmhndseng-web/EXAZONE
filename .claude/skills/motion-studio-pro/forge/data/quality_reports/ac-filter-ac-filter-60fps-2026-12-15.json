@@ -3,7 +3,7 @@
   "id": "ac-filter-ac-filter-60fps-2026-12-15",
   "project_id": "ac-filter",
   "render_path": "ac-filter/renders/ac-filter-60fps.mp4",
-  "created_at": "2026-12-15T18:56:47Z",
+  "created_at": "2026-12-15T19:40:58Z",
   "media": {
     "duration_s": 34.0,
     "width": 1080,
@@ -21,5 +21,132 @@
   },
   "contact_sheet": "ac-filter/renders/qa/contact.png",
   "issues": [],
-  "verdict": "needs_review"
+  "verdict": "needs_review",
+  "policy": "default",
+  "checks": {
+    "media": {
+      "status": "pass",
+      "summary": "1080x1920 @ 60.0 fps, h264/aac"
+    },
+    "loudness": {
+      "status": "pass",
+      "summary": "-14.49 LUFS, TP -1.34 dBTP (target -14.0 ±1.0, TP <= -1.0)",
+      "value": -14.49
+    },
+    "black": {
+      "status": "pass",
+      "summary": "no black frames"
+    },
+    "freeze": {
+      "status": "pass",
+      "summary": "only the final hold is still (2.28 s)",
+      "items": [
+        {
+          "start": 31.72,
+          "end": 34.0,
+          "seconds": 2.28,
+          "end_hold": true
+        }
+      ]
+    },
+    "silence": {
+      "status": "pass",
+      "summary": "only the tail is silent (1.99 s)",
+      "items": [
+        {
+          "start": 32.01,
+          "end": 34.01,
+          "seconds": 1.99,
+          "tail": true
+        }
+      ]
+    },
+    "hook": {
+      "status": "pass",
+      "summary": "content on frame 0, first move at 0.1 s",
+      "value": 0.1,
+      "items": [
+        {
+          "first_move_s": 0.1,
+          "frame0_contrast": 0.199
+        }
+      ]
+    },
+    "rhythm": {
+      "status": "pass",
+      "summary": "9/14 visual changes land on a sound (chance 53%)",
+      "value": 0.643,
+      "items": [
+        {
+          "off_sound_s": [
+            6.6,
+            14.1,
+            15.5,
+            27.0,
+            27.9
+          ],
+          "chance": 0.528
+        }
+      ]
+    },
+    "safe_zone": {
+      "status": "warn",
+      "summary": "1 text block(s) under the 9:16 UI zones",
+      "value": 1.0,
+      "items": [
+        {
+          "block": "disp",
+          "text": "16°",
+          "zone": "top",
+          "first_s": 13.7,
+          "last_s": 24.9,
+          "max_px": 198,
+          "rect": [
+            166,
+            32,
+            82,
+            91
+          ],
+          "worst_s": 24.7
+        }
+      ]
+    },
+    "readability": {
+      "status": "warn",
+      "summary": "1 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)",
+      "value": 1.0,
+      "items": [
+        {
+          "block": "b6",
+          "text": "مو عادي",
+          "start": 6.6,
+          "shown_s": 0.7,
+          "need_s": 0.9,
+          "words": 2
+        }
+      ]
+    }
+  },
+  "rubric": {
+    "hook": 10,
+    "technical": 8
+  },
+  "rubric_pending": [
+    "concept",
+    "composition",
+    "typography",
+    "motion_craft",
+    "transitions",
+    "colour",
+    "sound_design",
+    "brand_cta"
+  ],
+  "warnings": [
+    "safe_zone: 1 text block(s) under the 9:16 UI zones",
+    "readability: 1 text block(s) shorter than 0.4 s + 0.25 s/word (approved rule caption-readability-floor)"
+  ],
+  "evidence": [
+    "ac-filter/renders/qa/safe-zone-1.png"
+  ],
+  "report": "ac-filter/renders/qa/report.md"
 }

@@ -664,7 +664,7 @@ def style_from_project(pid: str) -> dict | None:
 
 
 # ---------------------------------------------------------------- QA (port of scripts/qa.sh)
-def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5) -> dict:
+def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5, deep: bool = True, layout: bool = True) -> dict:
     out = pdir / "renders" / "qa"; out.mkdir(parents=True, exist_ok=True)
     info = probe(video)
     n = max(1, math.ceil(info.get("duration_s", 1) / every)); rows = (n + cols - 1) // cols
@@ -681,6 +681,17 @@ def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5) -> dict:
            "render_path": rel(video), "created_at": now(), "media": {k: v for k, v in info.items() if v is not None},
            "loudness": loud, "contact_sheet": rel(out / "contact.png"), "issues": issues,
            "verdict": "needs_review" if not issues else "fail"}   # a human/visual pass decides "pass"
+    if deep:                                                   # phase 8: measured checks (forge/qa_deep.py)
+        import qa_deep as Q
+        pol = Q.load_policy()
+        d = Q.run(pdir, video, info, rep["loudness"] or {}, pol, layout=layout)
+        rep.update(policy=pol["id"], checks=d["checks"], rubric=d["rubric"], rubric_pending=d["rubric_pending"],
+                   issues=d["issues"], warnings=d["warnings"], verdict="fail" if d["issues"] else "needs_review")
+        if d["evidence"]:
+            rep["evidence"] = [rel(p) for p in d["evidence"]]
+        md = out / "report.md"
+        rep["report"] = rel(md)
+        md.write_text(Q.report_md(rep), encoding="utf-8")
     return rep
 
 
@@ -773,6 +784,8 @@ def main(argv=None) -> int:
     sub.add_parser("compare")
     q = sub.add_parser("qa"); q.add_argument("project"); q.add_argument("video")
     q.add_argument("--cols", type=int, default=6); q.add_argument("--every", type=float, default=0.5); q.add_argument("--record", action="store_true")
+    q.add_argument("--quick", action="store_true", help="contact sheet + loudness only (the phase-1 checks)")
+    q.add_argument("--no-layout", action="store_true", help="skip the Chromium safe-zone/readability probe")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")       # Arabic output on a Windows console
@@ -814,7 +827,7 @@ def main(argv=None) -> int:
             exp = KIND_DIR.get(rec.get("schema", "/").split("/")[0])
             if exp and not rel(p).startswith(rel(DATA) + "/" + exp + "/"):
                 bad += 1; print(f"{rel(p)}: should live under data/{exp}/")
-        for pol in (FORGE / "config" / "providers.json", FORGE / "config" / "pipeline.json"):
+        for pol in (FORGE / "config" / "providers.json", FORGE / "config" / "pipeline.json", FORGE / "config" / "qa.json"):
             n += 1
             for e in validate_record(read_json(pol)):
                 bad += 1; print(f"{rel(pol)}: {e}")
@@ -1014,7 +1027,7 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "qa":
         pdir = find_project(args.project)
-        rep = qa(pdir, Path(args.video).resolve(), args.cols, args.every)
+        rep = qa(pdir, Path(args.video).resolve(), args.cols, args.every, deep=not args.quick, layout=not args.no_layout)
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         if args.record:
             write_json(DATA / "quality_reports" / f"{rep['id']}.json", rep)
