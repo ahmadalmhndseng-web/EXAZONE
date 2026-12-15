@@ -291,3 +291,10 @@ add a new one that supersedes it.
 - **Context:** The pasted "pro-video-motion-director" skill brings rules from outside MOTIONFORGE. Knowledge needs an executable check and the user's own approval (D-022).
 - **Decision:** Four candidates, each with a test in `tests/test_knowledge_rules.py`, all three checks passing, status pending the user: `pattern-interrupt-4s`, `no-linear-reveals` (linear easing stays legal for constant-speed motion, which the repo uses widely — the pasted "no linear easing" was narrowed to fades), `arabic-word-split-only`, `text-clip-padding` (found while building D-039). Not proposed, because nothing here can check them yet: cut on action, J/L cuts, the 180°/30° rules (need a footage-editing pipeline), AI-clip length 1.5–2.5 s and style locks (need a paid video provider, D-033). Conflicts kept as they are, on evidence: `window.seekTo` vs `__timelines` (HyperFrames contract), a symmetric 80 % safe zone vs the per-side zones of `config/qa.json`, a 2 s hook vs our first move ≤ 1 s.
 - **Consequences:** Nothing from the paste is "approved knowledge" until the user approves each id by name.
+
+## D-042 — The six delivered projects keep their Cairo files as they were
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The swapped Cairo weights were fixed in the shared font set (D-034), but the six delivered projects carry their own copies. The user was asked whether to fix them and render v2 files and answered "لا اريد تخطى" (skip it).
+- **Decision:** No change to those projects and no v2 renders for this reason. New projects get the corrected fonts.
+- **Consequences:** Re-rendering an old project from source would still use its old Cairo copies; the delivered MP4s are unaffected.
