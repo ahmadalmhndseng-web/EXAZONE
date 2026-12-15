@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="events.js"></script>
+    <style>
+      @font-face { font-family: "Cairo"; font-weight: 400; src: url("fonts/Cairo-400.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 700; src: url("fonts/Cairo-700.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 900; src: url("fonts/Cairo-900.ttf") format("truetype"); }
+      @font-face { font-family: "Emoji"; src: url("fonts/NotoColorEmoji.ttf") format("truetype"); }
+      :root { --bg: #fff3f2; --ink: #22151a; --muted: #6b555b; --red: #e93946; --red-text: #d42736; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Cairo", "Emoji", sans-serif; color: var(--ink); }
+      #stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+      .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+      #glow1 { width: 1400px; height: 1400px; left: -300px; top: -700px; background: radial-gradient(circle, rgba(233, 57, 70, 0.28) 0%, rgba(233, 57, 70, 0) 62%); }
+      #glow2 { width: 1600px; height: 1200px; left: -260px; top: 1150px; background: radial-gradient(ellipse, rgba(233, 57, 70, 0.32) 0%, rgba(233, 57, 70, 0) 65%); }
+      #dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(233, 57, 70, 0.18) 2px, rgba(233, 57, 70, 0) 2.6px); background-size: 34px 34px; }
+
+      /* decorative app icons, outside the safe area */
+      .deco { position: absolute; border-radius: 26%; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(120, 20, 30, 0.45); }
+      .deco img { width: 104%; height: 104%; margin: -2% 0 0 -2%; display: block; }
+
+      /* chat panel */
+      #panel { position: absolute; left: 96px; top: 300px; width: 704px; height: 950px; border-radius: 48px; overflow: hidden; background: #efe6e1;
+        box-shadow: 0 60px 120px -30px rgba(120, 20, 30, 0.45), 0 0 0 1px rgba(120, 20, 30, 0.06); }
+      #pchat { position: absolute; left: 0; top: 0; width: 704px; height: 950px; }
+      #pchat::before { content: ""; position: absolute; inset: 0; opacity: 0.5;
+        background-image: radial-gradient(circle, rgba(150, 110, 100, 0.18) 2px, transparent 2.6px); background-size: 26px 26px; }
+      #head { position: absolute; left: 0; right: 0; top: 0; height: 128px; background: #fff; direction: rtl; display: flex; align-items: center; gap: 22px; padding: 0 26px;
+        box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.25); }
+      #gav { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8f97, #e93946 70%); display: flex; align-items: center; justify-content: center;
+        font-size: 44px; flex-shrink: 0; }
+      #htxt { position: relative; flex: 1; height: 100px; }
+      #htitle { font-size: 46px; font-weight: 900; line-height: 1.25; }
+      .hsub { position: absolute; right: 0; top: 58px; font-size: 30px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .hsub.typ { color: #1f8a4c; opacity: 0; }
+      #hicons { display: flex; gap: 22px; font-size: 40px; color: var(--muted); }
+
+      #view { position: absolute; left: 24px; top: 138px; width: 660px; height: 800px; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px); mask-image: linear-gradient(to bottom, transparent 0, #000 40px); }
+      #list { position: absolute; left: 0; top: 0; width: 660px; }
+      .row { position: absolute; left: 0; width: 660px; direction: rtl; display: flex; }
+      .row.me { justify-content: flex-end; }
+      .row.sys { justify-content: center; }
+      .bub { position: relative; background: #fff; border-radius: 30px 8px 30px 30px; padding: 12px 26px 14px; box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+      .me .bub { background: #ffdfe2; border-radius: 8px 30px 30px 30px; }
+      .bub .nm { display: block; font-size: 28px; font-weight: 900; line-height: 1.3; }
+      .bub .tx { display: block; font-size: 40px; font-weight: 700; line-height: 1.35; }
+      .sys .pill { background: #fff8e1; border-radius: 999px; padding: 6px 34px; font-size: 34px; font-weight: 900; color: var(--ink); box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+      .react { position: absolute; bottom: -26px; left: 22px; background: #fff; border-radius: 999px; padding: 0 12px; font-size: 32px; line-height: 46px; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.3); opacity: 0; }
+
+      .card { width: 540px; border-radius: 12px 34px 34px 34px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px -10px rgba(120, 20, 30, 0.4); white-space: nowrap; }
+      .card .ban { height: 150px; background: linear-gradient(135deg, #e93946, #c41f2e); display: flex; align-items: center; gap: 22px; padding: 0 26px; color: #fff; }
+      .card .ban .lg { width: 104px; height: 104px; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7); }
+      .card .ban .lg img { width: 100%; height: 100%; display: block; }
+      .card .ban b { font-size: 50px; font-weight: 900; line-height: 1.1; display: block; }
+      .card .ban i { font-style: normal; font-size: 30px; font-weight: 700; opacity: 0.95; }
+      .card .ln { font-size: 36px; font-weight: 900; padding: 6px 28px; }
+      .card .ln:first-of-type { padding-top: 16px; }
+      .ord .oh { font-size: 40px; font-weight: 900; padding: 18px 28px 8px; }
+      .ord .it { display: flex; align-items: center; gap: 18px; padding: 6px 28px; font-size: 36px; font-weight: 700; }
+      .ord .it .th { width: 62px; height: 62px; border-radius: 18px; overflow: hidden; flex-shrink: 0; }
+      .ord .it .th img { width: 104%; height: 104%; margin: -2% 0 0 -2%; display: block; }
+      .ord .it .q { margin-right: auto; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+      .ord .st { position: relative; margin: 12px 24px 22px; height: 66px; border-radius: 999px; background: #f3e7e8; font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+      .ord .st span { position: absolute; }
+      .ord .st .done { color: #fff; opacity: 0; }
+      .ord .st .bg { position: absolute; inset: 0; border-radius: 999px; background: var(--red); opacity: 0; }
+
+      /* end */
+      #plogo { position: absolute; inset: 0; opacity: 0; background: #e93946; }
+      #plogo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #pwhite { position: absolute; inset: 0; background: #fffdfc; opacity: 0; }
+      #pend { position: absolute; left: 50%; top: 50%; width: 660px; height: 700px; margin: -350px 0 0 -330px; direction: rtl; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 22px; text-align: center; opacity: 0; }
+      .logoTile { width: 190px; height: 190px; border-radius: 48px; overflow: hidden; box-shadow: 0 24px 50px -16px rgba(233, 57, 70, 0.6); }
+      .logoTile img { width: 100%; height: 100%; display: block; }
+      .tag { font-size: 52px; font-weight: 900; line-height: 1.25; white-space: nowrap; }
+      .cta { padding: 16px 56px; border-radius: 999px; background: var(--red); color: #fff; font-size: 52px; font-weight: 900; white-space: nowrap; box-shadow: 0 20px 40px -14px rgba(233, 57, 70, 0.7); }
+      .perk { font-size: 36px; font-weight: 700; color: var(--red-text); white-space: nowrap; }
+      #endHead { position: absolute; left: 120px; width: 660px; top: 300px; height: 230px; direction: rtl; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      #endHead .l1 { font-size: 66px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+      #endHead .l2 { font-size: 96px; font-weight: 900; line-height: 1.15; color: var(--red-text); white-space: nowrap; }
+      #endHead span { display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="26" data-track-index="0">
+        <div class="glow" id="glow1" data-layout-allow-overflow></div>
+        <div class="glow" id="glow2" data-layout-allow-overflow></div>
+        <div id="dots"></div>
+
+        <div class="deco" data-layout-allow-overflow id="d1" style="left:850px;top:330px;width:190px;height:190px"><img src="assets/burger.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d2" style="left:880px;top:700px;width:160px;height:160px"><img src="assets/donut.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d3" style="left:860px;top:1040px;width:180px;height:180px"><img src="assets/off50.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d4" style="left:120px;top:1380px;width:200px;height:200px"><img src="assets/meat.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d5" style="left:440px;top:1470px;width:180px;height:180px"><img src="assets/icecream.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d6" style="left:740px;top:1360px;width:210px;height:210px"><img src="assets/scooter.png" alt="" /></div>
+        <div class="deco" data-layout-allow-overflow id="d7" style="left:-60px;top:560px;width:150px;height:150px"><img src="assets/cart.png" alt="" /></div>
+
+        <div id="endHead"><div class="l1"><span>قروب العائلة اتّفق</span></div><div class="l2"><span>لأول مرة 😂</span></div></div>
+
+        <div id="panel">
+          <div id="pchat">
+            <div id="head">
+              <div id="gav">🏠</div>
+              <div id="htxt">
+                <div id="htitle">العائلة ❤️</div>
+                <div class="hsub" id="members">ماما، بابا، علي، سارة، أنت</div>
+              </div>
+              <div id="hicons">📞</div>
+            </div>
+            <div id="view"><div id="list"></div></div>
+          </div>
+          <div id="plogo"><img src="assets/logo.png" alt="" /></div>
+          <div id="pwhite"></div>
+          <div id="pend">
+            <div class="logoTile" id="e1"><img src="assets/logo.png" alt="طلباتي" /></div>
+            <div class="tag" id="e2">كل طلباتكم بمكان واحد</div>
+            <div class="cta" id="e3">حمّل طلباتي الآن</div>
+            <div class="perk" id="e4">بدون اشتراك • خصم 50%</div>
+          </div>
+        </div>
+      </div>
+      <audio id="music" data-start="0" data-duration="26" data-track-index="1" src="audio/final.wav" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const PEOPLE = {
+        mama: { name: "ماما", color: "#c0265e" },
+        baba: { name: "بابا", color: "#2a62b8" },
+        ali: { name: "علي", color: "#1b7f45" },
+        sara: { name: "سارة", color: "#8a3fc4" },
+        me: { name: "أنت" },
+      };
+      const H = { msg: 118, me: 82, card: 368, order: 440, sys: 64 };
+      const share = `<div class="card"><div class="ban"><div class="lg"><img src="assets/logo.png" alt=""></div><div><b>طلباتي</b><i>talabatey</i></div></div>
+        <div class="ln">🔥 خصم يوصل 50%</div><div class="ln">🛵 توصيل أرخص</div><div class="ln">✅ بدون اشتراك ولا برو</div></div>`;
+      const order = `<div class="card ord"><div class="oh">🧾 طلب العائلة</div>
+        <div class="it"><div class="th"><img src="assets/burger.png" alt=""></div><span>برغر</span><span class="q">×2</span></div>
+        <div class="it"><div class="th"><img src="assets/donut.png" alt=""></div><span>دونات</span><span class="q">×3</span></div>
+        <div class="it"><div class="th"><img src="assets/meat.png" alt=""></div><span>مشاوي</span><span class="q">×1</span></div>
+        <div class="st"><div class="bg"></div><span class="wait">جاري الطلب…</span><span class="done">✓ تم الطلب</span></div></div>`;
+      const MSGS = [
+        { who: "mama", t: 0.0, tx: "شنو نتعشى الليلة؟ 🤔" },
+        { who: "baba", t: 1.5, tx: "شي رخيص… الشهر بعده طويل 😅" },
+        { who: "ali", t: 2.8, tx: "برغر!! 🍔🍔" },
+        { who: "sara", t: 3.8, tx: "لا والله… حلويات 🍩" },
+        { who: "mama", t: 5.0, tx: "كل واحد يريد شي 😤" },
+        { who: "baba", t: 6.2, tx: "وبدون اشتراكات رجاءً 🙅" },
+        { who: "me", t: 8.0, kind: "card", html: share },
+        { who: "me", t: 9.5, tx: "كل واحد يختار اللي يريده 😎" },
+        { who: "ali", t: 10.8, tx: "برغر ✅" },
+        { who: "sara", t: 11.6, tx: "دونات ✅" },
+        { who: "mama", t: 12.4, tx: "وأني مشاوي 😍" },
+        { who: "baba", t: 13.4, tx: "وبخصم؟! 😳" },
+        { who: "me", t: 14.4, tx: "50% وبدون اشتراك 🔥" },
+        { who: "me", t: 15.6, kind: "order", html: order, id: "ordc" },
+        { who: "sys", t: 17.4, tx: "🛵 الطلب بالطريق…" },
+        { who: "sys", t: 19.0, tx: "✅ وصل الطلب!" },
+        { who: "baba", t: 19.8, tx: "عاشت إيدك ابني 👏", react: "❤️", rt: 20.9 },
+        { who: "mama", t: 20.4, tx: "تسلم يا روحي ❤️" },
+      ];
+
+      // ---- build rows (deterministic layout with fixed heights) ----
+      const list = document.getElementById("list");
+      const GAP = 18, VIEW = 800;
+      let y = 24;
+      MSGS.forEach((m, i) => {
+        const kind = m.kind || (m.who === "sys" ? "sys" : m.who === "me" ? "me" : "msg");
+        const row = document.createElement("div");
+        row.className = "row" + (m.who === "me" ? " me" : m.who === "sys" ? " sys" : "");
+        row.id = "m" + i;
+        row.style.top = y + "px";
+        if (kind === "sys") row.innerHTML = `<div class="pill">${m.tx}</div>`;
+        else if (kind === "card" || kind === "order") row.innerHTML = m.html;
+        else {
+          const p = PEOPLE[m.who];
+          row.innerHTML = `<div class="bub">${m.who !== "me" ? `<span class="nm" style="color:${p.color}">${p.name}</span>` : ""}<span class="tx">${m.tx}</span>${m.react ? `<span class="react">${m.react}</span>` : ""}</div>`;
+        }
+        list.appendChild(row);
+        m.kind = kind; m.top = y; m.h = H[kind] + (m.react ? 20 : 0);
+        y += m.h + GAP;
+      });
+
+      // header "typing…" labels
+      const htxt = document.getElementById("htxt");
+      ["mama", "baba", "ali", "sara", "me"].forEach((w) => {
+        const s = document.createElement("div");
+        s.className = "hsub typ"; s.id = "typ-" + w;
+        s.textContent = (w === "me" ? "أنت تكتب" : PEOPLE[w].name + " تكتب") + "…";
+        if (w === "baba" || w === "ali") s.textContent = PEOPLE[w].name + " يكتب…";
+        htxt.appendChild(s);
+      });
+
+      gsap.set("#panel", { transformPerspective: 1800 });
+      // ---- ambient ----
+      ["#d1", "#d2", "#d3", "#d4", "#d5", "#d6", "#d7"].forEach((d, i) => {
+        tl.fromTo(d, { y: 0, rotation: -8 + i * 3 }, { y: -26, rotation: 4 - i * 2, duration: 2 + (i % 3) * 0.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+        tl.from(d, { scale: 0, opacity: 0, duration: 0.6, ease: "back.out(2)" }, 0.1 + i * 0.07);
+      });
+      tl.fromTo("#dots", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px -340px", duration: 26, ease: "none" }, 0);
+      tl.fromTo("#glow2", { scale: 1 }, { scale: 1.15, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#panel", { y: 40, scale: 0.96 }, { y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+
+      // ---- messages ----
+      let prevT = 0;
+      MSGS.forEach((m, i) => {
+        const sel = "#m" + i;
+        // typing indicator in the header
+        if (m.who !== "sys") {
+          const ts = Math.max(prevT + 0.2, m.t - (m.kind === "card" ? 1.2 : 0.75));
+          if (ts < m.t - 0.1) {
+            tl.set("#members", { opacity: 0 }, ts);
+            tl.set("#typ-" + m.who, { opacity: 1 }, ts);
+            tl.set("#typ-" + m.who, { opacity: 0 }, m.t);
+            tl.set("#members", { opacity: 1 }, m.t);
+          }
+        }
+        prevT = m.t;
+        // scroll so the new message is visible
+        const bottom = m.top + m.h + 30;
+        if (bottom > VIEW) tl.to("#list", { y: VIEW - bottom, duration: 0.4, ease: "power3.out" }, m.t - 0.06);
+        // bubble pop
+        const origin = m.who === "me" ? "0% 100%" : m.who === "sys" ? "50% 50%" : "100% 100%";
+        if (m.t === 0) { tl.fromTo(sel, { scale: 0.8, transformOrigin: origin }, { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 0.05); return; }
+        tl.fromTo(sel, { opacity: 0, scale: 0.55, transformOrigin: origin }, { opacity: 1, scale: 1, duration: m.kind === "card" || m.kind === "order" ? 0.5 : 0.36, ease: "back.out(2.2)" }, m.t);
+        if (m.react) tl.fromTo(sel + " .react", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)" }, m.rt);
+      });
+      // order status
+      tl.to("#m13 .wait", { opacity: 0, duration: 0.15 }, 16.3);
+      tl.to("#m13 .st .bg", { opacity: 1, duration: 0.2 }, 16.3);
+      tl.fromTo("#m13 .done", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 16.38);
+      // beat punches on the big moments
+      [8.0, 15.6].forEach((t) => tl.fromTo("#panel", { scale: 1.03 }, { scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t));
+      tl.fromTo("#gav", { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 19.0);
+
+      // ---- 0:21.6 the chat folds into the app icon, flips into the end card ----
+      tl.to("#pchat", { opacity: 0, duration: 0.25, ease: "power2.in" }, 21.6);
+      tl.to("#plogo", { opacity: 1, duration: 0.25, ease: "power2.inOut" }, 21.65);
+      tl.to("#panel", { x: 214, y: 450, width: 280, height: 280, borderRadius: 70, duration: 0.55, ease: "expo.inOut" }, 21.65);
+      tl.to("#panel", { rotationY: 90, duration: 0.22, ease: "power2.in" }, 22.3);
+      tl.set("#plogo", { opacity: 0 }, 22.52);
+      tl.set("#pwhite", { opacity: 1 }, 22.52);
+      tl.set("#pend", { opacity: 1 }, 22.52);
+      tl.set("#panel", { rotationY: -90 }, 22.52);
+      tl.to("#panel", { rotationY: 0, duration: 0.3, ease: "power2.out" }, 22.52);
+      tl.to("#panel", { x: 24, y: 260, width: 660, height: 680, borderRadius: 56, duration: 0.5, ease: "expo.out" }, 22.52);
+      tl.from("#e1", { scale: 0, rotation: -25, duration: 0.5, ease: "back.out(2.2)" }, 22.6);
+      tl.from("#e2", { y: 40, opacity: 0, duration: 0.45, ease: "expo.out" }, 22.75);
+      tl.from("#e3", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(2.4)" }, 22.95);
+      tl.from("#e4", { y: 20, opacity: 0, duration: 0.35, ease: "power2.out" }, 23.1);
+      tl.from("#endHead span", { y: 60, opacity: 0, filter: "blur(12px)", duration: 0.5, ease: "expo.out", stagger: 0.12 }, 22.75);
+      [24.0, 24.5, 25.0].forEach((t) => tl.to("#e3", { scale: 1.06, duration: 0.22, yoyo: true, repeat: 1, ease: "sine.inOut" }, t));
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

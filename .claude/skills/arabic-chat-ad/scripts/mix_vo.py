@@ -1,0 +1,53 @@
+"""Lay the voiceover clips over the music bed with ducking.
+Inputs : <project>/audio/mix.wav (from make_audio.py), <project>/audio/vo/<key>.wav
+         placement from events.js  "vo": {"vo1": 0.4, ...}  (seconds)
+Output : <project>/audio/final.wav  (the file index.html plays).
+With no "vo" key (or no clips) it just copies the music, so final.wav always exists.
+Usage  : python3 -I mix_vo.py <project> [--duck-db 9]
+"""
+import json, re, sys, wave
+from pathlib import Path
+import numpy as np
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+root = Path(args[0] if args else ".").resolve()
+duck_db = float(sys.argv[sys.argv.index("--duck-db") + 1]) if "--duck-db" in sys.argv else 9.0
+SR = 48000
+ev = json.loads(re.search(r"\{.*\}", (root / "events.js").read_text(), re.S).group(0))
+
+def read(p):
+    w = wave.open(str(p)); ch = w.getnchannels(); assert w.getframerate() == SR, p
+    a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    return a.reshape(-1, ch)
+
+music = read(root / "audio" / "mix.wav")
+N = len(music)
+vo = np.zeros(N, np.float32); act = np.zeros(N, np.float32)
+for k, t in ev.get("vo", {}).items():
+    p = root / "audio" / "vo" / f"{k}.wav"
+    if not p.exists():
+        print("missing", p); continue
+    v = read(p)[:, 0]
+    v = v / (np.abs(v).max() + 1e-9) * 0.9
+    i = int(t * SR); j = min(N, i + len(v))
+    vo[i:j] += v[: j - i]
+    act[max(0, i - int(0.15 * SR)): min(N, j + int(0.3 * SR))] = 1
+    print(f"{k}: {t:.2f}s -> {t + len(v) / SR:.2f}s")
+
+win = int(0.12 * SR)
+act = np.convolve(act, np.ones(win, np.float32) / win, mode="same")
+duck = 1 - act * (1 - 10 ** (-duck_db / 20))
+# one-pole high-pass ~90 Hz to clean the voice's low rumble
+a = np.exp(-2 * np.pi * 90 / SR); d = np.diff(vo, prepend=0.0); hp = np.empty_like(vo); s = 0.0
+for n in range(N):
+    s = a * s + d[n]; hp[n] = s
+
+mix = music * duck[:, None] + hp[:, None] * 1.05
+peak = float(np.abs(mix).max())
+if peak > 0.97:
+    mix *= 0.97 / peak
+out = root / "audio" / "final.wav"
+with wave.open(str(out), "wb") as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((mix * 32767).astype("<i2").tobytes())
+print("wrote", out)
