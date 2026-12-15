@@ -75,5 +75,15 @@
       "رقم الهاتف"
     ],
     "notes": "Undeclared placeholder = fail. One listed in the project record's `placeholders` is known (warn): replace it before a client or the public sees the video."
+  },
+  "interrupt": {
+    "rule": "pattern-interrupt-4s",
+    "max_gap_s": 4.0,
+    "motion_threshold": 0.15,
+    "merge_s": 0.5,
+    "end_hold_s": 1.5,
+    "min_duration_s": 5.0,
+    "base_s": 2.0,
+    "jump_ratio": 1.8
   }
 }

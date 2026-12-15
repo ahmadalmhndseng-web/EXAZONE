@@ -56,5 +56,64 @@ class Rules(unittest.TestCase):
         self.assertAlmostEqual(claimed - actual, 0.38, delta=0.02)
 
 
+    def test_pattern_interrupt_4s(self):
+        import qa_deep as Q
+        pol = Q.load_policy()
+        self.assertEqual(pol["interrupt"]["max_gap_s"], 4.0)
+        fps = 10
+
+        def pic(spikes, dur=12.0, base=0.3):            # ambient motion (grain, drift) sits above the threshold
+            e = [base] * int(dur * fps)
+            for t in spikes:
+                e[int(t * fps)] = 1.5
+            return {"sample_fps": fps, "energy": e, "boundaries": []}
+        flat = Q.check_interrupts(pic([2.0]), 12.0, pol)            # one burst, then 8.5 s of the same drift
+        self.assertEqual(flat["status"], "warn")
+        self.assertEqual(flat["items"][0]["from_s"], 2.0)
+        paced = Q.check_interrupts(pic([2.0, 5.0, 8.0]), 12.0, pol)  # a change every 3 s, end card may hold
+        self.assertEqual(paced["status"], "pass", paced["summary"])
+        self.assertEqual(Q.visual_events(pic([]), pol), [0.0])        # ambient motion alone is no interrupt
+
+    def test_no_linear_reveals(self):
+        files = [f for f in forge.REPO.glob("*/index.html")] + list((forge.SKILL / "assets" / "templates").glob("*/index.html"))
+        files.append(forge.KIT_JS)
+        bad = []
+        for f in files:
+            src = f.read_text(encoding="utf-8")
+            for m in re.finditer(r"\b(?:tl|gsap)\.(?:to|from|fromTo)\(", src):
+                i, depth = m.end(), 1
+                while depth and i < len(src):
+                    depth += {"(": 1, ")": -1}.get(src[i], 0)
+                    i += 1
+                call = src[m.start():i]
+                if not re.search(r'ease:\s*"(none|linear)"', call) or "repeat" in call:
+                    continue
+                dur = re.search(r"duration:\s*([\d.]+)", call)
+                if re.search(r"opacity:\s*0(?![.\d])", call) and (not dur or float(dur.group(1)) > 0.15):
+                    bad.append(f"{f.relative_to(forge.REPO)}: {call[:80]}")
+        self.assertEqual(bad, [], "a fade in/out runs on linear easing")
+
+    def test_arabic_word_split_only(self):
+        self.assertRegex(KIT, r'const byChar = opts\.by === "char" && !ARABIC\.test\(text\);')
+        ar = re.search(r"const ARABIC = /\[([^\]]+)\]/", KIT)
+        self.assertIsNotNone(ar, "MK ARABIC range not found")
+        cls = re.compile("[" + ar.group(1) + "]")
+        self.assertTrue(all(cls.match(chr(c)) for c in list(range(0x0621, 0x064B)) + [0x0640, 0x0660, 0x06A4, 0x06AF]))
+        self.assertIsNone(cls.match("a"))
+        for f in forge.REPO.glob("*/index.html"):                   # no project splits text by character itself
+            with self.subTest(f.parent.name):
+                self.assertNotRegex(f.read_text(encoding="utf-8"), r'textContent\.split\(""\)|Array\.from\(\w+\.textContent\)|SplitText')
+
+    def test_text_clip_padding(self):
+        css = (forge.REPO / "cinematic-headline" / "index.html").read_text(encoding="utf-8")
+        rule = re.search(r"\.word \{([^}]*)\}", css).group(1)
+        self.assertIn("background-clip: text", rule)
+        pad = re.search(r"padding: (\d+)px 0 (\d+)px", rule)
+        mar = re.search(r"margin: -(\d+)px \d+px -(\d+)px", rule)
+        size = int(re.search(r"\.headline \{[^}]*font-size: (\d+)px", css).group(1))
+        self.assertGreaterEqual(int(pad.group(1)), 0.18 * size)     # dots of ق and the hamza rise above the box
+        self.assertGreaterEqual(int(pad.group(2)), 0.38 * size)     # dots under ي fall below it
+        self.assertEqual((pad.group(1), pad.group(2)), (mar.group(1), mar.group(2)))   # layout unchanged
+
 if __name__ == "__main__":
     unittest.main()

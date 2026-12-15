@@ -283,6 +283,52 @@
           "type": "string"
         }
       }
+    },
+    "interrupt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_gap_s",
+        "motion_threshold",
+        "merge_s",
+        "end_hold_s",
+        "min_duration_s",
+        "base_s",
+        "jump_ratio"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string"
+        },
+        "max_gap_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "motion_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "merge_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_hold_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "base_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jump_ratio": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
     }
   }
 }

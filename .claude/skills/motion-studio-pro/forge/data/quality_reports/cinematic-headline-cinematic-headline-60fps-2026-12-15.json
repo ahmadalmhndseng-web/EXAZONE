@@ -1,0 +1,105 @@
+{
+  "schema": "quality_report/1",
+  "id": "cinematic-headline-cinematic-headline-60fps-2026-12-15",
+  "project_id": "cinematic-headline",
+  "render_path": "cinematic-headline/renders/cinematic-headline-60fps.mp4",
+  "created_at": "2026-12-15T21:01:27Z",
+  "media": {
+    "duration_s": 6.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "loudness": {
+    "integrated_lufs": -13.97,
+    "true_peak_dbtp": -1.0,
+    "lra": 1.2,
+    "target_lufs": -14.0,
+    "pass": true
+  },
+  "contact_sheet": "cinematic-headline/renders/qa/contact.png",
+  "issues": [],
+  "verdict": "needs_review",
+  "policy": "default",
+  "checks": {
+    "placeholders": {
+      "status": "pass",
+      "summary": "no placeholder text"
+    },
+    "media": {
+      "status": "pass",
+      "summary": "1080x1920 @ 60.0 fps, h264/aac"
+    },
+    "loudness": {
+      "status": "pass",
+      "summary": "-13.97 LUFS, TP -1.0 dBTP (target -14.0 ±1.0, TP <= -1.0)",
+      "value": -13.97
+    },
+    "black": {
+      "status": "pass",
+      "summary": "no black frames"
+    },
+    "freeze": {
+      "status": "pass",
+      "summary": "nothing frozen"
+    },
+    "silence": {
+      "status": "pass",
+      "summary": "sound throughout"
+    },
+    "hook": {
+      "status": "pass",
+      "summary": "content on frame 0, first move at 0.1 s",
+      "value": 0.1,
+      "items": [
+        {
+          "first_move_s": 0.1,
+          "frame0_contrast": 0.045
+        }
+      ]
+    },
+    "rhythm": {
+      "status": "skipped",
+      "summary": "only 0 visual change(s)"
+    },
+    "interrupt": {
+      "status": "pass",
+      "summary": "2 visual changes, longest stretch without one 2.7 s (limit 4.0 s)",
+      "value": 2.7,
+      "items": [
+        {
+          "events_s": [
+            0.0,
+            1.8
+          ]
+        }
+      ]
+    },
+    "safe_zone": {
+      "status": "pass",
+      "summary": "all readable text inside the 9:16 safe area"
+    },
+    "readability": {
+      "status": "pass",
+      "summary": "every text block stays long enough to read (rule caption-readability-floor)"
+    }
+  },
+  "rubric": {
+    "hook": 10,
+    "technical": 10
+  },
+  "rubric_pending": [
+    "concept",
+    "composition",
+    "typography",
+    "motion_craft",
+    "transitions",
+    "colour",
+    "sound_design",
+    "brand_cta"
+  ],
+  "warnings": [],
+  "report": "cinematic-headline/renders/qa/report.md"
+}

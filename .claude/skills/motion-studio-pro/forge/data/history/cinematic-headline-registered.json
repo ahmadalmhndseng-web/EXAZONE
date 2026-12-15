@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "cinematic-headline-registered",
+  "project_id": "cinematic-headline",
+  "event": "registered",
+  "at": "2026-12-15T21:01:24Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

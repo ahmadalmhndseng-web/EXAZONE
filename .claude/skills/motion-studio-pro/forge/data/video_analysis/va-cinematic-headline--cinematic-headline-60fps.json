@@ -1,0 +1,74 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-cinematic-headline--cinematic-headline-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "cinematic-headline"
+  },
+  "source": "cinematic-headline/renders/cinematic-headline-60fps.mp4",
+  "duration_s": 6.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "energy": 0.099
+    }
+  ],
+  "palette": [
+    "#0A0C0E",
+    "#111B20",
+    "#262011",
+    "#172F39"
+  ],
+  "palette_share": [
+    0.507,
+    0.203,
+    0.16,
+    0.119
+  ],
+  "look": {
+    "brightness": 0.091,
+    "contrast": 0.07,
+    "saturation": 0.463
+  },
+  "motion": {
+    "energy_per_s": [
+      0.109,
+      0.081,
+      0.08,
+      0.085,
+      0.068,
+      0.168
+    ],
+    "mean": 0.099,
+    "peak_t": 5.8
+  },
+  "pacing": {
+    "cuts_per_min": 0.0,
+    "changes_per_min": 0.0,
+    "avg_shot_s": 6.0,
+    "hook_s": 6.0
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T21:04:54Z",
+  "source_sha256": "efd838fefc4178531e5bfaf2976c76391c8d9f3081ddd7787040bb7555a39bd7",
+  "audio": {
+    "onsets_per_min": 89.8,
+    "bpm_confidence": 0.314,
+    "integrated_lufs": -13.97,
+    "true_peak_dbtp": -1.0
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-cinematic-headline--cinematic-headline-60fps/keyframes.png"
+}

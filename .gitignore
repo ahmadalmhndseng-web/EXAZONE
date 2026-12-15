@@ -26,3 +26,4 @@ dar-coffee-demo/fonts/NotoColorEmoji.ttf
 
 # forge qa output (contact sheets, reports, evidence frames): rebuilt by `forge.py qa`
 */renders/qa/
+__pycache__/

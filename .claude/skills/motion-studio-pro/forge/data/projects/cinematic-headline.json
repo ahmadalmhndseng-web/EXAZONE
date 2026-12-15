@@ -1,0 +1,36 @@
+{
+  "schema": "project/1",
+  "id": "cinematic-headline",
+  "name": "cinematic-headline",
+  "path": "cinematic-headline",
+  "status": "in_production",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "2d",
+  "engines": {
+    "audio": {
+      "kind": "canonical",
+      "path": ".claude/skills/motion-studio-pro/scripts/make_audio.py",
+      "golden_sha256": "9d5aae9a3d9acdcda1ee8305292af9eb0dd68c2465e54617267aea668b1b7885",
+      "note": "Canonical engine; music bed and SFX from events.js, verified at creation."
+    }
+  },
+  "renders": [
+    {
+      "path": "cinematic-headline/renders/cinematic-headline-60fps.mp4",
+      "sha256": "efd838fefc4178531e5bfaf2976c76391c8d9f3081ddd7787040bb7555a39bd7",
+      "tracked_in_git": false,
+      "duration_s": 6.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -13.97,
+      "true_peak_dbtp": -1.0
+    }
+  ],
+  "created_at": "2026-12-15T21:01:24Z",
+  "duration_s": 6,
+  "mood": "luxury"
+}

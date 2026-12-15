@@ -1,0 +1,32 @@
+{
+  "schema": "creative_style/1",
+  "id": "style-cinematic-headline",
+  "name": "cinematic-headline (measured)",
+  "palette": {
+    "c1": "#0A0C0E",
+    "c2": "#111B20",
+    "c3": "#262011",
+    "c4": "#172F39"
+  },
+  "source_analysis": "va-cinematic-headline--cinematic-headline-60fps",
+  "measured": {
+    "changes_per_min": 0.0,
+    "hook_s": 6.0,
+    "motion_energy": 0.099,
+    "brightness": 0.091,
+    "contrast": 0.07,
+    "saturation": 0.463
+  },
+  "tags": [
+    "2d"
+  ],
+  "provenance": {
+    "source": "project cinematic-headline: va-cinematic-headline--cinematic-headline-60fps + fonts/fonts.css + events.js",
+    "author": "agent",
+    "created_at": "2026-12-15T21:04:55Z"
+  },
+  "sound": {
+    "mood": "luxury",
+    "bpm": 100
+  }
+}

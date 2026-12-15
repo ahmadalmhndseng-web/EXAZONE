@@ -1,0 +1,41 @@
+{
+  "schema": "knowledge_candidate/1",
+  "id": "pattern-interrupt-4s",
+  "statement": "A short-form video needs a pattern interrupt (a cut or a new motion burst) at least every 4.0 s; qa_deep.check_interrupts warns on a longer stretch, ignoring ambient drift and the last 1.5 s end card. All 7 renders in the repo pass (longest stretch 2.7-4.0 s).",
+  "category": "pacing",
+  "evidence": [
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s"
+    },
+    {
+      "kind": "qa_report",
+      "ref": "cinematic-headline-cinematic-headline-60fps-2026-12-15"
+    },
+    {
+      "kind": "project",
+      "ref": "talabatey-ad",
+      "note": "longest stretch 4.0 s"
+    }
+  ],
+  "provenance": {
+    "source": "pro-video-motion-director rules pasted by the user (2026-12-15), measured on the delivered renders",
+    "author": "agent",
+    "created_at": "2026-12-15T21:02:23Z"
+  },
+  "checks": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "status": "pending",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s"
+  },
+  "check_notes": {
+    "quality": "specific, single rule, no duplicate",
+    "provenance": "3 evidence item(s) resolve",
+    "executability": "tests/test_knowledge_rules.py::Rules::test_pattern_interrupt_4s: OK"
+  },
+  "checked_at": "2026-12-15T21:02:30Z"
+}

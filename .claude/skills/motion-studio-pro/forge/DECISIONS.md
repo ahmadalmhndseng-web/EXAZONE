@@ -270,3 +270,24 @@ add a new one that supersedes it.
 - **Context:** The user approved fixing the QA findings ("ابدي"). Delivered files are evidence of what the client got.
 - **Decision:** talabatey-family-vo: the video stream is copied untouched and only the audio is re-normalised (two-pass loudnorm, dynamic because a linear gain would have clipped the -1.0 dBTP peak) to -14.14 LUFS / -1.27 dBTP → `talabatey-family-vo-60fps-v2.mp4`. ac-filter-3d: 3D-anchored labels are clamped inside the safe area in `renderAt`, re-rendered to `ac-filter-3d-30fps-v2.mp4`. Not changed, with reasons: talabatey-ad "✓ وصل طلبك!" (0.3 s) and motion-ad/talabatey-ad "✓ تم الطلب" sit on the scooter-arrival and tap SFX, and lengthening them shifts the synced audio; ac-filter "مو عادي" (0.75 s) is bound to the voice line; dar-coffee-demo's 0.15 s dip is inside a deliberate blur transition; talabatey-family's messages scrolling under the top UI are already-read chat history.
 - **Consequences:** Each v2 has its own QA report; the originals' reports remain.
+
+## D-039 — The user's pasted headline became a HyperFrames project
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The user pasted an HTML composition ("إيقاع سينمائي متقن": GSAP from a CDN, a global `window.seekTo`) and asked to convert it ("الاثنين، ابدي بتحويل الكود لمشروع HyperFrames").
+- **Decision:** `cinematic-headline/` was scaffolded with `new_project.py --template kinetic-promo --fonts corporate` (IBM Plex Sans Arabic). Kept: the headline, the cyan/tungsten lights, the hairline rule, push-in and exit. Changed: GSAP is vendored, the paused timeline is registered in `window.__timelines["main"]` (HyperFrames seeks it; `window.seekTo` is not part of its contract), the shine is a per-word text-clipped gradient (an overlay span hid the words), the title starts at frame 0 as a blurred ghost (hook), the column is centred inside the 9:16 safe area. Added: grain, a vignette grade, original sound (`events.js` → make_audio, -13.97 LUFS). Rendered at 60 fps; `hyperframes check` and `forge qa` clean (hook 10, technical 10). Status `in_production` until the user reviews it.
+- **Consequences:** Pasted code is converted, not copied: anything outside the HyperFrames contract is replaced and the change listed in the file's head comment.
+
+## D-040 — Pattern-interrupt check in forge qa
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The pasted director skill asks for a pattern interrupt every 2.5–4 s.
+- **Decision:** `qa_deep.check_interrupts` lists visual events (shot boundaries, and motion-energy peaks at least 1.8× the median of the previous 2 s, so ambient grain/drift sets the baseline) and warns when a stretch exceeds 4.0 s, ignoring the last 1.5 s end card and videos under 5 s. A first version that waited for stillness found none (ambient motion never stops) and was replaced. All 7 renders in the repo pass (longest 2.7–4.0 s). Thresholds in `config/qa.json` → `interrupt` (optional in the schema, so older policies still validate).
+- **Consequences:** A warn, not a fail: a slow luxury spot may hold on purpose; the person decides.
+
+## D-041 — Rules from the pasted director skill: four candidates, the rest deferred
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The pasted "pro-video-motion-director" skill brings rules from outside MOTIONFORGE. Knowledge needs an executable check and the user's own approval (D-022).
+- **Decision:** Four candidates, each with a test in `tests/test_knowledge_rules.py`, all three checks passing, status pending the user: `pattern-interrupt-4s`, `no-linear-reveals` (linear easing stays legal for constant-speed motion, which the repo uses widely — the pasted "no linear easing" was narrowed to fades), `arabic-word-split-only`, `text-clip-padding` (found while building D-039). Not proposed, because nothing here can check them yet: cut on action, J/L cuts, the 180°/30° rules (need a footage-editing pipeline), AI-clip length 1.5–2.5 s and style locks (need a paid video provider, D-033). Conflicts kept as they are, on evidence: `window.seekTo` vs `__timelines` (HyperFrames contract), a symmetric 80 % safe zone vs the per-side zones of `config/qa.json`, a 2 s hook vs our first move ≤ 1 s.
+- **Consequences:** Nothing from the paste is "approved knowledge" until the user approves each id by name.

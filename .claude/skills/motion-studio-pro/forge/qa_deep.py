@@ -171,6 +171,43 @@ def check_rhythm(pic: dict, onsets: list[float], dur: float, pol: dict) -> dict:
     return _check(st, summ, ratio, [{"off_sound_s": off, "chance": round(chance, 3)}] if off else [{"chance": round(chance, 3)}])
 
 
+def visual_events(pic: dict, pol: dict) -> list[float]:
+    """Times something new happens on screen: a shot/scene boundary, or a motion burst: a local peak of
+    motion energy at least `jump_ratio` times the median of the previous `base_s` seconds. Ambient motion
+    (grain, drift, a slow scroll) sets the baseline, so it never counts by itself."""
+    it = pol["interrupt"]
+    fps, e = pic["sample_fps"], np.asarray(pic["energy"], float)
+    k = max(1, int(round(it["base_s"] * fps)))
+    ev = [0.0] + [b["t"] for b in pic["boundaries"]]
+    for i in range(1, len(e) - 1):
+        base = float(np.median(e[max(0, i - k):i]))
+        if e[i] > it["motion_threshold"] and e[i] >= it["jump_ratio"] * base and e[i] >= e[i - 1] and e[i] >= e[i + 1]:
+            ev.append(i / fps)
+    ev.sort()
+    out = []
+    for t in ev:
+        if not out or t - out[-1] >= it["merge_s"]:
+            out.append(round(float(t), 2))
+    return out
+
+
+def check_interrupts(pic: dict, dur: float, pol: dict) -> dict:
+    """Pattern interrupt: no stretch longer than max_gap_s without a cut or a new motion burst.
+    The end card (last end_hold_s) may hold still."""
+    it = pol.get("interrupt")
+    if not it:
+        return _check("skipped", "policy has no interrupt thresholds")
+    if dur < it["min_duration_s"]:
+        return _check("skipped", f"video shorter than {it['min_duration_s']} s")
+    ev = [t for t in visual_events(pic, pol) if t <= dur - it["end_hold_s"]]
+    stops = ev + [max(ev[-1], dur - it["end_hold_s"])]
+    gaps = [(round(a, 2), round(b - a, 2)) for a, b in zip(stops, stops[1:])]
+    worst = max((g for _, g in gaps), default=0.0)
+    long_ = [{"from_s": a, "gap_s": g} for a, g in gaps if g > it["max_gap_s"]]
+    summ = f"{len(ev)} visual changes, longest stretch without one {worst:.1f} s (limit {it['max_gap_s']} s)"
+    return _check("warn" if long_ else "pass", summ, worst, long_ or [{"events_s": ev}])
+
+
 # ---------------------------------------------------------------- layout: safe zones + readability
 def probe_layout(index_html: Path, w: int, h: int, step: float) -> dict:
     node = shutil.which("node")
@@ -355,6 +392,7 @@ def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None
     pic = picture(video)
     checks["hook"], hook_score = check_hook(pic, pol, checks["black"])
     checks["rhythm"] = check_rhythm(pic, A.onset_times(video) if has_audio else [], dur, pol)
+    checks["interrupt"] = check_interrupts(pic, dur, pol)
 
     evidence: list[Path] = []
     if layout and not idx.exists():
@@ -388,7 +426,7 @@ def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None
 
 
 AR = {"placeholders": "نصوص مؤقتة", "media": "الملف (الحجم والصوت)", "loudness": "مستوى الصوت", "black": "إطارات سودة", "freeze": "صورة مجمّدة",
-      "silence": "سكوت", "hook": "الهوك (أول ثانية)", "rhythm": "القطع ويا الصوت", "safe_zone": "المناطق الآمنة",
+      "silence": "سكوت", "hook": "الهوك (أول ثانية)", "rhythm": "القطع ويا الصوت", "interrupt": "كسر النمط", "safe_zone": "المناطق الآمنة",
       "readability": "وقت القراءة"}
 MARK = {"pass": "✅", "warn": "⚠️", "fail": "❌", "skipped": "—"}
 
