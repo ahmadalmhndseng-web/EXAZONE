@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:T;font-weight:500;src:url(t500.ttf)}
+@font-face{font-family:T;font-weight:800;src:url(t800.ttf)}
+@font-face{font-family:T;font-weight:900;src:url(t900.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#0a0a12;overflow:hidden;font-family:T,sans-serif;direction:rtl;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+.acc{color:#ff5a1f}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50;pointer-events:none}
+#grain{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:.07;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 .6px,transparent .6px 3px)}
+.chip{position:absolute;padding:26px 44px;border-radius:60px;background:#fff;color:#0a0a12;font-weight:800;font-size:58px;white-space:nowrap;box-shadow:0 20px 50px rgba(255,90,31,.35)}
+.chip b{color:#ff5a1f}
+</style></head><body><div id="stage">
+<!-- مشهد 1 -->
+<div class="sc" id="s1">
+  <div class="abs" id="s1bar" style="top:0;right:0;width:100%;height:14px;background:#ff5a1f;transform-origin:right"></div>
+  <div class="abs center" id="s1a" style="top:560px;font-weight:900;font-size:170px;line-height:1.1">سماعتك<br>القديمة</div>
+  <div class="abs center acc" id="s1b" style="top:1000px;font-weight:900;font-size:230px;">تخذلك؟</div>
+</div>
+<!-- مشهد 2 -->
+<div class="sc" id="s2">
+  <div class="abs" id="s2glow" style="left:140px;top:560px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.55),transparent 65%)"></div>
+  <div class="abs" id="s2ring" style="left:340px;top:760px;width:400px;height:400px;border-radius:50%;border:10px solid #ff5a1f;opacity:0"></div>
+  <div class="abs" id="s2hp" style="left:90px;top:520px;width:900px;height:900px"></div>
+  <div class="abs center" id="s2name" style="top:1480px;font-weight:900;font-size:190px;letter-spacing:4px">بولس</div>
+  <div class="abs center" id="s2sub" style="top:1710px;font-weight:500;font-size:56px;color:#c9c9d6">سماعات لاسلكية بصوت يهزّك</div>
+</div>
+<!-- مشهد 3 -->
+<div class="sc" id="s3">
+  <div id="rings"></div>
+  <div class="abs" id="s3hp" style="left:240px;top:640px;width:600px;height:600px"></div>
+  <div class="chip" id="c1" style="right:60px;top:380px">🔋 بطارية <b>٤٠</b> ساعة</div>
+  <div class="chip" id="c2" style="left:60px;top:1340px">🎧 عزل <b>الضجيج</b></div>
+  <div class="chip" id="c3" style="right:90px;top:1560px">⚡ شحن <b>سريع</b></div>
+</div>
+<!-- مشهد 4 -->
+<div class="sc" id="s4" style="background:#ff5a1f">
+  <div class="abs center" id="s4t" style="top:420px;font-weight:800;font-size:120px;color:#0a0a12">خصم حصري</div>
+  <div class="abs center" id="s4n" style="top:640px;font-weight:900;font-size:430px;line-height:1;color:#fff;text-shadow:0 30px 0 rgba(10,10,18,.25)">٣٠٪</div>
+  <div class="abs center" id="s4b" style="top:1400px;font-weight:800;font-size:84px;color:#0a0a12">على كل الألوان</div>
+</div>
+<!-- مشهد 5 -->
+<div class="sc" id="s5">
+  <div class="abs center" id="s5a" style="top:640px;font-weight:900;font-size:230px">اطلبها</div>
+  <div class="abs center" id="s5b" style="top:900px;font-weight:900;font-size:420px;line-height:1.1;">
+    <span id="s5w" style="background:linear-gradient(100deg,#fff 0%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block">الآن</span></div>
+  <div class="abs center" id="s5c" style="top:1420px;font-weight:500;font-size:60px;color:#c9c9d6">الكمية محدودة</div>
+</div>
+<!-- مشهد 6 -->
+<div class="sc" id="s6">
+  <div class="abs" id="s6ring" style="left:290px;top:560px;width:500px;height:500px;border-radius:50%;border:22px solid #ff5a1f;box-shadow:0 0 60px #ff5a1f,inset 0 0 60px #ff5a1f"></div>
+  <div class="abs" id="s6logo" style="left:440px;top:710px;width:200px;height:200px;opacity:0"></div>
+  <div class="abs center" id="s6word" style="top:1000px;font-weight:900;font-size:230px;direction:rtl"></div>
+  <div class="abs center acc" id="s6tag" style="top:1300px;font-weight:800;font-size:76px">صوتك. بلا حدود.</div>
+  <div class="abs center" id="s6url" style="top:1480px;font-weight:500;font-size:60px;color:#c9c9d6;direction:ltr">bols.example/shop</div>
+</div>
+<div id="grain"></div><div id="flash"></div>
+</div>
+<script>
+let hpn=0;const HP=(c1,c2)=>{const id='g'+(hpn++);return `<svg viewBox="0 0 400 400" width="100%" height="100%"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+<path d="M70 230 C70 90 330 90 330 230" fill="none" stroke="url(#${id})" stroke-width="30" stroke-linecap="round"/>
+<rect x="38" y="205" width="80" height="140" rx="38" fill="url(#${id})"/><rect x="282" y="205" width="80" height="140" rx="38" fill="url(#${id})"/>
+<rect x="52" y="225" width="36" height="100" rx="18" fill="#0a0a12" opacity=".35"/><rect x="312" y="225" width="36" height="100" rx="18" fill="#0a0a12" opacity=".35"/>
+<circle cx="78" cy="275" r="10" fill="#fff"/><circle cx="322" cy="275" r="10" fill="#fff"/></svg>`};
+const $=id=>document.getElementById(id);
+$('s2hp').innerHTML=HP('#ff8a3d','#ff3d00');$('s3hp').innerHTML=HP('#ff8a3d','#ff3d00');
+$('s6logo').innerHTML=HP('#ffffff','#ffd2bd');
+for(let i=0;i<4;i++){const r=document.createElement('div');r.className='abs';r.style.cssText='border-radius:50%;border:4px solid rgba(255,90,31,.55)';r.id='r'+i;$('rings').appendChild(r)}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),4), eb=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, ei=x=>Math.pow(clamp(x),3);
+const sh=(t,a)=>({x:Math.sin(t*90)*a*Math.exp(-t*9),y:Math.cos(t*77)*a*Math.exp(-t*9)});
+const S=[0,2,5,8,10.5,12.5,15];
+function show(i){for(let k=1;k<=6;k++)$('s'+k).style.display=k===i?'block':'none'}
+function tf(el,tx,ty,s,r,o){el.style.transform=`translate(${tx}px,${ty}px) scale(${s}) rotate(${r||0}deg)`;if(o!==undefined)el.style.opacity=o}
+function render(T){
+ let i=1;for(let k=0;k<6;k++)if(T>=S[k])i=k+1;show(i);const t=T-S[i-1];
+ let fl=0;
+ if(i===1){
+  const a=eb(t/0.35),b=eb((t-0.45)/0.35);
+  tf($('s1a'),0,0,1.5-0.5*a,0,clamp(t/0.1));
+  tf($('s1b'),0,0,b?3-2*b:3,0,t>0.45?1:0);
+  $('s1bar').style.transform=`scaleX(${eo(t/0.5)})`;
+  if(t>0.45&&t<0.6)fl=.5*(1-(t-0.45)/0.15);
+  const s=t>0.45?sh(t-0.45,22):{x:0,y:0};$('s1').style.transform=`translate(${s.x}px,${s.y}px)`;
+ }
+ if(i===2){
+  // قفزة بمنظور ثم ارتطام
+  const p=eo(t/0.28);const sc=4-3*p;
+  tf($('s2hp'),0,-300*(1-p),sc,-12*(1-p),clamp(t/0.05));
+  const hit=t-0.28;
+  if(hit>0&&hit<0.14)fl=.8*(1-hit/0.14);
+  const s=hit>0?sh(hit,34):{x:0,y:0};$('s2').style.transform=`translate(${s.x}px,${s.y}px)`;
+  const rp=clamp(hit/0.6);$('s2ring').style.opacity=hit>0?(1-rp):0;tf($('s2ring'),0,0,1+rp*3.2);
+  $('s2glow').style.opacity=clamp(hit*4);
+  tf($('s2name'),0,60*(1-eo((t-0.5)/0.4)),1,0,clamp((t-0.5)/0.3));
+  tf($('s2sub'),0,40*(1-eo((t-0.8)/0.4)),1,0,clamp((t-0.8)/0.3));
+  // ارتفاع هبوط ثابت بعد الارتطام: تعويم خفيف
+  if(hit>0.3)tf($('s2hp'),0,Math.sin(t*3)*10,1,0,1);
+ }
+ if(i===3){
+  for(let k=0;k<4;k++){const r=$('r'+k);const base=300+k*170;const ph=Math.sin(t*2.4+k*0.9)*18;const d=base+ph;r.style.width=d*2+'px';r.style.height=d*2+'px';r.style.left=(540-d)+'px';r.style.top=(940-d)+'px';r.style.opacity=clamp(t/0.3)*(1-k*0.18)}
+  tf($('s3hp'),0,Math.sin(t*3)*14,1.0+0.04*Math.sin(t*2),0,eo(t/0.3));
+  [['c1',0.5,-1],['c2',1.0,1],['c3',1.5,-1]].forEach(([id,st,dir])=>{const p=eb((t-st)/0.45);tf($(id),0,10*Math.sin(t*2.5+st*3),Math.max(0,p),0,t>st?1:0)});
+  if(Math.abs(t-0.5)<0.05||Math.abs(t-1)<0.05||Math.abs(t-1.5)<0.05)fl=.12;
+ }
+ if(i===4){
+  const p=eb(t/0.4);tf($('s4n'),0,0,Math.max(0.01,p*1.0),0,t>0?1:0);
+  tf($('s4t'),0,0,1,0,clamp(t/0.2));tf($('s4b'),0,50*(1-eo((t-0.5)/0.4)),1,0,clamp((t-0.5)/0.3));
+  if(t<0.1)fl=.7*(1-t/0.1);
+  const s=t<0.5?sh(t,26):{x:0,y:0};$('s4').style.transform=`translate(${s.x}px,${s.y}px)`;
+ }
+ if(i===5){
+  tf($('s5a'),0,0,1,0,clamp(t/0.2)); $('s5a').style.transform=`translateY(${60*(1-eo(t/0.35))}px)`;
+  const w=$('s5w');const pw=clamp((t-0.35)/0.35);
+  w.style.transform=`scale(${0.6+0.4*eb((t-0.3)/0.3)})`;w.style.opacity=t>0.3?1:0;
+  // مسحة التدرج: موجة مضيئة تمر من اليمين لليسار
+  const pos=100-pw*140;
+  w.style.backgroundImage=`linear-gradient(100deg,#fff ${pos-30}%,#ff5a1f ${pos-8}%,#ffd23d ${pos}%,#ff2d95 ${pos+10}%,#fff ${pos+35}%)`;
+  w.style.filter=pw<1?`drop-shadow(0 0 ${40*Math.sin(pw*Math.PI)}px #ff5a1f)`:`drop-shadow(0 0 ${20+12*Math.sin(t*6)}px rgba(255,90,31,.7))`;
+  if(pw>=1)w.style.backgroundImage='linear-gradient(100deg,#ffd23d,#ff5a1f,#ff2d95)';
+  tf($('s5c'),0,0,1,0,clamp((t-1)/0.3));
+ }
+ if(i===6){
+  const p=ei(clamp(t/0.5));const rs=1-0.62*p;
+  const ring=$('s6ring');ring.style.opacity=t<0.55?1:0;tf(ring,0,0,rs);
+  if(t>0.45&&t<0.62)fl=.6*(1-(t-0.45)/0.17);
+  const lg=$('s6logo');const lp=eb((t-0.55)/0.35);
+  const lx=t>1.0?-0*0:0;const shift=eo((t-0.9)/0.5);
+  tf(lg,0,0,Math.max(0,lp)*1.0,0,t>0.5?1:0);
+  const word='بولس';const wd=$('s6word');
+  const tt=(t-1.1);wd.style.transform=`translateX(${-0}px)`;
+  wd.textContent=word;const q=eo(tt/0.5);wd.style.opacity=clamp(tt/0.15);wd.style.clipPath=`inset(0 ${100*(1-q)}% 0 0)`;wd.style.transform=`translateX(${140*(1-q)}px)`;
+  wd.style.top='1000px';
+  tf($('s6tag'),0,0,1,0,clamp((t-1.6)/0.3));$('s6tag').style.transform=`translateY(${40*(1-eo((t-1.6)/0.4))}px)`;
+  tf($('s6url'),0,0,1,0,clamp((t-1.9)/0.3));
+  if(T>14.6)$('stage').style.opacity=clamp((15-T)/0.4);else $('stage').style.opacity=1;
+ }
+ if(i!==6)$('stage').style.opacity=1;
+ if(i===1||i===2||i===3||i===4){} 
+ // تمريرة انتقال سريعة عند كل قطع
+ if(t<0.08&&i>1)fl=Math.max(fl,.35*(1-t/0.08));
+ $('flash').style.opacity=fl;
+}
+window.render=render;render(0);
+</script></body></html>
