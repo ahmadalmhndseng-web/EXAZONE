@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/provider_policy.schema.json",
+  "title": "Provider registry + routing order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "providers",
+    "capabilities"
+  ],
+  "properties": {
+    "schema": {
+      "const": "provider_policy/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "providers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "paid",
+          "side"
+        ],
+        "properties": {
+          "paid": {
+            "type": "boolean"
+          },
+          "side": {
+            "enum": [
+              "local",
+              "agent"
+            ]
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9.-]+$"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "tts",
+          "music",
+          "sfx",
+          "image",
+          "video",
+          "llm",
+          "transcription",
+          "fonts",
+          "render"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order"
+        ],
+        "properties": {
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "pattern": "(?i)(api[_-]?key|token|secret|password|credential|authorization)"
+    }
+  }
+}

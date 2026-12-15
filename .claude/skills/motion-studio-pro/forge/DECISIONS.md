@@ -67,3 +67,31 @@ add a new one that supersedes it.
 - **Context:** `.claude/skills/arabic-chat-ad/assets/template/{assets,audio}` remains on disk as empty, untracked folders from the skill that motion-studio-pro replaced. Git does not track empty folders, so it exists only in this container.
 - **Decision:** Leave it in place (no deletion without the user's say-so). It holds no files and nothing reads it.
 - **Consequences:** None for other machines. The user may delete it at any time.
+
+## D-010 — Provider registry and routing policy
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 3. Directive rule 7: never assume an API or AI provider is available without verification. The audit found edge-tts working, ElevenLabs without credits, Gemini without a key, and no image/video generator.
+- **Decision:** `forge/config/providers.json` (schema `provider_policy/1`) lists every provider with `paid`, `side` (local script or agent-side connector) and the hosts it needs, plus a preference order per capability. `forge/providers.py` verifies each provider with a probe before use and `route()` picks the first verified, allowed one; every skipped candidate carries its reason.
+- **Consequences:** Adding a provider = one policy entry + one probe + (for local providers) one adapter. Capabilities with no provider (image, video, llm here) return "none available" instead of failing later.
+
+## D-011 — No paid provider without explicit permission; agent-side providers are never run by scripts
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Directive: do not purchase services. ElevenLabs charges per generation and must never be retried.
+- **Decision:** `route()` skips paid providers unless `--allow-paid` is passed for that run. Connectors that only Claude can call (ElevenLabs MCP) are listed for visibility but never chosen by a script; Claude uses them only with the user's go-ahead, generations_count 1, no retries. A key in the environment is not enough: a provider also needs an implemented, verified adapter (ElevenLabs API and Gemini have none yet, and api.elevenlabs.io is blocked by the cloud network policy).
+- **Consequences:** The default Iraqi voice path is edge-tts; it is verified online before every voice run.
+
+## D-012 — Voice generation goes through the router and is logged
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Usage tracking was manual.
+- **Decision:** `forge.py voice <project> [keys] [--dry-run] [--allow-paid]` routes TTS, runs the provider's adapter (edge-tts -> scripts/make_vo.py), and writes a `provider_usage` record (calls, cost 0 for free providers, the fallback trail) plus a `production_history` event. `forge.py audio` logs history too. Projects voiced by a frozen legacy script (talabatey-family) are refused, so delivered voice is never overwritten.
+- **Consequences:** Additive optional fields `project_id` and `fallback_from` on `provider_usage/1` (compatible, so no version bump).
+
+## D-013 — Environment snapshots replace per-provider doctor records
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** `doctor --record` wrote one provider record each (phase 2); a machine's state is better kept as one record, comparable across Linux and Windows.
+- **Decision:** New schema `environment_snapshot/1` in `data/environment/<platform>-<date>.json`: tools, packages, every provider's probe, optional network check of the policy's own hosts (`--online`), and missing pieces with per-OS install hints (forge never installs anything). The phase-2 provider records stay as history.
+- **Consequences:** Running `doctor --online --record` on the Windows 11 machine gives a side-by-side comparison with the cloud snapshot.

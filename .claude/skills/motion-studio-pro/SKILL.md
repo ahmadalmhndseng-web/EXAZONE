@@ -71,6 +71,7 @@ Send the MP4 (SendUserFile, display render). In the reply: what the ad does scen
 ## Project records and audio engines (forge/)
 `forge/` holds the system's data layer: schemas, one JSON record per project, the decisions log and tests (`forge/README.md`).
 - After delivering a new project: `python forge/forge.py scan`, then `python forge/forge.py validate`.
+- Voice: `python forge/forge.py voice <project>` checks the TTS providers first, uses the best verified free one, and logs the use. ElevenLabs only with the user's explicit OK.
 - Regenerate an old project's music with `python forge/forge.py audio <project>`, not by calling a script directly: it runs the engine pinned to that project, so delivered audio never changes by accident.
 - Changed `scripts/make_audio.py`? Run `python forge/forge.py verify-engines`. Every project must still pass.
 - Record any architectural change as a new entry in `forge/DECISIONS.md`.

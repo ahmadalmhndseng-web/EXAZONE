@@ -1,0 +1,94 @@
+{
+  "schema": "environment_snapshot/1",
+  "id": "linux-2026-12-15",
+  "os": "Linux 6.18.44-fc-v1782",
+  "platform": "linux",
+  "checked_at": "2026-12-15T17:55:11Z",
+  "tools": {
+    "python": "3.13.18",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+    "node": "v22.23.5",
+    "npx": "present",
+    "git": "git version 2.43.0"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "edge-tts": "7.4.2",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "pillow": "13.0.0.post1",
+    "certifi": "2026.10.18",
+    "scipy": null,
+    "opencv-python": null,
+    "faster-whisper": null
+  },
+  "providers": {
+    "edge-tts": {
+      "status": "available",
+      "detail": "voice list fetched, ar-IQ-BasselNeural present",
+      "online": true
+    },
+    "local-numpy-synth": {
+      "status": "available",
+      "detail": "numpy installed",
+      "online": false
+    },
+    "hyperframes": {
+      "status": "available",
+      "detail": "hyperframes 0.10.46",
+      "online": true
+    },
+    "elevenlabs-api": {
+      "status": "no_key",
+      "detail": "set ELEVENLABS_API_KEY (value is never printed)",
+      "online": false
+    },
+    "elevenlabs-mcp": {
+      "status": "unavailable",
+      "detail": "agent-side connector: Claude checks it in the session; see the latest provider_usage record",
+      "online": false
+    },
+    "gemini": {
+      "status": "no_key",
+      "detail": "set GEMINI_API_KEY or API_KEY (value is never printed)",
+      "online": false
+    },
+    "faster-whisper": {
+      "status": "not_installed",
+      "detail": "pip install faster-whisper (large model download)",
+      "online": false
+    },
+    "edge-tts-word-boundary": {
+      "status": "available",
+      "detail": "package installed (network not probed)",
+      "online": false
+    }
+  },
+  "missing": [],
+  "network": {
+    "probed": true,
+    "hosts": {
+      "api.elevenlabs.io": {
+        "reachable": false,
+        "detail": "blocked by network policy"
+      },
+      "generativelanguage.googleapis.com": {
+        "reachable": true,
+        "detail": "HTTP 404"
+      },
+      "huggingface.co": {
+        "reachable": false,
+        "detail": "blocked by network policy"
+      },
+      "registry.npmjs.org": {
+        "reachable": true,
+        "detail": "200"
+      },
+      "speech.platform.bing.com": {
+        "reachable": true,
+        "detail": "HTTP 400"
+      }
+    }
+  }
+}

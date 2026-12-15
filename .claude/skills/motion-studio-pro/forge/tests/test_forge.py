@@ -52,6 +52,10 @@ VALID = {
                        "status": "available", "checked_at": T},
     "production_history": {"schema": "production_history/1", "id": "h1", "project_id": "ac-filter", "event": "rendered", "at": T,
                            "commit": "5c22cf6"},
+    "provider_policy": {"schema": "provider_policy/1", "id": "test-policy", "providers": {"edge-tts": {"paid": False, "side": "local"}},
+                        "capabilities": {"tts": {"order": ["edge-tts"]}}},
+    "environment_snapshot": {"schema": "environment_snapshot/1", "id": "linux-2026-12-15", "os": "Linux", "platform": "linux",
+                             "checked_at": T, "tools": {"ffmpeg": None}, "packages": {"numpy": "2.0"}},
     "decision": {"schema": "decision/1", "id": "D-001", "title": "t", "date": "2026-12-15", "status": "accepted",
                  "context": "c", "decision": "d"},
 }

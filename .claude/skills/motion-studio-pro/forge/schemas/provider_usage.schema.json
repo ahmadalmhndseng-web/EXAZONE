@@ -63,6 +63,15 @@
     },
     "notes": {
       "type": "string"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "fallback_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": [

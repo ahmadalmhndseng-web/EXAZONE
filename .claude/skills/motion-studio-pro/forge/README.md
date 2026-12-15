@@ -9,6 +9,7 @@
 | Records: one JSON file per record, the source of truth | `data/<kind>/` |
 | SQLite index, rebuilt from the records (not committed) | `db/forge.sqlite` |
 | Cross-platform CLI (Linux / Windows 11 / macOS) | `forge.py` |
+| Provider registry + routing policy | `config/providers.json`, `providers.py` |
 | Tests (unittest, standard library) | `tests/` |
 
 ## Setup (both OSes)
@@ -19,16 +20,25 @@ On Linux use `python3`; on Windows use `py` or `python`. Also needed on PATH: ff
 
 ## Commands (run from the repo root)
 ```
-python forge/forge.py doctor [--record]     # tools, packages, providers (key presence only, never values)
+python forge/forge.py doctor [--online] [--record]   # environment snapshot: tools, packages, verified providers
+python forge/forge.py route <capability> [--allow-paid] [--online]   # which provider would be used, and why
+python forge/forge.py voice <project> [keys] [--dry-run] [--allow-paid]   # routed TTS + usage log
 python forge/forge.py scan                  # register new projects; existing records are never overwritten
 python forge/forge.py validate              # all records + DECISIONS.md
 python forge/forge.py db build | db export [--out f.json]
 python forge/forge.py audio <project>       # runs the project's PINNED audio engine
 python forge/forge.py verify-engines        # regenerate in a temp copy, compare with the golden hash
 python forge/forge.py qa <project> <video> [--record]   # contact sheet + loudness (port of scripts/qa.sh)
-python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests
+python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```
 (`forge/forge.py` is shorthand for `.claude/skills/motion-studio-pro/forge/forge.py`.)
+
+## Providers (D-010 to D-013)
+Capabilities: tts, music, sfx, render, llm, transcription, image, video. Each has an order in `config/providers.json`.
+A provider is used only if its probe verifies it now. Paid ones need `--allow-paid` for that run.
+Connector-only ones (ElevenLabs MCP) are never run by scripts. Current cloud state: tts = edge-tts,
+music/sfx = local synth, render = hyperframes, transcription = edge-tts word timings (own voice only);
+llm, image and video have no provider.
 
 ## Audio engines (see D-004)
 Each project record pins the engine that made its sound:

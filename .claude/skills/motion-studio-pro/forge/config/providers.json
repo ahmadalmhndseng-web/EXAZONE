@@ -1,0 +1,33 @@
+{
+  "schema": "provider_policy/1",
+  "id": "default",
+  "defaults": {"voice": "ar-IQ-BasselNeural", "hyperframes": "0.10.46"},
+  "providers": {
+    "edge-tts": {"paid": false, "side": "local", "hosts": ["speech.platform.bing.com"],
+                 "notes": "Microsoft neural TTS with word timings; ar-IQ-BasselNeural is the default Iraqi voice."},
+    "local-numpy-synth": {"paid": false, "side": "local", "hosts": [],
+                          "notes": "scripts/make_audio.py: original music + SFX, deterministic, no samples."},
+    "hyperframes": {"paid": false, "side": "local", "hosts": ["registry.npmjs.org"],
+                    "notes": "HTML to MP4 renderer via npx; needs ffmpeg and Chromium."},
+    "elevenlabs-api": {"paid": true, "side": "local", "hosts": ["api.elevenlabs.io"],
+                       "notes": "No Python adapter yet; host not on the cloud allowlist. Never retry a charged call."},
+    "elevenlabs-mcp": {"paid": true, "side": "agent", "hosts": [],
+                       "notes": "Claude's ElevenLabs connector. Last check: no credits. generations_count 1, never retry."},
+    "gemini": {"paid": true, "side": "local", "hosts": ["generativelanguage.googleapis.com"],
+               "notes": "Used by the EXAZONE web app (JS SDK). No key configured; no Python adapter."},
+    "faster-whisper": {"paid": false, "side": "local", "hosts": ["huggingface.co"],
+                       "notes": "Local transcription for footage we did not voice ourselves. Not installed."},
+    "edge-tts-word-boundary": {"paid": false, "side": "local", "hosts": ["speech.platform.bing.com"],
+                               "notes": "Word timings for lines WE synthesise (make_vo.py). Cannot transcribe other audio."}
+  },
+  "capabilities": {
+    "tts":           {"order": ["elevenlabs-api", "edge-tts", "elevenlabs-mcp"]},
+    "music":         {"order": ["local-numpy-synth"]},
+    "sfx":           {"order": ["local-numpy-synth"]},
+    "render":        {"order": ["hyperframes"]},
+    "llm":           {"order": ["gemini"]},
+    "transcription": {"order": ["faster-whisper", "edge-tts-word-boundary"]},
+    "image":         {"order": []},
+    "video":         {"order": []}
+  }
+}

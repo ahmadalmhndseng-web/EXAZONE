@@ -33,7 +33,8 @@ KIND_DIR = {"project": "projects", "task": "tasks", "agent": "agents", "referenc
             "camera_signature": "camera_signatures", "transition_preset": "transition_presets",
             "creative_style": "creative_styles", "knowledge_candidate": "knowledge/candidates",
             "approved_knowledge": "knowledge/approved", "quality_report": "quality_reports",
-            "provider_usage": "provider_usage", "production_history": "history"}
+            "provider_usage": "provider_usage", "production_history": "history",
+            "environment_snapshot": "environment"}
 
 
 def now() -> str:
@@ -150,30 +151,47 @@ def _pkg(name: str) -> str | None:
         return None
 
 
-def doctor() -> dict:
-    env_set = lambda *names: any(os.environ.get(n) for n in names)   # presence only, value never read out
+HINTS = {   # install hints only; forge never installs anything by itself
+    "ffmpeg": {"windows": "winget install Gyan.FFmpeg", "linux": "sudo apt install ffmpeg", "macos": "brew install ffmpeg"},
+    "ffprobe": {"windows": "comes with Gyan.FFmpeg", "linux": "comes with ffmpeg", "macos": "comes with ffmpeg"},
+    "node": {"windows": "winget install OpenJS.NodeJS.LTS", "linux": "install Node.js 20+ (nodesource or nvm)", "macos": "brew install node"},
+    "git": {"windows": "winget install Git.Git", "linux": "sudo apt install git", "macos": "xcode-select --install"},
+}
+
+
+def platform_name() -> str:
+    return {"Linux": "linux", "Windows": "windows", "Darwin": "macos"}.get(platform.system(), "other")
+
+
+def doctor(online: bool = False) -> dict:
+    """environment_snapshot/1 record: tools, packages, every provider's verified status, missing pieces."""
+    import providers as P
+    pol = P.load_policy()
     tools = {"python": platform.python_version(), "ffmpeg": _ver(["ffmpeg", "-version"]),
              "ffprobe": _ver(["ffprobe", "-version"]), "node": _ver(["node", "--version"]),
-             "npx": "present" if shutil.which("npx") else None}
+             "npx": "present" if shutil.which("npx") else None, "git": _ver(["git", "--version"])}
     pkgs = {n: _pkg(n) for n in ["numpy", "edge-tts", "jsonschema", "referencing", "pillow", "certifi", "scipy",
                                  "opencv-python", "faster-whisper"]}
-    t = now()
-    providers = [
-        {"provider": "edge-tts", "capability": "tts", "status": "available" if pkgs["edge-tts"] else "not_installed",
-         "method": "package import check (network not probed)"},
-        {"provider": "local-numpy-synth", "capability": "music", "status": "available" if pkgs["numpy"] else "not_installed",
-         "method": "package import check"},
-        {"provider": "hyperframes", "capability": "render", "status": "available" if tools["npx"] else "not_installed",
-         "method": "npx on PATH (version pinned in skill: 0.10.46)"},
-        {"provider": "gemini", "capability": "llm", "status": "available" if env_set("GEMINI_API_KEY", "API_KEY") else "no_key",
-         "method": "environment variable presence only"},
-        {"provider": "elevenlabs-api", "capability": "tts", "status": "available" if env_set("ELEVENLABS_API_KEY") else "no_key",
-         "method": "environment variable presence only (the ElevenLabs MCP connector is checked inside Claude, not here)"},
-    ]
-    for p in providers:
-        p.update({"schema": "provider_usage/1", "id": f"{p['provider']}-{t[:10]}", "checked_at": t})
-    return {"os": f"{platform.system()} {platform.release()}", "repo": str(REPO), "tools": tools, "packages": pkgs,
-            "providers": providers}
+    t = now(); plat = platform_name()
+    snap = {"schema": "environment_snapshot/1", "id": f"{plat}-{t[:10]}", "os": f"{platform.system()} {platform.release()}",
+            "platform": plat, "checked_at": t, "tools": tools, "packages": pkgs,
+            "providers": {}, "missing": []}
+    for pid in pol["providers"]:
+        pr = P.probe(pid, online, pol)
+        snap["providers"][pid] = {"status": pr.status, "detail": pr.detail, "online": pr.online}
+    if online:
+        hosts = sorted({h for m in pol["providers"].values() for h in m.get("hosts", [])})
+        snap["network"] = {"probed": True, "hosts": {}}
+        for h in hosts:
+            ok, why = P.http_reachable(h)
+            snap["network"]["hosts"][h] = {"reachable": ok, "detail": why}
+    for k in ("ffmpeg", "ffprobe", "node", "git"):
+        if not tools[k]:
+            snap["missing"].append(f"{k}: {HINTS[k].get(plat, '')}")
+    for k in ("numpy", "edge-tts", "jsonschema", "referencing"):
+        if not pkgs[k]:
+            snap["missing"].append(f"{k}: python -m pip install {k}")
+    return snap
 
 
 # ---------------------------------------------------------------- projects
@@ -354,6 +372,59 @@ def max_sample_diff(a: Path, b: Path):
     return int(np.abs(xa - xb).max()) if len(xa) else 0
 
 
+# ---------------------------------------------------------------- voice (routed)
+VOICE_ADAPTERS = {"edge-tts": SKILL / "scripts" / "make_vo.py"}   # provider -> script that implements it
+
+
+def add_history(pid: str, event: str, details: str, artifacts: list | None = None) -> Path:
+    t = now()
+    rec = {"schema": "production_history/1", "id": f"{pid}-{event}-{t.replace('-', '').replace(':', '').lower()}"[:80],
+           "project_id": pid, "event": event, "at": t, "details": details}
+    if artifacts:
+        rec["artifacts"] = artifacts
+    p = DATA / "history" / f"{rec['id']}.json"
+    write_json(p, rec)
+    return p
+
+
+def run_voice(pdir: Path, keys: list, allow_paid: bool = False, dry_run: bool = False) -> int:
+    """Route TTS to a verified provider (online check first), run its adapter, log usage + history."""
+    import providers as P
+    rec = load_project(pdir.name)
+    eng = (rec or {}).get("engines", {}).get("voice")
+    if eng and eng["kind"] == "legacy":
+        print(f"{pdir.name} was voiced by a frozen legacy script ({eng['path']}). Regenerating would change delivered audio; "
+              "convert it to vo_script.json first (new decision entry).")
+        return 4
+    if not (pdir / "vo_script.json").exists():
+        print("no vo_script.json in the project"); return 4
+    ch = P.route("tts", allow_paid=allow_paid, online=True)
+    tried = []                                  # providers ranked above the chosen one (the fallback trail)
+    for c in ch.candidates:
+        if c.get("chosen"):
+            break
+        tried.append(c["provider"])
+    print(json.dumps({"chosen": ch.provider, "candidates": ch.candidates}, ensure_ascii=False, indent=2))
+    if not ch.ok:
+        print("no verified TTS provider; nothing was generated"); return 3
+    if ch.provider not in VOICE_ADAPTERS:
+        print(f"{ch.provider} has no adapter yet"); return 3
+    cfg = json.loads((pdir / "vo_script.json").read_text(encoding="utf-8"))
+    lines = [k for k in cfg["lines"] if not keys or k in keys]
+    if dry_run:
+        print(f"dry run: would synthesise {len(lines)} line(s) with {ch.provider}"); return 0
+    r = subprocess.run([sys.executable, "-I", str(VOICE_ADAPTERS[ch.provider]), str(pdir), *keys])
+    status = "available" if r.returncode == 0 else "unavailable"
+    meta = P.load_policy()["providers"][ch.provider]
+    u = P.usage_record(ch.provider, "tts", status, now(), pdir.name, calls=len(lines) if r.returncode == 0 else 0,
+                       notes="" if r.returncode == 0 else f"adapter exited {r.returncode}", fallback_from=tried or None,
+                       paid=meta["paid"])
+    write_json(DATA / "provider_usage" / f"{u['id']}.json", u)
+    if r.returncode == 0 and rec:
+        add_history(pdir.name, "voice_generated", f"{len(lines)} line(s) via {ch.provider}", [rel(pdir / "audio" / "vo")])
+    return r.returncode
+
+
 # ---------------------------------------------------------------- QA (port of scripts/qa.sh)
 def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5) -> dict:
     out = pdir / "renders" / "qa"; out.mkdir(parents=True, exist_ok=True)
@@ -433,7 +504,11 @@ def find_project(arg: str) -> Path:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="forge", description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    d = sub.add_parser("doctor"); d.add_argument("--record", action="store_true")
+    d = sub.add_parser("doctor"); d.add_argument("--record", action="store_true"); d.add_argument("--online", action="store_true")
+    ro = sub.add_parser("route"); ro.add_argument("capability"); ro.add_argument("--allow-paid", action="store_true")
+    ro.add_argument("--online", action="store_true")
+    vo = sub.add_parser("voice"); vo.add_argument("project"); vo.add_argument("keys", nargs="*")
+    vo.add_argument("--allow-paid", action="store_true"); vo.add_argument("--dry-run", action="store_true")
     sub.add_parser("scan")
     sub.add_parser("validate")
     db = sub.add_parser("db"); db.add_argument("action", choices=["build", "export"]); db.add_argument("--out")
@@ -446,12 +521,18 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")       # Arabic output on a Windows console
 
     if args.cmd == "doctor":
-        rep = doctor()
+        rep = doctor(online=args.online)
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         if args.record:
-            for p in rep["providers"]:
-                write_json(DATA / "provider_usage" / f"{p['id']}.json", p)
+            write_json(DATA / "environment" / f"{rep['id']}.json", rep)
         return 0
+    if args.cmd == "route":
+        import providers as P
+        ch = P.route(args.capability, allow_paid=args.allow_paid, online=args.online)
+        print(json.dumps({"capability": ch.capability, "chosen": ch.provider, "candidates": ch.candidates}, ensure_ascii=False, indent=2))
+        return 0 if ch.ok else 3
+    if args.cmd == "voice":
+        return run_voice(find_project(args.project), args.keys, args.allow_paid, args.dry_run)
     if args.cmd == "scan":
         for pdir in project_dirs():
             dest = project_record_path(pdir.name)
@@ -476,6 +557,10 @@ def main(argv=None) -> int:
             exp = KIND_DIR.get(rec.get("schema", "/").split("/")[0])
             if exp and not rel(p).startswith(rel(DATA) + "/" + exp + "/"):
                 bad += 1; print(f"{rel(p)}: should live under data/{exp}/")
+        pol = FORGE / "config" / "providers.json"
+        n += 1
+        for e in validate_record(read_json(pol)):
+            bad += 1; print(f"{rel(pol)}: {e}")
         ids = []
         for d in parse_decisions():
             n += 1; ids.append(d["id"])
@@ -498,7 +583,10 @@ def main(argv=None) -> int:
         return 0
     if args.cmd == "audio":
         pdir = find_project(args.project)
-        return run_audio(load_project(pdir.name) or {"engines": {}}, pdir)
+        rc = run_audio(load_project(pdir.name) or {"engines": {}}, pdir)
+        if rc == 0 and load_project(pdir.name):
+            add_history(pdir.name, "audio_generated", "music bed regenerated with the pinned engine", [rel(pdir / "audio" / "mix.wav")])
+        return rc
     if args.cmd == "verify-engines":
         fails = 0
         for p, rec in iter_records(DATA / "projects"):
