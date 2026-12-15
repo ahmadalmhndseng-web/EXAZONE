@@ -1,0 +1,20 @@
+{
+  "schema": "task/1",
+  "id": "motion-ad.design",
+  "project_id": "motion-ad",
+  "stage": "design",
+  "status": "done",
+  "agent_id": "animator",
+  "inputs_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    "motion-ad/events.js",
+    "motion-ad/index.html"
+  ],
+  "finished_at": "2026-12-15T18:56:33Z",
+  "gate": {
+    "type": "creative",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}

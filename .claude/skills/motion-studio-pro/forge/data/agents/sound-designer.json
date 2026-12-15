@@ -1,0 +1,21 @@
+{
+  "schema": "agent/1",
+  "id": "sound-designer",
+  "name": "Sound designer",
+  "role": "Music bed and SFX from events.js with the pinned engine, then the voice mix at -14 LUFS.",
+  "status": "active",
+  "stages": [
+    "sound",
+    "mix"
+  ],
+  "skills": [
+    "motion-studio-pro"
+  ],
+  "tools": [
+    "forge.py audio",
+    "scripts/mix_vo.py"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

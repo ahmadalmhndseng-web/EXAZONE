@@ -1,0 +1,20 @@
+{
+  "schema": "agent/1",
+  "id": "voice-producer",
+  "name": "Voice producer",
+  "role": "Generates the voiceover through the provider router (free verified provider; paid only with the user's OK).",
+  "status": "active",
+  "stages": [
+    "voice"
+  ],
+  "skills": [
+    "motion-studio-pro"
+  ],
+  "tools": [
+    "forge.py voice",
+    "forge.py route tts"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

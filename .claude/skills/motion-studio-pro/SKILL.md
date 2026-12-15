@@ -69,6 +69,9 @@ Read `renders/qa/contact.png`, then score with `references/qa-rubric.md` (10 cri
 Send the MP4 (SendUserFile, display render). In the reply: what the ad does scene by scene (short), the rubric score with the one or two weakest points, the facts/placeholders the user must confirm, which voice/music was used, and 2–3 concrete next options (another concept, other formats, per-character voices, captions version). Commit the project if working in a repo.
 
 ## Project records and audio engines (forge/)
+Drive every project through the orchestrator: `python forge/forge.py next <project>` names the next stage, its agent and the
+exact command; `run` executes automatic stages with their gate; review and delivery close only with the user's words
+(`stage <project> review --said "..."`). Never publish for the user.
 `forge/` holds the system's data layer: schemas, one JSON record per project, the decisions log and tests (`forge/README.md`).
 - After delivering a new project: `python forge/forge.py scan`, then `python forge/forge.py validate`.
 - Voice: `python forge/forge.py voice <project>` checks the TTS providers first, uses the best verified free one, and logs the use. ElevenLabs only with the user's explicit OK.

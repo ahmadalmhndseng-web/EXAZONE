@@ -1,0 +1,19 @@
+{
+  "schema": "task/1",
+  "id": "talabatey-family.sound",
+  "project_id": "talabatey-family",
+  "stage": "sound",
+  "status": "done",
+  "agent_id": "sound-designer",
+  "inputs_sha": "6de3933f9cec16234988c2a8303ac829b27617bd1693d7f33727b116e59de3d9",
+  "outputs": [
+    "talabatey-family/audio/mix.wav"
+  ],
+  "finished_at": "2026-12-15T18:56:33Z",
+  "gate": {
+    "type": "outputs_exist",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}

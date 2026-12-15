@@ -1,0 +1,27 @@
+{
+  "schema": "task/1",
+  "id": "ac-filter.voice",
+  "project_id": "ac-filter",
+  "stage": "voice",
+  "status": "done",
+  "agent_id": "voice-producer",
+  "inputs_sha": "2246b8a8dafde58e1c2f6fd5fc50c886dd2ad6ea4a26c623216beea1c50c3487",
+  "outputs": [
+    "ac-filter/audio/vo/vo1.wav",
+    "ac-filter/audio/vo/vo2.wav",
+    "ac-filter/audio/vo/vo3.wav",
+    "ac-filter/audio/vo/vo4.wav",
+    "ac-filter/audio/vo/vo5.wav",
+    "ac-filter/audio/vo/vo6.wav",
+    "ac-filter/audio/vo/vo7.wav",
+    "ac-filter/audio/vo/vo8.wav",
+    "ac-filter/words.js"
+  ],
+  "finished_at": "2026-12-15T18:56:33Z",
+  "gate": {
+    "type": "outputs_exist",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}

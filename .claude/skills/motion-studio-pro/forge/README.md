@@ -12,6 +12,7 @@
 | Provider registry + routing policy | `config/providers.json`, `providers.py` |
 | Video analysis engine (ffmpeg + numpy) | `analysis.py` |
 | Motion library spec + browser verifier | `motion_library.py`, `tools/verify_motion.cjs` |
+| Orchestrator + pipeline + agents | `orchestrator.py`, `config/pipeline.json`, `data/agents/` |
 | Knowledge lifecycle (checks, approval, revalidation) | `knowledge.py`, `../references/approved-knowledge.md` |
 | Reference copies / analysis sheets (git-ignored) | `refs/files/`, `analysis/<id>/` |
 | Tests (unittest, standard library) | `tests/` |
@@ -44,6 +45,12 @@ python forge/forge.py motion build | verify | coverage | styles
 python forge/forge.py knowledge list | check [ids]  # candidates, their three checks, approved items
 python forge/forge.py knowledge approve <id> --said "<the user's words>"   # ONLY after the user approved it
 python forge/forge.py knowledge reject <id> --reason ".."  |  revalidate  |  doc
+python forge/forge.py pipeline | agents
+python forge/forge.py status [project]            # every stage: done / stale / unverified / todo / blocked / skip
+python forge/forge.py next <project>               # next stage, its agent, exact command or instruction
+python forge/forge.py run <project> [stage] [--force]   # automatic stages only, gate checked and recorded
+python forge/forge.py stage <project> <stage> [--said "<the user's words>"]   # creative / human stages
+python forge/forge.py adopt [project]              # record a project made before the orchestrator
 python forge/forge.py qa <project> <video> [--record]   # contact sheet + loudness (port of scripts/qa.sh)
 python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```
@@ -71,6 +78,12 @@ beds, blank on voice-led beds. Blind spot: the first 0.4 s.
 loops), 7 transitions, 11 camera moves. Each names its function, an example call, when to use it and its SFX.
 `motion verify` runs every call twice in headless Chromium and keeps only what threw nothing, moved, and
 moved identically both times. Creative styles are measured from delivered projects (palette, pacing, fonts, sound).
+
+## Orchestration (D-025 to D-027)
+brief -> design -> voice -> sound -> mix -> check -> render -> qa -> review -> deliver. Claude orchestrates and
+plays the seven agent roles; none may publish, spend or delete. A stage is done when its recorded input hashes
+match the files now, so editing events.js makes sound (and what follows) stale. Review and delivery close only
+with the user's words, and delivery means the user delivered: nothing is uploaded.
 
 ## Knowledge (D-022 to D-024)
 Candidate -> quality + provenance + executability checks (each must pass; the executability check is a real

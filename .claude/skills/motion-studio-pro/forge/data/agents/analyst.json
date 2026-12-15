@@ -1,0 +1,21 @@
+{
+  "schema": "agent/1",
+  "id": "analyst",
+  "name": "Analyst",
+  "role": "Registers the user's references and measures them (pacing, energy, palette, tempo); reports, never copies.",
+  "status": "active",
+  "stages": [
+    "analyse"
+  ],
+  "skills": [
+    "motion-studio-pro"
+  ],
+  "tools": [
+    "forge.py ref add",
+    "forge.py batch",
+    "forge.py compare"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

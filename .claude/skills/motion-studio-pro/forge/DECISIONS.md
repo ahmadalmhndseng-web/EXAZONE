@@ -172,3 +172,24 @@ add a new one that supersedes it.
 - **Context:** The phase-2 candidates had prose evidence only.
 - **Decision:** `tests/test_knowledge_rules.py` proves each rule: the portrait FOV maths plus the FOVs used in ac-filter-3d; `MK.captions` need(n) = 0.4 + 0.25n against the HyperFrames floor; the world layer hidden under the end card in the vo-explainer template and ac-filter; the `slam` return-time gap measured in Chromium. Evidence was rewritten to resolvable references. All four pass the three checks and wait for the user.
 - **Consequences:** Conflict found while doing this: SKILL.md's gotcha says captions need 0.5 s + 0.3 s/word, while the code (and the candidate) use 0.4 + 0.25. If the user approves the candidate, the SKILL.md line is corrected to match.
+
+## D-025 — Claude is the orchestrator; agents are roles with fixed powers
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 7. The directive asks for an orchestrator and agents. A separate autonomous runtime would duplicate the skill and act without the user.
+- **Decision:** Seven agent records in `data/agents/` (director, animator, voice-producer, sound-designer, qa-reviewer, analyst, librarian) define each role's stages, skills and tools. Claude takes these roles (or hands one to a subagent when the user asks). Every agent has `may_publish`, `may_spend` and `may_delete_sources` fixed to false by the schema.
+- **Consequences:** No background process acts on its own; every action happens in a session the user can see.
+
+## D-026 — Pipeline as data, project state by content hash
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The pipeline lived only as prose in SKILL.md. File dates are useless for "is this up to date?" because every clone and checkout resets them, on Linux and Windows alike.
+- **Decision:** `config/pipeline.json` (schema `pipeline/1`) lists 10 stages with kind (creative / auto / human), agent, dependencies, input and output globs, the command of each automatic stage and its gate (outputs exist; HyperFrames check `ok` with 0 errors; QA verdict not `fail`). `forge/orchestrator.py` stores the sha256 of a stage's inputs when it completes (`data/tasks/<project>.<stage>.json`), so status is done, stale (an input changed), unverified, todo, blocked or skip. `forge.py status | next | run | stage | adopt`.
+- **Consequences:** `next` always names the next stage, its agent and its exact command or instruction. Voice and mix apply only when `vo_script.json` exists.
+
+## D-027 — Machines run only automatic stages; people close review and delivery
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Directive: do not automatically publish. A render is not finished until a person has watched it.
+- **Decision:** `run` executes only `auto` stages, refuses blocked ones unless `--force`, and records the gate's result even on failure. Creative stages are marked done by Claude only when their output files exist. Review and delivery are `human` stages: the schema forces their agent to be `user` and forbids a command, and `stage <id> --said "<the user's words>"` is the only way to close them. Delivery records that the user delivered; MOTIONFORGE never uploads anything. `adopt` records projects made before the orchestrator: only stages whose outputs exist and whose gate is "outputs exist", never check, QA, review or delivery.
+- **Consequences:** Tried on ac-filter: adopted to mix, check ran (0 errors, 2 warnings; HyperFrames served its cached result for the unchanged project), render adopted, QA ran (-14.49 LUFS, TP -1.34); it now waits for the user's review.

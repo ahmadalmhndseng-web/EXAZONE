@@ -758,6 +758,13 @@ def main(argv=None) -> int:
     an = sub.add_parser("analyse"); an.add_argument("targets", nargs="+")
     ba = sub.add_parser("batch"); ba.add_argument("--projects", action="store_true"); ba.add_argument("--refs", action="store_true")
     sub.add_parser("calibrate")
+    sub.add_parser("agents"); sub.add_parser("pipeline")
+    stt = sub.add_parser("status"); stt.add_argument("projects", nargs="*")
+    nxt = sub.add_parser("next"); nxt.add_argument("project")
+    rn = sub.add_parser("run"); rn.add_argument("project"); rn.add_argument("stage", nargs="?"); rn.add_argument("--force", action="store_true")
+    sg = sub.add_parser("stage"); sg.add_argument("project"); sg.add_argument("stage"); sg.add_argument("--said", default="")
+    sg.add_argument("--note", default="")
+    ad = sub.add_parser("adopt"); ad.add_argument("projects", nargs="*")
     kn = sub.add_parser("knowledge"); kn.add_argument("action", choices=["list", "check", "approve", "reject", "revalidate", "doc"])
     kn.add_argument("ids", nargs="*"); kn.add_argument("--said", default="", help="the user's own words approving it")
     kn.add_argument("--reason", default=""); kn.add_argument("--by", default="user", choices=["user", "agent"])
@@ -807,10 +814,10 @@ def main(argv=None) -> int:
             exp = KIND_DIR.get(rec.get("schema", "/").split("/")[0])
             if exp and not rel(p).startswith(rel(DATA) + "/" + exp + "/"):
                 bad += 1; print(f"{rel(p)}: should live under data/{exp}/")
-        pol = FORGE / "config" / "providers.json"
-        n += 1
-        for e in validate_record(read_json(pol)):
-            bad += 1; print(f"{rel(pol)}: {e}")
+        for pol in (FORGE / "config" / "providers.json", FORGE / "config" / "pipeline.json"):
+            n += 1
+            for e in validate_record(read_json(pol)):
+                bad += 1; print(f"{rel(pol)}: {e}")
         ids = []
         for d in parse_decisions():
             n += 1; ids.append(d["id"])
@@ -953,6 +960,40 @@ def main(argv=None) -> int:
                 print(f"{st:9} {i}  {msg}")
             return 1 if any(st != "active" for _, st, _ in res) else 0
         print(rel(K.render_doc())); return 0
+    if args.cmd in ("agents", "pipeline", "status", "next", "run", "stage", "adopt"):
+        import orchestrator as O
+        if args.cmd == "agents":
+            for _, a in iter_records(DATA / "agents"):
+                print(f"{a['id']:15} {a['status']:7} stages={','.join(a.get('stages', [])):18} {a['role'][:80]}")
+            print("Claude is the orchestrator. No agent may publish, spend or delete sources (enforced by schema).")
+            return 0
+        if args.cmd == "pipeline":
+            for st in O.stages():
+                print(f"{st['id']:8} {st['kind']:8} {st['agent']:15} needs={','.join(st['needs']) or '-':12} {st['title']}")
+            return 0
+        if args.cmd == "status":
+            for pid in args.projects or [d.name for d in project_dirs()]:
+                pdir = find_project(pid)
+                rows = O.status(pdir)
+                print(f"== {pdir.name}  " + " ".join(f"{r['stage']}:{r['status']}" for r in rows))
+                if args.projects:
+                    for r in rows:
+                        print(f"   {r['stage']:8} {r['status']:10} {r['agent']:15} {r['reason']}")
+            return 0
+        if args.cmd == "next":
+            nx = O.next_stage(find_project(args.project))
+            print(json.dumps(nx or {"stage": None, "summary": "every stage is done"}, ensure_ascii=False, indent=2))
+            return 0
+        if args.cmd == "run":
+            res = O.run(find_project(args.project), args.stage, args.force)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            return 0 if res["ok"] else 1
+        if args.cmd == "stage":
+            t = O.complete(find_project(args.project), args.stage, args.said, args.note)
+            print(f"done {t['id']}"); return 0
+        for pid in args.projects or [d.name for d in project_dirs()]:
+            print(f"{pid}: adopted {', '.join(O.adopt(find_project(pid))) or 'nothing new'}")
+        return 0
     if args.cmd == "calibrate":
         rows = []
         for _, r in iter_records(DATA / "video_analysis") if (DATA / "video_analysis").exists() else []:

@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "ac-filter-qa-20261215t185647z",
+  "project_id": "ac-filter",
+  "event": "qa",
+  "at": "2026-12-15T18:56:47Z",
+  "details": "stage qa: verdict needs_review, -14.49 LUFS, TP -1.34"
+}

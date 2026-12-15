@@ -1,0 +1,20 @@
+{
+  "schema": "agent/1",
+  "id": "librarian",
+  "name": "Librarian",
+  "role": "Turns lessons into knowledge candidates with an executable check; brings them to the user; revalidates approved rules.",
+  "status": "active",
+  "stages": [
+    "knowledge"
+  ],
+  "skills": [
+    "motion-studio-pro"
+  ],
+  "tools": [
+    "forge.py knowledge check",
+    "forge.py knowledge revalidate"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

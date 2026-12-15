@@ -1,0 +1,16 @@
+{
+  "schema": "task/1",
+  "id": "ac-filter.check",
+  "project_id": "ac-filter",
+  "stage": "check",
+  "status": "done",
+  "agent_id": "qa-reviewer",
+  "inputs_sha": "afab5f072c31a3f1797ecd1eb2abeaca768d7e2128c686271f9c6320d9c24329",
+  "outputs": [],
+  "finished_at": "2026-12-15T18:56:42Z",
+  "gate": {
+    "type": "hf_check",
+    "pass": true,
+    "summary": "check ok=True errors=0 warnings=2"
+  }
+}

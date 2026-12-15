@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "ac-filter-checked-20261215t185642z",
+  "project_id": "ac-filter",
+  "event": "checked",
+  "at": "2026-12-15T18:56:42Z",
+  "details": "stage check: check ok=True errors=0 warnings=2"
+}

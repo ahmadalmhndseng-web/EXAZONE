@@ -1,0 +1,23 @@
+{
+  "schema": "agent/1",
+  "id": "qa-reviewer",
+  "name": "QA reviewer",
+  "role": "Runs the HyperFrames check, renders, and produces the contact sheet + loudness report; never approves for the user.",
+  "status": "active",
+  "stages": [
+    "check",
+    "render",
+    "qa"
+  ],
+  "skills": [
+    "hyperframes-cli"
+  ],
+  "tools": [
+    "npx hyperframes check",
+    "npx hyperframes render",
+    "forge.py qa"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

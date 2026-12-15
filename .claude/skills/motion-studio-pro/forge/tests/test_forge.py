@@ -57,6 +57,11 @@ VALID = {
                         "capabilities": {"tts": {"order": ["edge-tts"]}}},
     "environment_snapshot": {"schema": "environment_snapshot/1", "id": "linux-2026-12-15", "os": "Linux", "platform": "linux",
                              "checked_at": T, "tools": {"ffmpeg": None}, "packages": {"numpy": "2.0"}},
+    "pipeline": {"schema": "pipeline/1", "id": "mini", "stages": [
+        {"id": "sound", "title": "Sound", "kind": "auto", "agent": "sound-designer", "needs": [], "inputs": ["events.js"],
+         "outputs": ["audio/mix.wav"], "command": ["{py}", "{forge}", "audio", "{project}"], "gate": {"type": "outputs_exist"}},
+        {"id": "review", "title": "Review", "kind": "human", "agent": "user", "needs": ["sound"], "inputs": [], "outputs": [],
+         "instruction": "the user approves"}]},
     "decision": {"schema": "decision/1", "id": "D-001", "title": "t", "date": "2026-12-15", "status": "accepted",
                  "context": "c", "decision": "d"},
 }
@@ -89,6 +94,10 @@ INVALID = [
     ("unknown field", broken("project", lambda r: r.update(colour="red")), "Additional properties"),
     ("bad timestamp", broken("task", lambda r: r.update(started_at="yesterday")), "does not match"),
     ("unknown schema tag", {"schema": "banana/1", "id": "x"}, "unknown or missing schema"),
+    ("human stage run by an agent",
+     broken("pipeline", lambda r: r["stages"][1].update(agent="qa-reviewer")), "'user' was expected"),
+    ("human stage with a command",
+     broken("pipeline", lambda r: r["stages"][1].update(command=["x"])), "should not be valid"),
 ]
 
 

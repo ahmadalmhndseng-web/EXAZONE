@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/pipeline.schema.json",
+  "title": "Production pipeline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "stages"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pipeline/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "agent",
+          "needs",
+          "inputs",
+          "outputs"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "creative",
+              "auto",
+              "human"
+            ]
+          },
+          "agent": {
+            "type": "string"
+          },
+          "needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "when": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "instruction": {
+            "type": "string"
+          },
+          "long": {
+            "type": "boolean"
+          },
+          "gate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "outputs_exist",
+                  "hf_check",
+                  "qa_verdict"
+                ]
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "auto"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "command",
+                "gate"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "creative",
+                    "human"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "instruction"
+              ],
+              "not": {
+                "required": [
+                  "command"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "human"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "agent": {
+                  "const": "user"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  }
+}

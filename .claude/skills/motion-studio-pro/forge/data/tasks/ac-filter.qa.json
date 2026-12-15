@@ -1,0 +1,16 @@
+{
+  "schema": "task/1",
+  "id": "ac-filter.qa",
+  "project_id": "ac-filter",
+  "stage": "qa",
+  "status": "done",
+  "agent_id": "qa-reviewer",
+  "inputs_sha": "80f802c4c811551803e6995d587c45f660ef8ea8e3837275229e33fad2a3a420",
+  "outputs": [],
+  "finished_at": "2026-12-15T18:56:47Z",
+  "gate": {
+    "type": "qa_verdict",
+    "pass": true,
+    "summary": "verdict needs_review, -14.49 LUFS, TP -1.34"
+  }
+}

@@ -16,18 +16,20 @@
     },
     "stage": {
       "enum": [
+        "analyse",
         "brief",
-        "direction",
+        "check",
+        "deliver",
         "design",
+        "direction",
+        "knowledge",
+        "mix",
+        "qa",
+        "render",
+        "review",
         "scaffold",
         "sound",
-        "voice",
-        "check",
-        "render",
-        "qa",
-        "deliver",
-        "analyse",
-        "knowledge"
+        "voice"
       ]
     },
     "status": {
@@ -62,6 +64,34 @@
     },
     "notes": {
       "type": "string"
+    },
+    "inputs_sha": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "said": {
+      "type": "string"
+    },
+    "adopted": {
+      "type": "boolean"
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "pass"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
     }
   },
   "required": [

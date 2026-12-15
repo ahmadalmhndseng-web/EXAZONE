@@ -1,0 +1,19 @@
+{
+  "schema": "task/1",
+  "id": "ac-filter.mix",
+  "project_id": "ac-filter",
+  "stage": "mix",
+  "status": "done",
+  "agent_id": "sound-designer",
+  "inputs_sha": "706e83321f64f64a8122fda8e6cdcc3e9ffef8b29150d784cc936f5708541fb9",
+  "outputs": [
+    "ac-filter/audio/final.wav"
+  ],
+  "finished_at": "2026-12-15T18:56:33Z",
+  "gate": {
+    "type": "outputs_exist",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}

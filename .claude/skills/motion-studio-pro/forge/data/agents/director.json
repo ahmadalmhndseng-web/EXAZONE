@@ -1,0 +1,21 @@
+{
+  "schema": "agent/1",
+  "id": "director",
+  "name": "Director",
+  "role": "Agrees the brief and the direction with the user; owns the hook, story and tone.",
+  "status": "active",
+  "stages": [
+    "brief"
+  ],
+  "skills": [
+    "motion-studio-pro"
+  ],
+  "tools": [
+    "conversation",
+    "references/concepts.md",
+    "forge.py compare"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

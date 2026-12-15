@@ -1,0 +1,23 @@
+{
+  "schema": "agent/1",
+  "id": "animator",
+  "name": "Animator / designer",
+  "role": "Builds the HyperFrames timeline from a template with verified moves and the approved knowledge.",
+  "status": "active",
+  "stages": [
+    "design"
+  ],
+  "skills": [
+    "motion-studio-pro",
+    "hyperframes",
+    "gsap"
+  ],
+  "tools": [
+    "scripts/new_project.py",
+    "forge.py motion list",
+    "references/approved-knowledge.md"
+  ],
+  "may_publish": false,
+  "may_spend": false,
+  "may_delete_sources": false
+}

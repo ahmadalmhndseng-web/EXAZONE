@@ -1,0 +1,19 @@
+{
+  "schema": "task/1",
+  "id": "motion-ad.sound",
+  "project_id": "motion-ad",
+  "stage": "sound",
+  "status": "done",
+  "agent_id": "sound-designer",
+  "inputs_sha": "1a112cdcac56fcca385c628ba929f33a9aa915bf9f4699c317272dc527d3c552",
+  "outputs": [
+    "motion-ad/audio/mix.wav"
+  ],
+  "finished_at": "2026-12-15T18:56:33Z",
+  "gate": {
+    "type": "outputs_exist",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}

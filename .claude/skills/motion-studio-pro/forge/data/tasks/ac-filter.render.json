@@ -1,0 +1,19 @@
+{
+  "schema": "task/1",
+  "id": "ac-filter.render",
+  "project_id": "ac-filter",
+  "stage": "render",
+  "status": "done",
+  "agent_id": "qa-reviewer",
+  "inputs_sha": "9d4ee9ef63bbb9716bbe9954177ca2aa7780846d16027042bf09db319afa53e4",
+  "outputs": [
+    "ac-filter/renders/ac-filter-60fps.mp4"
+  ],
+  "finished_at": "2026-12-15T18:56:42Z",
+  "gate": {
+    "type": "outputs_exist",
+    "pass": true,
+    "summary": "adopted: artifact existed before the orchestrator; gate not re-run"
+  },
+  "adopted": true
+}
