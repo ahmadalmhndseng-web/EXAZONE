@@ -115,5 +115,18 @@ class Rules(unittest.TestCase):
         self.assertGreaterEqual(int(pad.group(2)), 0.38 * size)     # dots under ي fall below it
         self.assertEqual((pad.group(1), pad.group(2)), (mar.group(1), mar.group(2)))   # layout unchanged
 
+    def test_true_peak_ceiling(self):
+        import json
+        pol = json.loads((forge.FORGE / "config" / "qa.json").read_text(encoding="utf-8"))["loudness"]
+        self.assertEqual(pol["max_true_peak_dbtp"], -1.0)
+        self.assertEqual(pol["target_lufs"], -14.0)
+        seen = 0
+        for f in (forge.DATA / "projects").glob("*.json"):
+            for r in json.loads(f.read_text(encoding="utf-8")).get("renders", []):
+                if "true_peak_dbtp" in r:
+                    seen += 1
+                    self.assertLessEqual(r["true_peak_dbtp"], -1.0, r["path"])   # a peak above 0 dBFS clips on playback
+        self.assertGreaterEqual(seen, 10)
+
 if __name__ == "__main__":
     unittest.main()
