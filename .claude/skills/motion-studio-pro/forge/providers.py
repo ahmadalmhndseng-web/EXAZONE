@@ -143,6 +143,7 @@ def _probe_pkg(name, hint):
 PROBES = {
     "edge-tts": _probe_edge_tts,
     "local-numpy-synth": _probe_numpy,
+    "local-procedural": lambda online, policy: _probe_numpy(online, policy) if shutil.which("ffmpeg") else Probe("not_installed", "ffmpeg is needed"),
     "hyperframes": _probe_hyperframes,
     "elevenlabs-api": _probe_key_only(("ELEVENLABS_API_KEY",), impl=False, host="api.elevenlabs.io"),
     "elevenlabs-mcp": _probe_agent_side,

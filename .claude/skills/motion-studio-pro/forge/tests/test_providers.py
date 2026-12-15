@@ -60,7 +60,8 @@ class Routing(unittest.TestCase):
         self.assertIn("agent-side", ch.candidates[0]["skipped"])
 
     def test_nothing_available_is_reported_not_raised(self):
-        self.assertFalse(P.route("image").ok)
+        none = {"local-procedural": P.Probe("not_installed"), "elevenlabs-mcp": P.Probe("unavailable")}
+        self.assertFalse(P.route("image", probes=none).ok)        # image had no provider until phase 9 (D-032)
         self.assertFalse(P.route("tts", policy=policy([]), probes={}).ok)
 
     def test_unknown_capability_raises(self):

@@ -34,7 +34,7 @@ KIND_DIR = {"project": "projects", "task": "tasks", "agent": "agents", "referenc
             "creative_style": "creative_styles", "knowledge_candidate": "knowledge/candidates",
             "approved_knowledge": "knowledge/approved", "quality_report": "quality_reports",
             "provider_usage": "provider_usage", "production_history": "history",
-            "environment_snapshot": "environment"}
+            "environment_snapshot": "environment", "generated_asset": "assets"}
 REFS = FORGE / "refs" / "files"        # copies of user-supplied references (git-ignored: third-party media is never committed)
 ANALYSIS = FORGE / "analysis"          # keyframe sheets + curves per analysis (git-ignored, rebuildable)
 EXT_KIND = {**{e: "video" for e in (".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi")},
@@ -695,6 +695,152 @@ def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5, deep: bool = 
     return rep
 
 
+# ---------------------------------------------------------------- generation (phase 9: generation.py + cost gate)
+def _assets() -> Path:
+    return DATA / "assets"          # looked up at call time (tests point DATA elsewhere)
+
+
+def asset_path(aid: str) -> Path:
+    return _assets() / f"{aid}.json"
+
+
+def load_asset(aid: str) -> dict:
+    p = asset_path(aid)
+    if not p.exists():
+        raise SystemExit(f"no generated asset {aid!r}")
+    return read_json(p)
+
+
+def save_asset(rec: dict) -> None:
+    errs = validate_record(rec)
+    if errs:
+        raise SystemExit(f"asset record invalid: {errs}")
+    write_json(asset_path(rec["id"]), rec)
+
+
+def gen_plan(pid: str, kind: str, purpose: str, recipe: str | None = None, params: dict | None = None,
+             prompt: str | None = None, provider: str | None = None, aid: str | None = None) -> dict:
+    """A planned asset. Recipes run locally for free; a prompt goes to a paid agent-side provider and waits for approval."""
+    import generation as G, providers as P
+    if not load_project(pid):
+        raise SystemExit(f"unknown project {pid!r} (forge scan registers it)")
+    if bool(recipe) == bool(prompt):
+        raise SystemExit("give either --recipe (local, free) or --prompt (a paid provider)")
+    pol = P.load_policy()
+    if recipe:
+        p = G.params_for(recipe, params or {})
+        if G.RECIPES[recipe]["kind"] != kind:
+            raise SystemExit(f"{recipe} makes a {G.RECIPES[recipe]['kind']}, not a {kind}")
+        provider = provider or "local-procedural"
+    else:
+        order = pol["capabilities"][kind]["order"]
+        provider = provider or next((x for x in order if pol["providers"][x]["paid"]), None)
+        if not provider:
+            raise SystemExit(f"no prompt-based {kind} provider is registered")
+    meta = pol["providers"].get(provider)
+    if not meta or provider not in pol["capabilities"][kind]["order"]:
+        raise SystemExit(f"{provider!r} is not a registered {kind} provider")
+    if recipe and provider != "local-procedural":
+        raise SystemExit("recipes run on local-procedural only")
+    t = now()
+    aid = aid or f"{pid}-{kind}-{(recipe or 'prompt')}-{t[:19].replace('-', '').replace(':', '').lower()}"
+    if asset_path(aid).exists():
+        raise SystemExit(f"{aid} exists")
+    rec = {"schema": "generated_asset/1", "id": aid, "project_id": pid, "kind": kind, "purpose": purpose,
+           "provider": provider, "paid": meta["paid"], "side": meta["side"], "status": "planned", "created_at": t}
+    if recipe:
+        rec["recipe"] = {"name": recipe, "params": p}
+        rec["cost"] = {"amount": 0, "unit": "usd", "note": "local, free"}
+    else:
+        rec["prompt"] = prompt
+        rec["cost"] = {"unit": "provider credits",
+                       "note": "unknown until Claude reads the provider's estimate; the user approves it before any call"}
+    save_asset(rec)
+    return rec
+
+
+def gen_approve(aid: str, said: str) -> dict:
+    rec = load_asset(aid)
+    if not said.strip():
+        raise SystemExit("approval needs the user's own words: --said \"...\"")
+    if rec["status"] != "planned":
+        raise SystemExit(f"{aid} is {rec['status']}, only planned assets are approved")
+    rec.update(status="approved", approval={"by": "user", "said": said, "at": now()}, updated_at=now())
+    save_asset(rec)
+    return rec
+
+
+def gen_reject(aid: str, reason: str) -> dict:
+    rec = load_asset(aid)
+    if rec["status"] == "generated":
+        raise SystemExit(f"{aid} is already generated; its file is never deleted by forge")
+    rec.update(status="rejected", notes=reason or "rejected", updated_at=now())
+    save_asset(rec)
+    return rec
+
+
+def _project_size(pid: str) -> tuple[int, int]:
+    html = (REPO / load_project(pid)["path"] / "index.html")
+    m = re.search(r'data-width="(\d+)"[^>]*data-height="(\d+)"', html.read_text(encoding="utf-8")) if html.exists() else None
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
+
+
+def _out_file(rec: dict, ext: str) -> Path:
+    return REPO / load_project(rec["project_id"])["path"] / "assets" / "generated" / f"{rec['id']}{ext}"
+
+
+def gen_run(aid: str) -> dict:
+    """Run a local recipe. Paid or agent-side assets are never run by Python."""
+    import generation as G, providers as P
+    rec = load_asset(aid)
+    if rec["status"] in ("rejected", "generated"):
+        raise SystemExit(f"{aid} is {rec['status']}")
+    if rec["paid"] and rec["status"] != "approved":
+        raise SystemExit(f"{aid} uses a paid provider: the user must approve the cost first (gen approve --said)")
+    if rec["side"] != "local" or "recipe" not in rec:
+        raise SystemExit(f"{aid} is made by Claude through the {rec['provider']} connector (one call, never a retry), "
+                         f"then recorded with: forge.py gen register {aid} <file>")
+    pr = P.probe(rec["provider"])
+    if pr.status != "available":
+        raise SystemExit(f"{rec['provider']} is {pr.status}: {pr.detail}")
+    w, h = _project_size(rec["project_id"])
+    out = _out_file(rec, G.ext_for(rec["kind"]))
+    try:
+        facts = G.render(rec["recipe"]["name"], rec["recipe"]["params"], w, h, out)
+    except Exception as e:  # noqa: BLE001
+        rec.update(status="failed", notes=f"{type(e).__name__}: {str(e)[:200]}", updated_at=now())
+        save_asset(rec)
+        raise SystemExit(rec["notes"])
+    rec.update(status="generated", rights="original_procedural", updated_at=now(),
+               output={"path": rel(out), "sha256": sha256(out), **facts, "source": f"generation.py recipe {rec['recipe']['name']}"})
+    save_asset(rec)
+    add_history(rec["project_id"], "asset_generated", f"{aid}: {rec['purpose']} ({rec['recipe']['name']}, local, free)", [rel(out)])
+    return rec
+
+
+def gen_register(aid: str, file: Path, source: str = "") -> dict:
+    """Record a file Claude made through an agent-side provider (after approval)."""
+    rec = load_asset(aid)
+    if rec["status"] in ("rejected", "generated"):
+        raise SystemExit(f"{aid} is {rec['status']}")
+    if rec["paid"] and rec["status"] != "approved":
+        raise SystemExit(f"{aid} was never approved by the user; a paid result cannot be registered")
+    if not file.is_file():
+        raise SystemExit(f"no file {file}")
+    out = _out_file(rec, file.suffix.lower())
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(file, out)
+    info = probe(out)
+    facts = {k: info[k] for k in ("width", "height") if info.get(k)}
+    if rec["kind"] == "video" and info.get("duration_s"):
+        facts["duration_s"] = info["duration_s"]
+    rec.update(status="generated", rights="provider_terms", updated_at=now(),
+               output={"path": rel(out), "sha256": sha256(out), **facts, "source": source or rec["provider"]})
+    save_asset(rec)
+    add_history(rec["project_id"], "asset_generated", f"{aid}: {rec['purpose']} ({rec['provider']}, approved: {rec['approval']['said'] if rec.get('approval') else 'free'})", [rel(out)])
+    return rec
+
+
 # ---------------------------------------------------------------- database
 DDL = """
 CREATE TABLE records (id TEXT NOT NULL, kind TEXT NOT NULL, schema TEXT NOT NULL, file TEXT NOT NULL, json TEXT NOT NULL,
@@ -776,6 +922,11 @@ def main(argv=None) -> int:
     sg = sub.add_parser("stage"); sg.add_argument("project"); sg.add_argument("stage"); sg.add_argument("--said", default="")
     sg.add_argument("--note", default="")
     ad = sub.add_parser("adopt"); ad.add_argument("projects", nargs="*")
+    ge = sub.add_parser("gen"); ge.add_argument("action", choices=["recipes", "list", "plan", "approve", "run", "register", "reject"])
+    ge.add_argument("args", nargs="*"); ge.add_argument("--kind", choices=["image", "video"]); ge.add_argument("--purpose", default="")
+    ge.add_argument("--recipe"); ge.add_argument("--param", action="append", default=[]); ge.add_argument("--prompt")
+    ge.add_argument("--provider"); ge.add_argument("--id"); ge.add_argument("--said", default=""); ge.add_argument("--reason", default="")
+    ge.add_argument("--source", default="")
     kn = sub.add_parser("knowledge"); kn.add_argument("action", choices=["list", "check", "approve", "reject", "revalidate", "doc"])
     kn.add_argument("ids", nargs="*"); kn.add_argument("--said", default="", help="the user's own words approving it")
     kn.add_argument("--reason", default=""); kn.add_argument("--by", default="user", choices=["user", "agent"])
@@ -935,6 +1086,32 @@ def main(argv=None) -> int:
             v = r.get("verified", {})
             mark = "✓" if v.get("pass") else ("✗" if v else "·")
             print(f"{mark} {r['schema'].split('/')[0][:10]:10} {r['id']:22} {cat:10} {r.get('duration_s', ''):>6}  {r.get('use', r.get('name', ''))[:70]}")
+        return 0
+    if args.cmd == "gen":
+        import generation as G
+        a = args.args
+        if args.action == "recipes":
+            print(json.dumps(G.RECIPES, ensure_ascii=False, indent=2)); return 0
+        if args.action == "list":
+            for _, r in sorted(iter_records(_assets()), key=lambda x: x[1]["id"]) if _assets().exists() else []:
+                if not a or r["project_id"] in a:
+                    print(f"{r['id']:<60} {r['status']:<10} {r['provider']:<17} {r['purpose']}")
+            return 0
+        if args.action == "plan":
+            if len(a) != 1 or not args.kind or not args.purpose:
+                raise SystemExit("gen plan <project> --kind image|video --purpose \"...\" (--recipe NAME [--param k=v] | --prompt \"...\")")
+            rec = gen_plan(a[0], args.kind, args.purpose, args.recipe, G.parse_params(args.param), args.prompt, args.provider, args.id)
+        elif args.action == "approve":
+            rec = gen_approve(a[0], args.said)
+        elif args.action == "reject":
+            rec = gen_reject(a[0], args.reason)
+        elif args.action == "run":
+            rec = gen_run(a[0])
+        else:
+            if len(a) != 2:
+                raise SystemExit("gen register <id> <file>")
+            rec = gen_register(a[0], Path(a[1]).resolve(), args.source)
+        print(json.dumps(rec, ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "knowledge":
         import knowledge as K

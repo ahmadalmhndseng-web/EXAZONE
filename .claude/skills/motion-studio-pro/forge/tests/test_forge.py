@@ -57,6 +57,9 @@ VALID = {
                         "capabilities": {"tts": {"order": ["edge-tts"]}}},
     "environment_snapshot": {"schema": "environment_snapshot/1", "id": "linux-2026-12-15", "os": "Linux", "platform": "linux",
                              "checked_at": T, "tools": {"ffmpeg": None}, "packages": {"numpy": "2.0"}},
+    "generated_asset": {"schema": "generated_asset/1", "id": "demo-bg", "project_id": "demo", "kind": "image",
+                        "purpose": "background", "recipe": {"name": "bokeh", "params": {}}, "provider": "local-procedural",
+                        "paid": False, "side": "local", "status": "planned", "created_at": "2026-12-15T00:00:00Z"},
     "qa_policy": json.loads((FORGE_DIR / "config" / "qa.json").read_text(encoding="utf-8")),
     "pipeline": {"schema": "pipeline/1", "id": "mini", "stages": [
         {"id": "sound", "title": "Sound", "kind": "auto", "agent": "sound-designer", "needs": [], "inputs": ["events.js"],

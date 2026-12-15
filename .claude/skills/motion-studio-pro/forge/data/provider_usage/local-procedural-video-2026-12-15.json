@@ -1,0 +1,15 @@
+{
+  "schema": "provider_usage/1",
+  "id": "local-procedural-video-2026-12-15",
+  "provider": "local-procedural",
+  "capability": "video",
+  "status": "available",
+  "checked_at": "2026-12-15T20:00:00Z",
+  "method": "forge route + generation.py render (tests)",
+  "calls": 0,
+  "cost": {
+    "amount": 0,
+    "unit": "usd"
+  },
+  "notes": "numpy + ffmpeg; recipes gradient, bokeh, grain, bokeh-drift."
+}

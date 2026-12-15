@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motionforge.local/schemas/generated_asset.schema.json",
+  "title": "An image or video made for a project by a generator (local recipe or a provider), with its cost gate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "project_id",
+    "kind",
+    "purpose",
+    "provider",
+    "paid",
+    "side",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "generated_asset/1"
+    },
+    "id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "project_id": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "image",
+        "video"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 3
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 3
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "params"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paid": {
+      "type": "boolean"
+    },
+    "side": {
+      "enum": [
+        "local",
+        "agent"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "approved",
+        "generated",
+        "rejected",
+        "failed"
+      ]
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "said",
+        "at"
+      ],
+      "properties": {
+        "by": {
+          "const": "user"
+        },
+        "said": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+        },
+        "sha256": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "duration_s": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "rights": {
+      "enum": [
+        "original_procedural",
+        "provider_terms",
+        "user_supplied"
+      ]
+    },
+    "created_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "prompt"
+      ]
+    },
+    {
+      "required": [
+        "recipe"
+      ]
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "paid": {
+            "const": true
+          },
+          "status": {
+            "enum": [
+              "approved",
+              "generated"
+            ]
+          }
+        },
+        "required": [
+          "paid",
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "approval"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "generated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "output",
+          "rights"
+        ]
+      }
+    }
+  ]
+}

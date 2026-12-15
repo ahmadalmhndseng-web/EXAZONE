@@ -51,6 +51,8 @@ python forge/forge.py next <project>               # next stage, its agent, exac
 python forge/forge.py run <project> [stage] [--force]   # automatic stages only, gate checked and recorded
 python forge/forge.py stage <project> <stage> [--said "<the user's words>"]   # creative / human stages
 python forge/forge.py adopt [project]              # record a project made before the orchestrator
+python forge/forge.py gen recipes | list [project] | plan <project> --kind image|video --purpose "..." (--recipe R [--param k=v] | --prompt "...")
+python forge/forge.py gen approve <id> --said "<user's words>" | run <id> | register <id> <file> | reject <id> --reason "..."
 python forge/forge.py qa <project> <video> [--record] [--quick] [--no-layout]   # contact sheet, loudness + deep checks (qa_deep.py, config/qa.json)
 python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```

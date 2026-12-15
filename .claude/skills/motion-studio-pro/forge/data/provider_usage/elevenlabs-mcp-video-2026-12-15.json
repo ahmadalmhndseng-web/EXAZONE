@@ -1,0 +1,11 @@
+{
+  "schema": "provider_usage/1",
+  "id": "elevenlabs-mcp-video-2026-12-15",
+  "provider": "elevenlabs-mcp",
+  "capability": "video",
+  "status": "no_credits",
+  "checked_at": "2026-12-15T20:00:00Z",
+  "method": "account_get_usage (read-only, no generation)",
+  "calls": 0,
+  "notes": "Starter plan, 2 of 30,104 credits left; resets 2027-01-03. MCP launch discount slots remain (50 image, 10 video) but still need credits. The account's subscription link is not stored."
+}

@@ -221,3 +221,17 @@ add a new one that supersedes it.
 - **Context:** Contact sheets are ~4 MB each and rebuilt by every QA run; ac-filter and ac-filter-3d already ignored their `renders/`.
 - **Decision:** The root `.gitignore` ignores `*/renders/qa/`. The quality report JSON (in `forge/data/quality_reports/`) is the committed record; it holds every measured value.
 - **Consequences:** Paths to contact sheets and evidence frames in a report point at files that exist only where QA ran; re-run `forge qa` to rebuild them.
+
+## D-032 — Image and video generation sit behind a cost gate, with a free local generator first
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 9 of the roadmap ("image and video generation: when a provider and credits exist, after the user approves the cost"). Checked without spending (ElevenLabs `account_get_usage`, read-only): the connector can make images and video, but the account has 2 of 30,104 credits left until 2027-01-03. No other image/video provider is verified (Gemini has no key; api.elevenlabs.io is not on the network allowlist).
+- **Decision:** New record kind `generated_asset/1` (`data/assets/`). Lifecycle `plan -> [approve --said, paid only] -> run | register -> generated`, or `reject`. The schema refuses a paid asset that is approved or generated without `approval.by = user` and the user's words, and a generated asset without its output (path + sha256) and rights. `gen run` only runs local recipes; agent-side providers are never called from Python: Claude calls the connector once after approval and records the file with `gen register`. A generated file is never re-made over or deleted by forge. Capability order for image and video: `local-procedural`, then `elevenlabs-mcp`.
+- **Consequences:** Nothing can spend money without the user's words in the record. Two provider_usage records note the checked balance (the account's subscription link is deliberately not stored).
+
+## D-033 — The local generator is procedural, seeded and original
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Most ads need backgrounds, light and texture, not photoreal images; those can be made here for free.
+- **Decision:** `forge/generation.py` recipes: `gradient` (dithered, no 8-bit banding), `bokeh` (soft discs, screen blend), `grain` (overlay tile), `bokeh-drift` (discs moving on closed loops: the clip loops without a jump). numpy draws, ffmpeg encodes (video drawn at half size and scaled up; 4 s at 1080x1920 takes ~2.5 s). Same parameters and seed give the same file. Output goes to `<project>/assets/generated/<id>.png|mp4`; rights `original_procedural`.
+- **Consequences:** No model, no samples, no third-party look. Photoreal or product images still need a paid provider (or the user's own photos).

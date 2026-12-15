@@ -25,7 +25,8 @@
         "delivered",
         "revised",
         "committed",
-        "registered"
+        "registered",
+        "asset_generated"
       ]
     },
     "at": {

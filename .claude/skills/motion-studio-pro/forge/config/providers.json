@@ -12,11 +12,13 @@
     "elevenlabs-api": {"paid": true, "side": "local", "hosts": ["api.elevenlabs.io"],
                        "notes": "No Python adapter yet; host not on the cloud allowlist. Never retry a charged call."},
     "elevenlabs-mcp": {"paid": true, "side": "agent", "hosts": [],
-                       "notes": "Claude's ElevenLabs connector. Last check: no credits. generations_count 1, never retry."},
+                       "notes": "Claude's ElevenLabs connector (speech, image, video). Last check: 2 credits left, resets 2027-01-03. generations_count 1, never retry; image/video only after the user approves the cost."},
     "gemini": {"paid": true, "side": "local", "hosts": ["generativelanguage.googleapis.com"],
                "notes": "Used by the EXAZONE web app (JS SDK). No key configured; no Python adapter."},
     "faster-whisper": {"paid": false, "side": "local", "hosts": ["huggingface.co"],
                        "notes": "Local transcription for footage we did not voice ourselves. Not installed."},
+    "local-procedural": {"paid": false, "side": "local", "hosts": [],
+                         "notes": "forge/generation.py recipes: gradients, bokeh, grain, drifting bokeh loops. Original, deterministic (seeded), no model."},
     "edge-tts-word-boundary": {"paid": false, "side": "local", "hosts": ["speech.platform.bing.com"],
                                "notes": "Word timings for lines WE synthesise (make_vo.py). Cannot transcribe other audio."}
   },
@@ -27,7 +29,7 @@
     "render":        {"order": ["hyperframes"]},
     "llm":           {"order": ["gemini"]},
     "transcription": {"order": ["faster-whisper", "edge-tts-word-boundary"]},
-    "image":         {"order": []},
-    "video":         {"order": []}
+    "image":         {"order": ["local-procedural", "elevenlabs-mcp"]},
+    "video":         {"order": ["local-procedural", "elevenlabs-mcp"]}
   }
 }
