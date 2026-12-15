@@ -1,16 +1,21 @@
 {
   "schema": "knowledge_candidate/1",
   "id": "caption-readability-floor",
-  "statement": "A caption chunk must stay on screen at least 0.4 s + 0.25 s per word, otherwise the check flags it as unread.",
+  "statement": "A caption chunk must stay on screen at least 0.4 s + 0.25 s per word (MK.captions need(n)); this always clears the HyperFrames line_unread floor of about 0.375 s + 0.225 s per word.",
   "category": "typography",
   "evidence": [
     {
       "kind": "project",
-      "ref": "ac-filter"
+      "ref": "ac-filter",
+      "note": "line_unread warnings fixed by this floor"
+    },
+    {
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js"
     },
     {
       "kind": "test",
-      "ref": "npx hyperframes check (line_unread)"
+      "ref": "tests/test_knowledge_rules.py::Rules::test_caption_floor"
     }
   ],
   "provenance": {
@@ -21,7 +26,20 @@
   "checks": {
     "quality": "pass",
     "provenance": "pass",
-    "executability": "pending"
+    "executability": "pass"
   },
-  "status": "pending"
+  "status": "pending",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_caption_floor"
+  },
+  "applies_to": [
+    "captions",
+    "SKILL.md gotchas"
+  ],
+  "check_notes": {
+    "quality": "specific, single rule, no duplicate",
+    "provenance": "3 evidence item(s) resolve",
+    "executability": "tests/test_knowledge_rules.py::Rules::test_caption_floor: OK"
+  },
+  "checked_at": "2026-12-15T18:49:46Z"
 }

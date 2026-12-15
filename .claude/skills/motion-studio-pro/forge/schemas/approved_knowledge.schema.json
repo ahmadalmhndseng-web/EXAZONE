@@ -55,6 +55,65 @@
     },
     "implementation_ref": {
       "type": "string"
+    },
+    "approval_note": {
+      "type": "string",
+      "minLength": 2
+    },
+    "executable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test"
+      ],
+      "properties": {
+        "test": {
+          "type": "string",
+          "pattern": "^tests/[\\w/]+\\.py::\\w+::\\w+$"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "active",
+        "suspended"
+      ]
+    },
+    "last_verified": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "suspended_reason": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ref"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "project",
+              "reference",
+              "test",
+              "render",
+              "qa_report"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
     }
   },
   "required": [
@@ -64,6 +123,9 @@
     "statement",
     "verification",
     "approved_by",
-    "approved_at"
+    "approved_at",
+    "approval_note",
+    "executable",
+    "status"
   ]
 }

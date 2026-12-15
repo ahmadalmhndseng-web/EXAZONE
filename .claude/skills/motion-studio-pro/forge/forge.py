@@ -758,6 +758,9 @@ def main(argv=None) -> int:
     an = sub.add_parser("analyse"); an.add_argument("targets", nargs="+")
     ba = sub.add_parser("batch"); ba.add_argument("--projects", action="store_true"); ba.add_argument("--refs", action="store_true")
     sub.add_parser("calibrate")
+    kn = sub.add_parser("knowledge"); kn.add_argument("action", choices=["list", "check", "approve", "reject", "revalidate", "doc"])
+    kn.add_argument("ids", nargs="*"); kn.add_argument("--said", default="", help="the user's own words approving it")
+    kn.add_argument("--reason", default=""); kn.add_argument("--by", default="user", choices=["user", "agent"])
     mo = sub.add_parser("motion"); mo.add_argument("action", choices=["build", "verify", "list", "show", "styles", "coverage"])
     mo.add_argument("ids", nargs="*"); mo.add_argument("--tag"); mo.add_argument("--category")
     sub.add_parser("compare")
@@ -913,6 +916,43 @@ def main(argv=None) -> int:
             mark = "✓" if v.get("pass") else ("✗" if v else "·")
             print(f"{mark} {r['schema'].split('/')[0][:10]:10} {r['id']:22} {cat:10} {r.get('duration_s', ''):>6}  {r.get('use', r.get('name', ''))[:70]}")
         return 0
+    if args.cmd == "knowledge":
+        import knowledge as K
+        if args.action == "list":
+            for _, c in K.candidates():
+                ch = c["checks"]
+                print(f"{c['status']:9} {c['id']:28} Q:{ch['quality'][:4]:4} P:{ch['provenance'][:4]:4} E:{ch['executability'][:4]:4}  {c['statement'][:70]}")
+            for _, a in K.approved():
+                print(f"{'APPROVED':9} {a['id']:28} {a['status']:9} since {a['approved_at'][:10]}  ({a['approval_note'][:40]})")
+            return 0
+        if args.action == "check":
+            rc = 0
+            for p, c in K.candidates():
+                if (args.ids and c["id"] not in args.ids) or c["status"] != "pending":
+                    continue
+                c = K.check(c); write_json(p, c)
+                ok = all(v == "pass" for v in c["checks"].values())
+                rc |= 0 if ok else 1
+                print(f"{'ready ' if ok else 'BLOCKED'} {c['id']}")
+                for k, v in c["check_notes"].items():
+                    print(f"         {k:13} {c['checks'][k]:4}  {v}")
+            return rc
+        if args.action == "approve":
+            if not args.said:
+                raise SystemExit("approve needs --said \"<the user's words>\": only the user approves knowledge")
+            for cid in args.ids:
+                a = K.approve(cid, args.said); print(f"approved {a['id']} -> {rel(K.DOC)}")
+            return 0
+        if args.action == "reject":
+            for cid in args.ids:
+                K.reject(cid, args.reason or "no reason given", args.by); print(f"rejected {cid}")
+            return 0
+        if args.action == "revalidate":
+            res = K.revalidate()
+            for i, st, msg in res:
+                print(f"{st:9} {i}  {msg}")
+            return 1 if any(st != "active" for _, st, _ in res) else 0
+        print(rel(K.render_doc())); return 0
     if args.cmd == "calibrate":
         rows = []
         for _, r in iter_records(DATA / "video_analysis") if (DATA / "video_analysis").exists() else []:

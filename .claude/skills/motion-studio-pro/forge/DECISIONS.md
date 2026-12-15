@@ -151,3 +151,24 @@ add a new one that supersedes it.
 - **Context:** Verification measured `MK.textIn(..., {style:"slam"})` at 0.50 s for 3 words, while its return value implies 0.88 s (it uses dur 0.7 instead of 0.32).
 - **Decision:** Leave motion-kit.js unchanged (changing it alters the timing of any delivered project that chains on the return value if re-rendered). Recorded as knowledge candidate `textin-slam-return-time`, pending the user's decision.
 - **Consequences:** If approved, fix the kit, re-run `motion verify` and re-check the projects that use slam.
+
+## D-022 — Knowledge is approved only by the user, in their own words, after three checks pass
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 6. Directive: "Knowledge Approval: Quality, provenance, and executability verification required" and "do not approve unverified permanent knowledge".
+- **Decision:** `forge/knowledge.py` runs three automatic checks on every candidate. **Quality:** specific (a number, a function or a file), one rule, 40-600 characters, no near-duplicate (similarity above 0.85). **Provenance:** every evidence item resolves to a project, file, reference, QA report or test that exists. **Executability:** the candidate names one unittest (`tests/<file>.py::<Class>::<method>`) and it passes now; a skipped check counts as not proven. `knowledge approve <id> --said "<the user's words>"` re-runs the checks, refuses if any fails, and stores the user's words. Claude runs it only after the user approves that candidate in the conversation; checks never approve anything by themselves.
+- **Consequences:** Tests prove that a vague statement, a duplicate, unresolvable evidence, a failing check and a skipped check all block approval, and that approval without the user's words is refused.
+
+## D-023 — Approved knowledge reaches the skill through a generated document; failing rules are suspended
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Approved rules must change how work is done, and must not silently rot.
+- **Decision:** Approval writes `data/knowledge/approved/<id>.json` and regenerates `references/approved-knowledge.md`, which SKILL.md tells Claude to read. `knowledge revalidate` re-runs every approved rule's check: a failing rule is marked `suspended` with the reason and dropped from the document (the record is kept); it returns to `active` when its check passes again. Rejections keep the record with who, when and why.
+- **Consequences:** The document only ever lists active, user-approved, currently-passing rules.
+
+## D-024 — The first four candidates got executable checks against real code and delivered projects
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The phase-2 candidates had prose evidence only.
+- **Decision:** `tests/test_knowledge_rules.py` proves each rule: the portrait FOV maths plus the FOVs used in ac-filter-3d; `MK.captions` need(n) = 0.4 + 0.25n against the HyperFrames floor; the world layer hidden under the end card in the vo-explainer template and ac-filter; the `slam` return-time gap measured in Chromium. Evidence was rewritten to resolvable references. All four pass the three checks and wait for the user.
+- **Consequences:** Conflict found while doing this: SKILL.md's gotcha says captions need 0.5 s + 0.3 s/word, while the code (and the candidate) use 0.4 + 0.25. If the user approves the candidate, the SKILL.md line is corrected to match.

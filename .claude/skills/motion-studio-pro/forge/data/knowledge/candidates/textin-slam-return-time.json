@@ -5,12 +5,12 @@
   "statement": "MK.textIn(...,{style:'slam'}) returns at + (n-1)*stagger + 0.7, but slam tweens last 0.32 s, so the returned end time is 0.38 s late. Chain the next beat on at + (n-1)*0.09 + 0.32 (or fix the kit and re-verify every project that uses slam).",
   "evidence": [
     {
-      "kind": "test",
-      "ref": "forge motion verify: text-slam measured 0.50 s for 3 words; return value implies 0.88 s"
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js"
     },
     {
-      "kind": "reference",
-      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js MK.textIn"
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time"
     }
   ],
   "provenance": {
@@ -23,5 +23,17 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending"
+  "status": "pending",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time"
+  },
+  "applies_to": [
+    "MK.textIn"
+  ],
+  "check_notes": {
+    "quality": "specific, single rule, no duplicate",
+    "provenance": "2 evidence item(s) resolve",
+    "executability": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time: OK"
+  },
+  "checked_at": "2026-12-15T18:49:48Z"
 }

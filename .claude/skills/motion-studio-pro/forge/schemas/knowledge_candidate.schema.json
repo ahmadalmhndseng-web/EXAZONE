@@ -88,6 +88,67 @@
         "rejected",
         "approved"
       ]
+    },
+    "executable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test"
+      ],
+      "properties": {
+        "test": {
+          "type": "string",
+          "pattern": "^tests/[\\w/]+\\.py::\\w+::\\w+$"
+        }
+      }
+    },
+    "checked_at": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "check_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        },
+        "executability": {
+          "type": "string"
+        }
+      }
+    },
+    "rejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "at",
+        "reason"
+      ],
+      "properties": {
+        "by": {
+          "enum": [
+            "user",
+            "agent"
+          ]
+        },
+        "at": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "required": [
@@ -125,6 +186,20 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "executable"
+        ]
       }
     }
   ]

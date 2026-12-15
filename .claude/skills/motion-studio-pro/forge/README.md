@@ -12,6 +12,7 @@
 | Provider registry + routing policy | `config/providers.json`, `providers.py` |
 | Video analysis engine (ffmpeg + numpy) | `analysis.py` |
 | Motion library spec + browser verifier | `motion_library.py`, `tools/verify_motion.cjs` |
+| Knowledge lifecycle (checks, approval, revalidation) | `knowledge.py`, `../references/approved-knowledge.md` |
 | Reference copies / analysis sheets (git-ignored) | `refs/files/`, `analysis/<id>/` |
 | Tests (unittest, standard library) | `tests/` |
 
@@ -40,6 +41,9 @@ python forge/forge.py calibrate                    # accuracy of the analysis on
 python forge/forge.py motion list [--tag impact] [--category text]   # ✓ = verified in a browser
 python forge/forge.py motion show <id...>         # full record: call, use, sfx, measured duration
 python forge/forge.py motion build | verify | coverage | styles
+python forge/forge.py knowledge list | check [ids]  # candidates, their three checks, approved items
+python forge/forge.py knowledge approve <id> --said "<the user's words>"   # ONLY after the user approved it
+python forge/forge.py knowledge reject <id> --reason ".."  |  revalidate  |  doc
 python forge/forge.py qa <project> <video> [--record]   # contact sheet + loudness (port of scripts/qa.sh)
 python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```
@@ -67,6 +71,11 @@ beds, blank on voice-led beds. Blind spot: the first 0.4 s.
 loops), 7 transitions, 11 camera moves. Each names its function, an example call, when to use it and its SFX.
 `motion verify` runs every call twice in headless Chromium and keeps only what threw nothing, moved, and
 moved identically both times. Creative styles are measured from delivered projects (palette, pacing, fonts, sound).
+
+## Knowledge (D-022 to D-024)
+Candidate -> quality + provenance + executability checks (each must pass; the executability check is a real
+unittest) -> the user approves in their own words -> `references/approved-knowledge.md`, which the skill reads.
+`revalidate` suspends any approved rule whose check starts failing. Nothing is ever approved automatically.
 
 ## Audio engines (see D-004)
 Each project record pins the engine that made its sound:

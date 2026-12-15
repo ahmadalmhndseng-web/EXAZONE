@@ -1,17 +1,21 @@
 {
   "schema": "knowledge_candidate/1",
   "id": "portrait-fov-3d",
-  "statement": "In a 9:16 three.js scene use a vertical FOV of 45-50 and pull the camera back: FOV 40 leaves only ~23 degrees horizontally and crops the subject.",
+  "statement": "In a 9:16 three.js scene, frame wide and establishing shots with a vertical FOV of 45-50 and pull the camera back: FOV 40 leaves only ~23 degrees horizontally (50 gives ~29) and crops the subject. Close-ups may go down to 36.",
   "category": "camera",
   "evidence": [
     {
       "kind": "project",
       "ref": "ac-filter-3d",
-      "note": "first look-dev frames were white slabs at fov 40"
+      "note": "first look-dev frames at fov 40 were white slabs"
     },
     {
       "kind": "render",
       "ref": "ac-filter-3d/renders/ac-filter-3d-30fps.mp4"
+    },
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d"
     }
   ],
   "provenance": {
@@ -22,7 +26,20 @@
   "checks": {
     "quality": "pass",
     "provenance": "pass",
-    "executability": "pending"
+    "executability": "pass"
   },
-  "status": "pending"
+  "status": "pending",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d"
+  },
+  "applies_to": [
+    "3d",
+    "references/three-d.md"
+  ],
+  "check_notes": {
+    "quality": "specific, single rule, no duplicate",
+    "provenance": "3 evidence item(s) resolve",
+    "executability": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d: OK"
+  },
+  "checked_at": "2026-12-15T18:49:47Z"
 }

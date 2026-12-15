@@ -72,6 +72,7 @@ Send the MP4 (SendUserFile, display render). In the reply: what the ad does scen
 `forge/` holds the system's data layer: schemas, one JSON record per project, the decisions log and tests (`forge/README.md`).
 - After delivering a new project: `python forge/forge.py scan`, then `python forge/forge.py validate`.
 - Voice: `python forge/forge.py voice <project>` checks the TTS providers first, uses the best verified free one, and logs the use. ElevenLabs only with the user's explicit OK.
+- Read `references/approved-knowledge.md` before designing: those rules were approved by the user and are checked by tests. New lessons go in as candidates (`forge/data/knowledge/candidates/`, with an executable check); run `knowledge check`, then show the user and approve only with their words (`knowledge approve <id> --said "..."`). Never approve on your own.
 - Picking moves: `python forge/forge.py motion list --tag <mood>` lists the verified moves with their use and SFX; `motion show <id>` gives the exact call. Added a move to motion-kit.js? Add it to `forge/motion_library.py`, then `motion build` and `motion verify`.
 - References from the user: `python forge/forge.py ref add <file>` then `batch`. Read the analysis (pacing, energy, palette, keyframe sheet) to set the brief's rhythm, but never copy a reference's brand, characters or look.
 - Regenerate an old project's music with `python forge/forge.py audio <project>`, not by calling a script directly: it runs the engine pinned to that project, so delivered audio never changes by accident.
