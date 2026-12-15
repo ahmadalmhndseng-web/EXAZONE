@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="events.js"></script>
+    <style>
+      @font-face { font-family: "Cairo"; font-weight: 400; src: url("fonts/Cairo-400.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 700; src: url("fonts/Cairo-700.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 900; src: url("fonts/Cairo-900.ttf") format("truetype"); }
+      :root {
+        --bg: #fbf5ef;
+        --ink: #1c1410;
+        --muted: #6e5d53;
+        --accent: #ff4d0a;
+        --accent-2: #ff9a3c;
+        --danger: #e5484d;
+        --glass: rgba(28, 20, 16, 0.95);
+        --line: rgba(255, 240, 230, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Cairo", sans-serif; color: var(--ink); }
+      #stage { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- background ---------- */
+      .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+      #glow1 { width: 1300px; height: 1300px; left: -120px; top: -620px;
+        background: radial-gradient(circle, rgba(255, 140, 60, 0.38) 0%, rgba(255, 140, 60, 0) 62%); }
+      #glow2 { width: 1600px; height: 1100px; left: -260px; top: 1180px;
+        background: radial-gradient(ellipse, rgba(255, 90, 20, 0.30) 0%, rgba(255, 90, 20, 0) 65%); }
+      #floor-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 980px; perspective: 760px; perspective-origin: 50% 0%; overflow: hidden;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 34%, #000 100%); }
+      #floor { position: absolute; left: 50%; top: 120px; width: 3000px; height: 2400px; margin-left: -1500px;
+        transform-origin: 50% 0%; transform: rotateX(74deg);
+        background-image: radial-gradient(circle, rgba(255, 85, 20, 0.62) 2.2px, rgba(255, 85, 20, 0) 3px);
+        background-size: 24px 24px; }
+      #floor2 { position: absolute; inset: 0;
+        background-image: radial-gradient(circle, rgba(255, 150, 70, 0.45) 1.6px, rgba(255, 150, 70, 0) 2.4px);
+        background-size: 24px 24px; background-position: 12px 12px; }
+      .ring { position: absolute; left: 50%; top: 520px; width: 420px; height: 420px; margin: -210px 0 0 -210px;
+        border-radius: 50%; border: 10px solid rgba(255, 77, 10, 0.55); opacity: 0; }
+      #grain { position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+        background-image: radial-gradient(rgba(0, 0, 0, 0.6) 0.8px, transparent 1px); background-size: 3px 3px; }
+
+      /* ---------- headlines ---------- */
+      #content { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: translate(92px, 186px) scale(0.68); }
+      #heads { position: absolute; left: 0; right: 0; top: 200px; height: 330px; direction: rtl; }
+      .hl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; }
+      .l1 { font-size: 92px; font-weight: 900; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+      .l2 { font-size: 140px; font-weight: 900; line-height: 1.12; color: var(--ink); white-space: nowrap; }
+      .w { display: inline-block; margin: 0 10px; }
+      .acc { color: #e23f06; }
+      #h0 .l1 { position: relative; }
+      #caret { display: inline-block; width: 8px; height: 86px; background: var(--accent); vertical-align: middle; margin-right: 8px; border-radius: 4px; opacity: 0; }
+
+      /* ---------- the morphing shell ---------- */
+      #cam { position: absolute; inset: 0; }
+      #shell { position: absolute; left: 540px; top: 1110px; width: 240px; height: 240px; border-radius: 64px;
+        background: radial-gradient(circle at 30% 20%, #ff8a3d 0%, #ff4d0a 55%, #e63d00 100%); overflow: hidden; border: 1px solid var(--line);
+        box-shadow: 0 60px 120px -30px rgba(80, 30, 5, 0.45), 0 20px 40px -20px rgba(80, 30, 5, 0.35); }
+      #shell-dark { position: absolute; inset: 0; background: #1c1410; opacity: 0; }
+      #shell-white { position: absolute; inset: 0; background: #fffdfb; opacity: 0; }
+      #shell-sheen { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 40%); pointer-events: none; }
+      .layer { position: absolute; left: 50%; top: 50%; opacity: 0; }
+
+      /* L0 icon */
+      #L0 { width: 240px; height: 240px; margin: -120px 0 0 -120px; display: flex; align-items: center; justify-content: center; opacity: 1; }
+      /* chips around the icon */
+      .chip { position: absolute; left: 540px; top: 1110px; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 36px;
+        background: var(--glass); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 30px 60px -20px rgba(80, 30, 5, 0.45); color: #fff; font-size: 54px; font-weight: 900; }
+      #pill { position: absolute; left: 540px; top: 1330px; direction: rtl; display: flex; align-items: center; gap: 14px;
+        background: #fff; border-radius: 999px; padding: 14px 36px; font-size: 46px; font-weight: 700; color: var(--muted);
+        box-shadow: 0 20px 40px -20px rgba(80, 30, 5, 0.35); white-space: nowrap; }
+
+      /* L1 timeline */
+      #L1 { width: 960px; height: 560px; margin: -280px 0 0 -480px; padding: 36px 40px; display: flex; flex-direction: column; gap: 22px; direction: ltr; }
+      .tbar { display: flex; align-items: center; gap: 12px; color: rgba(255, 240, 230, 0.75); font-size: 42px; font-weight: 700; }
+      .dot { width: 16px; height: 16px; border-radius: 50%; }
+      .tbar .name { margin-left: 14px; }
+      .tbar .spacer { flex: 1; }
+      #scis { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+      .ruler { height: 26px; display: flex; gap: 0; align-items: flex-end; border-bottom: 1px solid var(--line); }
+      .ruler i { flex: 1; border-left: 2px solid rgba(255, 240, 230, 0.25); height: 12px; }
+      .ruler i:nth-child(5n + 1) { height: 24px; }
+      .tracks { position: relative; display: flex; flex-direction: column; gap: 18px; }
+      .vtrack { display: flex; gap: 0; height: 120px; }
+      .clipb { flex-shrink: 0; height: 120px; border-radius: 16px; overflow: hidden; position: relative;
+        background: linear-gradient(135deg, #5a3a2a, #8a5134); border: 2px solid rgba(255, 200, 160, 0.25); }
+      .clipb::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 34px, rgba(255,255,255,0) 34px 38px); }
+      .clipb.c2 { background: linear-gradient(135deg, #3e2f4a, #6b4a6e); }
+      .clipb.c3 { background: linear-gradient(135deg, #2f4a44, #4a6e62); }
+      .clipb.c4 { background: linear-gradient(135deg, #4a432f, #7a6a3e); }
+      .gapb { height: 120px; padding: 0 8px; overflow: hidden; flex-shrink: 0; }
+      .gapb i { display: block; height: 100%; border-radius: 16px; background: repeating-linear-gradient(-45deg, rgba(229, 72, 77, 0.35) 0 12px, rgba(229, 72, 77, 0.12) 12px 24px);
+        border: 2px dashed rgba(229, 72, 77, 0.8); }
+      .atrack { display: flex; align-items: center; gap: 4px; height: 110px; }
+      .atrack b { width: 8px; border-radius: 4px; background: rgba(255, 154, 60, 0.85); }
+      #playhead { position: absolute; left: 0; top: 4px; bottom: -6px; width: 4px; background: var(--accent); border-radius: 2px; }
+      #playhead::before { content: ""; position: absolute; top: -6px; left: -12px; width: 28px; height: 22px; background: var(--accent); border-radius: 6px 6px 14px 14px; }
+      .stat { position: absolute; left: 40px; bottom: 30px; direction: rtl; display: flex; align-items: center; gap: 12px;
+        padding: 8px 28px; border-radius: 999px; font-size: 42px; font-weight: 700; white-space: nowrap; }
+      #statBad { background: rgba(229, 72, 77, 0.18); color: #ff8a8d; opacity: 0; }
+      #statOk { background: rgba(255, 77, 10, 0.2); color: #ffb07a; opacity: 0; }
+
+      /* L2 phone */
+      .phone { width: 560px; height: 980px; margin: -490px 0 0 -280px; display: flex; flex-direction: column; align-items: center; direction: rtl; }
+      .notch { position: absolute; top: 26px; left: 50%; width: 150px; height: 36px; margin-left: -75px; border-radius: 20px; background: #000; }
+      .screenglow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(255, 90, 20, 0.45) 0%, rgba(255, 90, 20, 0) 60%); }
+      #kin { position: absolute; top: 230px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .big { font-size: 200px; font-weight: 900; line-height: 1.05; color: #fff; }
+      .big.acc { color: var(--accent); }
+      .burst { position: absolute; left: 50%; top: 420px; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 6px solid var(--accent-2); opacity: 0; }
+      .shape { position: absolute; opacity: 0; }
+      #cap { position: absolute; bottom: 120px; left: 30px; right: 30px; display: flex; justify-content: center; gap: 14px; flex-wrap: nowrap; }
+      .cw { font-size: 58px; font-weight: 900; color: #fff; padding: 2px 16px; border-radius: 14px; white-space: nowrap; }
+
+      #bottle { position: absolute; left: 50%; top: 120px; width: 250px; margin-left: -125px; display: flex; flex-direction: column; align-items: center; }
+      .cap { width: 96px; height: 70px; border-radius: 16px 16px 8px 8px; background: linear-gradient(180deg, #2b211c, #120c09); border: 2px solid rgba(255,255,255,0.15); }
+      .neck { width: 60px; height: 26px; background: linear-gradient(90deg, #c86a2b, #ffb56b, #c86a2b); }
+      .body { width: 250px; height: 330px; border-radius: 56px; position: relative; overflow: hidden;
+        background: linear-gradient(110deg, #e2581a 0%, #ffb15c 38%, #ff7a2e 62%, #c9410d 100%); box-shadow: 0 30px 60px -10px rgba(255, 77, 10, 0.55); }
+      .body::after { content: ""; position: absolute; left: 32px; top: 24px; width: 34px; height: 260px; border-radius: 20px; background: rgba(255, 255, 255, 0.35); }
+      .label { position: absolute; left: 50%; top: 140px; transform: translateX(-50%); padding: 6px 22px; background: rgba(28, 20, 16, 0.85);
+        color: #fff; font-weight: 900; font-size: 30px; letter-spacing: 6px; border-radius: 10px; direction: ltr; }
+      #badge { position: absolute; left: 320px; top: 100px; width: 196px; height: 196px; border-radius: 50%; background: #fff; color: var(--accent);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; transform: rotate(12deg); box-shadow: 0 16px 30px -10px rgba(0,0,0,0.5); }
+      #badge .n { font-size: 72px; line-height: 1; }
+      #badge .t { font-size: 42px; line-height: 1.2; color: var(--ink); }
+      #adtxt { position: absolute; top: 575px; left: 0; right: 0; text-align: center; }
+      #adtxt .t1 { font-size: 64px; font-weight: 900; color: #fff; }
+      #adtxt .t2 { font-size: 42px; font-weight: 700; color: rgba(255, 240, 230, 0.75); }
+      #buy { position: absolute; bottom: 90px; left: 60px; right: 60px; height: 110px; border-radius: 999px; background: var(--accent);
+        color: #fff; font-size: 48px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+      #buy span { position: absolute; }
+      #buyDone { opacity: 0; }
+      #buyRing { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; border: 6px solid #fff; opacity: 0; }
+      #cursor { position: absolute; left: 340px; top: 770px; width: 70px; height: 70px; opacity: 0; }
+
+      /* L3 profile */
+      #L3 { width: 920px; height: 820px; margin: -410px 0 0 -460px; padding: 40px 44px; display: flex; flex-direction: column; gap: 24px; direction: rtl; }
+      .phead { display: flex; align-items: center; gap: 26px; height: 130px; }
+      .avatar { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffb15c, #ff4d0a 60%, #b83300);
+        border: 5px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; }
+      .pname { font-size: 52px; font-weight: 900; color: #fff; line-height: 1.2; direction: ltr; text-align: right; }
+      .pbio { font-size: 42px; font-weight: 700; color: rgba(255, 240, 230, 0.72); }
+      .pspacer { flex: 1; }
+      .follow { padding: 12px 34px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 42px; font-weight: 900; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tile { height: 190px; border-radius: 22px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+      .tile svg { opacity: 0.9; }
+      .t1g { background: linear-gradient(135deg, #ff4d0a, #ff9a3c); }
+      .t2g { background: linear-gradient(135deg, #3b2a22, #7a4a2e); }
+      .t3g { background: linear-gradient(135deg, #ffb15c, #ff6a1f); }
+      .t4g { background: linear-gradient(135deg, #5a3a2a, #2b1d16); }
+      .t5g { background: linear-gradient(135deg, #ff7a2e, #c9410d); }
+      .t6g { background: linear-gradient(135deg, #4a3226, #a65a2b); }
+      .prow { display: flex; align-items: center; gap: 24px; height: 150px; }
+      .chart { flex: 1; height: 150px; border-radius: 22px; background: rgba(255, 240, 230, 0.06); border: 1px solid var(--line); position: relative; overflow: hidden; }
+      .heart { width: 150px; height: 150px; border-radius: 22px; background: rgba(255, 77, 10, 0.16); display: flex; align-items: center; justify-content: center; position: relative; }
+      .fh { position: absolute; left: 50%; top: 50%; margin: -18px 0 0 -18px; opacity: 0; }
+
+      /* L4 logo + L5 end card */
+      #L4 { width: 260px; height: 260px; margin: -130px 0 0 -130px; display: flex; align-items: center; justify-content: center; }
+      #L5 { width: 860px; height: 860px; margin: -430px 0 0 -430px; padding: 70px 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; direction: rtl; text-align: center; }
+      .mark { width: 190px; height: 190px; border-radius: 54px; display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 30% 20%, #ff8a3d 0%, #ff4d0a 55%, #e63d00 100%); box-shadow: 0 24px 50px -16px rgba(255, 77, 10, 0.6); }
+      .brand { font-size: 86px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+      .serv { font-size: 46px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .cta { margin-top: 18px; padding: 18px 70px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 54px; font-weight: 900; position: relative;
+        box-shadow: 0 20px 40px -14px rgba(255, 77, 10, 0.7); }
+      .handle { font-size: 48px; font-weight: 700; color: var(--muted); direction: ltr; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="25" data-track-index="0">
+        <!-- background -->
+        <div class="glow" id="glow1" data-layout-allow-overflow></div>
+        <div class="glow" id="glow2" data-layout-allow-overflow></div>
+        <div id="floor-wrap" data-layout-allow-overflow><div id="floor"><div id="floor2"></div><div id="rings"></div></div></div>
+
+        <!-- headlines -->
+        <div id="content">
+        <div id="heads">
+          <div class="hl" id="h0">
+            <div class="l1"><span id="h0type">فيديوك ما يوقّف</span><span id="caret"></span></div>
+            <div class="l2"><span class="w acc pop">السكرول؟</span></div>
+          </div>
+          <div class="hl" id="h1">
+            <div class="l1"><span class="w">مقاطع</span><span class="w">خام</span><span class="w">وسكتات…</span></div>
+            <div class="l2"><span class="w">والنتيجة</span><span class="w acc">ملل</span></div>
+          </div>
+          <div class="hl" id="h2">
+            <div class="l1"><span class="w">مونتاج</span></div>
+            <div class="l2"><span class="w acc">احترافي</span></div>
+          </div>
+          <div class="hl" id="h3">
+            <div class="l1"><span class="w">موشن</span></div>
+            <div class="l2"><span class="w acc">جرافيك</span></div>
+          </div>
+          <div class="hl" id="h4">
+            <div class="l1"><span class="w">إعلانات</span></div>
+            <div class="l2"><span class="w acc">تبيع</span></div>
+          </div>
+          <div class="hl" id="h5">
+            <div class="l1"><span class="w">إدارة</span><span class="w">صفحات</span></div>
+            <div class="l2"><span class="w">+</span><span class="w acc">محتوى</span></div>
+          </div>
+          <div class="hl" id="h6">
+            <div class="l1"><span class="w">جاهز</span><span class="w">فيديوك</span></div>
+            <div class="l2"><span class="w acc">يبيع؟</span></div>
+          </div>
+        </div>
+
+        <div id="cam">
+          <!-- hook chips (raw material) -->
+          <div class="chip" id="chip1">
+            <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+          </div>
+          <div class="chip" id="chip2">
+            <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </div>
+          <div class="chip" id="chip3">
+            <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+          </div>
+          <div class="chip" id="chip4">Aa</div>
+          <div id="pill">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6e5d53" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>١٢ مشاهدة… فقط</span>
+          </div>
+
+          <!-- the shell that becomes everything -->
+          <div id="shell">
+            <div id="shell-dark"></div>
+            <div id="shell-white"></div>
+
+            <!-- L0: play icon -->
+            <div class="layer" id="L0">
+              <svg width="120" height="120" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+
+            <!-- L1: editing timeline -->
+            <div class="layer" id="L1">
+              <div class="tbar">
+                <div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div>
+                <span class="name">raw_footage.mp4</span><span class="spacer"></span>
+                <div id="scis"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div>
+              </div>
+              <div class="tracks">
+                <div class="ruler" id="ruler"></div>
+                <div class="vtrack" id="vtrack">
+                  <div class="clipb" style="width:140px"></div>
+                  <div class="gapb" id="g1" style="width:76px"><i></i></div>
+                  <div class="clipb c2" style="width:120px"></div>
+                  <div class="gapb" id="g2" style="width:96px"><i></i></div>
+                  <div class="clipb c3" style="width:150px"></div>
+                  <div class="gapb" id="g3" style="width:76px"><i></i></div>
+                  <div class="clipb c4" style="width:120px"></div>
+                  <div class="gapb" id="g4" style="width:86px"><i></i></div>
+                </div>
+                <div class="atrack" id="atrack"></div>
+                <div id="playhead"></div>
+              </div>
+              <div class="stat" id="statBad"><span>⚠</span><span>٤ سكتات مملة</span></div>
+              <div class="stat" id="statOk"><span>✓</span><span>بدون سكتات</span></div>
+            </div>
+
+            <!-- L2a: phone, kinetic type -->
+            <div class="layer phone" id="L2a">
+              <div class="screenglow"></div>
+              <div class="notch"></div>
+              <div class="burst" id="b1"></div><div class="burst" id="b2"></div><div class="burst" id="b3"></div>
+              <svg class="shape" id="sh1" style="left:40px;top:150px" width="70" height="70" viewBox="0 0 24 24"><path d="M12 2l10 18H2z" fill="#ff9a3c"/></svg>
+              <svg class="shape" id="sh2" style="left:430px;top:200px" width="60" height="60" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#fff"/></svg>
+              <svg class="shape" id="sh3" style="left:420px;top:640px" width="64" height="64" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#ff4d0a" stroke-width="4"/></svg>
+              <svg class="shape" id="sh4" style="left:80px;top:620px" width="56" height="56" viewBox="0 0 24 24"><path d="M12 2l2.6 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.4z" fill="#ffb15c"/></svg>
+              <div id="kin"><div class="big" id="k1">عرض</div><div class="big acc" id="k2">خاص</div></div>
+              <div id="cap"><span class="cw" id="cw1">كل</span><span class="cw" id="cw2">كلمة</span><span class="cw" id="cw3">تتحرك</span></div>
+            </div>
+
+            <!-- L2b: phone, product ad -->
+            <div class="layer phone" id="L2b">
+              <div class="screenglow"></div>
+              <div class="notch"></div>
+              <div id="bottle"><div class="cap"></div><div class="neck"></div><div class="body"><div class="label" data-layout-ignore>AMBER</div></div></div>
+              <div id="badge"><span class="t">خصم</span><span class="n">٣٠٪</span></div>
+              <div id="adtxt"><div class="t1">عطر أمبر</div><div class="t2">الكمية محدودة</div></div>
+              <div id="buy"><div id="buyRing"></div><span id="buyTxt">اطلب الآن</span><span id="buyDone">✓ تم الطلب</span></div>
+              <svg id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#1c1410" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+
+            <!-- L3: social profile -->
+            <div class="layer" id="L3">
+              <div class="phead">
+                <div class="avatar"><svg width="58" height="58" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div><div class="pname">@yourbrand</div><div class="pbio">مونتاج • موشن</div></div>
+                <div class="pspacer"></div>
+                <div class="follow">متابعة</div>
+              </div>
+              <div class="grid" id="grid">
+                <div class="tile t1g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div class="tile t2g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div class="tile t3g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div class="tile t4g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div class="tile t5g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+                <div class="tile t6g"><svg width="54" height="54" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></div>
+              </div>
+              <div class="prow">
+                <div class="heart" id="heart">
+                  <svg id="heartIcon" width="78" height="78" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d0a"/></svg>
+                  <svg class="fh" id="fh1" width="36" height="36" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff9a3c"/></svg>
+                  <svg class="fh" id="fh2" width="36" height="36" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d0a"/></svg>
+                  <svg class="fh" id="fh3" width="36" height="36" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ffb15c"/></svg>
+                </div>
+                <div class="chart">
+                  <svg width="100%" height="100%" viewBox="0 0 600 150" preserveAspectRatio="none">
+                    <path id="chartFill" d="M20 128 L110 112 L200 118 L290 86 L380 92 L470 52 L580 22 L580 150 L20 150 Z" fill="rgba(255,77,10,0.18)"/>
+                    <path id="chartLine" d="M20 128 L110 112 L200 118 L290 86 L380 92 L470 52 L580 22" fill="none" stroke="#ff4d0a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- L4: brand mark -->
+            <div class="layer" id="L4">
+              <svg id="markSvg" width="150" height="150" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/><path d="M3 15.5L21 8" stroke="#ff4d0a" stroke-width="2.2"/></svg>
+            </div>
+
+            <!-- L5: end card -->
+            <div class="layer" id="L5">
+              <div class="mark" id="e1"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/><path d="M3 15.5L21 8" stroke="#ff5a1a" stroke-width="2.2"/></svg></div>
+              <div class="brand" id="e2">ستوديو الموشن</div>
+              <div class="serv" id="e3">مونتاج • موشن • إعلانات • سوشال</div>
+              <div class="cta" id="e4">راسلني الآن</div>
+              <div class="handle" id="e5">@yourhandle</div>
+            </div>
+            <div id="shell-sheen"></div>
+          </div>
+        </div>
+        </div>
+        <div id="grain"></div>
+      </div>
+
+      <audio id="music" data-start="0" data-duration="25" data-track-index="1" src="audio/mix.wav" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const EV = window.EV;
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- build repeated DOM (deterministic) ----------
+      const ruler = document.getElementById("ruler");
+      for (let i = 0; i < 40; i++) ruler.appendChild(document.createElement("i"));
+      const at = document.getElementById("atrack");
+      for (let i = 0; i < 70; i++) {
+        const b = document.createElement("b");
+        const h = 14 + Math.abs(Math.sin(i * 0.9) * 46 + Math.sin(i * 0.37) * 30);
+        b.style.height = Math.round(h) + "px";
+        at.appendChild(b);
+      }
+      const rings = document.getElementById("rings");
+      EV.hit.forEach((t, i) => {
+        const r = document.createElement("div");
+        r.className = "ring"; r.id = "ring" + i; rings.appendChild(r);
+      });
+
+      // ---------- initial states ----------
+      gsap.set("#shell", { xPercent: -50, yPercent: -50, transformPerspective: 1800 });
+            gsap.set("#pill", { xPercent: -50 });
+      gsap.set(".chip", { x: 0, y: 0, scale: 0, opacity: 0 });
+
+      // ---------- helpers ----------
+      const SHELL = {
+        icon: { width: 240, height: 240, borderRadius: 64 },
+        timeline: { width: 960, height: 560, borderRadius: 40 },
+        phone: { width: 560, height: 980, borderRadius: 72 },
+        profile: { width: 920, height: 820, borderRadius: 44 },
+        logo: { width: 260, height: 260, borderRadius: 72 },
+        end: { width: 860, height: 860, borderRadius: 60 },
+      };
+      function morph(t, state, dur = 0.55, ease = "expo.inOut") {
+        tl.to("#shell", { ...SHELL[state], duration: dur, ease }, t - 0.32);
+      }
+      function layerOut(sel, t) {
+        tl.to(sel, { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.24, ease: "power2.in" }, t - 0.3);
+      }
+      function layerIn(sel, t) {
+        tl.fromTo(sel, { opacity: 0, scale: 1.06, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, t - 0.06);
+      }
+      function headIn(id, t) {
+        tl.fromTo(`#${id} .w`, { y: 70, opacity: 0, filter: "blur(14px)" },
+          { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out", stagger: 0.07 }, t - 0.04);
+        tl.fromTo(`#${id} .acc`, { scale: 1.35 }, { scale: 1, duration: 0.55, ease: "back.out(2.2)" }, t + 0.05);
+      }
+      function headOut(sel, t) {
+        tl.to(sel, { y: -50, opacity: 0, filter: "blur(10px)", duration: 0.26, ease: "power2.in", stagger: 0.03 }, t - 0.32);
+      }
+
+      // ---------- ambient ----------
+      tl.fromTo("#glow1", { scale: 1, opacity: 0.85 }, { scale: 1.12, opacity: 1, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#glow2", { scale: 1.08 }, { scale: 0.95, duration: 5, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0);
+      tl.fromTo("#floor", { backgroundPosition: "0px 0px" }, { backgroundPosition: "0px -480px", duration: 25, ease: "none" }, 0);
+      tl.fromTo("#floor2", { backgroundPosition: "12px 12px" }, { backgroundPosition: "12px -468px", duration: 25, ease: "none" }, 0);
+
+      // every hit: floor ripple + camera punch
+      EV.hit.forEach((t, i) => {
+        tl.fromTo("#ring" + i, { scale: 0.15, opacity: 0.95 }, { scale: 5.5, opacity: 0, duration: 1.3, ease: "power2.out", immediateRender: false }, t);
+        tl.fromTo("#floor", { y: -26 }, { y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" }, t);
+        tl.fromTo("#cam", { scale: 1.035 }, { scale: 1, duration: 0.45, ease: "power3.out" }, t);
+      });
+
+      // ================= 0:00 HOOK =================
+      tl.fromTo("#h0type", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.65, ease: "steps(7)" }, 0.2);
+      tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.12, repeat: 7, yoyo: true, ease: "none", immediateRender: false }, 0.85);
+      tl.fromTo("#h0 .pop", { opacity: 0, scale: 2.2, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.97);
+      tl.fromTo("#shell", { scale: 0.82 }, { scale: 1, duration: 0.6, ease: "elastic.out(1.1, 0.4)" }, 0.3);
+      const chipPos = [[-320, -130, -14], [-340, 120, 10], [320, -130, 12], [340, 120, -10]];
+      chipPos.forEach(([x, y, r], i) => {
+        tl.to("#chip" + (i + 1), { x, y, rotation: r, scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.7)" }, 0.5 + i * 0.1);
+        tl.to("#chip" + (i + 1), { y: y - 14, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.25 + i * 0.05);
+      });
+      tl.fromTo("#pill", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+      // the play icon wobbles: "nobody watches"
+      tl.to("#shell", { rotation: -8, duration: 0.08, ease: "power1.inOut", yoyo: true, repeat: 3 }, 1.5);
+      tl.to("#shell", { rotation: 8, duration: 0.08, ease: "power1.inOut", yoyo: true, repeat: 3 }, 2.0);
+
+      // ================= 0:03 THE PROBLEM — icon grows into a timeline =================
+      headOut(["#h0type", "#caret", "#h0 .pop"], 3.0);
+      [1, 2, 3, 4].forEach((n, i) => tl.to("#chip" + n, { x: 0, y: 0, scale: 0.3, rotation: 0, opacity: 0, duration: 0.4, ease: "power3.in" }, 2.6 + i * 0.04));
+      tl.to("#pill", { opacity: 0, y: 40, duration: 0.25, ease: "power2.in" }, 2.7);
+      tl.to("#shell-dark", { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 2.75);
+      layerOut("#L0", 3.0);
+      morph(3.0, "timeline");
+      headIn("h1", 3.0);
+      layerIn("#L1", 3.05);
+      tl.from("#ruler i", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.3, stagger: 0.01, ease: "power2.out" }, 3.1);
+      tl.from("#vtrack > div", { scaleX: 0, opacity: 0, transformOrigin: "0% 50%", duration: 0.35, stagger: 0.1, ease: "power3.out" }, 3.2);
+      tl.from("#atrack b", { scaleY: 0, duration: 0.3, stagger: 0.008, ease: "back.out(2)" }, 3.4);
+      tl.fromTo("#playhead", { x: 0 }, { x: 640, duration: 2.6, ease: "none" }, 3.3);
+      tl.fromTo("#statBad", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.0);
+      EV.blip.forEach((t, i) => {
+        tl.fromTo("#g" + (i + 1) + " i", { backgroundColor: "rgba(229,72,77,0.85)" }, { backgroundColor: "rgba(229,72,77,0)", duration: 0.45, ease: "power2.out", immediateRender: false }, t);
+      });
+
+      // ================= 0:06 MONTAGE — cut every silence on the beat =================
+      headOut("#h1 .w", 6.0);
+      headIn("h2", 6.0);
+      const cutX = [178, 308, 448, 573];
+      EV.snip.forEach((t, i) => {
+        tl.to("#playhead", { x: cutX[i], duration: 0.22, ease: "power3.inOut" }, t - 0.24);
+        tl.to("#g" + (i + 1), { width: 0, opacity: 0, duration: 0.28, ease: "expo.inOut" }, t - 0.04);
+        tl.fromTo("#scis", { scale: 1.35, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(3)" }, t);
+      });
+      tl.to("#statBad", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 8.25);
+      tl.fromTo("#statOk", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 8.5);
+      tl.fromTo("#vtrack .clipb", { boxShadow: "0 0 0px rgba(255,77,10,0)" }, { boxShadow: "0 0 34px rgba(255,77,10,0.9)", duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 8.5);
+      tl.to("#playhead", { x: 0, duration: 0.2, ease: "power2.in" }, 8.55);
+      tl.to("#playhead", { x: 690, duration: 0.95, ease: "none" }, 8.8);
+
+      // ================= 0:10 MOTION — timeline grows into a phone =================
+      headOut("#h2 .w", 10.0);
+      tl.to("#statOk", { opacity: 0, duration: 0.2 }, 9.65);
+      layerOut("#L1", 10.0);
+      morph(10.0, "phone");
+      headIn("h3", 10.0);
+      layerIn("#L2a", 10.05);
+      tl.fromTo("#k1", { scale: 2.6, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 10.4);
+      tl.fromTo("#k2", { scale: 0, rotation: -12, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(2.6)" }, 10.9);
+      ["#b1", "#b2", "#b3"].forEach((b, i) => {
+        tl.fromTo(b, { scale: 0.2, opacity: 0.9 }, { scale: 2.1, opacity: 0, duration: 1.1, ease: "power2.out" }, 11.5 + i * 0.12);
+      });
+      [["#sh1", -40, -60, -90], ["#sh2", 50, -50, 120], ["#sh3", 40, 60, 0], ["#sh4", -50, 50, 140]].forEach(([s, x, y, r], i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0, x: -x * 2, y: -y * 2 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.55, ease: "back.out(2)" }, 11.5 + i * 0.06);
+        tl.to(s, { rotation: r, y: y * 0.3, duration: 2.1, ease: "sine.inOut" }, 12.05);
+      });
+      tl.to("#kin", { y: -16, duration: 2.2, ease: "sine.inOut" }, 11.5);
+      ["#cw1", "#cw2", "#cw3"].forEach((w, i) => {
+        const t = 12.0 + i * 0.5;
+        tl.fromTo(w, { opacity: 0, y: 36, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t - 0.04);
+        tl.fromTo(w, { backgroundColor: "rgba(255,77,10,1)" }, { backgroundColor: "rgba(255,77,10,0)", duration: 0.2, ease: "power1.in", immediateRender: false }, t + 0.44);
+      });
+
+      // ================= 0:14 ADS — the phone flips its content into an ad =================
+      headOut("#h3 .w", 14.0);
+      layerOut("#L2a", 14.0);
+      tl.to("#shell", { scaleX: 0.9, duration: 0.18, ease: "power2.in" }, 13.82);
+      tl.to("#shell", { scaleX: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 14.0);
+      headIn("h4", 14.0);
+      layerIn("#L2b", 14.05);
+      tl.from("#bottle", { y: 260, opacity: 0, rotation: -8, duration: 0.7, ease: "expo.out" }, 14.25);
+      tl.to("#bottle", { y: -14, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 2 }, 15.0);
+      tl.from("#badge", { scale: 0, rotation: -120, duration: 0.55, ease: "back.out(2.6)" }, 14.78);
+      tl.from("#adtxt .t1", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 15.45);
+      tl.from("#adtxt .t2", { y: 30, opacity: 0, duration: 0.45, ease: "power2.out" }, 15.6);
+      tl.from("#buy", { scale: 0.4, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, 15.97);
+      tl.fromTo("#cursor", { opacity: 0, x: 120, y: 120 }, { opacity: 1, x: 0, y: 0, duration: 0.65, ease: "power3.inOut" }, 16.25);
+      tl.to("#cursor", { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 16.95);
+      tl.to("#buy", { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 16.95);
+      tl.fromTo("#buyRing", { scale: 0.3, opacity: 1 }, { scale: 4.5, opacity: 0, duration: 0.7, ease: "power2.out" }, 17.0);
+      tl.to("#buyTxt", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, 17.08);
+      tl.fromTo("#buyDone", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 17.2);
+      tl.to("#cursor", { opacity: 0, x: 60, y: 80, duration: 0.4, ease: "power2.in" }, 17.3);
+
+      // ================= 0:18 SOCIAL — the phone grows into a profile =================
+      headOut("#h4 .w", 18.0);
+      layerOut("#L2b", 18.0);
+      morph(18.0, "profile");
+      headIn("h5", 18.0);
+      layerIn("#L3", 18.05);
+      tl.from(".phead > *", { x: 60, opacity: 0, duration: 0.45, stagger: 0.07, ease: "power3.out" }, 18.2);
+      tl.from("#grid .tile", { scale: 0.5, opacity: 0, duration: 0.4, stagger: 0.25, ease: "back.out(2)" }, 18.47);
+      tl.fromTo("#chartLine", { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 20.0);
+      tl.from("#chartFill", { opacity: 0, duration: 0.6, ease: "power1.out" }, 20.1);
+      tl.from(".heart", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 19.9);
+      tl.fromTo("#heartIcon", { scale: 1 }, { scale: 1.45, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, 20.5);
+      [["#fh1", -40], ["#fh2", 10], ["#fh3", 46]].forEach(([h, x], i) => {
+        tl.fromTo(h, { opacity: 1, x: 0, y: 0, scale: 0.6 }, { opacity: 0, x, y: -150, scale: 1.2, duration: 0.9, ease: "power2.out" }, 20.5 + i * 0.07);
+      });
+
+      // ================= 0:21 FOLD — everything folds into the brand mark =================
+      headOut("#h5 .w", 21.0);
+      layerOut("#L3", 21.0);
+      tl.to("#shell-dark", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 20.75);
+      morph(21.0, "logo", 0.55, "expo.inOut");
+      tl.fromTo("#L4", { opacity: 0, scale: 0.4, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 20.98);
+      tl.to("#shell", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 21.5);
+      // flip: brand mark turns over into the end card
+      tl.to("#shell", { rotationY: 90, duration: 0.25, ease: "power2.in" }, 22.0);
+      tl.set("#L4", { opacity: 0 }, 22.25);
+            tl.set("#shell-white", { opacity: 1 }, 22.25);
+      tl.set("#L5", { opacity: 1 }, 22.25);
+      tl.set("#shell", { rotationY: -90 }, 22.25);
+      tl.to("#shell", { rotationY: 0, duration: 0.3, ease: "power2.out" }, 22.25);
+      tl.to("#shell", { ...SHELL.end, duration: 0.5, ease: "expo.out" }, 22.25);
+
+      // ================= 0:22.5 END =================
+      headIn("h6", 22.5);
+      tl.from("#e1", { scale: 0, rotation: -30, duration: 0.5, ease: "back.out(2.2)" }, 22.55);
+      tl.from("#e2", { y: 40, opacity: 0, duration: 0.45, ease: "expo.out" }, 22.62);
+      tl.from("#e3", { y: 30, opacity: 0, duration: 0.45, ease: "power3.out" }, 22.72);
+      tl.from("#e4", { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(2.4)" }, 22.8);
+      tl.from("#e5", { y: 20, opacity: 0, duration: 0.35, ease: "power2.out" }, 22.9);
+      tl.to("#e4", { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.0);
+      tl.to("#e4", { scale: 1.07, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 24.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
