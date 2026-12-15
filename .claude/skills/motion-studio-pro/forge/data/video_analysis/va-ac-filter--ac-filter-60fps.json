@@ -1,0 +1,190 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-ac-filter--ac-filter-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "ac-filter"
+  },
+  "source": "ac-filter/renders/ac-filter-60fps.mp4",
+  "duration_s": 34.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 5.8,
+      "energy": 0.397
+    },
+    {
+      "start": 5.8,
+      "end": 6.6,
+      "energy": 2.454,
+      "boundary": "cut"
+    },
+    {
+      "start": 6.6,
+      "end": 11.9,
+      "energy": 0.271,
+      "boundary": "cut"
+    },
+    {
+      "start": 11.9,
+      "end": 13.3,
+      "energy": 2.6,
+      "boundary": "soft"
+    },
+    {
+      "start": 13.3,
+      "end": 14.1,
+      "energy": 9.663,
+      "boundary": "cut"
+    },
+    {
+      "start": 14.1,
+      "end": 15.5,
+      "energy": 1.409,
+      "boundary": "cut"
+    },
+    {
+      "start": 15.5,
+      "end": 16.9,
+      "energy": 0.718,
+      "boundary": "cut"
+    },
+    {
+      "start": 16.9,
+      "end": 19.3,
+      "energy": 0.549,
+      "boundary": "soft"
+    },
+    {
+      "start": 19.3,
+      "end": 20.9,
+      "energy": 0.767,
+      "boundary": "soft"
+    },
+    {
+      "start": 20.9,
+      "end": 22.8,
+      "energy": 0.835,
+      "boundary": "cut"
+    },
+    {
+      "start": 22.8,
+      "end": 25.0,
+      "energy": 0.771,
+      "boundary": "soft"
+    },
+    {
+      "start": 25.0,
+      "end": 27.0,
+      "energy": 1.09,
+      "boundary": "cut"
+    },
+    {
+      "start": 27.0,
+      "end": 27.9,
+      "energy": 1.585,
+      "boundary": "soft"
+    },
+    {
+      "start": 27.9,
+      "end": 29.6,
+      "energy": 0.749,
+      "boundary": "cut"
+    },
+    {
+      "start": 29.6,
+      "end": 34.0,
+      "energy": 0.234,
+      "boundary": "cut"
+    }
+  ],
+  "palette": [
+    "#0A0E18",
+    "#131B2E",
+    "#232C46",
+    "#384569",
+    "#D8E0E6",
+    "#87959D"
+  ],
+  "palette_share": [
+    0.387,
+    0.274,
+    0.145,
+    0.1,
+    0.055,
+    0.04
+  ],
+  "look": {
+    "brightness": 0.173,
+    "contrast": 0.207,
+    "saturation": 0.536
+  },
+  "motion": {
+    "energy_per_s": [
+      0.213,
+      0.208,
+      0.123,
+      0.291,
+      0.134,
+      1.902,
+      1.971,
+      0.119,
+      0.079,
+      0.133,
+      0.249,
+      0.539,
+      0.474,
+      10.015,
+      1.969,
+      1.452,
+      0.48,
+      0.498,
+      0.371,
+      0.633,
+      1.046,
+      0.969,
+      0.699,
+      0.404,
+      0.904,
+      1.727,
+      0.453,
+      1.713,
+      0.787,
+      0.532,
+      0.421,
+      0.174,
+      0.084,
+      0.016
+    ],
+    "mean": 0.935,
+    "peak_t": 13.1
+  },
+  "pacing": {
+    "cuts_per_min": 15.88,
+    "changes_per_min": 24.71,
+    "avg_shot_s": 2.27,
+    "hook_s": 5.8
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T18:38:39Z",
+  "source_sha256": "09dc7a205a2cd44e68ae0d8a2094740ba89e2010e0f5a3b4cbeac8e0cee71b0d",
+  "audio": {
+    "onsets_per_min": 125.3,
+    "bpm_confidence": 0.548,
+    "integrated_lufs": -14.49,
+    "true_peak_dbtp": -1.34
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-ac-filter--ac-filter-60fps/keyframes.png"
+}

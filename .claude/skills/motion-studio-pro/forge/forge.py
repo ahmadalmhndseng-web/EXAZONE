@@ -35,6 +35,11 @@ KIND_DIR = {"project": "projects", "task": "tasks", "agent": "agents", "referenc
             "approved_knowledge": "knowledge/approved", "quality_report": "quality_reports",
             "provider_usage": "provider_usage", "production_history": "history",
             "environment_snapshot": "environment"}
+REFS = FORGE / "refs" / "files"        # copies of user-supplied references (git-ignored: third-party media is never committed)
+ANALYSIS = FORGE / "analysis"          # keyframe sheets + curves per analysis (git-ignored, rebuildable)
+EXT_KIND = {**{e: "video" for e in (".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi")},
+            **{e: "image" for e in (".png", ".jpg", ".jpeg", ".webp", ".gif")},
+            **{e: "audio" for e in (".mp3", ".wav", ".m4a", ".aac", ".ogg")}, ".pdf": "pdf"}
 
 
 def now() -> str:
@@ -425,6 +430,110 @@ def run_voice(pdir: Path, keys: list, allow_paid: bool = False, dry_run: bool = 
     return r.returncode
 
 
+# ---------------------------------------------------------------- references + analysis (phase 4)
+def _slug(text: str) -> str:
+    t = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return t[:40] or "ref"
+
+
+def ref_add(src: Path, usage: str = "study_only", attribution: str = "", notes: str = "") -> tuple[dict, bool]:
+    """Register a reference: hash it, COPY it into forge/refs/files (the original is never moved or deleted).
+    Returns (record, created). The same file twice returns the existing record."""
+    src = Path(src).resolve()
+    if not src.is_file():
+        raise SystemExit(f"not a file: {src}")
+    kind = EXT_KIND.get(src.suffix.lower())
+    if not kind:
+        raise SystemExit(f"unsupported reference type {src.suffix}")
+    digest = sha256(src)
+    for _, r in iter_records(DATA / "references") if (DATA / "references").exists() else []:
+        if r.get("sha256") == digest:
+            return r, False
+    rid = f"{_slug(src.stem)}-{digest[:8]}"
+    dest = REFS / f"{rid}{src.suffix.lower()}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+    rec = {"schema": "reference/1", "id": rid, "kind": kind, "path": rel(dest), "sha256": digest,
+           "original_name": src.name, "size_bytes": src.stat().st_size,
+           "license": {"usage": usage, **({"attribution": attribution} if attribution else {})},
+           "status": "pending", "provenance": {"source": "supplied by the user", "author": "user", "created_at": now()}}
+    if notes:
+        rec["notes"] = notes
+    errs = validate_record(rec)
+    if errs:
+        dest.unlink()
+        raise SystemExit(f"invalid reference record: {errs}")
+    write_json(DATA / "references" / f"{rid}.json", rec)
+    return rec, True
+
+
+def _analysis_id(*parts: str) -> str:
+    return ("va-" + "--".join(_slug(p) for p in parts))[:80].rstrip("-")
+
+
+def analyse_video(video: Path, subject: dict, aid: str) -> dict:
+    import analysis as A
+    rec = A.analyse(video, rid=aid, subject=subject, out_dir=ANALYSIS / aid, rel=rel, now=now(),
+                    loudness=loudness(video), sha=sha256(video))
+    errs = validate_record(rec)
+    if errs:
+        raise SystemExit(f"analysis record invalid: {errs}")
+    write_json(DATA / "video_analysis" / f"{aid}.json", rec)   # derived: re-running replaces it (D-016)
+    return rec
+
+
+def analyse_target(target: str) -> list[dict]:
+    """A project id (all its renders), a reference id, or a render file inside a project."""
+    out = []
+    ref = DATA / "references" / f"{target}.json"
+    if ref.exists():
+        r = read_json(ref)
+        if r["kind"] != "video":
+            raise SystemExit(f"{target} is a {r['kind']}; only video references are analysed")
+        rec = analyse_video(REPO / r["path"], {"kind": "reference", "id": r["id"]}, _analysis_id(r["id"]))
+        r.update(status="analysed", analysis_id=rec["id"])
+        write_json(ref, r)
+        return [rec]
+    p = Path(target)
+    if p.is_file():
+        p = p.resolve()
+        pdir = next((d for d in project_dirs() if d in p.parents), None)
+        if not pdir:
+            raise SystemExit("files outside a project must be registered first: forge.py ref add <file>")
+        return [analyse_video(p, {"kind": "project", "id": pdir.name}, _analysis_id(pdir.name, p.stem))]
+    pdir = find_project(target)
+    for v in sorted((pdir / "renders").glob("*.mp4")):
+        out.append(analyse_video(v, {"kind": "project", "id": pdir.name}, _analysis_id(pdir.name, v.stem)))
+    return out
+
+
+def ground_truth(pdir: Path) -> dict:
+    """Visual events we placed ourselves. Recall is measured on the main beats ('hit', drop, end);
+    precision on every scheduled on-screen event (hits, SFX-marked moments, whoosh landings)."""
+    ev = events(pdir)
+    num = lambda xs: [float(x) for x in xs if isinstance(x, (int, float))]
+    hits = num(ev.get("hit", [])) + num([ev[k] for k in ("drop", "end") if k in ev])
+    shown = []                       # every SFX we scheduled sits on an on-screen event (bubble pop, ding, stamp...)
+    for k in ("pop", "ding", "snip", "boom", "click", "chime", "thump", "glitch", "shimmer", "swish"):
+        shown += num(ev.get(k, []))
+    return {"hits": sorted(set(round(h, 2) for h in hits)), "whoosh": num(ev.get("whoosh", [])), "shown": shown,
+            "bpm": ev.get("bpm"), "duration": ev.get("duration")}
+
+
+def calibration(rec: dict, gt: dict, tol: float = 0.3) -> dict:
+    det = [s["start"] for s in rec["shots"][1:]]
+    hits = [h for h in gt["hits"] if h < rec["duration_s"] - 0.2]
+    near = lambda t, xs, w=tol: any(abs(t - x) <= w for x in xs)
+    explained = hits + gt.get("shown", []) + [w + 0.25 for w in gt["whoosh"]]   # a whoosh leads into the change it sells
+    out = {"hits": len(hits), "detected": len(det),
+           "recall": round(sum(near(h, det) for h in hits) / len(hits), 3) if hits else None,
+           "precision": round(sum(near(d, explained, 0.35) for d in det) / len(det), 3) if det else None}
+    bpm = rec.get("audio", {}).get("bpm")
+    if gt.get("bpm") and bpm:
+        out["bpm_error"] = round(min(abs(bpm - gt["bpm"] * m) for m in (0.5, 1, 2)), 1)
+    return out
+
+
 # ---------------------------------------------------------------- QA (port of scripts/qa.sh)
 def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5) -> dict:
     out = pdir / "renders" / "qa"; out.mkdir(parents=True, exist_ok=True)
@@ -514,6 +623,13 @@ def main(argv=None) -> int:
     db = sub.add_parser("db"); db.add_argument("action", choices=["build", "export"]); db.add_argument("--out")
     a = sub.add_parser("audio"); a.add_argument("project")
     ve = sub.add_parser("verify-engines"); ve.add_argument("ids", nargs="*")
+    rf = sub.add_parser("ref"); rf.add_argument("action", choices=["add", "list"]); rf.add_argument("files", nargs="*")
+    rf.add_argument("--usage", default="study_only", choices=["study_only", "reusable_with_credit", "owned_by_user"])
+    rf.add_argument("--attribution", default=""); rf.add_argument("--notes", default="")
+    an = sub.add_parser("analyse"); an.add_argument("targets", nargs="+")
+    ba = sub.add_parser("batch"); ba.add_argument("--projects", action="store_true"); ba.add_argument("--refs", action="store_true")
+    sub.add_parser("calibrate")
+    sub.add_parser("compare")
     q = sub.add_parser("qa"); q.add_argument("project"); q.add_argument("video")
     q.add_argument("--cols", type=int, default=6); q.add_argument("--every", type=float, default=0.5); q.add_argument("--record", action="store_true")
     args = ap.parse_args(argv)
@@ -596,6 +712,56 @@ def main(argv=None) -> int:
             fails += status == "fail"
             print(f"{status:5} {rec['id']}: {msg}")
         return 1 if fails else 0
+    if args.cmd == "ref":
+        if args.action == "list":
+            for _, r in iter_records(DATA / "references") if (DATA / "references").exists() else []:
+                print(f"{r['id']:40} {r['kind']:6} {r['status']:9} {r['license']['usage']:22} {r.get('original_name', '')}")
+            return 0
+        for f in args.files:
+            r, created = ref_add(Path(f), args.usage, args.attribution, args.notes)
+            print(("added   " if created else "exists  ") + r["id"])
+        return 0
+    if args.cmd == "analyse":
+        for t in args.targets:
+            for r in analyse_target(t):
+                print(f"{r['id']}: {len(r['shots'])} shots, {r['pacing']['changes_per_min']} changes/min, "
+                      f"bpm {r.get('audio', {}).get('bpm', '-')}, palette {' '.join(r['palette'][:4])}")
+        return 0
+    if args.cmd == "batch":
+        todo = []
+        if args.refs or not args.projects:
+            todo += [r["id"] for _, r in (iter_records(DATA / "references") if (DATA / "references").exists() else [])
+                     if r["status"] == "pending" and r["kind"] == "video"]
+        if args.projects:
+            todo += [d.name for d in project_dirs()]
+        if not todo:
+            print("nothing to analyse (no pending video references; use --projects for our own renders)")
+        fails = 0
+        for t in todo:
+            try:
+                for r in analyse_target(t):
+                    print(f"ok   {r['id']}")
+            except (SystemExit, ValueError) as e:      # one bad file never stops the batch
+                fails += 1; print(f"FAIL {t}: {e}")
+        return 1 if fails else 0
+    if args.cmd == "calibrate":
+        rows = []
+        for _, r in iter_records(DATA / "video_analysis") if (DATA / "video_analysis").exists() else []:
+            if r["subject"]["kind"] != "project":
+                continue
+            gt = ground_truth(REPO / r["subject"]["id"])
+            if gt["hits"]:
+                rows.append({"analysis": r["id"], **calibration(r, gt)})
+        print(json.dumps(rows, indent=2))
+        return 0
+    if args.cmd == "compare":
+        print(f"{'analysis':52} {'dur':>5} {'shots':>5} {'chg/m':>6} {'hook':>5} {'energy':>6} {'bpm':>5} {'LUFS':>6}  palette")
+        for _, r in iter_records(DATA / "video_analysis") if (DATA / "video_analysis").exists() else []:
+            a = r.get("audio", {})
+            print(f"{r['id']:52} {r['duration_s']:5.1f} {len(r['shots']):5d} {r['pacing']['changes_per_min']:6.1f} "
+                  f"{r['pacing']['hook_s']:5.1f} {r['motion']['mean']:6.2f} {str(a.get('bpm', '-')):>5} "
+                  f"{str(a.get('integrated_lufs', '-')):>6}  {' '.join(r['palette'][:4])}")
+        return 0
     if args.cmd == "qa":
         pdir = find_project(args.project)
         rep = qa(pdir, Path(args.video).resolve(), args.cols, args.every)

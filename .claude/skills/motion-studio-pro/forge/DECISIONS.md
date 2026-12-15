@@ -95,3 +95,31 @@ add a new one that supersedes it.
 - **Context:** `doctor --record` wrote one provider record each (phase 2); a machine's state is better kept as one record, comparable across Linux and Windows.
 - **Decision:** New schema `environment_snapshot/1` in `data/environment/<platform>-<date>.json`: tools, packages, every provider's probe, optional network check of the policy's own hosts (`--online`), and missing pieces with per-OS install hints (forge never installs anything). The phase-2 provider records stay as history.
 - **Consequences:** Running `doctor --online --record` on the Windows 11 machine gives a side-by-side comparison with the cloud snapshot.
+
+## D-014 — Phase 4 runs on our own renders until the user supplies references
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The user asked to continue while references are deferred (D-003). An analysis engine is only trustworthy if its errors are measured, and our renders come with exact ground truth (events.js: hits, SFX moments, bpm; QA: loudness).
+- **Decision:** Build intake + analysis now, calibrate it on the six projects (seven renders) and on a synthetic ffmpeg clip with known cuts, colours and tempo. Real references go through the same commands when they arrive.
+- **Consequences:** Accuracy is stated in tests, not assumed. Measured: transition precision 1.0 and recall 0.78-0.88 on motion-ad, talabatey-ad and talabatey-family; dar-coffee 0.67/0.75; tempo exact on every drum-driven bed.
+
+## D-015 — Reference intake copies, hashes and never commits third-party media
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Directive: do not delete source material; keep provenance. References are usually other people's work.
+- **Decision:** `forge.py ref add <file> [--usage study_only|reusable_with_credit|owned_by_user]` copies the file into `forge/refs/files/` (git-ignored), never moves or edits the original, dedupes by sha256 and records the original name, size, usage and provenance. Default usage is `study_only`. Only the JSON record is committed.
+- **Consequences:** A fresh clone has the records but not the media; re-add the files to re-analyse. Analyses store measurements, never frames, logos or text from the reference, so nothing can be copied by accident.
+
+## D-016 — Analysis engine: window-based change detection, measured palette/look/motion, comb-filter tempo
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Motion-graphics transitions are animated (wipes, pushes, pops), so frame-to-frame difference misses most of them (only 4 of 9 found in motion-ad in the first prototype). A single autocorrelation peak returned half tempo (60 for 120).
+- **Decision:** `forge/analysis.py` (ffmpeg + numpy only) samples 10 fps, scores change between the 0.4 s before and after each point (pixel + colour-histogram distance), keeps peaks above max(0.45, 2x median) at least 0.8 s apart, and labels them cut (score >= 1) or soft. Motion energy excludes the jump at hard cuts. Palette = deterministic k-means with shares. Tempo = comb over the onset autocorrelation, reported only when confidence >= 0.9; otherwise left blank. Re-running an analysis replaces its record (derived data).
+- **Consequences:** Known limits: no boundary can be found in the first 0.4 s; tempo is blank for voice-led beds (ac-filter, true 96) and was wrong (78.5 for 100) on the sparse "luxury" bed of the vo-explainer demo, so tempo is an estimate on non-drum music. Chat-bubble pops register as soft changes, which is correct for pacing.
+
+## D-017 — Schema additions for analysis and intake are optional fields on version 1
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The engine measures more than the phase-2 schema described.
+- **Decision:** Added optional fields: video_analysis `source`, `source_sha256`, `palette_share`, `look`, `motion`, `keyframe_sheet`, shot `energy`/`boundary`, pacing `changes_per_min`, audio `onsets_per_min`/`bpm_confidence`, method `params`; reference `original_name`, `size_bytes`, `analysis_id`. Existing records stay valid, so the versions stay `/1` (same rule as D-012).
+- **Consequences:** Any field that becomes required, or changes meaning, needs `/2`.

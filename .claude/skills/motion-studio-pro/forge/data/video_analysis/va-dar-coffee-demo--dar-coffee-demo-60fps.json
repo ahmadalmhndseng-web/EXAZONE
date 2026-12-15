@@ -1,0 +1,139 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-dar-coffee-demo--dar-coffee-demo-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "dar-coffee-demo"
+  },
+  "source": "dar-coffee-demo/renders/dar-coffee-demo-60fps.mp4",
+  "duration_s": 18.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "energy": 2.305
+    },
+    {
+      "start": 2.0,
+      "end": 6.0,
+      "energy": 2.133,
+      "boundary": "cut"
+    },
+    {
+      "start": 6.0,
+      "end": 6.8,
+      "energy": 2.11,
+      "boundary": "cut"
+    },
+    {
+      "start": 6.8,
+      "end": 9.9,
+      "energy": 0.645,
+      "boundary": "soft"
+    },
+    {
+      "start": 9.9,
+      "end": 11.0,
+      "energy": 2.495,
+      "boundary": "cut"
+    },
+    {
+      "start": 11.0,
+      "end": 11.8,
+      "energy": 3.37,
+      "boundary": "cut"
+    },
+    {
+      "start": 11.8,
+      "end": 12.6,
+      "energy": 0.828,
+      "boundary": "soft"
+    },
+    {
+      "start": 12.6,
+      "end": 13.6,
+      "energy": 0.797,
+      "boundary": "soft"
+    },
+    {
+      "start": 13.6,
+      "end": 18.0,
+      "energy": 0.244,
+      "boundary": "cut"
+    }
+  ],
+  "palette": [
+    "#1F120B",
+    "#C0712D",
+    "#F1E8DC",
+    "#874E1E",
+    "#CCC1B4",
+    "#A39789"
+  ],
+  "palette_share": [
+    0.53,
+    0.156,
+    0.119,
+    0.083,
+    0.064,
+    0.049
+  ],
+  "look": {
+    "brightness": 0.332,
+    "contrast": 0.308,
+    "saturation": 0.551
+  },
+  "motion": {
+    "energy_per_s": [
+      0.275,
+      4.336,
+      7.371,
+      0.302,
+      0.206,
+      0.654,
+      1.944,
+      0.435,
+      0.583,
+      0.938,
+      2.532,
+      2.866,
+      0.812,
+      0.706,
+      0.433,
+      0.246,
+      0.104,
+      0.062
+    ],
+    "mean": 1.378,
+    "peak_t": 1.8
+  },
+  "pacing": {
+    "cuts_per_min": 16.67,
+    "changes_per_min": 26.67,
+    "avg_shot_s": 2.0,
+    "hook_s": 2.0
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T18:38:59Z",
+  "source_sha256": "f360fd38ce07bd719f261d5b5e96c7f407d44af61c4462c8afb9676be23468b9",
+  "audio": {
+    "onsets_per_min": 150.0,
+    "bpm_confidence": 1.051,
+    "bpm": 120.0,
+    "integrated_lufs": -14.65,
+    "true_peak_dbtp": -1.06
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-dar-coffee-demo--dar-coffee-demo-60fps/keyframes.png"
+}

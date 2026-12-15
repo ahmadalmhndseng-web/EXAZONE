@@ -10,6 +10,8 @@
 | SQLite index, rebuilt from the records (not committed) | `db/forge.sqlite` |
 | Cross-platform CLI (Linux / Windows 11 / macOS) | `forge.py` |
 | Provider registry + routing policy | `config/providers.json`, `providers.py` |
+| Video analysis engine (ffmpeg + numpy) | `analysis.py` |
+| Reference copies / analysis sheets (git-ignored) | `refs/files/`, `analysis/<id>/` |
 | Tests (unittest, standard library) | `tests/` |
 
 ## Setup (both OSes)
@@ -28,6 +30,12 @@ python forge/forge.py validate              # all records + DECISIONS.md
 python forge/forge.py db build | db export [--out f.json]
 python forge/forge.py audio <project>       # runs the project's PINNED audio engine
 python forge/forge.py verify-engines        # regenerate in a temp copy, compare with the golden hash
+python forge/forge.py ref add <files...> [--usage study_only|reusable_with_credit|owned_by_user] [--attribution ..]
+python forge/forge.py ref list
+python forge/forge.py batch [--refs] [--projects]  # analyse pending references (and/or all our renders)
+python forge/forge.py analyse <project|ref-id|render-file>
+python forge/forge.py compare                      # pacing / energy / tempo / loudness / palette side by side
+python forge/forge.py calibrate                    # accuracy of the analysis on our renders vs events.js
 python forge/forge.py qa <project> <video> [--record]   # contact sheet + loudness (port of scripts/qa.sh)
 python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```
@@ -39,6 +47,16 @@ A provider is used only if its probe verifies it now. Paid ones need `--allow-pa
 Connector-only ones (ElevenLabs MCP) are never run by scripts. Current cloud state: tts = edge-tts,
 music/sfx = local synth, render = hyperframes, transcription = edge-tts word timings (own voice only);
 llm, image and video have no provider.
+
+## References and analysis (D-014 to D-017)
+Add a reference with `ref add`: the file is copied (never moved), hashed and marked `study_only` by default.
+The media stays out of git; only the record is committed. `batch` measures each pending video into a
+`video_analysis` record: shots and transitions, pacing, motion energy, palette, brightness/contrast/saturation,
+tempo (only when confident), loudness, and a keyframe sheet to look at. Measurements only: no frames,
+logos or text from a reference go into a record.
+
+Accuracy on our renders: transition precision 1.0, recall 0.78-0.88 (drum-driven ads); tempo exact on drum
+beds, blank on voice-led beds. Blind spot: the first 0.4 s.
 
 ## Audio engines (see D-004)
 Each project record pins the engine that made its sound:

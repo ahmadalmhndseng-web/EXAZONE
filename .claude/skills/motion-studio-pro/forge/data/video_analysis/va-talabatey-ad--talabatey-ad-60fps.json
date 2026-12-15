@@ -1,0 +1,140 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-talabatey-ad--talabatey-ad-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "talabatey-ad"
+  },
+  "source": "talabatey-ad/renders/talabatey-ad-60fps.mp4",
+  "duration_s": 25.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "energy": 0.881
+    },
+    {
+      "start": 3.0,
+      "end": 6.0,
+      "energy": 0.825,
+      "boundary": "cut"
+    },
+    {
+      "start": 6.0,
+      "end": 10.0,
+      "energy": 0.869,
+      "boundary": "soft"
+    },
+    {
+      "start": 10.0,
+      "end": 14.0,
+      "energy": 0.774,
+      "boundary": "soft"
+    },
+    {
+      "start": 14.0,
+      "end": 17.9,
+      "energy": 0.678,
+      "boundary": "soft"
+    },
+    {
+      "start": 17.9,
+      "end": 21.0,
+      "energy": 0.823,
+      "boundary": "soft"
+    },
+    {
+      "start": 21.0,
+      "end": 22.7,
+      "energy": 1.135,
+      "boundary": "soft"
+    },
+    {
+      "start": 22.7,
+      "end": 25.0,
+      "energy": 0.592,
+      "boundary": "soft"
+    }
+  ],
+  "palette": [
+    "#FCF1F1",
+    "#FAE0E0",
+    "#F6CDCD",
+    "#D79C9A",
+    "#E45356",
+    "#6A4D4E"
+  ],
+  "palette_share": [
+    0.414,
+    0.329,
+    0.195,
+    0.03,
+    0.021,
+    0.011
+  ],
+  "look": {
+    "brightness": 0.887,
+    "contrast": 0.111,
+    "saturation": 0.112
+  },
+  "motion": {
+    "energy_per_s": [
+      0.562,
+      1.087,
+      0.995,
+      1.442,
+      0.425,
+      0.609,
+      1.326,
+      0.476,
+      0.654,
+      1.018,
+      1.238,
+      0.552,
+      0.554,
+      0.753,
+      1.161,
+      0.449,
+      0.532,
+      0.727,
+      1.037,
+      0.516,
+      0.776,
+      1.032,
+      1.285,
+      0.492,
+      0.48
+    ],
+    "mean": 0.807,
+    "peak_t": 10.0
+  },
+  "pacing": {
+    "cuts_per_min": 2.4,
+    "changes_per_min": 16.8,
+    "avg_shot_s": 3.12,
+    "hook_s": 3.0
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T18:39:13Z",
+  "source_sha256": "fe353ccd00af0fb10a087bbe385200a30b4003e59585f8556c964b0b67697e1f",
+  "audio": {
+    "onsets_per_min": 177.6,
+    "bpm_confidence": 1.109,
+    "bpm": 120.0,
+    "integrated_lufs": -13.11,
+    "true_peak_dbtp": -1.01
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-talabatey-ad--talabatey-ad-60fps/keyframes.png"
+}

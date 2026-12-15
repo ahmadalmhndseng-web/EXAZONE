@@ -1,0 +1,140 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-motion-ad--motion-ad-montage-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "motion-ad"
+  },
+  "source": "motion-ad/renders/motion-ad-montage-60fps.mp4",
+  "duration_s": 25.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "energy": 0.7
+    },
+    {
+      "start": 1.0,
+      "end": 3.0,
+      "energy": 0.979,
+      "boundary": "soft"
+    },
+    {
+      "start": 3.0,
+      "end": 10.0,
+      "energy": 0.716,
+      "boundary": "cut"
+    },
+    {
+      "start": 10.0,
+      "end": 13.9,
+      "energy": 0.773,
+      "boundary": "cut"
+    },
+    {
+      "start": 13.9,
+      "end": 18.0,
+      "energy": 0.78,
+      "boundary": "soft"
+    },
+    {
+      "start": 18.0,
+      "end": 21.0,
+      "energy": 0.751,
+      "boundary": "cut"
+    },
+    {
+      "start": 21.0,
+      "end": 22.7,
+      "energy": 0.944,
+      "boundary": "cut"
+    },
+    {
+      "start": 22.7,
+      "end": 25.0,
+      "energy": 0.61,
+      "boundary": "soft"
+    }
+  ],
+  "palette": [
+    "#F7EEE5",
+    "#F8D8C5",
+    "#2B1A13",
+    "#D4A58D",
+    "#6E5241",
+    "#E15E23"
+  ],
+  "palette_share": [
+    0.504,
+    0.369,
+    0.069,
+    0.027,
+    0.018,
+    0.013
+  ],
+  "look": {
+    "brightness": 0.831,
+    "contrast": 0.224,
+    "saturation": 0.172
+  },
+  "motion": {
+    "energy_per_s": [
+      0.7,
+      1.133,
+      0.825,
+      1.109,
+      0.495,
+      0.594,
+      1.096,
+      0.496,
+      0.476,
+      0.749,
+      1.385,
+      0.555,
+      0.532,
+      0.764,
+      1.132,
+      0.52,
+      0.51,
+      0.812,
+      1.023,
+      0.602,
+      0.629,
+      0.765,
+      1.272,
+      0.504,
+      0.467
+    ],
+    "mean": 0.766,
+    "peak_t": 6.0
+  },
+  "pacing": {
+    "cuts_per_min": 9.6,
+    "changes_per_min": 16.8,
+    "avg_shot_s": 3.12,
+    "hook_s": 1.0
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T18:39:03Z",
+  "source_sha256": "d6b43640332cd2a476f5900247cb5ca7e633c7585035f92ab95e5c37b88c31b9",
+  "audio": {
+    "onsets_per_min": 182.4,
+    "bpm_confidence": 1.101,
+    "bpm": 120.0,
+    "integrated_lufs": -13.28,
+    "true_peak_dbtp": -1.6
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-motion-ad--motion-ad-montage-60fps/keyframes.png"
+}

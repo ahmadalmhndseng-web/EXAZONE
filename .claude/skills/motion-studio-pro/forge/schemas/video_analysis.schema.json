@@ -73,6 +73,16 @@
           },
           "transition_id": {
             "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+          },
+          "energy": {
+            "type": "number",
+            "minimum": 0
+          },
+          "boundary": {
+            "enum": [
+              "cut",
+              "soft"
+            ]
           }
         }
       }
@@ -104,6 +114,10 @@
         "hook_s": {
           "type": "number",
           "minimum": 0
+        },
+        "changes_per_min": {
+          "type": "number",
+          "minimum": 0
         }
       }
     },
@@ -123,6 +137,13 @@
         },
         "has_voice": {
           "type": "boolean"
+        },
+        "onsets_per_min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bpm_confidence": {
+          "type": "number"
         }
       }
     },
@@ -139,11 +160,72 @@
         },
         "version": {
           "type": "string"
+        },
+        "params": {
+          "type": "object"
         }
       }
     },
     "created_at": {
       "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "source": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "source_sha256": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/sha256"
+    },
+    "keyframe_sheet": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
+    },
+    "palette_share": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "contrast": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "saturation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "energy_per_s": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "mean": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_t": {
+          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/seconds"
+        }
+      }
     }
   },
   "required": [

@@ -3,3 +3,5 @@ db/*.sqlite-journal
 __pycache__/
 *.pyc
 export/
+refs/
+analysis/

@@ -1,0 +1,171 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-talabatey-family--talabatey-family-vo-60fps",
+  "subject": {
+    "kind": "project",
+    "id": "talabatey-family"
+  },
+  "source": "talabatey-family/renders/talabatey-family-vo-60fps.mp4",
+  "duration_s": 26.0,
+  "fps": 60.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 0.4,
+      "energy": 0.915
+    },
+    {
+      "start": 0.4,
+      "end": 8.2,
+      "energy": 0.404,
+      "boundary": "cut"
+    },
+    {
+      "start": 8.2,
+      "end": 9.5,
+      "energy": 0.625,
+      "boundary": "soft"
+    },
+    {
+      "start": 9.5,
+      "end": 10.8,
+      "energy": 0.912,
+      "boundary": "soft"
+    },
+    {
+      "start": 10.8,
+      "end": 11.6,
+      "energy": 0.678,
+      "boundary": "cut"
+    },
+    {
+      "start": 11.6,
+      "end": 12.4,
+      "energy": 1.059,
+      "boundary": "soft"
+    },
+    {
+      "start": 12.4,
+      "end": 15.8,
+      "energy": 0.652,
+      "boundary": "soft"
+    },
+    {
+      "start": 15.8,
+      "end": 17.4,
+      "energy": 0.324,
+      "boundary": "soft"
+    },
+    {
+      "start": 17.4,
+      "end": 19.0,
+      "energy": 0.362,
+      "boundary": "soft"
+    },
+    {
+      "start": 19.0,
+      "end": 19.8,
+      "energy": 0.716,
+      "boundary": "soft"
+    },
+    {
+      "start": 19.8,
+      "end": 22.0,
+      "energy": 0.914,
+      "boundary": "soft"
+    },
+    {
+      "start": 22.0,
+      "end": 22.9,
+      "energy": 1.224,
+      "boundary": "cut"
+    },
+    {
+      "start": 22.9,
+      "end": 26.0,
+      "energy": 0.275,
+      "boundary": "soft"
+    }
+  ],
+  "palette": [
+    "#F4E1DF",
+    "#F6CBCB",
+    "#FCF5F4",
+    "#E97A7A",
+    "#D8B0AF",
+    "#C84A4D"
+  ],
+  "palette_share": [
+    0.391,
+    0.26,
+    0.196,
+    0.056,
+    0.053,
+    0.045
+  ],
+  "look": {
+    "brightness": 0.844,
+    "contrast": 0.137,
+    "saturation": 0.151
+  },
+  "motion": {
+    "energy_per_s": [
+      0.948,
+      0.318,
+      0.185,
+      0.252,
+      0.202,
+      0.238,
+      0.542,
+      0.191,
+      1.341,
+      0.897,
+      0.684,
+      1.064,
+      0.742,
+      0.577,
+      0.452,
+      0.747,
+      0.24,
+      0.543,
+      0.058,
+      1.088,
+      0.745,
+      0.751,
+      1.209,
+      0.443,
+      0.186,
+      0.118
+    ],
+    "mean": 0.568,
+    "peak_t": 8.1
+  },
+  "pacing": {
+    "cuts_per_min": 6.92,
+    "changes_per_min": 27.69,
+    "avg_shot_s": 2.0,
+    "hook_s": 0.4
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T18:39:29Z",
+  "source_sha256": "340e64989625a5787cde750d3e4d6b09763e067ad19acb7fa6f0fdad893d0eb4",
+  "audio": {
+    "onsets_per_min": 177.7,
+    "bpm_confidence": 1.113,
+    "bpm": 120.0,
+    "integrated_lufs": -15.03,
+    "true_peak_dbtp": -1.0
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-talabatey-family--talabatey-family-vo-60fps/keyframes.png"
+}
