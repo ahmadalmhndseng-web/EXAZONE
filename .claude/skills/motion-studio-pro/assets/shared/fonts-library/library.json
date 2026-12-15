@@ -1,0 +1,189 @@
+{
+  "notes": "Arabic fonts bundled with the skill, all SIL Open Font License 1.1 (Google Fonts). Cairo stays in assets/shared/fonts (template default). Apply a pairing with scripts/font_library.py apply <project> <pairing>.",
+  "families": {
+    "Tajawal": {
+      "ofl_dir": "tajawal",
+      "weights": [
+        500,
+        700,
+        800
+      ],
+      "sha256": {
+        "500": "268bd626bf7738c1d963458fe27961c8314e95f6f449c401a9b15d04210bcc26",
+        "700": "7edc53d44b612e72d3d6d01940a14a96f970047c0a37c537be4d4b3806d3ba53",
+        "800": "271b1ca523a1823154fa55f059f9233d3db9c2d17079dcab3cd916926f5aba1c"
+      }
+    },
+    "Lalezar": {
+      "ofl_dir": "lalezar",
+      "weights": [
+        400
+      ],
+      "sha256": {
+        "400": "f976dfc4dbfb52eb31d3303229276c8cb278c1aefcaee3d19586343be0c465f2"
+      }
+    },
+    "El Messiri": {
+      "ofl_dir": "elmessiri",
+      "weights": [
+        700
+      ],
+      "sha256": {
+        "700": "0ad7d761bbcc73204e10db9264595fcebe4e85bc5dd57489ea8ca6d229e1b267"
+      }
+    },
+    "IBM Plex Sans Arabic": {
+      "ofl_dir": "ibmplexsansarabic",
+      "weights": [
+        400,
+        600,
+        700
+      ],
+      "sha256": {
+        "400": "02609c5ef845ef511676c8badb24d1fc8b4aed3dc3b9d8bbdab22c14431b7c16",
+        "600": "9e8b030f3326946e481c874a2f751c1321cb0708cba81b79e6c3f9ffacc931df",
+        "700": "05616a64c5dca137a327b30b1fe7f4fcd1e16892a332e1665b49d52038858044"
+      }
+    },
+    "Aref Ruqaa": {
+      "ofl_dir": "arefruqaa",
+      "weights": [
+        700
+      ],
+      "sha256": {
+        "700": "eb916bee1eec1f92b27ea9965a451bf2d8356f89d1fd2dc20244b2f51137fb54"
+      }
+    },
+    "Noto Naskh Arabic": {
+      "ofl_dir": "notonaskharabic",
+      "weights": [
+        500,
+        700
+      ],
+      "sha256": {
+        "500": "7a6a5f83db397a78da35d6d062bbf4f01dbd7c0c091be1e600adb7daa0310233",
+        "700": "76e7b3b17abc5068fda755d657d475863df2d48cee60dc21bd22efb11ecb2268"
+      }
+    },
+    "Changa": {
+      "ofl_dir": "changa",
+      "weights": [
+        400,
+        600,
+        800
+      ],
+      "sha256": {
+        "400": "828b575d6279f8fbc69c1ff43ab0c5f691c5455cc3fc36d9308295b2c61e9ba7",
+        "600": "a2ad7a11d6c18874a6e0f2cfa01b2396f39290061ece9fd04aa3b85e317153be",
+        "800": "81d61351d909e34336d4f25f4bbeef9ee0a610279ee824a5e2d8ea46c850c729"
+      }
+    }
+  },
+  "pairings": {
+    "modern": {
+      "mood": "modern / tech / delivery (default)",
+      "display": {
+        "family": "Cairo",
+        "weight": 900
+      },
+      "body": {
+        "family": "Cairo",
+        "weight": 400
+      },
+      "body_bold": {
+        "family": "Cairo",
+        "weight": 700
+      }
+    },
+    "friendly": {
+      "mood": "friendly / food / kids",
+      "display": {
+        "family": "Tajawal",
+        "weight": 800
+      },
+      "body": {
+        "family": "Tajawal",
+        "weight": 500
+      },
+      "body_bold": {
+        "family": "Tajawal",
+        "weight": 700
+      }
+    },
+    "street": {
+      "mood": "bold ad / sale / street",
+      "display": {
+        "family": "Lalezar",
+        "weight": 400
+      },
+      "body": {
+        "family": "Cairo",
+        "weight": 400
+      },
+      "body_bold": {
+        "family": "Cairo",
+        "weight": 700
+      }
+    },
+    "premium": {
+      "mood": "premium / luxury / perfume",
+      "display": {
+        "family": "El Messiri",
+        "weight": 700
+      },
+      "body": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 400
+      },
+      "body_bold": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 600
+      }
+    },
+    "heritage": {
+      "mood": "heritage / Ramadan",
+      "display": {
+        "family": "Aref Ruqaa",
+        "weight": 700
+      },
+      "body": {
+        "family": "Noto Naskh Arabic",
+        "weight": 500
+      },
+      "body_bold": {
+        "family": "Noto Naskh Arabic",
+        "weight": 700
+      }
+    },
+    "corporate": {
+      "mood": "clean corporate / clinic / services",
+      "display": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 700
+      },
+      "body": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 400
+      },
+      "body_bold": {
+        "family": "IBM Plex Sans Arabic",
+        "weight": 600
+      }
+    },
+    "playful": {
+      "mood": "playful / gaming / youth",
+      "display": {
+        "family": "Changa",
+        "weight": 800
+      },
+      "body": {
+        "family": "Changa",
+        "weight": 400
+      },
+      "body_bold": {
+        "family": "Changa",
+        "weight": 600
+      }
+    }
+  }
+}

@@ -53,6 +53,17 @@
       "fps": 60.0,
       "integrated_lufs": -15.03,
       "true_peak_dbtp": -1.0
+    },
+    {
+      "path": "talabatey-family/renders/talabatey-family-vo-60fps-v2.mp4",
+      "sha256": "3d21ed3e9cc63d9bab6a97dd6145e4f3f2161f4e482861d66f5663d6eb13faef",
+      "tracked_in_git": true,
+      "duration_s": 26.014,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60.0,
+      "integrated_lufs": -14.14,
+      "true_peak_dbtp": -1.27
     }
   ],
   "created_at": "2026-12-15T17:43:27Z",
@@ -63,5 +74,6 @@
     "food-delivery",
     "voiceover",
     "chat-story"
-  ]
+  ],
+  "updated_at": "2026-12-15T20:18:30Z"
 }

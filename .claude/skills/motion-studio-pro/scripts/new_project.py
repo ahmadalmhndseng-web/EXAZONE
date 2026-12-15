@@ -1,5 +1,6 @@
 """Scaffold a HyperFrames ad project from a skill template.
-Usage: python3 -I new_project.py <dest> --template kinetic-promo|chat-story|vo-explainer [--name my-ad]
+Usage: python3 -I new_project.py <dest> --template kinetic-promo|chat-story|vo-explainer [--name my-ad] [--fonts <pairing>]
+Pairings (scripts/font_library.py list): modern (default Cairo), friendly, street, premium, heritage, corporate, playful.
 Copies the template + shared fonts/vendor, the colour-emoji font, writes meta.json/package.json.
 """
 import json, shutil, subprocess, sys
@@ -35,4 +36,8 @@ pk = dest / "package.json"
 d = json.loads(pk.read_text(encoding="utf-8")); d["name"] = name; pk.write_text(json.dumps(d, indent=2), encoding="utf-8")
 for sub in ["assets", "audio/vo", "renders"]:
     (dest / sub).mkdir(parents=True, exist_ok=True)
+if "--fonts" in args and args[args.index("--fonts") + 1] != "modern":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import font_library
+    font_library.apply(dest, args[args.index("--fonts") + 1])
 print(f"scaffolded {tpl} -> {dest}")

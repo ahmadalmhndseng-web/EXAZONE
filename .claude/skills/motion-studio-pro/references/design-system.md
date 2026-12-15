@@ -11,7 +11,9 @@
 For 9:16 the template uses a text column `left:120px; width:660px` (centre x = 450). Align heroes on that centre so text and product share an axis. Decoration may live outside — mark it `data-layout-ignore data-layout-allow-overflow`.
 Minimum rendered text: 28px (36px+ for anything people must read in motion).
 
-## Arabic type pairings (download with scripts/get_fonts.py)
+## Arabic type pairings (bundled: scripts/font_library.py)
+Seven pairings ship with the skill (OFL, licences included, every Arabic letter and digit checked): pick one when scaffolding, `python3 -I scripts/new_project.py <dest> --template <t> --fonts friendly|street|premium|heritage|corporate|playful` (default `modern` = Cairo), or later `python3 -I scripts/font_library.py apply <project> <pairing>`. Weights map onto one family "Brand": ≤550 body, 551–750 bold body, ≥751 display, so heroes at 800/900 take the display face and nothing is faux-bolded. Fonts outside the library: `scripts/get_fonts.py`.
+
 | mood | display | body |
 |---|---|---|
 | modern / tech / delivery | Cairo 900 | Cairo 700/400 (bundled) |

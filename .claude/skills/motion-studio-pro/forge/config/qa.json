@@ -58,5 +58,22 @@
     "target_lufs": -14.0,
     "tolerance_lu": 1.0,
     "max_true_peak_dbtp": -1.0
+  },
+  "placeholders": {
+    "patterns": [
+      "07X[X ]*X",
+      "X{3,}",
+      "@your[a-z]*",
+      "\\byour ?(brand|handle|name|logo)\\b",
+      "(?i)lorem ipsum",
+      "\\bTODO\\b",
+      "(?i)example\\.(com|org)",
+      "(?i)placeholder",
+      "شركة الصيانة",
+      "ستوديو الموشن",
+      "اسم (الشركة|المحل|البراند)",
+      "رقم الهاتف"
+    ],
+    "notes": "Undeclared placeholder = fail. One listed in the project record's `placeholders` is known (warn): replace it before a client or the public sees the video."
   }
 }

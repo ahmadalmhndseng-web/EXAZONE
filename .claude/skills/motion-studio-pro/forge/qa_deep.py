@@ -204,7 +204,7 @@ def check_safe_zone(layout: dict, w: int, h: int, pol: dict) -> dict:
     hits: dict = {}
     for s in layout["samples"]:
         for b in s["blocks"]:
-            if b["o"] < mo or not in_frame(b, w, h):
+            if b["o"] < mo or not in_frame(b, w, h) or b.get("allow_safe_zone"):
                 continue
             over = {"top": z["top"] - b["y"], "bottom": b["y"] + b["h"] - z["bottom"],
                     "left": z["left"] - b["x"], "right": b["x"] + b["w"] - z["right"]}
@@ -242,7 +242,7 @@ def check_readability(layout: dict, pol: dict, w: int = 10**6, h: int = 10**6) -
                 continue                          # still on screen at the end
             shown = run["end"] - run["start"] + step
             need = r["base_s"] + r["per_word_s"] * run["words"]
-            if shown + r["tolerance_s"] < need:
+            if shown + r["tolerance_s"] < need - 1e-6:            # float sums of the step must not flag an exact fit
                 items.append({"block": bid, "text": run["text"], "start": run["start"], "shown_s": round(shown, 2),
                               "need_s": round(need, 2), "words": run["words"]})
     items.sort(key=lambda i: i["start"])
@@ -250,6 +250,50 @@ def check_readability(layout: dict, pol: dict, w: int = 10**6, h: int = 10**6) -
         return _check("warn", f"{len(items)} text block(s) shorter than {r['base_s']} s + {r['per_word_s']} s/word "
                               f"(approved rule {r['rule']})", len(items), items)
     return _check("pass", f"every text block stays long enough to read (rule {r['rule']})")
+
+
+# ---------------------------------------------------------------- placeholders
+def visible_text(html: str) -> list[str]:
+    """Text a viewer can read in the composition: text nodes outside script/style, one entry per line."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.skip = 0; self.out = []
+
+        def handle_starttag(self, tag, attrs):
+            self.skip += tag in ("script", "style", "title")
+
+        def handle_endtag(self, tag):
+            self.skip -= tag in ("script", "style", "title") and self.skip > 0
+
+        def handle_data(self, d):
+            if not self.skip and d.strip():
+                self.out.append(re.sub(r"\s+", " ", d.strip()))
+    pr = P(); pr.feed(html)
+    return pr.out
+
+
+def check_placeholders(html: str, declared: list[str], pol: dict) -> dict:
+    pats = [re.compile(x) for x in pol["placeholders"]["patterns"]] + [re.compile(re.escape(d)) for d in declared]
+    found: dict = {}
+    for line in visible_text(html):
+        for pat in pats:
+            for m in pat.finditer(line):
+                found.setdefault(m.group(0), line[:80])
+    if not found:
+        return _check("pass", "no placeholder text")
+    found = {h: l for h, l in found.items() if not any(h != o and h in o for o in found)}   # longest match only
+    items, unknown = [], 0
+    for hit, line in found.items():
+        known = any(hit in d or d in line for d in declared)
+        unknown += not known
+        items.append({"text": hit, "in": line, "declared": known})
+    if unknown:
+        return _check("fail", f"{unknown} undeclared placeholder(s) on screen: replace them or list them in the project record",
+                      unknown, items)
+    return _check("warn", f"{len(items)} known placeholder(s) on screen: replace before a client or the public sees it",
+                  len(items), items)
 
 
 # ---------------------------------------------------------------- evidence frames
@@ -273,7 +317,8 @@ def overlay_frames(video: Path, items: list[dict], w: int, h: int, pol: dict, ou
 
 
 # ---------------------------------------------------------------- whole run
-def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None, layout: bool = True) -> dict:
+def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None, layout: bool = True,
+        declared: list | None = None) -> dict:
     """All deep checks for one render. Returns {checks, rubric, rubric_pending, issues, warnings, evidence}."""
     import analysis as A
     pol = pol or load_policy()
@@ -284,6 +329,8 @@ def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None
     m = re.search(r'data-composition-id="[^"]*"[^>]*data-width="(\d+)"[^>]*data-height="(\d+)"', root)
     cw, ch = (int(m.group(1)), int(m.group(2))) if m else (info.get("width"), info.get("height"))
     checks: dict = {}
+    if root:
+        checks["placeholders"] = check_placeholders(root, declared or [], pol)
 
     ok_size = (info.get("width"), info.get("height")) == (cw, ch)
     checks["media"] = _check("pass" if ok_size and has_audio else "fail",
@@ -340,7 +387,7 @@ def run(pdir: Path, video: Path, info: dict, loud: dict, pol: dict | None = None
             "issues": issues, "warnings": warnings, "evidence": evidence}
 
 
-AR = {"media": "الملف (الحجم والصوت)", "loudness": "مستوى الصوت", "black": "إطارات سودة", "freeze": "صورة مجمّدة",
+AR = {"placeholders": "نصوص مؤقتة", "media": "الملف (الحجم والصوت)", "loudness": "مستوى الصوت", "black": "إطارات سودة", "freeze": "صورة مجمّدة",
       "silence": "سكوت", "hook": "الهوك (أول ثانية)", "rhythm": "القطع ويا الصوت", "safe_zone": "المناطق الآمنة",
       "readability": "وقت القراءة"}
 MARK = {"pass": "✅", "warn": "⚠️", "fail": "❌", "skipped": "—"}

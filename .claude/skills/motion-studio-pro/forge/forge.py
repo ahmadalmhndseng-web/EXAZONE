@@ -684,7 +684,8 @@ def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5, deep: bool = 
     if deep:                                                   # phase 8: measured checks (forge/qa_deep.py)
         import qa_deep as Q
         pol = Q.load_policy()
-        d = Q.run(pdir, video, info, rep["loudness"] or {}, pol, layout=layout)
+        d = Q.run(pdir, video, info, rep["loudness"] or {}, pol, layout=layout,
+                  declared=(load_project(pdir.name) or {}).get("placeholders", []))
         rep.update(policy=pol["id"], checks=d["checks"], rubric=d["rubric"], rubric_pending=d["rubric_pending"],
                    issues=d["issues"], warnings=d["warnings"], verdict="fail" if d["issues"] else "needs_review")
         if d["evidence"]:

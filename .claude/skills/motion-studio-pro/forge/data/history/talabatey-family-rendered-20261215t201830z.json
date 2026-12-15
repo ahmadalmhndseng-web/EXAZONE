@@ -1,0 +1,11 @@
+{
+  "schema": "production_history/1",
+  "id": "talabatey-family-rendered-20261215t201830z",
+  "project_id": "talabatey-family",
+  "event": "rendered",
+  "at": "2026-12-15T20:18:30Z",
+  "details": "talabatey-family/renders/talabatey-family-vo-60fps-v2.mp4: v2 of the VO cut: same video stream, audio re-normalised to -14 LUFS (was -15.03)",
+  "artifacts": [
+    "talabatey-family/renders/talabatey-family-vo-60fps-v2.mp4"
+  ]
+}

@@ -348,7 +348,10 @@
         composer.render();
         // 3D-anchored labels
         for (const p of window.PINS) { proj.set(...p.anchor); proj.project(camera);
-          p.el.style.left = Math.round((proj.x * 0.5 + 0.5) * W - 20) + "px"; p.el.style.top = Math.round((-proj.y * 0.5 + 0.5) * H - 34) + "px"; }
+          // kept inside the Reels/TikTok/Shorts safe area (left 5%, right 11%, top 12%, bottom 20%) so no label is cut or covered
+          const cl = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+          p.el.style.left = Math.round(cl((proj.x * 0.5 + 0.5) * W - 20, 0.05 * W, 0.89 * W - p.el.offsetWidth)) + "px";
+          p.el.style.top = Math.round(cl((-proj.y * 0.5 + 0.5) * H - 34, 0.12 * H, 0.80 * H - p.el.offsetHeight)) + "px"; }
       }
 
       /* ---------- load the head scan, then draw ---------- */

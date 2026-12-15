@@ -99,6 +99,22 @@ class PureChecks(unittest.TestCase):
         dense = list(np.arange(0, 10, 0.2))
         self.assertEqual(Q.check_rhythm(pic, dense, 10, POL)["status"], "skipped")
 
+    def test_placeholders(self):
+        html = ('<html><head><title>07XX</title><style>.a{}</style></head><body><div>شركة الصيانة</div>'
+                '<p>اتصل 07XX XXX XXXX</p><script>var x="@yourhandle"</script></body></html>')
+        c = Q.check_placeholders(html, [], POL)
+        self.assertEqual(c["status"], "fail")                      # nothing declared
+        self.assertEqual({i["text"] for i in c["items"]}, {"شركة الصيانة", "07XX XXX XXXX"})   # longest match, no script/title
+        c = Q.check_placeholders(html, ["شركة الصيانة", "07XX XXX XXXX"], POL)
+        self.assertEqual(c["status"], "warn")                      # known: still reported, not blocking a review
+        self.assertEqual(Q.check_placeholders("<p>اطلب من طلباتي</p>", [], POL)["status"], "pass")
+
+    def test_delivered_projects_declare_their_placeholders(self):
+        for pid in ("ac-filter", "ac-filter-3d", "motion-ad", "dar-coffee-demo", "talabatey-ad", "talabatey-family"):
+            html = (forge.REPO / pid / "index.html").read_text(encoding="utf-8")
+            decl = (forge.load_project(pid) or {}).get("placeholders", [])
+            self.assertNotEqual(Q.check_placeholders(html, decl, POL)["status"], "fail", pid)
+
     def test_report_md(self):
         rep = {"project_id": "x", "render_path": "x/r.mp4", "created_at": "2026-12-15T00:00:00Z", "verdict": "needs_review",
                "rubric": {"hook": 10}, "rubric_pending": ["concept"],

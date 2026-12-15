@@ -235,3 +235,38 @@ add a new one that supersedes it.
 - **Context:** Most ads need backgrounds, light and texture, not photoreal images; those can be made here for free.
 - **Decision:** `forge/generation.py` recipes: `gradient` (dithered, no 8-bit banding), `bokeh` (soft discs, screen blend), `grain` (overlay tile), `bokeh-drift` (discs moving on closed loops: the clip loops without a jump). numpy draws, ffmpeg encodes (video drawn at half size and scaled up; 4 s at 1080x1920 takes ~2.5 s). Same parameters and seed give the same file. Output goes to `<project>/assets/generated/<id>.png|mp4`; rights `original_procedural`.
 - **Consequences:** No model, no samples, no third-party look. Photoreal or product images still need a paid provider (or the user's own photos).
+
+## D-034 — The bundled Cairo 400 and 700 files were swapped; fixed in the skill, delivered projects left as delivered
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Building the font library, a specimen showed Cairo 700 thinner than 400. The files' own OS/2 weight: `Cairo-400.ttf` = 700, `Cairo-700.ttf` = 400, since the first commit that added them. Every project copied them, so body text was rendered bold and "bold" labels regular in all six delivered videos.
+- **Decision:** Swapped the two files in `assets/shared/fonts/` (new projects get the right weights). `font_library.py verify` and `tests/test_fonts.py` now check that every bundled file's weight matches its name. The three templates pass `hyperframes check` with the corrected fonts (layout 0 errors; their remaining errors are the expected missing `audio/final.wav` of a bare template and a contrast error that exists with the old fonts too). Delivered projects keep their copies: correcting them changes text width and needs a re-render and a review per project, which is the user's call.
+- **Consequences:** New projects look as designed; old ones look as delivered until the user decides.
+
+## D-035 — A bundled Arabic font library with mood pairings
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Every delivered project used Cairo only; the design-system pairings needed a network download per project.
+- **Decision:** `assets/shared/fonts-library/` holds Tajawal, Lalezar, El Messiri, IBM Plex Sans Arabic, Aref Ruqaa, Noto Naskh Arabic and Changa (14 files, 1.9 MB, SIL OFL 1.1, licences beside them, sha256 in `library.json`). Seven pairings (modern, friendly, street, premium, heritage, corporate, playful). `scripts/font_library.py apply` (and `new_project.py --fonts`) writes `fonts/brand.css`, mapping weight ranges onto one family "Brand" (≤550 body, 551–750 bold body, ≥751 display) and points `--font-display/--font-body` at it, so templates switch fonts without class edits and no weight is synthesised. Coverage check: Arabic letters, harakat and Arabic-Indic digits (the rare U+063B–063F letters are not required).
+- **Consequences:** Fonts are local at render time on Linux and Windows; adding a family means listing it in `library.json` and running `fetch` then `verify`.
+
+## D-036 — QA fails on undeclared placeholder text
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Stand-ins such as "شركة الصيانة", 07XX XXX XXXX and @yourhandle must never reach a client or the public.
+- **Decision:** `qa_deep.check_placeholders` reads the composition's visible text (not scripts or the page title) against `config/qa.json` patterns plus the project's declared `placeholders`. Undeclared = fail; declared = warn until replaced. The first run found `@yourbrand` on motion-ad's end card, undeclared; it was added to that project's record.
+- **Consequences:** A project with stand-ins cannot pass QA silently.
+
+## D-037 — The layout probe runs the page the way HyperFrames does
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** ac-filter-3d reported its 3D labels stuck in the top-left corner: from `file://` the three.js modules never loaded, and the probe did not send the `hf-seek` event the scene listens to.
+- **Decision:** `probe_layout.cjs` serves the project over loopback HTTP, waits for `window.__hf.buildReady`, dispatches `hf-seek` after every seek, skips `[data-layout-ignore]` and does not judge `[data-layout-allow-safe-zone]` against the safe zones (HyperFrames' own attributes). Reading time compares with a small epsilon so an exact fit is not flagged.
+- **Consequences:** The probe now agrees with the rendered frames (checked at 10.5 s on ac-filter-3d: the "الفلتر" label really is cut at the right edge).
+
+## D-038 — Fixes to delivered videos ship as -v2 files; originals stay
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The user approved fixing the QA findings ("ابدي"). Delivered files are evidence of what the client got.
+- **Decision:** talabatey-family-vo: the video stream is copied untouched and only the audio is re-normalised (two-pass loudnorm, dynamic because a linear gain would have clipped the -1.0 dBTP peak) to -14.14 LUFS / -1.27 dBTP → `talabatey-family-vo-60fps-v2.mp4`. ac-filter-3d: 3D-anchored labels are clamped inside the safe area in `renderAt`, re-rendered to `ac-filter-3d-30fps-v2.mp4`. Not changed, with reasons: talabatey-ad "✓ وصل طلبك!" (0.3 s) and motion-ad/talabatey-ad "✓ تم الطلب" sit on the scooter-arrival and tap SFX, and lengthening them shifts the synced audio; ac-filter "مو عادي" (0.75 s) is bound to the voice line; dar-coffee-demo's 0.15 s dip is inside a deliberate blur transition; talabatey-family's messages scrolling under the top UI are already-read chat history.
+- **Consequences:** Each v2 has its own QA report; the originals' reports remain.
