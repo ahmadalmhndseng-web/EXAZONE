@@ -1,0 +1,32 @@
+{
+  "schema": "project/1",
+  "id": "azamiya-house-tour",
+  "name": "azamiya-house-tour",
+  "path": "azamiya-house-tour",
+  "status": "in_production",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "language": "ar",
+  "dimension": "2d",
+  "engines": {
+    "audio": {
+      "kind": "none",
+      "note": "No generated sound: the client's own clip audio, loudness-normalised by tools/make_media.sh."
+    }
+  },
+  "renders": [
+    {
+      "path": "azamiya-house-tour/renders/azamiya-house-tour-30fps.mp4",
+      "sha256": "ba29528a1f7362a80f08571032e52d0e24ac798ef7dfbf02c4a94f0d7fbf3bef",
+      "tracked_in_git": false,
+      "duration_s": 65.767,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "integrated_lufs": -14.01,
+      "true_peak_dbtp": -2.93
+    }
+  ],
+  "created_at": "2026-12-15T23:07:53Z"
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "production_history/1",
+  "id": "azamiya-house-tour-registered",
+  "project_id": "azamiya-house-tour",
+  "event": "registered",
+  "at": "2026-12-15T23:07:57Z",
+  "details": "Registered by forge scan from files already in the repo."
+}

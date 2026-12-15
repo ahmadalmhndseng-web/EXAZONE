@@ -313,3 +313,11 @@ add a new one that supersedes it.
 - **Context:** The user sent three talking-head reels, chose a full analysis ("1"), then "سجل ملاحظاتك" (record your notes).
 - **Decision:** The videos are third-party work, so they were not registered or copied into the repo. The notes go to `references/style-study-talking-head-reels.md`, labelled study, not knowledge. Of the observations only one can be proved by a test, so only that became a candidate: `true-peak-ceiling` (a peak at -1.0 dBTP or lower; reel 3 peaks at +0.2 dBFS; all 11 recorded renders pass). Cut cadence is already `pattern-interrupt-4s`; keyword colour, number cards, UI elements and face clearance have no check yet and stay ideas until one exists.
 - **Consequences:** The candidate waits for the user's approval; nothing from the study is applied to a project yet.
+
+## D-045 — azamiya-house-tour: text behind the speaker, facts in front, client footage kept out of git
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The user sent a 65.8 s house-tour clip (464x832) with «منتج هذا الفيديو», then «معلومات خلف متحدث و امامه معلومات المهمه».
+- **Decision:** Layers: the source upscaled to 1080x1920 (`media/bg.mp4`, keyframe every second) → big words behind → `media/person.webm`, the same frames with a person alpha from MediaPipe's selfie_multiclass model (`tools/make_matte.py`; the HyperFrames remove-background model was not used: 168 MB download, about 2 fps) → fact cards in front. Only facts burned into the clip itself are used: «الأعظمية شارع الضباط», «بيت للبيع ٤١٥ متر» (middle digit blurry: to confirm) and «سعر المتر 4 ونص فقط»; room labels are read from the picture. Behind-words were moved until the head covers part, not most, of a word; the closing price card sits above the speaker's face. Punch-ins (bg and cutout together) break the four shots longer than 4 s. Audio: the clip's own sound, from -9.9 LUFS / +1.2 dBTP to -14 LUFS / -2.9 dBTP.
+- **Not in git:** the source, `media/`, `audio/` and the renders: client footage of identifiable people. `tools/make_media.sh` rebuilds them from the source.
+- **Consequences:** The rooms' sizes, the price unit and any phone number are not shown until the client gives them.

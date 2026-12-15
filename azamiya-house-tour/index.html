@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <!--
+    azamiya-house-tour — the client's 65.8 s house-tour clip, edited with "text behind the speaker, key facts in front".
+    Layers (z order): media/bg.mp4 (source upscaled 464x832 -> 1080x1920, light sharpen/grade) -> big words BEHIND ->
+    media/person.webm (same frames, alpha = person, tools/make_matte.py) -> facts IN FRONT -> vignette.
+    Facts used: only what the footage itself says: «الأعظمية شارع الضباط» (burned-in at 0-2.9 s), «بيت للبيع ٤١٥ متر»
+    (burned-in at 3.5-6 s; the middle digit is blurry, confirm with the client) and
+    «سعر المتر 4 ونص فقط» (burned-in at 63-65 s). Room names are read from the picture. Nothing else is claimed.
+    Sound: the clip's own audio, loudness-normalised to -14 LUFS (it was -9.9 LUFS with +1.2 dBTP peaks).
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="fonts/brand.css" />
+    <style>
+      :root { --cream: #fff7ea; --gold: #d9b56a; --glass: rgba(15, 12, 10, 0.78); }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Brand", sans-serif; color: var(--cream); }
+      .media { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+      #bg { z-index: 1; } #person { z-index: 3; }
+      /* text column x 120-780 (centre 450): clear of the right-hand buttons */
+      .behind { position: absolute; z-index: 2; left: 120px; width: 660px; text-align: center; white-space: nowrap; opacity: 0;
+                font-weight: 800; line-height: 1.2; color: var(--cream); text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35); }
+      .behind .w { display: inline-block; margin: 0 10px; }
+      .front { position: absolute; z-index: 4; left: 120px; width: 660px; display: flex; justify-content: center; opacity: 0; }
+      .card { background: var(--glass); backdrop-filter: blur(20px); border: 2px solid rgba(217, 181, 106, 0.55); border-radius: 36px;
+              padding: 22px 46px 26px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+      .card .k { font-size: 44px; font-weight: 600; color: var(--cream); opacity: 0.92; white-space: nowrap; }
+      .card .v { font-size: 104px; font-weight: 800; color: var(--gold); line-height: 1.15; white-space: nowrap; }
+      .pill { background: var(--glass); backdrop-filter: blur(18px); border-radius: 999px; padding: 16px 40px 20px;
+              border: 2px solid rgba(217, 181, 106, 0.45); font-size: 54px; font-weight: 600; white-space: nowrap; }
+      .pill .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); margin-left: 16px; vertical-align: middle; }
+      .grade { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(circle, transparent 62%, rgba(0, 0, 0, 0.35) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.766" data-width="1080" data-height="1920">
+      <video id="bg" class="clip media" src="media/bg.mp4" data-start="0" data-duration="65.766" data-track-index="0" muted playsinline></video>
+
+      <div id="layer" class="clip" data-start="0" data-duration="65.766" data-track-index="2" style="position:absolute;inset:0;z-index:2">
+        <!-- behind the speaker -->
+        <div id="b1" class="behind" style="top:770px;font-size:160px" data-layout-allow-occlusion><span class="w">الأعظمية</span></div>
+        <div id="b2" class="behind" style="top:600px;font-size:230px" data-layout-allow-occlusion><span class="w">جولة</span></div>
+        <div id="b3" class="behind" style="top:560px;font-size:150px" data-layout-allow-occlusion><span class="w">سعر</span><span class="w">المتر</span></div>
+        <div id="b4" class="behind" style="top:740px;font-size:140px" data-layout-allow-occlusion><span class="w">غرفة</span><span class="w">النوم</span></div>
+        <div id="b5" class="behind" style="top:420px;font-size:160px" data-layout-allow-occlusion><span class="w">الأعظمية</span></div>
+      </div>
+
+      <video id="person" class="clip media" src="media/person.webm" data-start="0" data-duration="65.766" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+
+      <div id="layer2" class="clip" data-start="0" data-duration="65.766" data-track-index="3" style="position:absolute;inset:0;z-index:4">
+        <!-- in front: the facts -->
+        <div id="f1" class="front" style="top:990px"><div class="card"><div class="k">سعر المتر</div><div class="v">4 ونص فقط</div></div></div>
+        <div id="f2" class="front" style="top:990px"><div class="card"><div class="k">بيت للبيع</div><div class="v">٤١٥ متر</div></div></div>
+        <div id="f2b" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>شارع الضباط</div></div>
+        <div id="f3" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>صالة الاستقبال</div></div>
+        <div id="f4" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>المطبخ</div></div>
+        <div id="f5" class="front" style="top:1060px"><div class="card"><div class="v">4 ونص فقط</div></div></div>
+        <div id="f6" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>الحمّام</div></div>
+        <div id="f7" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>المكتبة</div></div>
+        <div id="f8" class="front" style="top:1110px"><div class="pill"><span class="dot"></span>الأعظمية · شارع الضباط</div></div>
+        <div id="f9" class="front" style="top:640px"><div class="card"><div class="k">سعر المتر</div><div class="v">4 ونص فقط</div></div></div>
+      </div>
+
+      <div class="grade"></div>
+      <audio id="snd" class="clip" data-start="0" data-duration="65.766" data-track-index="4" src="audio/final.wav" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const END = 65.766;
+
+      // big word behind the speaker: rises out of a blur, word by word (Arabic is never split into letters)
+      function behind(id, t0, t1) {
+        const el = "#" + id, words = gsap.utils.toArray(el + " .w");
+        tl.set(el, { opacity: 1 }, t0);
+        tl.fromTo(words, { y: 70, opacity: 0, filter: "blur(12px)" },
+          { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, stagger: 0.08, ease: "power4.out", immediateRender: t0 === 0 }, t0);
+        if (t1 < END) tl.to(el, { y: -30, opacity: 0, duration: 0.4, ease: "power3.in" }, t1 - 0.4);
+      }
+      // fact in front: slides up, leaves before the cut
+      function front(id, t0, t1) {
+        const el = "#" + id;
+        tl.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, t0);
+        if (t1 < END) tl.to(el, { y: 20, opacity: 0, duration: 0.35, ease: "power3.in" }, t1 - 0.35);
+      }
+
+      behind("b1", 0.0, 6.0);   front("f1", 1.0, 5.9);    // hook: place behind her, price in front
+      front("f2", 6.3, 8.35);                             // arches: what and how big (burned in at 3.5-6 s)
+      front("f2b", 8.8, 12.6);                            // garden and drive
+      behind("b2", 12.9, 19.2);                           // she walks us in
+      front("f3", 23.0, 28.6);                            // reception rooms
+      front("f4", 31.0, 34.4);                            // kitchen
+      behind("b3", 38.9, 41.7); front("f5", 39.3, 41.7);  // on the stairs: price again
+      front("f6", 42.0, 43.8);                            // bathroom
+      front("f7", 44.1, 45.9);                            // library
+      behind("b4", 51.6, 55.8);                           // bedroom
+      front("f8", 56.3, 59.6);                            // the street
+      behind("b5", 63.0, END);  front("f9", 63.1, END);  // closing: place + price held to the end
+
+      // punch-in inside long shots (pattern interrupt): footage and cutout move together, so the matte stays aligned;
+      // back to 1 on the next cut
+      [[3.0, 6.1], [10.6, 12.8], [31.6, 34.5], [36.6, 38.8]].forEach(([t, cut]) => {
+        tl.fromTo(["#bg", "#person"], { scale: 1 }, { scale: 1.12, duration: 0.35, ease: "expo.out", transformOrigin: "50% 45%", immediateRender: false }, t);
+        tl.set(["#bg", "#person"], { scale: 1 }, cut);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

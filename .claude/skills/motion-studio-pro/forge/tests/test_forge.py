@@ -247,6 +247,8 @@ class Portability(unittest.TestCase):
 class Engines(unittest.TestCase):
     def test_every_pinned_engine_reproduces_its_golden_audio(self):
         for _, r in forge.iter_records(forge.DATA / "projects"):
+            if (r.get("engines", {}).get("audio") or {}).get("kind") == "none":
+                continue                                   # footage projects keep their own sound: nothing to regenerate
             with self.subTest(r["id"]):
                 status, msg = forge.verify_engine(r)
                 self.assertEqual(status, "pass", msg)

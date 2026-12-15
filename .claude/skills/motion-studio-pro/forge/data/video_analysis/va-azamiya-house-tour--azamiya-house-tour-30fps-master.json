@@ -1,0 +1,216 @@
+{
+  "schema": "video_analysis/1",
+  "id": "va-azamiya-house-tour--azamiya-house-tour-30fps-master",
+  "subject": {
+    "kind": "project",
+    "id": "azamiya-house-tour"
+  },
+  "source": "azamiya-house-tour/renders/azamiya-house-tour-30fps-master.mp4",
+  "duration_s": 65.767,
+  "fps": 30.0,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0.0,
+      "end": 6.1,
+      "energy": 4.33
+    },
+    {
+      "start": 6.1,
+      "end": 8.4,
+      "energy": 7.937,
+      "boundary": "cut"
+    },
+    {
+      "start": 8.4,
+      "end": 12.8,
+      "energy": 12.744,
+      "boundary": "cut"
+    },
+    {
+      "start": 12.8,
+      "end": 16.7,
+      "energy": 4.782,
+      "boundary": "cut"
+    },
+    {
+      "start": 16.7,
+      "end": 19.3,
+      "energy": 7.224,
+      "boundary": "cut"
+    },
+    {
+      "start": 19.3,
+      "end": 21.7,
+      "energy": 10.774,
+      "boundary": "cut"
+    },
+    {
+      "start": 21.7,
+      "end": 22.7,
+      "energy": 13.284,
+      "boundary": "cut"
+    },
+    {
+      "start": 22.7,
+      "end": 28.8,
+      "energy": 7.709,
+      "boundary": "cut"
+    },
+    {
+      "start": 28.8,
+      "end": 34.5,
+      "energy": 10.424,
+      "boundary": "cut"
+    },
+    {
+      "start": 34.5,
+      "end": 38.8,
+      "energy": 6.15,
+      "boundary": "cut"
+    },
+    {
+      "start": 38.8,
+      "end": 43.9,
+      "energy": 4.828,
+      "boundary": "cut"
+    },
+    {
+      "start": 43.9,
+      "end": 56.0,
+      "energy": 6.768,
+      "boundary": "cut"
+    },
+    {
+      "start": 56.0,
+      "end": 59.7,
+      "energy": 4.555,
+      "boundary": "cut"
+    },
+    {
+      "start": 59.7,
+      "end": 65.77,
+      "energy": 3.529,
+      "boundary": "cut"
+    }
+  ],
+  "palette": [
+    "#94866F",
+    "#B3AC9C",
+    "#6D5E49",
+    "#453828",
+    "#D2D7D2",
+    "#191410"
+  ],
+  "palette_share": [
+    0.214,
+    0.205,
+    0.167,
+    0.155,
+    0.136,
+    0.123
+  ],
+  "look": {
+    "brightness": 0.471,
+    "contrast": 0.245,
+    "saturation": 0.312
+  },
+  "motion": {
+    "energy_per_s": [
+      4.058,
+      4.632,
+      3.821,
+      4.958,
+      3.783,
+      4.523,
+      4.612,
+      9.804,
+      10.792,
+      13.28,
+      13.648,
+      13.831,
+      11.089,
+      2.039,
+      3.672,
+      6.257,
+      6.216,
+      3.666,
+      10.631,
+      8.231,
+      11.76,
+      13.711,
+      11.426,
+      8.903,
+      7.561,
+      8.662,
+      9.516,
+      4.48,
+      6.871,
+      9.116,
+      12.806,
+      9.877,
+      10.29,
+      10.597,
+      7.8,
+      6.836,
+      7.037,
+      6.427,
+      3.794,
+      1.427,
+      2.918,
+      6.152,
+      8.632,
+      5.08,
+      3.036,
+      6.707,
+      9.519,
+      6.972,
+      8.168,
+      6.29,
+      9.953,
+      7.137,
+      8.71,
+      4.223,
+      3.108,
+      7.68,
+      4.321,
+      5.774,
+      4.702,
+      2.952,
+      2.926,
+      3.757,
+      2.939,
+      4.474,
+      3.583,
+      3.658
+    ],
+    "mean": 6.916,
+    "peak_t": 41.8
+  },
+  "pacing": {
+    "cuts_per_min": 11.86,
+    "changes_per_min": 11.86,
+    "avg_shot_s": 4.7,
+    "hook_s": 6.1
+  },
+  "method": {
+    "tool": "forge.analysis",
+    "version": "1",
+    "params": {
+      "sample_fps": 10,
+      "cut": 1.0,
+      "soft": 0.45,
+      "min_gap_s": 0.8
+    }
+  },
+  "created_at": "2026-12-15T23:19:02Z",
+  "source_sha256": "26776c19cdf52c9f843746b585fc4729044a505935499d17d58517fbe8b5c313",
+  "audio": {
+    "onsets_per_min": 139.6,
+    "bpm_confidence": 0.708,
+    "integrated_lufs": -14.01,
+    "true_peak_dbtp": -2.93
+  },
+  "keyframe_sheet": ".claude/skills/motion-studio-pro/forge/analysis/va-azamiya-house-tour--azamiya-house-tour-30fps-master/keyframes.png"
+}
