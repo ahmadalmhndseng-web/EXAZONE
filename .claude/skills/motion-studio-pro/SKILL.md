@@ -37,6 +37,7 @@ python3 -I SKILL_DIR/scripts/get_fonts.py <dest> "Lalezar:400" "Tajawal:500,800"
 - `chat-story`: the family-group chat ad (see `references/concept-chat-story.md`).
 - `vo-explainer`: **voice-led** ad — the voiceover is the spine. Write `vo_script.json` (mark keywords with `*word*`), run `make_vo.py`, and every move, caption and SFX is placed on spoken words (`MK.at("word")`, `MK.captions`, `"@word"` in events.js). Change the script → re-run → the picture follows. Order for this template: make_vo → make_audio → mix_vo.
 - Animate with `vendor/motion-kit.js` (`references/motion-kit.md`): `MK.textIn` (mask/rise/slam/pop), `MK.panelWipe/whip/zoomThrough/push/irisIn`, `MK.count`, `MK.burst/ring/flash/shake/shine/underline`, `MK.camera/drift/parallax`, `MK.grain`. Read `references/motion-language.md` for the eases, timing table and restraint rules — they are what makes it look expensive.
+- **3D version** (real room/object, x-ray, macro dive, scanned head): read `references/three-d.md` — three.js canvas driven by `hf-seek`, HTML overlay for text, camera keyed on spoken words. Example: `ac-filter-3d/`.
 - Need something the kit lacks (phone UI flows, notification stacks, number wheels, shader transitions)? See `references/registry.md` (448 HyperFrames blocks; mind the offline GSAP caveat).
 - Product art: client photos/logo in `assets/`; never redraw a client logo. Without assets, build clean vector shapes in CSS/SVG (the demo coffee cup) rather than clip-art.
 
