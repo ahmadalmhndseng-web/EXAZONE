@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar">
+  <!--
+    kinetic-promo — 18s 9:16 product/brand promo built from motion-kit moves.
+    Five scenes, each with one hero move, joined by five different transitions:
+      S1 hook (slam + shake + burst) → panel wipe → S2 product hero (drop on the beat)
+      → whip → S3 menu/features (staggered cards, beat highlights) → zoom-through
+      → S4 offer (count-up slam, flash, burst) → iris → S5 end card (logo, CTA, shine)
+    Brand tokens live in :root. Copy lives in the markup. Times live in the script
+    (T object) and in events.js for the sound — change both together.
+    Demo brand «دار القهوة» is fictional; replace everything brand-specific.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/motion-kit.js"></script>
+    <script src="events.js"></script>
+    <style>
+      @font-face { font-family: "Cairo"; font-weight: 400; src: url("fonts/Cairo-400.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 700; src: url("fonts/Cairo-700.ttf") format("truetype"); }
+      @font-face { font-family: "Cairo"; font-weight: 900; src: url("fonts/Cairo-900.ttf") format("truetype"); }
+      @font-face { font-family: "Emoji"; src: url("fonts/NotoColorEmoji.ttf") format("truetype"); }
+      :root {
+        --dark: #1a0f0a;       /* espresso */
+        --light: #f6ecdf;      /* cream */
+        --accent: #d9893b;     /* caramel (on dark) */
+        --accent-ink: #9a520f; /* caramel dark enough for text on cream */
+        --ink: #2a1810;
+        --font-display: "Cairo";
+        --font-body: "Cairo";
+        --col-x: 120px;        /* safe text column: x 120–780 */
+        --col-w: 660px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--dark); }
+      body { font-family: var(--font-body), "Emoji", sans-serif; color: var(--light); direction: rtl; }
+      #stage { position: absolute; inset: 0; overflow: hidden; background: var(--dark); }
+      .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; }
+      #s1 { visibility: visible; opacity: 1; }
+      .world { position: absolute; inset: 0; transform-origin: 450px 860px; }
+      .col { position: absolute; left: var(--col-x); width: var(--col-w); text-align: center; }
+      .disp { font-family: var(--font-display), "Emoji", sans-serif; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+      #fx { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+      #grain { position: absolute; inset: -10%; z-index: 60; pointer-events: none; mix-blend-mode: overlay; }
+      #vignette { position: absolute; inset: 0; z-index: 55; pointer-events: none; background: radial-gradient(ellipse 80% 60% at 42% 45%, transparent 55%, rgba(0, 0, 0, 0.45)); }
+
+      /* S1 hook */
+      #s1 { background: radial-gradient(circle at 42% 40%, #3a2216 0%, var(--dark) 60%); }
+      #h1a { top: 520px; font-size: 150px; }
+      #bigbean { position: absolute; left: 250px; top: 1200px; width: 400px; height: 520px; border-radius: 50%; border: 6px solid rgba(217, 137, 59, 0.22); }
+      #bigbean::after { content: ""; position: absolute; left: 190px; top: 40px; width: 8px; height: 440px; border-radius: 50%; background: rgba(217, 137, 59, 0.22); }
+      .marquee { position: absolute; left: -1300px; width: 3200px; height: 110px; background: var(--accent); color: var(--dark); font-size: 52px; font-weight: 900; line-height: 110px; white-space: nowrap; direction: rtl; }
+      #h1b { top: 700px; font-size: 104px; color: var(--accent); }
+      #h1c { top: 900px; font-size: 64px; font-weight: 700; opacity: 0.9; }
+
+      /* S2 product hero */
+      #s2 { background: var(--light); color: var(--ink); }
+      #s2 .bgword { position: absolute; left: -200px; top: 1180px; font-size: 420px; font-weight: 900; color: rgba(154, 82, 15, 0.08); white-space: nowrap; }
+      #cupWrap { position: absolute; left: 230px; top: 820px; width: 440px; height: 520px; }
+      #saucer { position: absolute; left: -10px; top: 400px; width: 460px; height: 90px; border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #ffffff, #e2d2bd); box-shadow: 0 30px 50px -20px rgba(60, 30, 10, 0.5); }
+      #cup { position: absolute; left: 50px; top: 170px; width: 300px; height: 270px; border-radius: 0 0 150px 150px / 0 0 170px 170px; background: linear-gradient(100deg, #ffffff 0%, #f1e6d8 55%, #ddcbb4 100%); }
+      #cup .band { position: absolute; left: 0; right: 0; top: 90px; height: 74px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 46px; font-weight: 900; }
+      #rim { position: absolute; left: 50px; top: 140px; width: 300px; height: 66px; border-radius: 50%; background: radial-gradient(ellipse at 50% 55%, #6b3a1c 0%, #4a2614 60%, #2e170b 100%); box-shadow: 0 0 0 12px #f6efe6; }
+      #handle { position: absolute; left: 300px; top: 210px; width: 120px; height: 140px; border-radius: 50%; border: 26px solid #e6d7c3; }
+      #steam { position: absolute; left: 90px; top: -60px; width: 220px; height: 220px; overflow: visible; }
+      #steam path { fill: none; stroke: rgba(120, 80, 50, 0.45); stroke-width: 14; stroke-linecap: round; }
+      #h2a { top: 330px; font-size: 92px; }
+      #h2b { top: 460px; font-size: 92px; color: var(--accent-ink); }
+      #h2c { top: 640px; font-size: 40px; font-weight: 700; color: #6d5243; }
+
+      /* S3 menu */
+      #s3 { background: linear-gradient(180deg, #23140d, var(--dark)); }
+      #h3 { top: 340px; font-size: 76px; }
+      .card { position: absolute; left: var(--col-x); width: var(--col-w); height: 230px; border-radius: 40px; background: #2c1a11; border: 3px solid rgba(217, 137, 59, 0.25); display: flex; align-items: center; gap: 34px; padding: 0 40px; }
+      .card .ic { width: 140px; height: 140px; border-radius: 34px; flex-shrink: 0; background: radial-gradient(circle at 35% 30%, #f0b070, var(--accent) 60%, #8a4a12); display: flex; align-items: center; justify-content: center; font-size: 76px; }
+      .card .nm { font-size: 56px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+      .card .pr { font-size: 38px; font-weight: 700; color: var(--accent); direction: ltr; unicode-bidi: isolate; display: block; text-align: right; }
+      #c1 { top: 470px; } #c2 { top: 730px; } #c3 { top: 990px; }
+
+      /* S4 offer */
+      #s4 { background: #c2651a; color: var(--dark); }
+      #s4 .rays { position: absolute; left: 450px; top: 820px; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px;
+        background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.14) 0deg 10deg, transparent 10deg 20deg); border-radius: 50%; }
+      #h4a { top: 400px; font-size: 92px; }
+      #pct { top: 560px; font-size: 260px; line-height: 1; direction: ltr; unicode-bidi: isolate; color: #fff8ef; text-shadow: 0 6px 0 #7a3a08, 0 24px 60px rgba(60, 25, 0, 0.55); }
+      #h4b { top: 900px; font-size: 80px; }
+      #h4c { top: 1060px; font-size: 44px; font-weight: 700; }
+
+      /* S5 end card */
+      #s5 { background: radial-gradient(circle at 42% 40%, #3a2216 0%, var(--dark) 70%); }
+      #logo { position: absolute; left: 345px; top: 380px; width: 210px; height: 210px; border-radius: 56px; background: radial-gradient(circle at 35% 30%, #f0b070, var(--accent) 55%, #8a4a12);
+        box-shadow: 0 30px 70px -20px rgba(217, 137, 59, 0.7); }
+      #logo .bean { position: absolute; left: 55px; top: 40px; width: 100px; height: 130px; border-radius: 50%; background: var(--dark); transform: rotate(-30deg); }
+      #logo .bean::after { content: ""; position: absolute; left: 44px; top: 12px; width: 12px; height: 106px; border-radius: 50%; background: var(--accent); }
+      #h5a { top: 650px; font-size: 120px; }
+      #h5b { top: 820px; font-size: 48px; font-weight: 700; color: #e9d6c2; }
+      #cta { position: absolute; left: 255px; top: 960px; width: 390px; height: 120px; border-radius: 999px; background: var(--accent); color: var(--dark); font-size: 58px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 50px -16px rgba(217, 137, 59, 0.8); }
+      #handleTxt { top: 1130px; font-size: 38px; font-weight: 700; color: #bfa58e; direction: ltr; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="18" data-track-index="0">
+        <!-- S1 hook -->
+        <section class="scene" id="s1"><div class="world" id="w1">
+          <div class="col disp" id="h1a">صباحك</div>
+          <div class="col disp" id="h1b">بدون قهوة؟</div>
+          <div class="col disp" id="h1c">ما يصير.</div>
+          <div id="bigbean" data-layout-ignore data-layout-allow-overflow></div>
+        </div></section>
+
+        <!-- S2 product hero -->
+        <section class="scene" id="s2"><div class="world" id="w2">
+          <div class="bgword" data-layout-allow-overflow data-layout-ignore>قهوة قهوة</div>
+          <div class="col disp" id="h2a">محمّصة اليوم</div>
+          <div class="col disp" id="h2b">تنشرب اليوم</div>
+          <div class="col" id="h2c">حبوب مختصة • تحميص يومي</div>
+          <div id="cupWrap">
+            <svg id="steam" viewBox="0 0 220 220">
+              <path d="M50 200 C 20 160, 80 130, 50 90 S 60 30, 40 10" />
+              <path d="M110 200 C 80 160, 140 130, 110 90 S 120 30, 100 10" />
+              <path d="M170 200 C 140 160, 200 130, 170 90 S 180 30, 160 10" />
+            </svg>
+            <div id="saucer"></div>
+            <div id="handle"></div>
+            <div id="cup"><div class="band">دار</div></div>
+            <div id="rim"></div>
+          </div>
+        </div></section>
+
+        <!-- S3 menu -->
+        <section class="scene" id="s3"><div class="world" id="w3">
+          <div class="col disp" id="h3">مفضّلاتكم</div>
+          <div class="marquee" id="mq" data-layout-ignore data-layout-allow-overflow>طازج ☕ مختص ☕ يومي ☕ طازج ☕ مختص ☕ يومي ☕ طازج ☕ مختص ☕ يومي ☕ طازج ☕ مختص ☕ يومي ☕ طازج ☕ مختص ☕ يومي ☕ طازج ☕ مختص ☕ يومي</div>
+          <div class="card" id="c1"><div class="ic">☕</div><div><div class="nm">إسبريسو</div><span class="pr">2,500 IQD</span></div></div>
+          <div class="card" id="c2"><div class="ic">🥛</div><div><div class="nm">لاتيه إسباني</div><span class="pr">4,000 IQD</span></div></div>
+          <div class="card" id="c3"><div class="ic">🧊</div><div><div class="nm">V60 بارد</div><span class="pr">5,000 IQD</span></div></div>
+        </div></section>
+
+        <!-- S4 offer -->
+        <section class="scene" id="s4"><div class="world" id="w4">
+          <div class="rays" data-layout-allow-overflow></div>
+          <div class="col disp" id="h4a">أول طلب إلك</div>
+          <div class="col disp" id="pct">0%</div>
+          <div class="col disp" id="h4b">خصم على الكل</div>
+          <div class="col" id="h4c">العرض لفترة محدودة</div>
+        </div></section>
+
+        <!-- S5 end card -->
+        <section class="scene" id="s5"><div class="world" id="w5">
+          <div id="logo"><div class="bean"></div></div>
+          <div class="col disp" id="h5a">دار القهوة</div>
+          <div class="col" id="h5b">قهوتك، مثل ما تحبها</div>
+          <div id="cta">اطلب الآن</div>
+          <div class="col" id="handleTxt">@darcoffee</div>
+        </div></section>
+
+        <div id="fx"></div>
+        <div id="vignette"></div>
+        <div id="grain" data-layout-allow-overflow></div>
+      </div>
+      <audio id="music" data-start="0" data-duration="18" data-track-index="1" src="audio/final.wav" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = MK.ease;
+      // Scene cuts on the 120 BPM grid (beat 0.5s, bar 2s)
+      const T = { s2: 1.6, s3: 5.8, s4: 9.6, s5: 13.3, end: 18 };
+
+      MK.grain(tl, "#grain", T.end, { opacity: 0.07 });
+
+      // ---- S1 hook: two slams, the second shakes the frame ----
+      // frame 0 is the thumbnail: the first word is already on screen, just settling
+      tl.fromTo("#h1a", { scale: 1.12, filter: "blur(3px)" }, { scale: 1, filter: "blur(0px)", duration: 0.5, ease: E.enter }, 0);
+      MK.textIn(tl, "#h1b", 0.62, { style: "slam" });
+      MK.shake(tl, "#w1", 0.72, { amp: 14, dur: 0.4 });
+      MK.burst(tl, "#w1", 0.72, { x: 450, y: 785, n: 12, len: 120, r: 330, color: "#d9893b", w: 10 });
+      MK.textIn(tl, "#h1c", 1.15, { style: "rise", dur: 0.5 });
+      tl.fromTo("#w1", { scale: 1 }, { scale: 1.06, duration: 1.6, ease: "none" }, 0);
+      tl.fromTo("#bigbean", { rotation: -30, y: 80, opacity: 0 }, { rotation: -10, y: 0, opacity: 1, duration: 1.6, ease: "power2.out" }, 0);
+
+      // ---- panel wipe into S2 (cut lands ~2.0 = the drop) ----
+      MK.panelWipe(tl, "#s1", "#s2", T.s2, { colors: ["#d9893b", "#f6ecdf"], dur: 0.8 });
+
+      // ---- S2 product hero ----
+      tl.fromTo("#cupWrap", { y: 500, rotation: -18, scale: 0.6 }, { y: 0, rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)" }, 2.05);
+      MK.ring(tl, "#w2", 2.2, { x: 450, y: 1120, size: 300, color: "rgba(217,137,59,0.55)", w: 10, scale: 3.2 });
+      MK.draw(tl, "#steam path", 2.6, { dur: 1.0, stagger: 0.12 });
+      tl.fromTo("#steam", { y: 0, opacity: 1 }, { y: -40, opacity: 0.6, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 3.0);
+      MK.textIn(tl, "#h2a", 2.4, { style: "mask", stagger: 0.08 });
+      MK.textIn(tl, "#h2b", 2.9, { style: "mask", stagger: 0.08 });
+      MK.textIn(tl, "#h2c", 3.6, { style: "rise", dur: 0.5 });
+      tl.fromTo("#s2 .bgword", { x: 0 }, { x: 300, duration: 4, ease: "none", immediateRender: false }, 2.0);
+      MK.drift(tl, "#w2", 2.0, 4.0, { from: 1, to: 1.05 });
+      MK.punch(tl, "#cupWrap", [4.0, 5.0], { amt: 1.04 });
+
+      // ---- whip into S3 ----
+      MK.whip(tl, "#s2", "#s3", T.s3, { dur: 0.5 });
+
+      // ---- S3 menu: cards stack in, each highlighted on a beat ----
+      MK.textIn(tl, "#h3", 6.1, { style: "rise" });
+      tl.fromTo("#mq", { rotation: -5, y: 1400, x: 0 }, { rotation: -5, y: 1400, x: 520, duration: 4, ease: "none", immediateRender: false }, 5.8);
+      MK.wipeIn(tl, "#mq", 6.2, { dir: "right", dur: 0.6, at0: false });
+      ["#c1", "#c2", "#c3"].forEach((c, i) => {
+        tl.fromTo(c, { x: -760, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: E.enter }, 6.3 + i * 0.14);
+        const hl = 7.5 + i * 0.6;
+        tl.to(c, { scale: 1.05, borderColor: "rgba(217,137,59,1)", backgroundColor: "#3a2216", duration: 0.25, ease: "power2.out" }, hl);
+        tl.to(c, { scale: 1, borderColor: "rgba(217,137,59,0.25)", backgroundColor: "#2c1a11", duration: 0.35, ease: "power2.inOut" }, hl + 0.45);
+      });
+
+      // ---- zoom through into S4 ----
+      MK.zoomThrough(tl, "#s3", "#s4", T.s4, { dur: 0.6 });
+
+      // ---- S4 offer: count-up then a slam on the beat ----
+      tl.fromTo("#s4 .rays", { rotation: 0 }, { rotation: 40, duration: 4, ease: "none", immediateRender: false }, 9.6);
+      MK.textIn(tl, "#h4a", 9.95, { style: "mask" });
+      MK.count(tl, "#pct", 0, 30, 10.3, { dur: 0.7, suffix: "%", ease: "power1.in" });
+      tl.fromTo("#pct", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 10.3);
+      tl.fromTo("#pct", { scale: 1.35 }, { scale: 1, duration: 0.5, ease: "back.out(2.5)", immediateRender: false }, 11.0);
+      MK.flash(tl, 11.0, { peak: 0.6 });
+      MK.shake(tl, "#w4", 11.0, { amp: 14, dur: 0.35, seed: 9 });
+      MK.burst(tl, "#w4", 11.0, { x: 450, y: 690, n: 14, len: 110, r: 300, color: "#ffffff", w: 12 });
+      MK.ring(tl, "#w4", 11.0, { x: 450, y: 690, size: 360, color: "#fff", w: 10 });
+      MK.textIn(tl, "#h4b", 11.2, { style: "pop", stagger: 0.1 });
+      MK.underline(tl, "#h4b", 11.7, { color: "rgba(255,255,255,0.55)" });
+      MK.textIn(tl, "#h4c", 11.9, { style: "rise", dur: 0.5 });
+
+      // ---- iris into S5 end card ----
+      tl.set("#s5", { autoAlpha: 1 }, T.s5);
+      MK.irisIn(tl, "#s5", T.s5, { x: "42%", y: "36%", dur: 0.7, at0: false });
+      tl.set("#s4", { autoAlpha: 0 }, T.s5 + 0.7);
+      tl.fromTo("#logo", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2)" }, 13.5);
+      MK.textIn(tl, "#h5a", 13.8, { style: "mask", stagger: 0.1 });
+      MK.textIn(tl, "#h5b", 14.2, { style: "rise", dur: 0.5 });
+      tl.fromTo("#cta", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: E.snap }, 14.6);
+      MK.textIn(tl, "#handleTxt", 15.0, { style: "track" });
+      MK.shine(tl, "#logo", 15.0);
+      MK.shine(tl, "#cta", 15.4);
+      [15.9, 16.4, 16.9].forEach((t) => tl.to("#cta", { scale: 1.06, duration: 0.22, yoyo: true, repeat: 1, ease: "sine.inOut" }, t));
+      MK.drift(tl, "#w5", 13.3, 4.7, { from: 1.02, to: 1 });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

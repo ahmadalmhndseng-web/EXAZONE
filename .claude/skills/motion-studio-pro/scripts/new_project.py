@@ -1,0 +1,35 @@
+"""Scaffold a HyperFrames ad project from a skill template.
+Usage: python3 -I new_project.py <dest> --template kinetic-promo|chat-story [--name my-ad]
+Copies the template + shared fonts/vendor, the colour-emoji font, writes meta.json/package.json.
+"""
+import json, shutil, subprocess, sys
+from pathlib import Path
+
+SKILL = Path(__file__).resolve().parent.parent
+args = sys.argv[1:]
+dest = Path(args[0]).resolve()
+tpl = args[args.index("--template") + 1] if "--template" in args else "kinetic-promo"
+name = args[args.index("--name") + 1] if "--name" in args else dest.name
+src = SKILL / "assets" / "templates" / tpl
+if not src.exists():
+    sys.exit(f"unknown template {tpl}: " + ", ".join(p.name for p in (SKILL / 'assets' / 'templates').iterdir()))
+if dest.exists() and any(dest.iterdir()):
+    sys.exit(f"{dest} is not empty")
+shutil.copytree(src, dest, dirs_exist_ok=True)
+shared = SKILL / "assets" / "shared"
+shutil.copytree(shared / "fonts", dest / "fonts", dirs_exist_ok=True)
+shutil.copytree(shared / "vendor", dest / "vendor", dirs_exist_ok=True)
+for p in ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"]:
+    if Path(p).exists():
+        shutil.copy(p, dest / "fonts" / "NotoColorEmoji.ttf"); break
+else:
+    out = subprocess.run(["fc-list"], capture_output=True, text=True).stdout
+    hit = [l.split(":")[0] for l in out.splitlines() if "ColorEmoji" in l]
+    if hit: shutil.copy(hit[0], dest / "fonts" / "NotoColorEmoji.ttf")
+    else: print("!! no colour-emoji font found; avoid emoji or install fonts-noto-color-emoji")
+(dest / "meta.json").write_text(json.dumps({"id": name, "name": name}, indent=2))
+pk = dest / "package.json"
+d = json.loads(pk.read_text()); d["name"] = name; pk.write_text(json.dumps(d, indent=2))
+for sub in ["assets", "audio/vo", "renders"]:
+    (dest / sub).mkdir(parents=True, exist_ok=True)
+print(f"scaffolded {tpl} -> {dest}")

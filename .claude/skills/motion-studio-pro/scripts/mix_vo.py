@@ -3,9 +3,10 @@ Inputs : <project>/audio/mix.wav (from make_audio.py), <project>/audio/vo/<key>.
          placement from events.js  "vo": {"vo1": 0.4, ...}  (seconds)
 Output : <project>/audio/final.wav  (the file index.html plays).
 With no "vo" key (or no clips) it just copies the music, so final.wav always exists.
-Usage  : python3 -I mix_vo.py <project> [--duck-db 9]
+Usage  : python3 -I mix_vo.py <project> [--duck-db 9] [--lufs -14]
+The result is loudness-normalised (default -14 LUFS, true peak -1.5 dBTP) for social platforms.
 """
-import json, re, sys, wave
+import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
@@ -50,4 +51,9 @@ out = root / "audio" / "final.wav"
 with wave.open(str(out), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((mix * 32767).astype("<i2").tobytes())
-print("wrote", out)
+lufs = sys.argv[sys.argv.index("--lufs") + 1] if "--lufs" in sys.argv else "-14"
+tmp = out.with_name("final_norm.wav")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11",
+                "-ar", str(SR), "-ac", "2", str(tmp)], check=True)
+tmp.replace(out)
+print("wrote", out, f"(normalised to {lufs} LUFS)")

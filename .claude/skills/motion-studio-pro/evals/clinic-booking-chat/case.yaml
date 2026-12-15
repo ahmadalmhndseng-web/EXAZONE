@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clinic-booking-chat
+expected_outcome: |
+  A chat-story ad for a dental clinic where a family group resolves a problem by booking; no voiceover; booking card instead of food order.
