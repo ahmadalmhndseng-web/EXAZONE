@@ -55,26 +55,28 @@
       }
     },
     "implementation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "fn"
-      ],
-      "properties": {
-        "fn": {
-          "type": "string",
-          "minLength": 1
-        },
-        "params": {
-          "type": "object"
-        },
-        "file": {
-          "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/relpath"
-        }
-      }
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/implementation"
     },
     "provenance": {
       "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "use": {
+      "type": "string"
+    },
+    "verified": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/verified"
+    },
+    "sfx": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": [

@@ -1,0 +1,36 @@
+{
+  "schema": "motion_signature/1",
+  "id": "info-card",
+  "name": "Info card",
+  "category": "emphasis",
+  "ease": "back.out(1.6)",
+  "implementation": {
+    "fn": "MK.card",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.card(tl,\"#fx\",1,{type:\"ok\",title:\"صح\",sub:\"نظف الفلتر\"})",
+    "probe": "#fx *"
+  },
+  "tags": [
+    "explainer",
+    "do-dont",
+    "voiceover"
+  ],
+  "use": "White card with a round icon: ok (do), no (don't), info (how).",
+  "sfx": [
+    "chime"
+  ],
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 0.57,
+    "deterministic": true,
+    "changed": true
+  },
+  "duration_s": 0.57
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "camera_signature/1",
+  "id": "world-move",
+  "name": "Keyed world move",
+  "dimension": "2d",
+  "move": "dolly",
+  "implementation": {
+    "fn": "MK.camera",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.camera(tl,\"#cam\",[{at:1,x:-200,scale:1.2,dur:1},{at:2.5,x:0,scale:1,dur:0.8}])",
+    "probe": "#cam"
+  },
+  "tags": [
+    "explainer",
+    "persistent-world"
+  ],
+  "use": "Move one big 'world' layer between framed spots: the camera of a 2D explainer.",
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 2.3,
+    "deterministic": true,
+    "changed": true
+  }
+}

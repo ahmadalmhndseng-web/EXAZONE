@@ -36,20 +36,7 @@
       "type": "string"
     },
     "implementation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "fn"
-      ],
-      "properties": {
-        "fn": {
-          "type": "string",
-          "minLength": 1
-        },
-        "params": {
-          "type": "object"
-        }
-      }
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/implementation"
     },
     "sfx": {
       "type": "array",
@@ -59,6 +46,18 @@
     },
     "provenance": {
       "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "use": {
+      "type": "string"
+    },
+    "verified": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/verified"
     }
   },
   "required": [

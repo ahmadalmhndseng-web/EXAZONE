@@ -1,0 +1,34 @@
+{
+  "schema": "transition_preset/1",
+  "id": "cut",
+  "name": "Hard cut",
+  "kind": "cut",
+  "ease": "none",
+  "implementation": {
+    "fn": "MK.cut",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.cut(tl,\"#s1\",\"#s2\",1)",
+    "probe": "#s1,#s2"
+  },
+  "sfx": [
+    "hit"
+  ],
+  "tags": [
+    "beat",
+    "fast"
+  ],
+  "use": "Instant swap on the beat. The strongest transition when it lands on a hit.",
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 0.0,
+    "deterministic": true,
+    "changed": true
+  }
+}

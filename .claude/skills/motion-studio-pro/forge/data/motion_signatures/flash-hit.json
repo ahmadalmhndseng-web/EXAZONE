@@ -1,0 +1,35 @@
+{
+  "schema": "motion_signature/1",
+  "id": "flash-hit",
+  "name": "Flash frame",
+  "category": "emphasis",
+  "ease": "power2.out",
+  "implementation": {
+    "fn": "MK.flash",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.flash(tl,1)",
+    "probe": "#fx *"
+  },
+  "tags": [
+    "impact",
+    "beat"
+  ],
+  "use": "White flash on a hit. Use once or twice per video.",
+  "sfx": [
+    "hit"
+  ],
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 0.35,
+    "deterministic": true,
+    "changed": true
+  },
+  "duration_s": 0.35
+}

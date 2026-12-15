@@ -534,6 +534,135 @@ def calibration(rec: dict, gt: dict, tol: float = 0.3) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- motion library (phase 5)
+KIT_JS = SKILL / "assets" / "shared" / "vendor" / "motion-kit.js"
+GSAP_JS = SKILL / "assets" / "shared" / "vendor" / "gsap.min.js"
+MK_UTILITIES = {"ease", "rand", "split", "at", "lineStart", "lineEnd"}   # helpers, not moves
+MOTION_KINDS = ("motion_signature", "transition_preset", "camera_signature")
+
+
+def kit_functions() -> set[str]:
+    return set(re.findall(r"MK\.([A-Za-z]+)\s*=", KIT_JS.read_text(encoding="utf-8"))) - MK_UTILITIES
+
+
+def motion_records(kinds=MOTION_KINDS):
+    for k in kinds:
+        d = DATA / KIND_DIR[k]
+        if d.exists():
+            yield from iter_records(d)
+
+
+def motion_build() -> dict:
+    """Write library records from motion_library.py. A record keeps its `verified` block only if its call is unchanged."""
+    import motion_library as ML
+    counts: dict = {}
+    for rec in ML.build_records(now()):
+        kind = rec["schema"].split("/")[0]
+        dest = DATA / KIND_DIR[kind] / f"{rec['id']}.json"
+        if dest.exists():
+            old = read_json(dest)
+            if old.get("verified") and old.get("implementation") == rec.get("implementation"):
+                rec["verified"] = old["verified"]
+                rec["provenance"] = old["provenance"]
+        errs = validate_record(rec)
+        if errs:
+            raise SystemExit(f"{rec['id']}: {errs}")
+        write_json(dest, rec)
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts
+
+
+def motion_verify(ids: list | None = None) -> dict:
+    """Run each call in headless Chromium (node + playwright), store what was measured. Returns {id: verified}."""
+    node = shutil.which("node")
+    if not node:
+        raise SystemExit("node is needed for motion verify")
+    items, recs = [], {}
+    for p, r in motion_records():
+        impl = r.get("implementation", {})
+        if impl.get("call") and (not ids or r["id"] in ids):
+            items.append({"id": r["id"], "call": impl["call"], "probe": impl.get("probe", "body *")})
+            recs[r["id"]] = (p, r)
+    with tempfile.TemporaryDirectory() as td:
+        job, out = Path(td) / "job.json", Path(td) / "out.json"
+        job.write_text(json.dumps({"gsap": str(GSAP_JS), "kit": str(KIT_JS), "items": items}), encoding="utf-8")
+        r = subprocess.run([node, str(FORGE / "tools" / "verify_motion.cjs"), str(job), str(out)], capture_output=True, text=True)
+        if r.returncode == 3:
+            raise SystemExit("playwright is not available to node (npm i -g playwright && npx playwright install chromium)")
+        if r.returncode:
+            raise SystemExit(f"verify_motion.cjs failed: {(r.stderr or r.stdout)[-400:]}")
+        res = json.loads(out.read_text(encoding="utf-8"))
+    t, done = now(), {}
+    for rid, m in res.items():
+        p, rec = recs[rid]
+        v = {"at": t, "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)"}
+        if not m["ok"]:
+            v.update({"pass": False, "notes": f"threw: {m['error'][:200]}"})
+        else:
+            start = 0.0 if rec["implementation"]["fn"] in ("MK.float", "MK.grain") else 1.0   # library calls start at 1 s
+            dur = round(max(0.0, m["duration"] - start), 3)                  # the timeline's real length, not the return value
+            v.update({"pass": bool(m["changed"] and m["deterministic"] and m["nodes"] > 0), "measured_duration_s": dur,
+                      "deterministic": m["deterministic"], "changed": m["changed"]})
+            if not m["nodes"]:
+                v["notes"] = "probe matched no element"
+            elif not m["changed"]:
+                v["notes"] = "nothing on the probe changed while the timeline played"
+        rec["verified"] = v
+        if v.get("measured_duration_s") and rec["schema"].startswith(("motion_signature", "transition_preset")):
+            rec["duration_s"] = v["measured_duration_s"]
+        write_json(p, rec)
+        done[rid] = v
+    # 3D camera moves: evidence is the delivered render they were used in
+    for p, rec in motion_records(("camera_signature",)):
+        if rec["dimension"] == "3d" and (not ids or rec["id"] in ids):
+            prj = load_project("ac-filter-3d") or {}
+            ok = any((REPO / x["path"]).exists() for x in prj.get("renders", []))
+            rec["verified"] = {"at": t, "method": "used in the delivered render of ac-filter-3d (camAt + KEYS)", "pass": ok,
+                               "notes": "" if ok else "render missing"}
+            if not rec["verified"]["notes"]:
+                del rec["verified"]["notes"]
+            write_json(p, rec)
+            done[rec["id"]] = rec["verified"]
+    return done
+
+
+def _fonts_of(pdir: Path) -> list[str]:
+    """Font families the project declares with @font-face (fonts/fonts.css or index.html), in order."""
+    fams = []
+    for f in (pdir / "fonts" / "fonts.css", pdir / "index.html"):
+        if f.exists():
+            for block in re.findall(r"@font-face\s*\{[^}]*\}", f.read_text(encoding="utf-8")):
+                m = re.search(r"font-family:\s*['\"]?([^;'\"]+)", block)
+                if m:
+                    fams.append(m.group(1).strip())
+    return list(dict.fromkeys(x for x in fams if "Emoji" not in x))
+
+
+def style_from_project(pid: str) -> dict | None:
+    """creative_style measured from a delivered project: its palette, fonts, sound and pacing. Nothing invented."""
+    rec = load_project(pid)
+    vas = [r for _, r in iter_records(DATA / "video_analysis") if r["subject"] == {"kind": "project", "id": pid}] \
+        if (DATA / "video_analysis").exists() else []
+    if not rec or not vas:
+        return None
+    va = sorted(vas, key=lambda r: r["id"])[0]
+    pdir = REPO / rec["path"]
+    ev = events(pdir)
+    fonts = _fonts_of(pdir)
+    st = {"schema": "creative_style/1", "id": f"style-{pid}", "name": f"{pid} (measured)",
+          "palette": {f"c{i + 1}": h for i, h in enumerate(va["palette"][:6])}, "source_analysis": va["id"],
+          "measured": {"changes_per_min": va["pacing"]["changes_per_min"], "hook_s": va["pacing"]["hook_s"],
+                       "motion_energy": va["motion"]["mean"], **va["look"]},
+          "tags": rec.get("tags", []) + [rec.get("dimension", "2d")],
+          "provenance": {"source": f"project {pid}: {va['id']} + fonts/fonts.css + events.js", "author": "agent", "created_at": now()}}
+    if fonts:
+        st["fonts"] = {"display": fonts[0], **({"body": fonts[1]} if len(fonts) > 1 else {})}
+    snd = {k: v for k, v in (("mood", ev.get("mood", "groove") if ev else None), ("bpm", ev.get("bpm"))) if v}
+    if snd:
+        st["sound"] = snd
+    return st
+
+
 # ---------------------------------------------------------------- QA (port of scripts/qa.sh)
 def qa(pdir: Path, video: Path, cols: int = 6, every: float = 0.5) -> dict:
     out = pdir / "renders" / "qa"; out.mkdir(parents=True, exist_ok=True)
@@ -629,6 +758,8 @@ def main(argv=None) -> int:
     an = sub.add_parser("analyse"); an.add_argument("targets", nargs="+")
     ba = sub.add_parser("batch"); ba.add_argument("--projects", action="store_true"); ba.add_argument("--refs", action="store_true")
     sub.add_parser("calibrate")
+    mo = sub.add_parser("motion"); mo.add_argument("action", choices=["build", "verify", "list", "show", "styles", "coverage"])
+    mo.add_argument("ids", nargs="*"); mo.add_argument("--tag"); mo.add_argument("--category")
     sub.add_parser("compare")
     q = sub.add_parser("qa"); q.add_argument("project"); q.add_argument("video")
     q.add_argument("--cols", type=int, default=6); q.add_argument("--every", type=float, default=0.5); q.add_argument("--record", action="store_true")
@@ -744,6 +875,44 @@ def main(argv=None) -> int:
             except (SystemExit, ValueError) as e:      # one bad file never stops the batch
                 fails += 1; print(f"FAIL {t}: {e}")
         return 1 if fails else 0
+    if args.cmd == "motion":
+        if args.action == "build":
+            print(json.dumps(motion_build(), indent=2)); return 0
+        if args.action == "verify":
+            res = motion_verify(args.ids or None)
+            bad = [k for k, v in res.items() if not v["pass"]]
+            for k, v in sorted(res.items()):
+                print(f"{'pass' if v['pass'] else 'FAIL'}  {k:22} {v.get('measured_duration_s', ''):>6}  {v.get('notes', '')}")
+            print(f"{len(res) - len(bad)}/{len(res)} verified")
+            return 1 if bad else 0
+        if args.action == "coverage":
+            used = {r.get("implementation", {}).get("fn", "").replace("MK.", "") for _, r in motion_records()}
+            missing = sorted(kit_functions() - used)
+            print("every motion-kit move has a record" if not missing else f"no record for: {', '.join(missing)}")
+            return 1 if missing else 0
+        if args.action == "styles":
+            for pid in [d.name for d in project_dirs()]:
+                st = style_from_project(pid)
+                if st:
+                    errs = validate_record(st)
+                    if errs:
+                        raise SystemExit(f"{st['id']}: {errs}")
+                    write_json(DATA / "creative_styles" / f"{st['id']}.json", st); print(f"style  {st['id']}")
+            return 0
+        rows = [r for _, r in motion_records(MOTION_KINDS + ("creative_style",))]
+        if args.action == "show":
+            for r in rows:
+                if r["id"] in args.ids:
+                    print(json.dumps(r, ensure_ascii=False, indent=2))
+            return 0
+        for r in rows:
+            cat = r.get("category") or r.get("kind") or r.get("move") or "style"
+            if (args.tag and args.tag not in r.get("tags", [])) or (args.category and args.category != cat):
+                continue
+            v = r.get("verified", {})
+            mark = "✓" if v.get("pass") else ("✗" if v else "·")
+            print(f"{mark} {r['schema'].split('/')[0][:10]:10} {r['id']:22} {cat:10} {r.get('duration_s', ''):>6}  {r.get('use', r.get('name', ''))[:70]}")
+        return 0
     if args.cmd == "calibrate":
         rows = []
         for _, r in iter_records(DATA / "video_analysis") if (DATA / "video_analysis").exists() else []:

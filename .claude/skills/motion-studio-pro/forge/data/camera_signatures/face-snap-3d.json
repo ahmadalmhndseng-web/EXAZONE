@@ -1,0 +1,58 @@
+{
+  "schema": "camera_signature/1",
+  "id": "face-snap-3d",
+  "name": "Face snap",
+  "dimension": "3d",
+  "move": "snap_zoom",
+  "keys": [
+    {
+      "t": 0,
+      "position": [
+        120,
+        175,
+        270
+      ],
+      "target": [
+        0,
+        140,
+        50
+      ]
+    },
+    {
+      "t": 0.4,
+      "position": [
+        80,
+        132,
+        92
+      ],
+      "target": [
+        0,
+        80,
+        30
+      ],
+      "fov": 36
+    }
+  ],
+  "implementation": {
+    "fn": "camAt",
+    "file": "ac-filter-3d/index.html"
+  },
+  "tags": [
+    "3d",
+    "danger",
+    "human"
+  ],
+  "use": "Fast ease-out onto the face on the danger word.",
+  "notes": "Positions are in the ac-filter-3d room (cm); reuse the shape of the move, re-aim for a new scene.",
+  "provenance": {
+    "source": "ac-filter-3d (delivered render ac-filter-3d-30fps.mp4)",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "fov": 36,
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "used in the delivered render of ac-filter-3d (camAt + KEYS)",
+    "pass": true
+  }
+}

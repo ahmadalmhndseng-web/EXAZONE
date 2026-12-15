@@ -123,3 +123,31 @@ add a new one that supersedes it.
 - **Context:** The engine measures more than the phase-2 schema described.
 - **Decision:** Added optional fields: video_analysis `source`, `source_sha256`, `palette_share`, `look`, `motion`, `keyframe_sheet`, shot `energy`/`boundary`, pacing `changes_per_min`, audio `onsets_per_min`/`bpm_confidence`, method `params`; reference `original_name`, `size_bytes`, `analysis_id`. Existing records stay valid, so the versions stay `/1` (same rule as D-012).
 - **Consequences:** Any field that becomes required, or changes meaning, needs `/2`.
+
+## D-018 — Motion library = records describing the moves the studio already owns
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Phase 5. The working moves live in `assets/shared/vendor/motion-kit.js` (35 public functions) and in the delivered 3D film. Directive rules 1, 2 and 5: preserve, don't rebuild, no duplicate modules.
+- **Decision:** `forge/motion_library.py` describes the existing moves; it does not re-implement them. `forge.py motion build` writes 32 motion_signature, 7 transition_preset and 11 camera_signature records (4 2D from the kit, 7 3D from ac-filter-3d), each with the function it calls, an example call, when to use it, tags and the SFX that sells it. Coverage is enforced: every kit move has a record and every record points at code that exists.
+- **Consequences:** motion-kit.js stays the single implementation. A new move = code in the kit + one entry in motion_library.py.
+
+## D-019 — A move counts as verified only after it ran in a browser and measurably moved
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Directive: executability verification before anything is trusted.
+- **Decision:** `forge.py motion verify` runs every call twice in headless Chromium (node + Playwright, `tools/verify_motion.cjs`) on a fixture page with GSAP + motion-kit, samples the probed elements 13 times along the timeline, and passes only if it did not throw, the probe matched elements, something changed, and both runs are identical (deterministic). The measured timeline length becomes `duration_s`. Rebuilding drops a record's verification if its call changed. 3D camera moves are verified by evidence: the delivered render they were used in.
+- **Consequences:** 50/50 verified. Tests prove the verifier fails a throwing call, a no-op and a probe that matches nothing. Needs node + Playwright; on Windows: `npm i -g playwright` and `npx playwright install chromium`.
+
+## D-020 — Creative styles are measured from delivered projects, not invented
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The schema needs styles; inventing palettes or rules would be unverified knowledge.
+- **Decision:** `forge.py motion styles` builds one creative_style per project from its video analysis (palette, pacing, motion energy, look), its declared @font-face families and its events.js mood/bpm. `do`/`dont` stay empty until the user approves rules (phase 6).
+- **Consequences:** Finding: all six projects use Cairo as their only font; typographic variety is the clearest gap in the current style range.
+
+## D-021 — motion-kit return-time bug recorded, not silently fixed
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Verification measured `MK.textIn(..., {style:"slam"})` at 0.50 s for 3 words, while its return value implies 0.88 s (it uses dur 0.7 instead of 0.32).
+- **Decision:** Leave motion-kit.js unchanged (changing it alters the timing of any delivered project that chains on the return value if re-rendered). Recorded as knowledge candidate `textin-slam-return-time`, pending the user's decision.
+- **Consequences:** If approved, fix the kit, re-run `motion verify` and re-check the projects that use slam.

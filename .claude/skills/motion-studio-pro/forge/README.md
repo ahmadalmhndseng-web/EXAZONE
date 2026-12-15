@@ -11,6 +11,7 @@
 | Cross-platform CLI (Linux / Windows 11 / macOS) | `forge.py` |
 | Provider registry + routing policy | `config/providers.json`, `providers.py` |
 | Video analysis engine (ffmpeg + numpy) | `analysis.py` |
+| Motion library spec + browser verifier | `motion_library.py`, `tools/verify_motion.cjs` |
 | Reference copies / analysis sheets (git-ignored) | `refs/files/`, `analysis/<id>/` |
 | Tests (unittest, standard library) | `tests/` |
 
@@ -36,6 +37,9 @@ python forge/forge.py batch [--refs] [--projects]  # analyse pending references 
 python forge/forge.py analyse <project|ref-id|render-file>
 python forge/forge.py compare                      # pacing / energy / tempo / loudness / palette side by side
 python forge/forge.py calibrate                    # accuracy of the analysis on our renders vs events.js
+python forge/forge.py motion list [--tag impact] [--category text]   # ✓ = verified in a browser
+python forge/forge.py motion show <id...>         # full record: call, use, sfx, measured duration
+python forge/forge.py motion build | verify | coverage | styles
 python forge/forge.py qa <project> <video> [--record]   # contact sheet + loudness (port of scripts/qa.sh)
 python -m unittest discover -s .claude/skills/motion-studio-pro/forge/tests -v    # FORGE_FAST=1 skips slow tests, FORGE_ONLINE=1 adds real free network calls
 ```
@@ -57,6 +61,12 @@ logos or text from a reference go into a record.
 
 Accuracy on our renders: transition precision 1.0, recall 0.78-0.88 (drum-driven ads); tempo exact on drum
 beds, blank on voice-led beds. Blind spot: the first 0.4 s.
+
+## Motion library (D-018 to D-021)
+50 records describe the moves already in motion-kit.js and the 3D film: 32 motions (text, entrances, emphasis,
+loops), 7 transitions, 11 camera moves. Each names its function, an example call, when to use it and its SFX.
+`motion verify` runs every call twice in headless Chromium and keeps only what threw nothing, moved, and
+moved identically both times. Creative styles are measured from delivered projects (palette, pacing, fonts, sound).
 
 ## Audio engines (see D-004)
 Each project record pins the engine that made its sound:

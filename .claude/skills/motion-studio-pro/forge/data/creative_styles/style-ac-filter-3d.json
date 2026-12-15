@@ -1,0 +1,39 @@
+{
+  "schema": "creative_style/1",
+  "id": "style-ac-filter-3d",
+  "name": "ac-filter-3d (measured)",
+  "palette": {
+    "c1": "#05060C",
+    "c2": "#1C1A25",
+    "c3": "#8792A8",
+    "c4": "#5A5D6A",
+    "c5": "#EEEFF0"
+  },
+  "source_analysis": "va-ac-filter-3d--ac-filter-3d-30fps",
+  "measured": {
+    "changes_per_min": 26.47,
+    "hook_s": 2.2,
+    "motion_energy": 0.978,
+    "brightness": 0.126,
+    "contrast": 0.195,
+    "saturation": 0.59
+  },
+  "tags": [
+    "awareness",
+    "voiceover",
+    "three.js",
+    "3d"
+  ],
+  "provenance": {
+    "source": "project ac-filter-3d: va-ac-filter-3d--ac-filter-3d-30fps + fonts/fonts.css + events.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:44:07Z"
+  },
+  "fonts": {
+    "display": "Cairo"
+  },
+  "sound": {
+    "mood": "tension",
+    "bpm": 96
+  }
+}

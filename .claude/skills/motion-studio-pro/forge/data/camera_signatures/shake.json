@@ -1,0 +1,31 @@
+{
+  "schema": "camera_signature/1",
+  "id": "shake",
+  "name": "Camera shake",
+  "dimension": "2d",
+  "move": "shake",
+  "implementation": {
+    "fn": "MK.shake",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.shake(tl,\"#cam\",1)",
+    "probe": "#cam"
+  },
+  "tags": [
+    "impact",
+    "danger"
+  ],
+  "use": "Short deterministic shake on an impact or a danger beat.",
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 0.45,
+    "deterministic": true,
+    "changed": true
+  }
+}

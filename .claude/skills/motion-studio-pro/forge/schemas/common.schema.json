@@ -85,6 +85,65 @@
           "pattern": "(?i)(api[_-]?key|token|secret|password|credential|authorization)"
         }
       }
+    },
+    "verified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "method",
+        "pass"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "measured_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "changed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fn"
+      ],
+      "properties": {
+        "fn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "$ref": "#/$defs/relpath"
+        },
+        "params": {
+          "type": "object"
+        },
+        "call": {
+          "type": "string"
+        },
+        "probe": {
+          "type": "string"
+        }
+      }
     }
   }
 }

@@ -70,6 +70,21 @@
     },
     "provenance": {
       "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/provenance"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_analysis": {
+      "$ref": "https://motionforge.local/schemas/common.schema.json#/$defs/id"
+    },
+    "measured": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
     }
   },
   "required": [

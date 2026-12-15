@@ -1,0 +1,38 @@
+{
+  "schema": "camera_signature/1",
+  "id": "handheld-float-3d",
+  "name": "Handheld float",
+  "dimension": "3d",
+  "move": "handheld",
+  "keys": [
+    {
+      "t": 0,
+      "position": [
+        1.2,
+        0.8,
+        0
+      ]
+    }
+  ],
+  "implementation": {
+    "fn": "camAt",
+    "file": "ac-filter-3d/index.html"
+  },
+  "tags": [
+    "3d",
+    "texture",
+    "default"
+  ],
+  "use": "Sine drift added to every key (1.2 / 0.8 cm, 0.4-0.7 rad/s): never a dead tripod.",
+  "notes": "Positions are in the ac-filter-3d room (cm); reuse the shape of the move, re-aim for a new scene.",
+  "provenance": {
+    "source": "ac-filter-3d (delivered render ac-filter-3d-30fps.mp4)",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "used in the delivered render of ac-filter-3d (camAt + KEYS)",
+    "pass": true
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "camera_signature/1",
+  "id": "macro-dive-3d",
+  "name": "Macro dive",
+  "dimension": "3d",
+  "move": "dolly",
+  "keys": [
+    {
+      "t": 0,
+      "position": [
+        22,
+        206,
+        158
+      ],
+      "target": [
+        0,
+        211,
+        14
+      ],
+      "fov": 44
+    },
+    {
+      "t": 0.6,
+      "position": [
+        4,
+        214,
+        52
+      ],
+      "target": [
+        0,
+        214,
+        15
+      ],
+      "fov": 40
+    }
+  ],
+  "implementation": {
+    "fn": "camAt",
+    "file": "ac-filter-3d/index.html"
+  },
+  "tags": [
+    "3d",
+    "x-ray",
+    "detail"
+  ],
+  "use": "Dive almost into the surface to show the hidden problem (dust, mould).",
+  "notes": "Positions are in the ac-filter-3d room (cm); reuse the shape of the move, re-aim for a new scene.",
+  "provenance": {
+    "source": "ac-filter-3d (delivered render ac-filter-3d-30fps.mp4)",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "fov": 40,
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "used in the delivered render of ac-filter-3d (camAt + KEYS)",
+    "pass": true
+  }
+}

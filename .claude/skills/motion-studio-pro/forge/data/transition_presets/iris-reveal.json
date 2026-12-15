@@ -1,0 +1,35 @@
+{
+  "schema": "transition_preset/1",
+  "id": "iris-reveal",
+  "name": "Iris reveal",
+  "kind": "iris",
+  "ease": "power3.inOut",
+  "implementation": {
+    "fn": "MK.irisIn",
+    "file": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js",
+    "call": "MK.irisIn(tl,\"#s2\",1)",
+    "probe": "#s2"
+  },
+  "sfx": [
+    "shimmer"
+  ],
+  "tags": [
+    "reveal",
+    "answer"
+  ],
+  "use": "The next scene opens as a circle: the answer, the fix, the product.",
+  "provenance": {
+    "source": "motion-studio-pro motion-kit.js",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "headless Chromium via forge/tools/verify_motion.cjs (GSAP + motion-kit on a fixture page, run twice)",
+    "pass": true,
+    "measured_duration_s": 0.8,
+    "deterministic": true,
+    "changed": true
+  },
+  "duration_s": 0.8
+}

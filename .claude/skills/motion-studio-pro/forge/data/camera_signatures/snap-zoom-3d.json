@@ -1,0 +1,58 @@
+{
+  "schema": "camera_signature/1",
+  "id": "snap-zoom-3d",
+  "name": "Snap zoom",
+  "dimension": "3d",
+  "move": "snap_zoom",
+  "keys": [
+    {
+      "t": 0,
+      "position": [
+        30,
+        204,
+        175
+      ],
+      "target": [
+        0,
+        210,
+        10
+      ]
+    },
+    {
+      "t": 0.25,
+      "position": [
+        52,
+        196,
+        120
+      ],
+      "target": [
+        -22,
+        210,
+        12
+      ],
+      "fov": 42
+    }
+  ],
+  "implementation": {
+    "fn": "camAt",
+    "file": "ac-filter-3d/index.html"
+  },
+  "tags": [
+    "3d",
+    "impact",
+    "hook"
+  ],
+  "use": "0.25 s ease-out snap on the turn word (\"مو\"): an angled zoom, not straight in.",
+  "notes": "Positions are in the ac-filter-3d room (cm); reuse the shape of the move, re-aim for a new scene.",
+  "provenance": {
+    "source": "ac-filter-3d (delivered render ac-filter-3d-30fps.mp4)",
+    "author": "agent",
+    "created_at": "2026-12-15T18:43:12Z"
+  },
+  "fov": 42,
+  "verified": {
+    "at": "2026-12-15T18:43:50Z",
+    "method": "used in the delivered render of ac-filter-3d (camAt + KEYS)",
+    "pass": true
+  }
+}
