@@ -10,6 +10,7 @@ Original, synthesised, licence-free. Set in events.js:
 | `uplift` | 118–128 | four-on-floor, major, claps | launches, cafés, offers |
 | `luxury` | 80–95 | sparse kick, warm pads, keys | perfume, jewellery, real estate |
 | `trap` | 130–150 | half-time, rolling hats, 808 glides | gaming, fashion, energy |
+| `tension` | 90–100 | dark drone, heartbeat pulse after `drop`, `swell:[a,b]` build, `calm` → warm resolution | awareness / problem→fix ads, documentary tone |
 | `arabic` | 95–115 | doum/tek maqsum, hijaz oud line | Ramadan, heritage, local food |
 `drop` = when drums enter (put the product reveal here). `end` = final hit and ring-out (the logo).
 If the client supplies licensed music, skip make_audio and put it at `audio/mix.wav` (48 kHz stereo wav), then still run mix_vo.py.
@@ -29,6 +30,10 @@ If the client supplies licensed music, skip make_audio and put it at `audio/mix.
 | `shimmer` | sparkle | logo shine, premium reveal |
 | `glitch` | digital stutter | tech glitch transitions |
 | `snip` / `blip` | scissor / retro blip | cuts, small UI |
+| `chime` / `thump` | check chime / soft low thump | green card / a firm "never" |
+| `creak` / `fizz` / `clock` | strain, crackle-fizz, tick-tock | machines under stress, dirt/chemistry, late-night hooks |
+| `rumble` / `hiss` (spans `[[a,b]]`) | low machine/heat rumble, air/vapour jet | a stretch of rising danger |
+Leave ~0.5s of near-silence before the fix (`calm`) — the contrast sells it.
 Keep it under ~3 sounds per second; layer `riser → boom + flash` for the biggest moment only.
 
 ## Voiceover

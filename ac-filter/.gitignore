@@ -1,0 +1,5 @@
+.hyperframes/
+node_modules/
+fonts/NotoColorEmoji.ttf
+renders/qa/
+audio/mix.wav

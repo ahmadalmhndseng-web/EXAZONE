@@ -10,6 +10,7 @@ Each concept is a proven ad structure. Pick by the client's goal, write the beat
 | 4 | **Phone walkthrough** — phone rises, screens slide in, taps (press ripple), result | apps, e-commerce, booking | kinetic-promo + phone markup |
 | 5 | **Offer countdown** — big number counts, timer, stamps, urgency | sales, Black Friday, Ramadan offers | kinetic-promo (S4 extended) |
 | 13 | **Voice-led explainer** — one persistent subject; the VO names a problem, then each idea is *shown* on the subject the moment it is said; captions word-by-word with keyword boxes; end card on the brand name | services, education, B2B, anything that needs explaining | vo-explainer |
+| 14 | **Awareness → fix** — everyday scene at an exact time (hook) · "يبين عادي، بس مو عادي" (turn) · make the invisible visible: x-ray, microscope lens, counter (mechanism) · fast escalation (danger) · 2-second fix with ✓/✗ cards · the client's service as CTA. Dark cinematic, `tension` mood. Example project: ac-filter (AC filter cleaning) | maintenance, clinics, pharmacies, safety products, utilities | vo-explainer |
 | 6 | **Listicle** — "٣ أسباب…" numbered cards on beats | education, services, comparisons | kinetic-promo (S3 pattern) |
 | 7 | **Notification storm** — lock screen fills with notifications, product calms it | apps, banks, productivity | registry `notification-cascade` |
 | 8 | **Testimonial card** — quote types in, stars fill, face/name, logo | trust, clinics, courses | kinetic-promo + MK.count for stars |

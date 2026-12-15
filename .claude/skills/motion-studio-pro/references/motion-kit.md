@@ -38,10 +38,14 @@ Loaded as `vendor/motion-kit.js` after gsap. Global `MK`. Every function takes t
 | `MK.spotlight(tl, host, [{at, x, y, r, dur}], {dim, color, z, off})` | dark overlay with a moving soft light hole; keys move it; `off` = time it fades away |
 | `MK.focus(tl, focusSel, othersSel, at, {dim, blur, scale, until})` | dims + blurs everything but the focus element |
 
+## Info cards & labels (land each on its spoken word)
+| `MK.card(tl, host, at, {type:"ok"/"no"/"info", title, sub, x, y, w, size, until})` | white card with round icon: green ✓ = do, red ✕ = don't, amber ! = how it works. Sub-line never below 30px |
+| `MK.pin(tl, host, at, {text, x, y, color, dark, size, until})` | small pill with a pulsing dot; put it in the moving world to travel with an object; returns the element (count inside its `span`) |
+
 ## Voice sync (needs words.js from make_vo.py / mix_vo.py)
 | `MK.at(word, n=0, offset=0)` | time the n-th occurrence of `word` is spoken (diacritics/punctuation ignored) — place every move with it, never with hard-coded seconds. Exact word wins, else substring. **Repeated words (بس، هسه) need `n`** — check the snapshot that the move lands on the right line |
 | `MK.lineStart(key)` / `MK.lineEnd(key)` | start/end of a VO line |
-| `MK.captions(tl, host, WORDS, {max:3, gap:0.45, top:300, dimWord, maxMerge})` | word-by-word pills: spoken words light up, `*keywords*` get a box (`.mk-kwbox`). Template CSS styles `.mk-cap-in`, `.mk-w`, `.mk-kw`, `.mk-kwbox`, `.mk-cap-long`. Too-short chunks merge (readability floor). |
+| `MK.captions(tl, host, WORDS, {max:3, gap:0.45, top:300, left, width, dimWord, maxMerge, kwFrom, kwInk})` | word-by-word pills: spoken words light up, `*keywords*` get a box (`.mk-kwbox`). Template CSS styles `.mk-cap-in`, `.mk-w`, `.mk-kw`, `.mk-kwbox`, `.mk-cap-long`. Chunks grow past `max` (to `maxMerge`) until they meet the readability floor. Captions without a pill (white text on dark video): pass `left:120,width:660` to centre them in the safe column and `kwFrom:"#fff", kwInk:"#06121a"` so keywords stay readable before their box lands. |
 
 ## Camera & texture
 | `MK.camera(tl, worldSel, [{at, x, y, scale, rotation, dur, ease}])` | keyframed camera on a world layer |

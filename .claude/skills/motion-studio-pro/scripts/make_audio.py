@@ -9,9 +9,13 @@ Output: <project>/audio/mix.wav  (48 kHz stereo, peak ~ -1 dBFS)
 
 events.js keys
   bpm, duration, drop (drums enter), end (final hit + ring-out)
-  mood: groove | uplift | luxury | trap | arabic   (default groove)
+  mood: groove | uplift | luxury | trap | arabic | tension   (default groove)
+  tension (dark cinematic, documentary/awareness): low drone, heartbeat pulse after `drop`,
+          "swell": [a, b] tension build, "calm": t -> resolves to a warm major pad (the fix)
   SFX lists (seconds): hit, boom, whoosh, swish, riser*, pop, tick, blip,
-                       snip, ding, click, shimmer, glitch, type
+                       snip, ding, click, shimmer, glitch, type,
+                       chime (check / success), thump (soft low), creak, fizz, clock (tick-tock pair)
+  Span lists ([start, end] pairs): rumble (heat / machine rumble), hiss (vapour / air jet)
   *riser times are where the riser ENDS (it builds up to that moment).
   Any time may be a word reference from words.js: "@بالإخراج", "@صح#1" (2nd hit), "@عرضك-0.2".
 """
@@ -34,7 +38,8 @@ def resolve(v):
     m = re.match(r"@([^#+\-]+)(?:#(\d+))?([+\-][0-9.]+)?$", v.strip())
     if not m:
         raise SystemExit(f"bad time ref {v}")
-    hits = [w for w in WORDS if _strip(m.group(1)) in _strip(w["w"])]
+    q = _strip(m.group(1))
+    hits = [w for w in WORDS if _strip(w["w"]) == q] or [w for w in WORDS if q in _strip(w["w"])]   # exact word first
     n = int(m.group(2) or 0)
     if len(hits) <= n:
         raise SystemExit(f"word not found in words.js: {v} (run make_vo.py first)")
@@ -43,8 +48,8 @@ def resolve(v):
 
 for _k, _v in list(ev.items()):
     if isinstance(_v, list):
-        ev[_k] = [resolve(x) for x in _v]
-    elif _k in ("drop", "end") and isinstance(_v, str):
+        ev[_k] = [[resolve(y) for y in x] if isinstance(x, list) else resolve(x) for x in _v]
+    elif _k in ("drop", "end", "calm") and isinstance(_v, str):
         ev[_k] = resolve(_v)
 MOOD = ev.get("mood", "groove")
 DUR = ev["duration"] + 1.5
@@ -248,6 +253,47 @@ end_hit = ev.get("end", ev["duration"] - 3)
 drop = ev.get("drop", 1.0)
 nbars = int(np.ceil(ev["duration"] / bar))
 
+def sfx_chime():
+    t = t_arr(1.4)
+    return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * a for f, d, a in ((1318.5, 3.5, 0.5), (1975.5, 4.5, 0.35), (2637, 6, 0.2)))
+
+
+def sfx_thump():
+    t = t_arr(0.5)
+    return np.sin(2 * np.pi * (70 + 60 * np.exp(-t * 25)) * t) * np.exp(-t * 9) + lowpass(rng.standard_normal(len(t)), 300) * np.exp(-t * 30) * 0.3
+
+
+def sfx_creak():
+    t = t_arr(0.9)
+    f = 140 + 40 * np.sin(2 * np.pi * 1.3 * t)
+    saw = 2 * ((np.cumsum(f) / SR) % 1) - 1
+    grit = (rng.random(len(t)) < 0.02) * 1.0
+    return lowpass(saw * (0.6 + 0.4 * grit), 1600) * env(len(t), 0.08, 0.7) * 0.6
+
+
+def sfx_fizz():
+    t = t_arr(1.2)
+    crackle = (rng.random(len(t)) < 0.006) * rng.standard_normal(len(t)) * 3
+    return highpass(rng.standard_normal(len(t)) * 0.25 + crackle, 2500) * env(len(t), 0.05, 1.0)
+
+
+def sfx_clock():
+    a, b = sfx_tick(), sfx_tick()
+    out = np.zeros(int(0.6 * SR)); out[:len(a)] += a; out[int(0.5 * SR):int(0.5 * SR) + len(b)] += lowpass(b, 1800) * 0.8
+    return out
+
+
+def span_rumble(sec):
+    n = int(sec * SR); t = np.arange(n) / SR
+    body = lowpass(rng.standard_normal(n), 120) * 3 + np.sin(2 * np.pi * 48 * t) * 0.4
+    return body * np.minimum(1, np.minimum(t / 0.8, (sec - t) / 0.8))
+
+
+def span_hiss(sec):
+    n = int(sec * SR); t = np.arange(n) / SR
+    return highpass(rng.standard_normal(n), 3500) * 0.5 * np.minimum(1, np.minimum(t / 0.15, (sec - t) / 0.4)) * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * t))
+
+
 MOODS = {
     # roots (bass Hz), chords (pad Hz), melody line
     "groove": dict(roots=[55.0, 43.65, 65.41, 49.0], chords=[[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]],
@@ -261,9 +307,34 @@ MOODS = {
     # D hijaz flavour: D Eb F# G A Bb C
     "arabic": dict(roots=[73.4, 73.4, 98.0, 73.4], chords=[[293.7, 370, 440], [293.7, 370, 440], [392, 466.2, 587.3], [293.7, 370, 440]],
                    mel=[587.3, 622.3, 740, 784, 880, 784, 740, 622.3]),
+    # A minor drone, resolves to F major / C major on "calm"
+    "tension": dict(roots=[55.0, 55.0, 51.9, 55.0], chords=[[220, 261.6, 329.6], [220, 261.6, 311.1], [207.7, 261.6, 311.1], [220, 261.6, 329.6]],
+                    mel=[659.3, 622.3, 659.3, 523.3, 493.9, 523.3, 440, 493.9]),
 }
 M = MOODS.get(MOOD, MOODS["groove"])
 K, S, CL, H, HO = kick(), snare(), clap(), hat(), hat(True)
+if MOOD == "tension":                                     # drone + heartbeat + swell, then calm
+    calm = ev.get("calm", end_hit)
+    sw = ev.get("swell", [calm - 5, calm - 0.4])
+    tt = np.arange(N) / SR
+    drone = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 55.4 * 2 * tt) + 0.3 * np.sin(2 * np.pi * 82.4 * tt)) * 0.18
+    drone += lowpass(rng.standard_normal(N), 400) * 0.25
+    g = np.clip((tt - 0.0) / 1.5, 0, 1) * np.where(tt < calm, 1.0, np.clip(1 - (tt - calm) / 0.3, 0, 1))
+    g = g * (1 + 1.6 * np.clip((tt - sw[0]) / (sw[1] - sw[0]), 0, 1) * (tt < sw[1] + 0.05))
+    hiss_up = highpass(rng.standard_normal(N), 5000) * 0.06 * np.clip((tt - sw[0]) / (sw[1] - sw[0]), 0, 1) * (tt < sw[1])
+    music[:, 0] += drone * g + hiss_up; music[:, 1] += drone * g * 0.95 + hiss_up
+    hb = kick(60, 0.22)
+    t0 = drop
+    while t0 < min(calm, ev["duration"]):
+        fast = sw[0] <= t0 < sw[1]
+        place(music, hb, t0, 0.55); place(music, hb, t0 + 0.22, 0.35)
+        t0 += beat * (1 if fast else 2)
+    # near-silence right before calm, then warm resolution
+    for i, ch in enumerate(([174.6, 220, 261.6, 349.2], [261.6, 329.6, 392, 523.3])):
+        place(music, pad(ch, 2.6, 1600), calm + 0.05 + i * 2.4, 0.16, pan=-0.1)
+    for k, f in enumerate([523.3, 659.3, 784, 659.3, 880, 784]):
+        if calm + 0.4 + k * 0.5 < ev["duration"]: place(music, keys(f), calm + 0.4 + k * 0.5, 0.09, pan=0.2)
+    nbars = 0
 for b in range(nbars):
     t0 = b * bar
     if t0 >= end_hit:
@@ -317,8 +388,9 @@ for b in range(nbars):
             place(music, inst(f), t0 + k * (bar / steps) + (beat / 2 if steps == 4 else 0), 0.10 if inst is pluck else 0.12, pan=0.25)
 
 # final hit + ring-out
-place(music, pad(M["chords"][0] + [M["chords"][0][0] * 2], 2.6), end_hit, 0.2)
-place(music, K, end_hit, 1.0)
+if MOOD != "tension":
+    place(music, pad(M["chords"][0] + [M["chords"][0][0] * 2], 2.6), end_hit, 0.2)
+    place(music, K, end_hit, 1.0)
 
 # ---------- effects ----------
 fx = np.zeros((N, 2))
@@ -327,10 +399,15 @@ bank = {
     "pop": (sfx_pop(), 0.30), "tick": (sfx_tick(), 0.25), "blip": (sfx_blip(), 0.12), "snip": (sfx_snip(), 0.35),
     "ding": (sfx_ding(), 0.30), "click": (sfx_click(), 0.45), "shimmer": (sfx_shimmer(), 0.22),
     "glitch": (sfx_glitch(), 0.25), "type": (sfx_type(), 0.3),
+    "chime": (sfx_chime(), 0.28), "thump": (sfx_thump(), 0.6), "creak": (sfx_creak(), 0.35), "fizz": (sfx_fizz(), 0.3),
+    "clock": (sfx_clock(), 0.35),
 }
 for name, (snd, g) in bank.items():
     for i, at in enumerate(ev.get(name, [])):
         place(fx, snd, at, g, pan=(-0.2 if i % 2 else 0.2) if name in ("tick", "pop", "swish") else 0.0)
+for name, fn, g in (("rumble", span_rumble, 0.35), ("hiss", span_hiss, 0.22)):
+    for a, b in ev.get(name, []):
+        place(fx, fn(b - a), a, g)
 R = sfx_riser()
 for at in ev.get("riser", []):
     place(fx, R, at - len(R) / SR, 0.22)

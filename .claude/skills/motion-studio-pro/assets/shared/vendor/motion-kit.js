@@ -322,6 +322,47 @@
     if (o.off != null) tl.to(L, { opacity: 0, duration: 0.4, ease: "power2.in" }, o.off);
     return L;
   };
+  /* ---------- info cards & pinned labels (land them on the spoken word) ---------- */
+  // MK.card(tl, host, at, {type:"ok"|"no"|"info", title, sub, x, y, w, until, rtl})
+  //   white card, round coloured icon (green check = do, red cross = don't, amber = how it works)
+  const CARD = { ok: ["#16a34a", "✓", "#fff"], no: ["#e11d48", "✕", "#fff"], info: ["#f59e0b", "!", "#1a1205"] };
+  MK.card = function (tl, host, at, o = {}) {
+    const [col, glyph, ink] = CARD[o.type || "info"], rtl = o.rtl !== false;
+    const c = document.createElement("div");
+    c.className = "mk-card mk-card-" + (o.type || "info");
+    c.style.cssText = `position:absolute;left:${o.x == null ? 160 : o.x}px;top:${o.y == null ? 1000 : o.y}px;width:${o.w || 580}px;` +
+      `display:flex;align-items:center;gap:22px;padding:24px 30px;border-radius:30px;background:#fff;color:#14121a;direction:${rtl ? "rtl" : "ltr"};` +
+      `box-shadow:0 30px 60px -24px rgba(0,0,0,.55);transform-origin:${rtl ? "100%" : "0%"} 50%;opacity:0;visibility:hidden;z-index:${o.z || 25};`;
+    c.innerHTML = `<i style="flex:none;width:72px;height:72px;border-radius:50%;background:${col};color:${ink};font-style:normal;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;font-family:sans-serif">${glyph}</i>` +
+      `<div style="min-width:0"><b style="display:block;font-size:${o.size || 46}px;font-weight:900;line-height:1.2">${o.title || ""}</b>` +
+      (o.sub ? `<span style="display:block;font-size:${Math.max(30, Math.round((o.size || 46) * 0.66))}px;font-weight:600;color:#5b5766;line-height:1.3">${o.sub}</span>` : "") + `</div>`;
+    one(host).appendChild(c);
+    tl.set(c, { visibility: "visible" }, at);
+    tl.fromTo(c, { opacity: 0, y: 40, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, at);
+    tl.fromTo(c.firstChild, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.6)", immediateRender: false }, at + 0.12);
+    if (o.until != null) tl.to(c, { opacity: 0, y: -20, scale: 0.96, duration: 0.3, ease: MK.ease.exit }, o.until);
+    return c;
+  };
+  // MK.pin(tl, host, at, {text, x, y, color, until, dark}) — small pill with a pulsing dot, anchored in the scene
+  //   put the host inside the moving world so the label travels with the object.
+  MK.pin = function (tl, host, at, o = {}) {
+    const p = document.createElement("div");
+    p.className = "mk-pin";
+    const dark = !!o.dark;
+    p.style.cssText = `position:absolute;left:${o.x}px;top:${o.y}px;display:flex;align-items:center;gap:12px;padding:10px 24px 12px 20px;border-radius:999px;` +
+      `background:${dark ? "rgba(20,18,26,.85)" : "#fff"};color:${dark ? "#fff" : "#14121a"};font-weight:900;font-size:${o.size || 32}px;white-space:nowrap;` +
+      `box-shadow:0 16px 30px -14px rgba(0,0,0,.6);opacity:0;visibility:hidden;z-index:${o.z || 24};`;
+    p.innerHTML = `<i style="flex:none;width:18px;height:18px;border-radius:50%;background:${o.color || "#ff6a13"};box-shadow:0 0 0 0 ${o.color || "#ff6a13"}"></i><span>${o.text}</span>`;
+    one(host).appendChild(p);
+    tl.set(p, { visibility: "visible" }, at);
+    tl.fromTo(p, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, at);
+    const dot = p.firstChild, end = o.until == null ? at + 6 : o.until;
+    for (let t = at + 0.3; t < end - 0.2; t += 0.9)
+      tl.fromTo(dot, { boxShadow: `0 0 0 0px ${o.color || "#ff6a13"}` }, { boxShadow: `0 0 0 14px rgba(0,0,0,0)`, duration: 0.8, ease: "power1.out", immediateRender: false }, t);
+    if (o.until != null) tl.to(p, { opacity: 0, scale: 0.8, duration: 0.25, ease: MK.ease.exit }, o.until);
+    return p;
+  };
+
   // Dim everything that is not the subject (cheap videos light everything the same).
   MK.focus = function (tl, focusSel, othersSel, at, o = {}) {
     const d = o.dur || 0.45;
@@ -349,26 +390,28 @@
   // Word-by-word captions: chunks of up to `max` words in a pill; spoken words light up, keywords get a box.
   // MK.captions(tl, "#caps", WORDS, {max: 3, gap: 0.45, top: 300})
   MK.captions = function (tl, host, words, o = {}) {
-    const h = one(host), max = o.max || 3, gapBreak = o.gap || 0.45;
+    const h = one(host), max = o.max || 3, gapBreak = o.gap || 0.45, cap = o.maxMerge || max + 2;
+    // readability floor (what `check` enforces is ~0.375s + 0.225s/word): a chunk keeps growing past `max`
+    // words (up to `cap`) until it has been on screen long enough; line changes and pauses always break.
+    const need = (n) => 0.4 + 0.25 * n;
     const chunks = []; let cur = [];
     (words || []).forEach((w, i) => {
       const prev = words[i - 1];
-      const brk = cur.length >= max || (prev && (w.line !== prev.line || w.t - (prev.t + prev.d) > gapBreak));
-      if (brk && cur.length) { chunks.push(cur); cur = []; }
+      const hard = prev && (w.line !== prev.line || w.t - (prev.t + prev.d) > gapBreak);
+      const soft = cur.length >= cap || (cur.length >= max && w.t - cur[0].t >= need(cur.length));
+      if ((hard || soft) && cur.length) { chunks.push(cur); cur = []; }
       cur.push(w);
     });
     if (cur.length) chunks.push(cur);
-    // readability floor: a pill must stay ~0.5s + 0.3s/word; merge too-short chunks with the next one of the same line
-    const cap = o.maxMerge || max + 2;
     for (let i = 0; i < chunks.length - 1; i++) {
       const c = chunks[i], n = chunks[i + 1];
-      const need = 0.5 + 0.3 * c.length, have = n[0].t - c[0].t;
-      if (have < need && n[0].line === c[0].line && c.length + n.length <= cap) { chunks.splice(i, 2, c.concat(n)); i--; }
+      const have = n[0].t - c[0].t;
+      if (have < need(c.length) && n[0].line === c[0].line && c.length + n.length <= cap) { chunks.splice(i, 2, c.concat(n)); i--; }
     }
     chunks.forEach((c, ci) => {
       const pill = document.createElement("div");
       pill.className = o.className || "mk-cap";
-      pill.style.cssText = `position:absolute;left:0;right:0;top:${o.top == null ? 300 : o.top}px;display:flex;justify-content:center;opacity:0;visibility:hidden;`;
+      pill.style.cssText = `position:absolute;left:${o.left || 0}px;width:${o.width || 1080}px;top:${o.top == null ? 300 : o.top}px;display:flex;justify-content:center;opacity:0;visibility:hidden;`;
       const inner = document.createElement("div"); inner.className = "mk-cap-in" + (c.length > max ? " mk-cap-long" : ""); pill.appendChild(inner);
       c.forEach((w, wi) => {
         const s = document.createElement("span");
@@ -379,6 +422,8 @@
         if (w.k) {
           const box = document.createElement("i"); box.className = "mk-kwbox"; s.prepend(box);
           tl.fromTo(box, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: "expo.out" }, w.t);
+          // on dark/transparent captions the keyword ink must stay light until its box arrives
+          if (o.kwFrom) tl.fromTo(s, { color: o.kwFrom }, { color: o.kwInk || "#000", duration: 0.12, ease: "none" }, w.t + 0.04);
         }
       });
       h.appendChild(pill);
