@@ -1,0 +1,39 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "portrait-fov-3d",
+  "candidate_id": "portrait-fov-3d",
+  "statement": "In a 9:16 three.js scene, frame wide and establishing shots with a vertical FOV of 45-50 and pull the camera back: FOV 40 leaves only ~23 degrees horizontally (50 gives ~29) and crops the subject. Close-ups may go down to 36.",
+  "category": "camera",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T19:27:42Z",
+  "approval_note": "1234 اعتمد",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T19:27:51Z",
+  "evidence": [
+    {
+      "kind": "project",
+      "ref": "ac-filter-3d",
+      "note": "first look-dev frames at fov 40 were white slabs"
+    },
+    {
+      "kind": "render",
+      "ref": "ac-filter-3d/renders/ac-filter-3d-30fps.mp4"
+    },
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d"
+    }
+  ],
+  "applies_to": [
+    "3d",
+    "references/three-d.md"
+  ]
+}

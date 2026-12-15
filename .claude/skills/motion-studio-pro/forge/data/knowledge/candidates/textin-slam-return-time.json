@@ -23,7 +23,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time"
   },
@@ -35,5 +35,5 @@
     "provenance": "2 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time: OK"
   },
-  "checked_at": "2026-12-15T18:49:48Z"
+  "checked_at": "2026-12-15T19:27:44Z"
 }

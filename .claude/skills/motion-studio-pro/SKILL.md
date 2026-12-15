@@ -85,7 +85,7 @@ exact command; `run` executes automatic stages with their gate; review and deliv
 ## Known gotchas (each cost a re-render once)
 - Entrance `fromTo` must keep `immediateRender:true` (default) or the element shows early.
 - Arabic is split by words only; `…` in TTS = long silence; ZWJ emoji break; numbers in RTL need `unicode-bidi:isolate`.
-- A caption chunk must stay ≥ 0.5s + 0.3s/word (`line_unread`); `MK.captions` merges short chunks automatically.
+- A caption chunk must stay ≥ 0.4s + 0.25s/word (`MK.captions` need(n); clears the `line_unread` floor of ~0.375s + 0.225s/word); `MK.captions` merges short chunks automatically. Approved rule: `caption-readability-floor`.
 - Full-frame end card covering the world: hide the world once covered (`tl.set("#world",{visibility:"hidden"})`) or check reports every hidden text as occluded.
 - Frame 0 must already show the hook (check flags `first_frame_empty`).
 - White text on saturated orange/red fails contrast — darken the bg or use dark text.

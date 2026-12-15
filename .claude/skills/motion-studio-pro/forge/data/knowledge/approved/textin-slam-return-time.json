@@ -1,0 +1,33 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "textin-slam-return-time",
+  "candidate_id": "textin-slam-return-time",
+  "statement": "MK.textIn(...,{style:'slam'}) returns at + (n-1)*stagger + 0.7, but slam tweens last 0.32 s, so the returned end time is 0.38 s late. Chain the next beat on at + (n-1)*0.09 + 0.32 (or fix the kit and re-verify every project that uses slam).",
+  "category": "motion",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T19:27:44Z",
+  "approval_note": "1234 اعتمد",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T19:27:52Z",
+  "evidence": [
+    {
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/shared/vendor/motion-kit.js"
+    },
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_textin_slam_return_time"
+    }
+  ],
+  "applies_to": [
+    "MK.textIn"
+  ]
+}

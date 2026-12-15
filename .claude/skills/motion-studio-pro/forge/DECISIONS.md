@@ -193,3 +193,10 @@ add a new one that supersedes it.
 - **Context:** Directive: do not automatically publish. A render is not finished until a person has watched it.
 - **Decision:** `run` executes only `auto` stages, refuses blocked ones unless `--force`, and records the gate's result even on failure. Creative stages are marked done by Claude only when their output files exist. Review and delivery are `human` stages: the schema forces their agent to be `user` and forbids a command, and `stage <id> --said "<the user's words>"` is the only way to close them. Delivery records that the user delivered; MOTIONFORGE never uploads anything. `adopt` records projects made before the orchestrator: only stages whose outputs exist and whose gate is "outputs exist", never check, QA, review or delivery.
 - **Consequences:** Tried on ac-filter: adopted to mix, check ran (0 errors, 2 warnings; HyperFrames served its cached result for the unchanged project), render adopted, QA ran (-14.49 LUFS, TP -1.34); it now waits for the user's review.
+
+## D-028 — The user approved the first four knowledge rules
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** The four candidates of D-024 passed quality, provenance and executability. The user replied "1234 اعتمد".
+- **Decision:** Approved portrait-fov-3d, caption-readability-floor, hide-world-under-endcard and textin-slam-return-time (`knowledge approve ... --said "1234 اعتمد"`, which re-ran all checks first). As announced in D-024, the SKILL.md caption gotcha now matches the approved rule (0.4 s + 0.25 s per word instead of 0.5 + 0.3). Approving the slam rule records the known gap; motion-kit.js is NOT changed, because fixing it is a separate decision (it could shift the timing of delivered projects on re-render).
+- **Consequences:** `references/approved-knowledge.md` lists the four rules and the skill reads it before designing. `knowledge revalidate` re-runs their checks.

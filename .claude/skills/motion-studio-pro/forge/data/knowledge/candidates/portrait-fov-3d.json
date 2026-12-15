@@ -28,7 +28,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d"
   },
@@ -41,5 +41,5 @@
     "provenance": "3 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_portrait_fov_3d: OK"
   },
-  "checked_at": "2026-12-15T18:49:47Z"
+  "checked_at": "2026-12-15T19:27:42Z"
 }

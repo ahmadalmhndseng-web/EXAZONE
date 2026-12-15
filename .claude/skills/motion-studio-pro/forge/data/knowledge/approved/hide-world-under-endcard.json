@@ -1,0 +1,38 @@
+{
+  "schema": "approved_knowledge/1",
+  "id": "hide-world-under-endcard",
+  "candidate_id": "hide-world-under-endcard",
+  "statement": "Once a full-frame end card covers the scene, hide the world layer (tl.set(\"#world, #fx\", {visibility: \"hidden\"}, tE + 0.75)); text left underneath is reported as occluded by the check.",
+  "category": "qa",
+  "verification": {
+    "quality": "pass",
+    "provenance": "pass",
+    "executability": "pass"
+  },
+  "approved_by": "user",
+  "approved_at": "2026-12-15T19:27:43Z",
+  "approval_note": "1234 اعتمد",
+  "executable": {
+    "test": "tests/test_knowledge_rules.py::Rules::test_hide_world_under_endcard"
+  },
+  "status": "active",
+  "last_verified": "2026-12-15T19:27:51Z",
+  "evidence": [
+    {
+      "kind": "reference",
+      "ref": ".claude/skills/motion-studio-pro/assets/templates/vo-explainer/index.html"
+    },
+    {
+      "kind": "project",
+      "ref": "ac-filter"
+    },
+    {
+      "kind": "test",
+      "ref": "tests/test_knowledge_rules.py::Rules::test_hide_world_under_endcard"
+    }
+  ],
+  "applies_to": [
+    "end card",
+    "templates"
+  ]
+}

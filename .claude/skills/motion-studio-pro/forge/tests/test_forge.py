@@ -137,8 +137,16 @@ class Records(unittest.TestCase):
         self.assertEqual(rc, 0, buf.getvalue())
 
     def test_no_approved_knowledge_without_user(self):
-        # nothing may be approved by an agent; approvals come only from the user
-        self.assertEqual(list((forge.DATA / "knowledge" / "approved").glob("*.json")) if (forge.DATA / "knowledge" / "approved").exists() else [], [])
+        # approvals come only from the user, on a candidate that passed all three checks
+        d = forge.DATA / "knowledge" / "approved"
+        for p in (d.glob("*.json") if d.exists() else []):
+            a = forge.read_json(p)
+            with self.subTest(a["id"]):
+                self.assertEqual(a["approved_by"], "user")
+                self.assertTrue(a["approval_note"].strip())
+                c = forge.read_json(forge.DATA / "knowledge" / "candidates" / f"{a['candidate_id']}.json")
+                self.assertEqual(c["status"], "approved")
+                self.assertEqual(set(c["checks"].values()), {"pass"})
 
     def test_every_project_folder_is_registered_and_paths_exist(self):
         recs = {r["id"]: r for _, r in forge.iter_records(forge.DATA / "projects")}

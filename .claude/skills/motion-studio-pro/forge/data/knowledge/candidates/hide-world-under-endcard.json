@@ -27,7 +27,7 @@
     "provenance": "pass",
     "executability": "pass"
   },
-  "status": "pending",
+  "status": "approved",
   "executable": {
     "test": "tests/test_knowledge_rules.py::Rules::test_hide_world_under_endcard"
   },
@@ -40,5 +40,5 @@
     "provenance": "3 evidence item(s) resolve",
     "executability": "tests/test_knowledge_rules.py::Rules::test_hide_world_under_endcard: OK"
   },
-  "checked_at": "2026-12-15T18:49:47Z"
+  "checked_at": "2026-12-15T19:27:43Z"
 }
