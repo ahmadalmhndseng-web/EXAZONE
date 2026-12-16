@@ -6,11 +6,11 @@ renderer.setPixelRatio(1);renderer.setSize(W,H,false);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const BG=0xE93946;
-const scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.fog=new THREE.Fog(BG,34,78);
-const cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);
+const scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.fog=new THREE.Fog(BG,55,130);
+const cam=new THREE.PerspectiveCamera(30,W/H,0.1,200);
 scene.add(new THREE.HemisphereLight(0xffffff,0xf1b3b8,1.25));
 const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-10,22,12);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=1;sc.far=70;sun.shadow.bias=-0.0004;
+sun.shadow.mapSize.set(4096,4096);const sc=sun.shadow.camera;sc.left=-40;sc.right=40;sc.top=40;sc.bottom=-40;sc.near=1;sc.far=70;sun.shadow.bias=-0.0004;
 scene.add(sun);
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.75,metalness:0,...o});
 const box=(w,h,d,mat,x=0,y=0,z=0,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;return m};
@@ -28,12 +28,12 @@ const road=M(0x2a2a35,{roughness:.9});
 scene.add(box(2.8,.06,9.6,road,-5,.03,-3.4,false),box(13.2,.06,2.8,road,0,.03,0,false),box(2.8,.06,8.6,road,5,.03,2.9,false));
 for(let i=0;i<30;i++){const p=path.getPointAt(i/29);const d=box(.12,.02,.5,M(0xffffff),p.x,.065,p.z,false);const tg=path.getTangentAt(i/29);d.rotation.y=Math.atan2(tg.x,tg.z);scene.add(d)}
 // خط المسار المضيء
-const tube=new THREE.Mesh(new THREE.TubeGeometry(path,200,.14,6,false),new THREE.MeshBasicMaterial({color:YEL}));tube.position.y=.12;scene.add(tube);
+const tube=new THREE.Mesh(new THREE.TubeGeometry(path,200,.24,6,false),new THREE.MeshBasicMaterial({color:YEL}));tube.position.y=.12;scene.add(tube);
 const TUBE_IDX=tube.geometry.index.count;
 // مباني المدينة
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const pal=[0xffffff,0xfde3e5,0xffffff,0xB8222F,0xfde3e5,0x2b2b36,0xffffff,YEL];
-for(let x=-26;x<=26;x+=4.6)for(let z=-26;z<=26;z+=4.6){
+for(let x=-36;x<=36;x+=4.6)for(let z=-36;z<=36;z+=4.6){
   const jx=x+(rnd()-.5)*1.2,jz=z+(rnd()-.5)*1.2;
   if(Math.abs(jx+5)<3.6&&jz<3.4)continue; if(Math.abs(jz)<3.6&&Math.abs(jx)<9)continue; if(Math.abs(jx-5)<3.6&&jz>-3.4&&jz<16)continue;
   if(jx>-12&&jx<-1&&jz<-12&&jz>-18)continue;
@@ -58,7 +58,7 @@ rest.add(box(1.1,1.9,.12,M(DARK),-.9,.95,1.96),box(1.5,1,.1,new THREE.MeshBasicM
 const sign=new THREE.Mesh(new THREE.BoxGeometry(2.8,2.8,.25),M(0xffffff));sign.position.set(0,5.0,.2);sign.castShadow=true;rest.add(sign);
 const face=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),logoMat);face.position.set(0,5.0,.34);rest.add(face);
 rest.add(box(.3,1.8,.3,M(DARK),-1,3.9,.2),box(.3,1.8,.3,M(DARK),1,3.9,.2));
-scene.add(rest);
+const signG=new THREE.Group();[sign,face].forEach(m=>{rest.remove(m);signG.add(m)});signG.position.set(0,0,0);signG.rotation.y=-1.7;rest.add(signG);scene.add(rest);
 // البيت
 const home=new THREE.Group();home.position.set(5,0,9.4);
 home.add(box(3.8,2.6,3.4,M(0xffffff),0,1.3,0));
@@ -83,7 +83,8 @@ const body=box(.55,.85,.38,M(0xffffff),0,1.45,-.35);body.rotation.x=.18;inner.ad
 const head=new THREE.Mesh(new THREE.SphereGeometry(.27,16,14),M(0xc68642));head.position.set(0,2.0,-.15);head.castShadow=true;inner.add(head);
 const hel=new THREE.Mesh(new THREE.SphereGeometry(.31,16,14,0,Math.PI*2,0,Math.PI/1.7),M(RED));hel.position.set(0,2.04,-.15);hel.castShadow=true;inner.add(hel);
 for(const x of [-.32,.32]){const a=box(.13,.13,.7,M(0xffffff),x,1.45,.35);a.rotation.x=.25;inner.add(a);const l=box(.16,.6,.16,dk,x*.7,.75,-.25);l.rotation.x=-.2;inner.add(l)}
-sco.scale.setScalar(1.25);scene.add(sco);
+sco.scale.setScalar(1.8);scene.add(sco);
+const halo=new THREE.Mesh(new THREE.CircleGeometry(1.6,40),new THREE.MeshBasicMaterial({color:0xFFD23D,transparent:true,opacity:.45,depthWrite:false}));halo.rotation.x=-Math.PI/2;scene.add(halo);
 // أدوات
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const sm=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -97,21 +98,23 @@ window.render3d=function(t){
   sco.position.copy(p);sco.rotation.y=Math.atan2(tg.x,tg.z);
   const dist=run*path.getLength();wf.rotation.x=wr.rotation.x=dist/.4;
   inner.rotation.z=-(tg.x-(sco._px||0))*0;sco.position.y=Math.sin(t*30)*.015*(run>0&&run<1?1:0);
-  sco.visible=t>0.55;const pop=eb((t-0.55)/0.35);sco.scale.setScalar(1.25*Math.max(0.001,pop));
+  sco.visible=t>0.55;const pop=eb((t-0.55)/0.35);sco.scale.setScalar(1.8*Math.max(0.001,pop));halo.visible=t>0.6;halo.position.set(p.x,.09,p.z);halo.scale.setScalar(Math.max(.001,pop)*(1+.12*Math.sin(t*8)));
   // دبابيس
   pinR.position.y=7.4+Math.sin(t*3)*.25;pinR.scale.setScalar(Math.max(.001,eb((t-0.05)/0.4))*(t>1.0?Math.max(0,1-(t-1.0)/0.3):1));pinR.rotation.y=t*2;
   const pH=eb((t-2.45)/0.45);pinH.scale.setScalar(Math.max(.001,pH));pinH.position.y=5.4+Math.sin(t*5)*.2;pinH.rotation.y=t*2.5;
   const rp=clamp((t-2.55)/0.7);ring.visible=t>2.55;ring.scale.setScalar(1+rp*3.5);ring.material.opacity=1-rp;
   home.position.y=t>2.55?Math.max(0,Math.sin((t-2.55)*14)*.25*Math.exp(-(t-2.55)*5)):0;
   rest.position.y=t<0.9?Math.max(0,Math.sin(t*14)*.0):0;
-  // الكاميرا
-  const wA=sm((t-0.4)/0.9),wB=sm((t-2.2)/0.9);
-  const camA=new THREE.Vector3(-17,13,6),laA=new THREE.Vector3(-5,2.2,-8);
-  const follow=new THREE.Vector3(p.x-8.5,15.5,p.z+12.5),lookF=new THREE.Vector3(p.x+.5,.8,p.z-.5);
-  const endPos=new THREE.Vector3(-4.5,10.5,-2.5),endLook=new THREE.Vector3(5,1.6,7.4);
-  const pos=camA.clone().lerp(follow,wA).lerp(endPos,wB);
-  const look=laA.clone().lerp(lookF,wA).lerp(endLook,wB);
-  const shk=t>2.55?Math.exp(-(t-2.55)*8)*.22:0;
+  // كاميرا درون بعيدة: التفاف ~100° ثم تقريب على البيت
+  const k=(x)=>{x=clamp(x);return 0.5-0.5*Math.cos(Math.PI*x)};
+  const P=window._camP||(window._camP=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-46,34,-12), new THREE.Vector3(-38,44,-38), new THREE.Vector3(-8,50,-56), new THREE.Vector3(26,42,-44)],false,'centripetal'));
+  const Lk=window._camL||(window._camL=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-5,2.4,-10), new THREE.Vector3(-3,0,-3), new THREE.Vector3(1,0,2), new THREE.Vector3(5,1.3,6.8)],false,'centripetal'));
+  const s=k(t/3.5);const pos=P.getPointAt(s),look=Lk.getPointAt(s);
+  const wT=0.3*Math.sin(Math.PI*clamp((t-0.7)/2.0));look.lerp(new THREE.Vector3(p.x,.5,p.z),wT);
+  const shk=t>2.55?Math.exp(-(t-2.55)*8)*.12:0;
   cam.position.set(pos.x+Math.sin(t*70)*shk,pos.y+Math.cos(t*63)*shk,pos.z);cam.lookAt(look);
+  cam.fov=20+10*sm((t-0.2)/1.1)-13*sm((t-2.1)/1.3);cam.updateProjectionMatrix();
   renderer.render(scene,cam);
 };
