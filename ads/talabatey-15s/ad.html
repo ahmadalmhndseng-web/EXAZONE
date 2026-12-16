@@ -28,14 +28,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T,sans-serif;di
   <div class="phone" id="s2ph" style="left:196px;top:300px;width:688px"><img src="assets/home.png"></div>
   <div class="abs center" id="s2t" style="top:1610px;font-weight:900;font-size:92px;color:var(--r);white-space:nowrap">كل طلباتك بتطبيق واحد</div>
 </div>
-<div class="sc" id="s3" style="background:radial-gradient(circle at 50% 50%,#EE4756 0%,#B8222F 100%)">
-  <div id="rings"></div>
-  <div class="phone" id="s3ph" style="left:330px;top:560px;width:420px;border-width:10px;border-radius:56px"><img src="assets/home.png"></div>
-  <div class="chip" id="c1" style="right:60px;top:270px"><div class="ic"><img src="assets/rest.png"></div><span>المطاعم</span></div>
-  <div class="chip" id="c2" style="left:60px;top:270px"><div class="ic"><img src="assets/mkt.png"></div><span>ماركت</span></div>
-  <div class="chip" id="c3" style="right:30px;top:1050px"><div class="ic"><img src="assets/sweet.png"></div><span>حلويات</span></div>
-  <div class="chip" id="c4" style="left:30px;top:1050px"><div class="ic"><img src="assets/fashion.png"></div><span>أزياء</span></div>
-  <div class="chip" id="c5" style="left:410px;top:1420px"><div class="ic"><img src="assets/save.png"></div><span>توفير</span></div>
+<div class="sc" id="s3" style="background:#E93946">
+  <canvas id="c3d" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+  <div class="abs center" id="s3cap" style="top:120px"><span style="display:inline-block;background:#fff;color:#E93946;font-weight:900;font-size:84px;padding:10px 56px;border-radius:70px;box-shadow:0 18px 40px rgba(0,0,0,.25)">من المطعم… لين بابك</span></div>
+  <div class="abs center" id="s3ok" style="top:1560px"><span style="display:inline-block;background:#FFD23D;color:#15151b;font-weight:900;font-size:130px;padding:6px 70px;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.3)">وصل طلبك!</span></div>
 </div>
 <div class="sc" id="s4" style="background:var(--r)">
   <div class="abs center" id="s4t" style="top:380px"><span style="display:inline-block;background:var(--y);color:#15151b;font-weight:900;font-size:110px;padding:6px 56px;border-radius:24px;transform:rotate(-3deg)">خصم</span></div>
@@ -56,11 +52,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T,sans-serif;di
 <div id="flash"></div></div>
 <script>
 const $=id=>document.getElementById(id);
-for(let i=0;i<4;i++){const r=document.createElement('div');r.className='abs';r.style.cssText='border-radius:50%;border:4px solid rgba(255,255,255,.35)';r.id='r'+i;$('rings').appendChild(r)}
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const eo=x=>1-Math.pow(1-clamp(x),4),eb=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},ei=x=>Math.pow(clamp(x),3);
 const sh=(t,a)=>({x:Math.sin(t*90)*a*Math.exp(-t*9),y:Math.cos(t*77)*a*Math.exp(-t*9)});
-const S=[0,2,5,8,10.5,12.5,15];
+const S=[0,2,5,8.5,10.5,12.5,15];
 function show(i){for(let k=1;k<=6;k++)$('s'+k).style.display=k===i?'block':'none'}
 function tf(el,tx,ty,s,r,o){el.style.transform=`translate(${tx}px,${ty}px) scale(${s}) rotate(${r||0}deg)`;if(o!==undefined)el.style.opacity=o}
 function render(T){
@@ -84,9 +79,10 @@ function render(T){
   $('s2t').style.opacity=clamp((t-0.7)/0.3);$('s2t').style.transform=`translateY(${40*(1-eo((t-0.7)/0.4))}px)`;
  }
  if(i===3){
-  for(let k=0;k<4;k++){const r=$('r'+k);const d=300+k*190+Math.sin(t*2.4+k*0.9)*18;r.style.width=d*2+'px';r.style.height=d*2+'px';r.style.left=(540-d)+'px';r.style.top=(940-d)+'px';r.style.opacity=clamp(t/0.3)*(1-k*0.2)}
-  tf($('s3ph'),0,Math.sin(t*3)*12,1+0.03*Math.sin(t*2),0,eo(t/0.3));
-  [['c1',0.4],['c2',0.8],['c3',1.2],['c4',1.6],['c5',2.0]].forEach(([id,st])=>{const p=eb((t-st)/0.45);tf($(id),0,8*Math.sin(t*2.5+st*3),Math.max(0,p),0,t>st?1:0);if(Math.abs(t-st)<0.04)fl=Math.max(fl,.12)});
+  if(window.render3d)window.render3d(t);
+  $('s3cap').style.opacity=clamp((t-0.15)/0.3)*(t>2.4?Math.max(0,1-(t-2.4)/0.2):1);$('s3cap').style.transform=`translateY(${-50*(1-eo((t-0.15)/0.4))}px)`;
+  const ok=eb((t-2.55)/0.4);$('s3ok').style.opacity=t>2.55?1:0;$('s3ok').style.transform=`scale(${Math.max(.01,ok)})`;
+  if(t>2.55&&t<2.7)fl=.6*(1-(t-2.55)/0.15);
  }
  if(i===4){
   const p=eb(t/0.4);tf($('s4n'),0,0,Math.max(0.01,p),0,t>0?1:0);
@@ -116,4 +112,6 @@ function render(T){
  $('flash').style.opacity=fl;
 }
 window.render=render;render(0);
-</script></body></html>
+</script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="scene3d.js"></script></body></html>
