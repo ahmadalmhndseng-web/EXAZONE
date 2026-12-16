@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:T;font-weight:500;src:url(t500.ttf)}
+@font-face{font-family:T;font-weight:800;src:url(t800.ttf)}
+@font-face{font-family:T;font-weight:900;src:url(t900.ttf)}
+:root{--r:#E93946;--d:#B8222F;--y:#FFD23D}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T,sans-serif;direction:rtl;background:var(--r);color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;display:none}
+.abs{position:absolute}.center{left:0;right:0;text-align:center}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50;pointer-events:none}
+.phone{position:absolute;border:14px solid #15151b;border-radius:74px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%}
+.chip{position:absolute;width:260px;text-align:center}
+.chip .ic{width:250px;height:250px;border-radius:64px;overflow:hidden;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid #fff}
+.chip .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.chip span{display:block;margin-top:16px;font-weight:800;font-size:54px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.35)}
+</style></head><body><div id="stage">
+<div class="sc" id="s1" style="background:var(--r)">
+  <div class="abs" id="s1bar" style="top:0;right:0;width:100%;height:16px;background:var(--y);transform-origin:right"></div>
+  <div class="abs center" id="s1a" style="top:620px;font-weight:900;font-size:300px;line-height:1.1">جوعان؟</div>
+  <div class="abs center" id="s1b" style="top:1000px;font-weight:900;font-size:150px;line-height:1.2;color:var(--y)">أو محتاج<br>تتسوّق؟</div>
+</div>
+<div class="sc" id="s2" style="background:#fff">
+  <div class="abs" id="s2glow" style="left:90px;top:330px;width:900px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(233,57,70,.45),transparent 65%)"></div>
+  <div class="abs" id="s2ring" style="left:290px;top:660px;width:500px;height:500px;border-radius:50%;border:12px solid var(--r);opacity:0"></div>
+  <div class="phone" id="s2ph" style="left:196px;top:300px;width:688px"><img src="assets/home.png"></div>
+  <div class="abs center" id="s2t" style="top:1610px;font-weight:900;font-size:92px;color:var(--r);white-space:nowrap">كل طلباتك بتطبيق واحد</div>
+</div>
+<div class="sc" id="s3" style="background:radial-gradient(circle at 50% 50%,#EE4756 0%,#B8222F 100%)">
+  <div id="rings"></div>
+  <div class="phone" id="s3ph" style="left:330px;top:560px;width:420px;border-width:10px;border-radius:56px"><img src="assets/home.png"></div>
+  <div class="chip" id="c1" style="right:60px;top:270px"><div class="ic"><img src="assets/rest.png"></div><span>المطاعم</span></div>
+  <div class="chip" id="c2" style="left:60px;top:270px"><div class="ic"><img src="assets/mkt.png"></div><span>ماركت</span></div>
+  <div class="chip" id="c3" style="right:30px;top:1050px"><div class="ic"><img src="assets/sweet.png"></div><span>حلويات</span></div>
+  <div class="chip" id="c4" style="left:30px;top:1050px"><div class="ic"><img src="assets/fashion.png"></div><span>أزياء</span></div>
+  <div class="chip" id="c5" style="left:410px;top:1420px"><div class="ic"><img src="assets/save.png"></div><span>توفير</span></div>
+</div>
+<div class="sc" id="s4" style="background:var(--r)">
+  <div class="abs center" id="s4t" style="top:380px"><span style="display:inline-block;background:var(--y);color:#15151b;font-weight:900;font-size:110px;padding:6px 56px;border-radius:24px;transform:rotate(-3deg)">خصم</span></div>
+  <div class="abs center" id="s4n" style="top:560px;font-weight:900;font-size:520px;line-height:1.1;text-shadow:0 28px 0 rgba(120,10,20,.35)">٥٠٪</div>
+  <div class="abs center" id="s4b" style="top:1330px;font-weight:800;font-size:84px">توصيل أرخص<br><span style="font-weight:500;font-size:64px">بدون اشتراك ولا برو</span></div>
+</div>
+<div class="sc" id="s5" style="background:#14080a">
+  <div class="abs center" id="s5a" style="top:600px;font-weight:900;font-size:230px">اطلب</div>
+  <div class="abs center" id="s5b" style="top:860px;font-weight:900;font-size:430px;line-height:1.1"><span id="s5w" style="display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text">الآن</span></div>
+  <div class="abs center" id="s5c" style="top:1420px;font-weight:500;font-size:64px;color:#e0c9cc">من طلباتي</div>
+</div>
+<div class="sc" id="s6" style="background:#fff">
+  <div class="abs" id="s6ring" style="left:290px;top:520px;width:500px;height:500px;border-radius:50%;border:22px solid var(--r);box-shadow:0 0 60px rgba(233,57,70,.6)"></div>
+  <img class="abs" id="s6logo" src="assets/logo.png" style="left:290px;top:520px;width:500px;height:500px;border-radius:110px;opacity:0;box-shadow:0 30px 70px rgba(233,57,70,.45)">
+  <div class="abs center" id="s6tag" style="top:1170px;font-weight:900;font-size:110px;color:var(--r)">حمّل التطبيق الآن</div>
+  <div class="abs center" id="s6sub" style="top:1340px;font-weight:500;font-size:62px;color:#555">أكل · ماركت · حلويات · وأكثر</div>
+</div>
+<div id="flash"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<4;i++){const r=document.createElement('div');r.className='abs';r.style.cssText='border-radius:50%;border:4px solid rgba(255,255,255,.35)';r.id='r'+i;$('rings').appendChild(r)}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),4),eb=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},ei=x=>Math.pow(clamp(x),3);
+const sh=(t,a)=>({x:Math.sin(t*90)*a*Math.exp(-t*9),y:Math.cos(t*77)*a*Math.exp(-t*9)});
+const S=[0,2,5,8,10.5,12.5,15];
+function show(i){for(let k=1;k<=6;k++)$('s'+k).style.display=k===i?'block':'none'}
+function tf(el,tx,ty,s,r,o){el.style.transform=`translate(${tx}px,${ty}px) scale(${s}) rotate(${r||0}deg)`;if(o!==undefined)el.style.opacity=o}
+function render(T){
+ let i=1;for(let k=0;k<6;k++)if(T>=S[k])i=k+1;show(i);const t=T-S[i-1];let fl=0;
+ for(let k=1;k<=6;k++)$('s'+k).style.transform='';
+ if(i===1){
+  const a=eb(t/0.35),b=eb((t-0.45)/0.35);
+  tf($('s1a'),0,0,1.5-0.5*a,0,clamp(t/0.1));
+  tf($('s1b'),0,0,t>0.45?3-2*b:3,0,t>0.45?1:0);
+  $('s1bar').style.transform=`scaleX(${eo(t/0.5)})`;
+  if(t>0.45&&t<0.6)fl=.5*(1-(t-0.45)/0.15);
+  const s=t>0.45?sh(t-0.45,22):{x:0,y:0};$('s1').style.transform=`translate(${s.x}px,${s.y}px)`;
+ }
+ if(i===2){
+  const p=eo(t/0.28);tf($('s2ph'),0,-300*(1-p),4-3*p,-12*(1-p),clamp(t/0.05));
+  const hit=t-0.28;if(hit>0&&hit<0.14)fl=.8*(1-hit/0.14);
+  const s=hit>0?sh(hit,34):{x:0,y:0};$('s2').style.transform=`translate(${s.x}px,${s.y}px)`;
+  const rp=clamp(hit/0.6);$('s2ring').style.opacity=hit>0?(1-rp):0;tf($('s2ring'),0,0,1+rp*3.2);
+  $('s2glow').style.opacity=clamp(hit*4);
+  if(hit>0.3)tf($('s2ph'),0,Math.sin(t*3)*10,1,0,1);
+  $('s2t').style.opacity=clamp((t-0.7)/0.3);$('s2t').style.transform=`translateY(${40*(1-eo((t-0.7)/0.4))}px)`;
+ }
+ if(i===3){
+  for(let k=0;k<4;k++){const r=$('r'+k);const d=300+k*190+Math.sin(t*2.4+k*0.9)*18;r.style.width=d*2+'px';r.style.height=d*2+'px';r.style.left=(540-d)+'px';r.style.top=(940-d)+'px';r.style.opacity=clamp(t/0.3)*(1-k*0.2)}
+  tf($('s3ph'),0,Math.sin(t*3)*12,1+0.03*Math.sin(t*2),0,eo(t/0.3));
+  [['c1',0.4],['c2',0.8],['c3',1.2],['c4',1.6],['c5',2.0]].forEach(([id,st])=>{const p=eb((t-st)/0.45);tf($(id),0,8*Math.sin(t*2.5+st*3),Math.max(0,p),0,t>st?1:0);if(Math.abs(t-st)<0.04)fl=Math.max(fl,.12)});
+ }
+ if(i===4){
+  const p=eb(t/0.4);tf($('s4n'),0,0,Math.max(0.01,p),0,t>0?1:0);
+  $('s4t').style.opacity=clamp(t/0.2);$('s4b').style.opacity=clamp((t-0.5)/0.3);$('s4b').style.transform=`translateY(${50*(1-eo((t-0.5)/0.4))}px)`;
+  if(t<0.1)fl=.7*(1-t/0.1);
+  const s=t<0.5?sh(t,26):{x:0,y:0};$('s4').style.transform=`translate(${s.x}px,${s.y}px)`;
+ }
+ if(i===5){
+  $('s5a').style.opacity=clamp(t/0.2);$('s5a').style.transform=`translateY(${60*(1-eo(t/0.35))}px)`;
+  const w=$('s5w'),pw=clamp((t-0.35)/0.35);
+  w.style.transform=`scale(${0.6+0.4*eb((t-0.3)/0.3)})`;w.style.opacity=t>0.3?1:0;
+  const pos=100-pw*140;
+  w.style.backgroundImage=pw>=1?'linear-gradient(100deg,#FFD23D,#E93946)':`linear-gradient(100deg,#fff ${pos-30}%,#E93946 ${pos-8}%,#FFD23D ${pos}%,#fff ${pos+10}%,#fff ${pos+35}%)`;
+  w.style.filter=pw<1?`drop-shadow(0 0 ${40*Math.sin(pw*Math.PI)}px #E93946)`:`drop-shadow(0 0 ${20+12*Math.sin(t*6)}px rgba(233,57,70,.8))`;
+  $('s5c').style.opacity=clamp((t-1)/0.3);
+ }
+ if(i===6){
+  const p=ei(clamp(t/0.5));const ring=$('s6ring');ring.style.opacity=t<0.55?1:0;tf(ring,0,0,1-0.0*p);
+  ring.style.transform=`scale(${1.9-0.9*p})`;
+  if(t>0.45&&t<0.62)fl=.6*(1-(t-0.45)/0.17);
+  const lp=eb((t-0.5)/0.4);tf($('s6logo'),0,0,Math.max(0,lp),0,t>0.5?1:0);
+  $('s6tag').style.opacity=clamp((t-1.1)/0.3);$('s6tag').style.transform=`translateY(${40*(1-eo((t-1.1)/0.4))}px)`;
+  $('s6sub').style.opacity=clamp((t-1.5)/0.3);
+ }
+ $('stage').style.opacity=(T>14.6)?clamp((15-T)/0.4):1;
+ if(t<0.08&&i>1)fl=Math.max(fl,.35*(1-t/0.08));
+ $('flash').style.opacity=fl;
+}
+window.render=render;render(0);
+</script></body></html>
