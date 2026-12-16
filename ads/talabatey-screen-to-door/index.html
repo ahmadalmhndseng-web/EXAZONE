@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:T;font-weight:500;src:url(t500.ttf)}
+@font-face{font-family:T;font-weight:800;src:url(t800.ttf)}
+@font-face{font-family:T;font-weight:900;src:url(t900.ttf)}
+:root{--r:#E93946;--d:#B8222F;--y:#FFD23D;--k:#15151b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T,sans-serif;direction:rtl;color:#fff;background:var(--r)}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}.center{left:0;right:0;text-align:center}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#F2525E 0%,#E93946 45%,#C82A37 100%)}
+#phone{position:absolute;left:162px;top:302px;width:756px;height:1316px;border-radius:74px;background:var(--k);box-shadow:0 50px 120px rgba(80,0,10,.45)}
+#screen{position:absolute;left:18px;top:18px;width:720px;height:1280px;border-radius:56px;overflow:hidden;background:#fff;direction:rtl}
+#screen .page{position:absolute;inset:0}
+#home>img{width:720px;display:block}
+#search{position:absolute;left:20px;top:12px;width:680px;height:76px;border-radius:22px;background:#F2F3F7;display:flex;align-items:center;padding:0 26px;gap:16px;color:#15151b;font-weight:800;font-size:38px}
+#search .mag{width:34px;height:34px;border:5px solid #555;border-radius:50%;position:relative;flex:none;margin-inline-start:auto;order:2}
+#search .mag:after{content:'';position:absolute;width:5px;height:16px;background:#555;right:-9px;bottom:-12px;transform:rotate(-45deg)}
+#typed{order:1}
+#caret{display:inline-block;width:4px;height:42px;background:var(--r);vertical-align:middle;margin-right:4px}
+#dim{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0}
+#results{position:absolute;left:20px;top:100px;width:680px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25);transform-origin:top}
+.row{display:flex;align-items:center;gap:22px;padding:18px 22px;border-bottom:2px solid #f0f0f3;color:#15151b}
+.row img{width:110px;height:110px;border-radius:22px;object-fit:cover;flex:none}
+.row b{display:block;font-size:40px;font-weight:900}.row small{display:block;font-size:27px;color:#888;font-weight:500;margin-top:4px}
+#prod{background:#fff;color:#15151b}
+#prod .hero{width:720px;height:560px;object-fit:cover;display:block}
+#prod h2{font-size:60px;font-weight:900;padding:34px 36px 6px}
+#prod p{font-size:32px;color:#777;padding:0 36px;font-weight:500}
+#prod .star{font-size:34px;color:#2e9b55;padding:18px 36px;font-weight:800}
+#buy{position:absolute;left:30px;bottom:52px;width:660px;height:124px;border-radius:36px;background:var(--r);color:#fff;font-size:54px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(233,57,70,.45)}
+#donec{position:absolute;inset:0;width:720px;height:1280px}
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,255,255,.55);border:4px solid rgba(255,255,255,.9);box-shadow:0 0 0 0 rgba(0,0,0,.2);opacity:0;z-index:20}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;right:0;text-align:center}
+.pill{display:inline-block;background:#fff;color:var(--r);font-weight:900;font-size:80px;padding:10px 56px;border-radius:70px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.ypill{display:inline-block;background:var(--y);color:var(--k);font-weight:900;font-size:120px;padding:4px 64px;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#ts1,#ts2{position:absolute;left:0;right:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0}
+#ts1{top:0;height:600px;-webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+#ts2{bottom:0;height:540px;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+#sticker{position:absolute;width:330px;height:330px;margin:-165px 0 0 -165px;opacity:0;z-index:30}
+#sticker .in{width:100%;height:100%;border-radius:50%;background:var(--y);border:10px dashed var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--k);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#sticker b{font-size:110px;font-weight:900;line-height:1}#sticker span{font-size:54px;font-weight:900}
+#burst{position:absolute;left:540px;top:700px;width:0;height:0;z-index:15}
+#burst i{position:absolute;left:-6px;top:-200px;width:12px;height:70px;border-radius:6px;background:var(--y);transform-origin:6px 200px;opacity:0}
+#end{position:absolute;inset:0;background:#fff;opacity:0}
+#ering{position:absolute;border-radius:50%;border:22px solid var(--y);box-shadow:0 0 50px rgba(255,210,61,.8);opacity:0}
+#elogo{position:absolute;left:290px;top:560px;width:500px;height:500px;border-radius:110px;box-shadow:0 30px 70px rgba(233,57,70,.45);opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+</style></head><body><div id="stage">
+<div id="bg"></div>
+<div class="cap" id="cap1" style="top:120px;font-weight:900;font-size:140px;opacity:0">جوعان؟</div>
+<div class="cap" id="cap2" style="top:140px;font-weight:900;font-size:100px;opacity:0">اطلب بضغطة وحدة</div>
+<div id="phone"><div id="screen">
+  <div class="page" id="home"><img src="assets/home.png">
+    <div id="dim"></div>
+    <div id="search"><span id="typed"></span><span id="caret"></span><span class="mag"></span></div>
+    <div id="results">
+      <div class="row"><img src="assets/b1.png"><div><b>برجر كلاسيك</b><small>٢٥ دقيقة · توصيل أرخص</small></div></div>
+      <div class="row"><img src="assets/b2.png"><div><b>برجر هالبينو</b><small>٣٠ دقيقة · خصم ٥٠٪</small></div></div>
+      <div class="row"><img src="assets/b3.png"><div><b>كرسبي تشكن</b><small>٢٠ دقيقة · توصيل مجاني</small></div></div>
+    </div>
+  </div>
+  <div class="page" id="prod"><img class="hero" src="assets/hero.png"><h2>برجر كلاسيك</h2><p>لحم مشوي · جبن · خس · صوص خاص</p><div class="star">★ ٤٫٥ · ٢٥ دقيقة</div><div id="buy">اطلب الآن</div></div>
+  <div class="page" id="done"><canvas id="donec" width="720" height="1280"></canvas></div>
+  <div class="tap" id="tap"></div>
+</div></div>
+<div id="burst"></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="ts1"></div><div id="ts2"></div>
+<div class="cap" id="cap3" style="top:110px;opacity:0"><span class="pill">من المطعم… لين بابك</span></div>
+<div id="sticker"><div class="in"><b>٥٠٪</b><span>خصم</span></div></div>
+<div class="cap" id="cap4" style="top:1580px;opacity:0"><span class="ypill">وصل طلبك!</span></div>
+<div class="cap" id="cap5" style="top:1620px;opacity:0"><span class="pill">وين ما كنت… نوصلك</span></div>
+<div id="end"></div><div id="ering"></div><img id="elogo" src="assets/logo.png">
+<div class="cap" id="etag" style="top:1170px;font-weight:900;font-size:110px;color:#E93946;opacity:0">حمّل التطبيق الآن</div>
+<div class="cap" id="esub" style="top:1340px;font-weight:500;font-size:62px;color:#555;opacity:0">أكل · ماركت · حلويات · وأكثر</div>
+<div id="flash"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</body></html>
