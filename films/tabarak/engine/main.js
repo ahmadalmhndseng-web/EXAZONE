@@ -1,6 +1,7 @@
 // Tabarak 3D dental commercial - one deterministic timeline: window.renderFrame(t) draws second t.
 // Geography: data/geo.json (OpenStreetMap contributors, ODbL). 1 unit = 10 m.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const W = 1080, H = 1920;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -12,7 +13,8 @@ const lerp = (a, b, u) => a + (b - a) * u;
 const seg = (t, a, b) => clamp((t - a) / (b - a));
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-const COL = { navy: 0x0B2545, teal: 0x13B5A6, tealHi: 0x7DF2E4, gold: 0xF2C14E, sand: 0xD9CCB4, road: 0xFFFDF8, water: 0x3E8FC9 };
+// medical palette: clinical navy, surgical teal, mint, sterile white, clinical blue accent
+const COL = { navy: 0x0A2A4F, teal: 0x00A6A6, tealHi: 0x2FE3D0, gold: 0x1FA2FF, sand: 0xDDE7EC, road: 0xFFFFFF, water: 0x2F8FD8 };
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -30,10 +32,10 @@ const UNI = U(geo.university.xy);
 
 // =====================================================================  MAP SCENE
 const map = new THREE.Scene();
-map.fog = new THREE.Fog(0xF6EFE4, 5200, 12000);
-map.background = new THREE.Color(0xF6EFE4);
-const hemi = new THREE.HemisphereLight(0xFFF6E8, 0xB9A88C, 1.1); map.add(hemi);
-const sun = new THREE.DirectionalLight(0xFFD9A8, 2.2); sun.position.set(1800, 900, -400); map.add(sun);
+map.fog = new THREE.Fog(0xEEF4F7, 5200, 12000);
+map.background = new THREE.Color(0xEEF4F7);
+const hemi = new THREE.HemisphereLight(0xF4FAFF, 0xA9BCC8, 1.1); map.add(hemi);
+const sun = new THREE.DirectionalLight(0xFFF4E6, 2.2); sun.position.set(1800, 900, -400); map.add(sun);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, near: 10, far: 4000 });
 sun.target.position.set(UNI[0], 0, UNI[1]); map.add(sun.target);
@@ -42,7 +44,7 @@ sun.target.position.set(UNI[0], 0, UNI[1]); map.add(sun.target);
 const slabW = 3400, slabD = 3400;
 const slab = new THREE.Mesh(new THREE.BoxGeometry(slabW, 40, slabD), new THREE.MeshStandardMaterial({ color: COL.sand, roughness: .95 }));
 slab.position.set(0, -20.2, 50); slab.receiveShadow = true; map.add(slab);
-const under = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.MeshBasicMaterial({ color: 0xF6EFE4 }));
+const under = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.MeshBasicMaterial({ color: 0xEEF4F7 }));
 under.rotation.x = -Math.PI / 2; under.position.y = -40.5; map.add(under);
 
 function ribbon(pts, width, y = 0) {
@@ -74,7 +76,7 @@ const rivers = geo.rivers.map(r => ribbon(r.pts.map(U), /Diyala|ديالى/.test
 const water = new THREE.Mesh(mergeRibbons(rivers), waterMat); water.receiveShadow = true; map.add(water);
 // roads by class
 const RW = { motorway: 7, trunk: 6, primary: 4.8, secondary: 3.6, tertiary: 2.4 };
-const roadMat = new THREE.MeshStandardMaterial({ color: COL.road, roughness: .9, side: THREE.DoubleSide, emissive: 0xFFF8EC, emissiveIntensity: .35 });
+const roadMat = new THREE.MeshStandardMaterial({ color: COL.road, roughness: .9, side: THREE.DoubleSide, emissive: 0xF2FAFF, emissiveIntensity: .35 });
 const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x8A8F98, roughness: .6, side: THREE.DoubleSide });
 const rG = [], bG = [];
 for (const r of geo.roads) { const w = RW[r.cls] || 1.4; (r.bridge ? bG : rG).push(ribbon(r.pts.map(U), r.bridge ? w + 1.5 : w, r.bridge ? 2.2 : 0.9)); }
@@ -144,15 +146,22 @@ const mapCam = new THREE.PerspectiveCamera(32, W / H, 2, 20000);
 
 // =====================================================================  CLINIC / TEETH SCENE
 const clinic = new THREE.Scene();
-clinic.background = new THREE.Color(0xEAF6F5);
-clinic.fog = new THREE.Fog(0xEAF6F5, 30, 70);
+// hero studio: deep clinical navy -> surgical teal glow, so white enamel reads at full brightness
+clinic.background = (() => { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d');
+  const r = g.createRadialGradient(270, 400, 20, 270, 470, 700);
+  r.addColorStop(0, '#0F6E86'); r.addColorStop(.35, '#0A3F63'); r.addColorStop(.75, '#06223F'); r.addColorStop(1, '#030F1F');
+  g.fillStyle = r; g.fillRect(0, 0, 540, 960);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex; })();
+clinic.fog = new THREE.Fog(0x05223D, 14, 40);
+{ const pm = new THREE.PMREMGenerator(renderer); clinic.environment = pm.fromScene(new RoomEnvironment(), .04).texture; clinic.environmentIntensity = .5; }
 const cam2 = new THREE.PerspectiveCamera(30, W / H, .05, 200);
-clinic.add(new THREE.HemisphereLight(0xFFFFFF, 0xCFE8E5, 1.2));
+clinic.add(new THREE.HemisphereLight(0xCFEFFF, 0x031524, .7));
 const key = new THREE.SpotLight(0xFFFFFF, 0, 60, .55, .6, 1.2); key.position.set(-3, 9, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
 clinic.add(key); clinic.add(key.target);
-const rim = new THREE.DirectionalLight(0x9DF5EA, 1.6); rim.position.set(4, 3, -6); clinic.add(rim);
-const fill = new THREE.DirectionalLight(0xFFF4E8, .7); fill.position.set(5, 2, 6); clinic.add(fill);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.MeshStandardMaterial({ color: 0xF4FBFA, roughness: .5 }));
+const rim = new THREE.DirectionalLight(0x37E4FF, 3.2); rim.position.set(4, 3, -6); clinic.add(rim);
+const rim2 = new THREE.DirectionalLight(0x5CFFD2, 2.2); rim2.position.set(-5, 1.5, -5); clinic.add(rim2);
+const fill = new THREE.DirectionalLight(0xF2FAFF, .9); fill.position.set(5, 2, 6); clinic.add(fill);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.MeshLambertMaterial({ color: 0x062440 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = -2.6; floor.receiveShadow = true; clinic.add(floor);
 // operating lamp (generic; not the client's actual equipment)
 const lamp = new THREE.Group(); lamp.position.set(2.6, 6.2, -1.5); clinic.add(lamp);
@@ -181,7 +190,7 @@ function cardTexture() {
 const card = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.46, .04), [
   new THREE.MeshStandardMaterial({ color: 0xE4ECEE }), new THREE.MeshStandardMaterial({ color: 0xE4ECEE }),
   new THREE.MeshStandardMaterial({ color: 0xE4ECEE }), new THREE.MeshStandardMaterial({ color: 0xE4ECEE }),
-  new THREE.MeshStandardMaterial({ map: cardTexture(), roughness: .35, transparent: true }), new THREE.MeshStandardMaterial({ color: 0xF0F4F5 })]);
+  new THREE.MeshBasicMaterial({ map: cardTexture(), transparent: true, toneMapped: false }), new THREE.MeshStandardMaterial({ color: 0xF0F4F5 })]);
 card.castShadow = true; clinic.add(card);
 
 // ---- procedural molar (stylised medical visualisation; not a scan)
@@ -203,7 +212,7 @@ function molarGeometry() {
   }
   g.computeVertexNormals(); return g;
 }
-const enamel = new THREE.MeshPhysicalMaterial({ color: 0xF6F2EA, roughness: .22, clearcoat: 1, clearcoatRoughness: .12, sheen: .4, sheenColor: new THREE.Color(0xFFF1E0), transparent: true, opacity: 1 });
+const enamel = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: .14, clearcoat: 1, clearcoatRoughness: .05, sheen: .6, sheenColor: new THREE.Color(0xDFF6FF), emissive: 0xEAF7FF, emissiveIntensity: .03, envMapIntensity: .9, transparent: true, opacity: 1 });
 const tooth = new THREE.Group(); clinic.add(tooth);
 const crown = new THREE.Mesh(molarGeometry(), enamel); crown.castShadow = true; tooth.add(crown);
 const roots = [];
@@ -221,7 +230,7 @@ for (const [x, side] of [[-.38, -1], [.38, 1]]) {
 }
 const darkMat = new THREE.MeshStandardMaterial({ color: 0x3B2A20, roughness: .9 });
 const cavity = new THREE.Mesh(new THREE.CircleGeometry(.3, 48), darkMat); cavity.scale.set(1, .75, 1); cavity.rotation.x = -Math.PI / 2; cavity.position.set(.05, .56, .02); tooth.add(cavity);
-const fillMat = new THREE.MeshPhysicalMaterial({ color: 0xF9F5EE, roughness: .15, clearcoat: 1 });
+const fillMat = new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: .1, clearcoat: 1, emissive: 0xEAF7FF, emissiveIntensity: .2 });
 const filling = new THREE.Mesh(new THREE.SphereGeometry(.31, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), fillMat); filling.scale.set(1, .001, .75); filling.position.set(.05, .55, .02); tooth.add(filling);
 // plaque particles on the crown
 const plaque = []; { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -233,16 +242,16 @@ const plaque = []; { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647)
     tooth.add(m); plaque.push(m);
   } }
 // gum block for extraction
-const gumMat = new THREE.MeshStandardMaterial({ color: 0xE88E9B, roughness: .5 });
+const gumMat = new THREE.MeshPhysicalMaterial({ color: 0xF2899A, roughness: .35, clearcoat: .6 });
 const jaw = new THREE.Group(); clinic.add(jaw);
-const bone = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.4, 2.0), new THREE.MeshStandardMaterial({ color: 0xF1E7D6, roughness: .8 }));
+const bone = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.4, 2.0), new THREE.MeshPhysicalMaterial({ color: 0x5FD6E6, roughness: .08, clearcoat: 1, transparent: true, opacity: .28, depthWrite: false, envMapIntensity: 1.2 }));
 bone.position.y = -.95; bone.receiveShadow = true; jaw.add(bone);
 const gumGeo = new THREE.CapsuleGeometry(1.0, 1.4, 8, 32); gumGeo.rotateZ(Math.PI / 2);
 const gum = new THREE.Mesh(gumGeo, gumMat); gum.scale.set(1.18, .42, 1.06); gum.position.y = .22; gum.receiveShadow = true; jaw.add(gum);
 const socket = new THREE.Mesh(new THREE.CircleGeometry(.62, 48), new THREE.MeshStandardMaterial({ color: 0x8E3E4C, roughness: .8 })); socket.scale.set(1.3, 1, 1);
 socket.rotation.x = -Math.PI / 2; socket.position.set(0, .645, 0); jaw.add(socket);
 // pulp + canals (root canal)
-const pulpMat = new THREE.MeshStandardMaterial({ color: 0xD8344A, emissive: 0xB0102A, emissiveIntensity: .8, roughness: .5 });
+const pulpMat = new THREE.MeshStandardMaterial({ color: 0xFF2E4D, emissive: 0xFF1030, emissiveIntensity: 1.4, roughness: .4 });
 const pulp = new THREE.Group(); tooth.add(pulp);
 const chamber = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 16), pulpMat); chamber.scale.set(1.1, .45, .8); chamber.position.y = -.05; pulp.add(chamber);
 for (const [x, tilt] of [[-.42, -.1], [.42, .1]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.08, .025, 1.75, 20), pulpMat); c.position.set(x, -1.4, 0); c.rotation.z = tilt; pulp.add(c); }
@@ -253,6 +262,17 @@ const sparkTex = (() => { const c = document.createElement('canvas'); c.width = 
   return new THREE.CanvasTexture(c); })();
 const spark = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); clinic.add(spark);
 const sweep = new THREE.Mesh(new THREE.PlaneGeometry(.16, 3.2), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); clinic.add(sweep);
+// agency-style hero FX: back glow, orbiting light rings, drifting bokeh
+const softTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.4, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0x2FE3D0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.set(9, 9, 1); clinic.add(halo);
+const rings = [0x37E4FF, 0x5CFFD2, 0xFFFFFF].map((c, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(2.1 + i * .35, .011 + .004 * (i === 2), 8, 160),
+  new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); clinic.add(m); return m; });
+const bokeh = []; { let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: rnd() < .5 ? 0x37E4FF : 0xBFFFF0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    m.userData = { p: V((rnd() - .5) * 16, (rnd() - .5) * 22, -4 - rnd() * 14), s: .12 + rnd() * .5, a: .15 + rnd() * .45, ph: rnd() * 6.28, v: .15 + rnd() * .3 };
+    clinic.add(m); bokeh.push(m); } }
 
 // =====================================================================  DOM text
 const $ = id => document.getElementById(id);
@@ -305,10 +325,10 @@ function updateMap(t, endMode) {
   mapCam.position.copy(s.c); mapCam.lookAt(s.look); mapCam.updateMatrixWorld();
   // dusk grade in the end card
   const dusk = endMode ? eout((t - T.end) / 1.4) : 0;
-  map.background.setRGB(lerp(.965, .05, dusk), lerp(.937, .13, dusk), lerp(.894, .2, dusk));
+  map.background.setRGB(lerp(.933, .012, dusk), lerp(.957, .075, dusk), lerp(.969, .15, dusk));
   map.fog.color.copy(map.background);
   hemi.intensity = lerp(1.1, .35, dusk); sun.intensity = lerp(2.2, .25, dusk);
-  slab.material.color.setRGB(lerp(.85, .12, dusk), lerp(.8, .17, dusk), lerp(.706, .22, dusk));
+  slab.material.color.setRGB(lerp(.867, .03, dusk), lerp(.906, .12, dusk), lerp(.925, .2, dusk));
   roadMat.color.setRGB(lerp(1, .3, dusk), lerp(.99, .4, dusk), lerp(.97, .46, dusk)); roadMat.emissiveIntensity = lerp(.35, .05, dusk);
   // pins
   pins.forEach((p, i) => {
@@ -347,7 +367,7 @@ function back(x, s = 1.7) { x = clamp(x) - 1; return 1 + x * x * ((s + 1) * x + 
 function updateClinic(t) {
   const lt = t - T.clinic;
   // lamp switches on
-  const on = eout(lt / .35); key.intensity = 520 * on; lensGlow.material.opacity = .9 * on;
+  const on = eout(lt / .35); key.intensity = 360 * on; lensGlow.material.opacity = .9 * on;
   key.target.position.set(0, 0, 0);
   // camera
   const cs = seg(t, T.clinic, T.svc);
@@ -366,7 +386,7 @@ function updateClinic(t) {
   cavity.visible = svc === 0 && showT; filling.visible = svc === 0 && showT;
   plaque.forEach(p => p.visible = svc === 1);
   pulp.visible = svc === 3;
-  enamel.opacity = svc === 3 ? lerp(1, .28, eout(lt2 / .5)) : 1; enamel.depthWrite = !(svc === 3 && lt2 > .1);
+  enamel.opacity = svc === 3 ? lerp(1, .2, eout(lt2 / .5)) : 1; enamel.depthWrite = !(svc === 3 && lt2 > .1);
   // base pose: arrive, then spin a quarter between services
   const arrive = eout((t - (T.svc - .3)) / .5);
   const turn = (svc + eout(lt2 / .35)) * Math.PI / 2 * .5;
@@ -389,15 +409,24 @@ function updateClinic(t) {
     sweep.material.opacity = .3 * Math.sin(Math.PI * clamp((lt2 - .3) / 1.1)); sweep.position.set(sx, .3, 1.6); sweep.rotation.z = .25;
   } else sweep.material.opacity = 0;
   // 3) extraction: gentle lift, no gore
-  if (svc === 2) { const lift = einout((lt2 - .45) / .9); tooth.position.y = lerp(.35, 2.1, lift); tooth.rotation.z = .05 * Math.sin(lt2 * 22) * (1 - lift) * clamp(lt2 / .4); }
+  if (svc === 2) { const lift = einout((lt2 - .45) / .9); tooth.position.y = lerp(.35, 1.55, lift); tooth.rotation.z = .05 * Math.sin(lt2 * 22) * (1 - lift) * clamp(lt2 / .4); }
   // 4) root canal: canals glow, then turn to filled material from the apex up
   if (svc === 3) { const f = eout((lt2 - 1.15) / .5);
     pulpMat.color.setRGB(lerp(.85, .96, f), lerp(.2, .84, f), lerp(.29, .62, f)); pulpMat.emissive.setRGB(lerp(.69, .35, f), lerp(.06, .25, f), lerp(.16, .1, f));
-    pulpMat.emissiveIntensity = .9 + .4 * Math.sin(lt2 * 9) * (1 - f); }
+    pulpMat.emissiveIntensity = 1.4 + .6 * Math.sin(lt2 * 9) * (1 - f); }
   // sparkle at each payoff
   const payoff = [1.15, 1.6, 1.45, 1.65][svc]; const sp = clamp(1 - Math.abs(lt2 - payoff) / .35);
   spark.material.opacity = st >= 0 ? sp : 0; spark.scale.setScalar(.6 + 1.2 * sp);
   spark.position.copy(tooth.position).add(V(.55, svc === 2 ? .9 : .75, .8));
+  // hero FX
+  const fxOn = eout((t - T.clinic) / .8);
+  bokeh.forEach(b => { const d = b.userData; b.position.copy(d.p).add(V(.3 * Math.sin(t * .4 + d.ph), ((t * d.v + d.ph) % 22) - 11 - d.p.y * 0, 0));
+    b.position.y = d.p.y + ((t * d.v * 2 + d.ph * 3) % 22) - 11; b.scale.setScalar(d.s); b.material.opacity = d.a * fxOn; });
+  const ringOn = showT ? eout((t - (T.svc - .2)) / .6) : 0;
+  rings.forEach((r, i) => { r.position.copy(tooth.position).add(V(0, -.3, 0)); r.rotation.set(Math.PI / 2 + .35 * Math.sin(t * .7 + i * 2) + (i - 1) * .3, .25 * Math.cos(t * .5 + i), t * (.6 + .25 * i) * (i % 2 ? -1 : 1));
+    r.material.opacity = ringOn * (.55 - .12 * i) * (.75 + .25 * Math.sin(t * 3 + i)) + sp * .4; r.scale.setScalar(1 + .06 * sp); });
+  halo.position.copy(tooth.position).add(V(0, -.2, -2.5)); halo.material.opacity = (showT ? .4 * ringOn : .35 * fxOn) + .3 * sp;
+  halo.material.color.setHex(svc === 3 && showT ? 0x37E4FF : 0x2FE3D0);
   $('veil').style.opacity = 0;
 }
 
@@ -413,7 +442,15 @@ window.renderFrame = function (t) {
   else text(hd, '', t, 0, 0);
   $('sub').style.opacity = 0;
   $('veil').style.opacity = (t < 14.2 ? 1 : 0);
-  hd.style.color = '#0B2545';
+  const dark = t >= T.clinic && t < T.end;
+  hd.style.color = dark ? '#FFFFFF' : '#0A2A4F';
+  hd.style.textShadow = dark ? '0 0 30px rgba(47,227,208,.5), 0 3px 16px rgba(2,15,30,.9), 0 0 4px rgba(2,15,30,.8)' : 'none';
+  // service counter + accent bar (agency-style lower-third grammar)
+  const kk = $('kick'), bar = $('bar');
+  if (t >= T.svc && t < T.end) { const k = SVC.findLastIndex(s => t >= s[1]); const a0 = SVC[k][1];
+    text(kk, '0' + (k + 1) + ' / 04', t, a0, a0 + 1.97, 18);
+    const w = eout((t - a0 - .1) / .4) * (1 - ease((t - (a0 + 1.75)) / .22)); bar.style.opacity = w; bar.style.width = (60 + 260 * w) + 'px'; }
+  else { kk.style.opacity = 0; bar.style.opacity = 0; }
   // flash between worlds
   $('flash').style.opacity = clamp(1 - Math.abs(t - T.clinic) / .32) ** 1.4;
   // brand
