@@ -1,0 +1,1038 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T22:05:33Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3718960718,
+  "lat": 33.3786574,
+  "lon": 44.3361210,
+  "tags": {
+    "amenity": "university",
+    "name": "medinat Al Alam University",
+    "name:en": "medinat Al Alam University"
+  }
+},
+{
+  "type": "node",
+  "id": 4425431996,
+  "lat": 33.3029771,
+  "lon": 44.3552528,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية النسور الجامعة",
+    "name:ar": "كلية النسور الجامعة",
+    "name:en": "Al-Nisour University College",
+    "website": "https://nuc.edu.iq"
+  }
+},
+{
+  "type": "node",
+  "id": 4428554190,
+  "lat": 33.3542735,
+  "lon": 44.3810190,
+  "tags": {
+    "amenity": "university",
+    "name": "كليه الفنون الجميلة - المجمع الثاني",
+    "name:ar": "كليه الفنون الجميلة - المجمع الثاني",
+    "name:en": "Institute of Fine Arts - 2nd building"
+  }
+},
+{
+  "type": "node",
+  "id": 4631918189,
+  "lat": 33.3069004,
+  "lon": 44.4411339,
+  "tags": {
+    "amenity": "university",
+    "name": "بناية رقم 1 / جامعة أوروك",
+    "name:ar": "جامعة اوروك",
+    "name:en": "Uruk University"
+  }
+},
+{
+  "type": "node",
+  "id": 4705421490,
+  "lat": 33.2932374,
+  "lon": 44.4038668,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الامال",
+    "name:ar": "كلية الامال"
+  }
+},
+{
+  "type": "node",
+  "id": 4868552022,
+  "lat": 33.2535510,
+  "lon": 44.4857455,
+  "tags": {
+    "name": "افران عاشوراء / شارع الكبيسي / الزعفرانية",
+    "name:ar": "افران عاشوراء / شارع الكبيسي / الزعفرانية",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 5159350523,
+  "lat": 33.3048081,
+  "lon": 44.2872145,
+  "tags": {
+    "name": "شركة اشور",
+    "name:ar": "شركة اشور",
+    "office": "company"
+  }
+},
+{
+  "type": "node",
+  "id": 5938724286,
+  "lat": 33.3010996,
+  "lon": 44.4815075,
+  "tags": {
+    "addr:street": "شارع النعيرية",
+    "internet_access": "wlan",
+    "name": "مكتب اشور للانترنت وخدمات صيانة الحاسبات",
+    "opening_hours": "Mo-Su 17:00-23:00",
+    "phone": "07901229468",
+    "shop": "computer"
+  }
+},
+{
+  "type": "node",
+  "id": 6042734883,
+  "lat": 33.3530678,
+  "lon": 44.3792993,
+  "tags": {
+    "amenity": "university",
+    "name": "المركز الاكاديمي للنشر في المجلات العالمية",
+    "name:en": "The Academic Center for Publishing in International Journals"
+  }
+},
+{
+  "type": "node",
+  "id": 6437874509,
+  "lat": 33.3580606,
+  "lon": 44.3856642,
+  "tags": {
+    "amenity": "college",
+    "name": "كلية آشور الجامعة",
+    "name:en": "Ashur University College"
+  }
+},
+{
+  "type": "node",
+  "id": 8500907688,
+  "lat": 33.2263883,
+  "lon": 44.4060149,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الهادي الجامعة الاهلية"
+  }
+},
+{
+  "type": "node",
+  "id": 9799095418,
+  "lat": 33.3005034,
+  "lon": 44.4349290,
+  "tags": {
+    "amenity": "bar",
+    "name": "نادي الاشوري"
+  }
+},
+{
+  "type": "node",
+  "id": 10246175562,
+  "lat": 33.2148957,
+  "lon": 44.3860958,
+  "tags": {
+    "addr:city": "بغداد",
+    "addr:country": "IQ",
+    "addr:place": "الكرخ، ناحية الرشيد، ابو دشير / م / 845 ز / 44 د / 1533 / 6 / 2",
+    "amenity": "bureau_de_change",
+    "name": "اشور",
+    "name:ar": "اشور",
+    "phone": "+9647903574691"
+  }
+},
+{
+  "type": "node",
+  "id": 10246175569,
+  "lat": 33.2122172,
+  "lon": 44.3861699,
+  "tags": {
+    "addr:city": "بغداد",
+    "addr:country": "IQ",
+    "addr:place": "الكرخ، الدورة، شارع الصيرفة / قرب السوق الشعبي / 856 / 1 / 42",
+    "amenity": "bureau_de_change",
+    "name": "اشور 2",
+    "name:ar": "اشور 2",
+    "phone": "+9647903574691"
+  }
+},
+{
+  "type": "node",
+  "id": 11676451367,
+  "lat": 33.3183526,
+  "lon": 44.3606843,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة التراث"
+  }
+},
+{
+  "type": "node",
+  "id": 11676451368,
+  "lat": 33.3002994,
+  "lon": 44.4444862,
+  "tags": {
+    "amenity": "university",
+    "full_name": "كلية اليرموك الجامعة - قسم الصيدلة والتحليلات المرضية",
+    "name": "كلية اليرموك الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570070,
+  "lat": 33.3499678,
+  "lon": 44.3828736,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية بغداد للعلوم الطبية الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570072,
+  "lat": 33.3010387,
+  "lon": 44.4355825,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الحكمة الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570073,
+  "lat": 33.3543984,
+  "lon": 44.3873841,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية اصول الدين الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570074,
+  "lat": 33.3069602,
+  "lon": 44.4405468,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الأسراء ألجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570076,
+  "lat": 33.3060125,
+  "lon": 44.3263159,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الباني الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570079,
+  "lat": 33.3140935,
+  "lon": 44.3587880,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية النخبة الجامعة"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570082,
+  "lat": 33.2859481,
+  "lon": 44.2804876,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الصيدلة - جامعة البيان"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570084,
+  "lat": 33.3590667,
+  "lon": 44.3859463,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة الأمين الاهلية"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570085,
+  "lat": 33.2222552,
+  "lon": 44.3888451,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة كلكامش الاهلية"
+  }
+},
+{
+  "type": "node",
+  "id": 11676570087,
+  "lat": 33.2507613,
+  "lon": 44.3494559,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة الشعب"
+  }
+},
+{
+  "type": "node",
+  "id": 11681583088,
+  "lat": 33.3195293,
+  "lon": 44.3664477,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة تكنولوجيا المعلومات والاتصالات - كلية الهندسة"
+  }
+},
+{
+  "type": "node",
+  "id": 11681583091,
+  "lat": 33.3481390,
+  "lon": 44.3834408,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية التقنيات الصحية والطبية"
+  }
+},
+{
+  "type": "node",
+  "id": 11681583092,
+  "lat": 33.4078020,
+  "lon": 44.4073774,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة الامام الكاظم (ع)"
+  }
+},
+{
+  "type": "node",
+  "id": 11681908740,
+  "lat": 33.3081407,
+  "lon": 44.2024396,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الشرق الأوسط الجامعة الأهلية"
+  }
+},
+{
+  "type": "node",
+  "id": 11872554259,
+  "lat": 33.2744831,
+  "lon": 44.2712148,
+  "tags": {
+    "amenity": "university",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "جامعة المشرق",
+    "name:ar": "جامعة المشرق",
+    "name:en": "Mashreq University",
+    "operator": "harth_hdr",
+    "operator:type": "community"
+  }
+},
+{
+  "type": "node",
+  "id": 12766373781,
+  "lat": 33.3278079,
+  "lon": 44.4544719,
+  "tags": {
+    "amenity": "bank",
+    "name": "مصرف اشور",
+    "name:en": "Ashur Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 13337155263,
+  "lat": 33.4605418,
+  "lon": 44.2416059,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "هادي عاشور",
+    "name:en": "Hadi Ashour"
+  }
+},
+{
+  "type": "node",
+  "id": 13794344334,
+  "lat": 33.3778414,
+  "lon": 44.3251669,
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة النهرين كلية الصيدلة",
+    "name:ar": "جامعة النهرين كلية الصيدلة",
+    "name:en": "Al Nahrain University College of Pharmacy"
+  }
+},
+{
+  "type": "node",
+  "id": 14133051844,
+  "lat": 33.3020035,
+  "lon": 44.4370902,
+  "tags": {
+    "amenity": "bank",
+    "name": "مصرف آشور الدولي",
+    "name:en": "Ashur Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 14273002701,
+  "lat": 33.3711141,
+  "lon": 44.3806903,
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الإدارة والاقتصاد جامعة بغداد",
+    "opening_hours": "Su-Th 00:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14333790201,
+  "lat": 33.2566659,
+  "lon": 44.3970157,
+  "tags": {
+    "amenity": "university",
+    "name": "الكلية التقنية الهندسية الكهربائية",
+    "opening_hours": "Su-Th 08:30-14:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14429618721,
+  "lat": 33.4349492,
+  "lon": 44.3794912,
+  "tags": {
+    "addr:city": "السريدات",
+    "addr:street": "طريق ديالى بغداد",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "مجمع اشور الطبي"
+  }
+},
+{
+  "type": "way",
+  "id": 4493601,
+  "center": {
+    "lat": 33.2727330,
+    "lon": 44.3815971
+  },
+  "tags": {
+    "addr:street": "الجادرية",
+    "alt_name:ko": "바그다드 대학;바그다드 대학교",
+    "amenity": "university",
+    "int_name": "Jāmiat Baghdād, جامعة بغداد, Jamiat Baghdad, جامعة بغداد",
+    "name": "جامعة بغداد",
+    "name:ar": "جامعة بغداد",
+    "name:de": "Jamiat Baghdad",
+    "name:en": "University of Baghdad",
+    "name:es": "Universidad de Bagdad",
+    "name:fa": "دانشگاه بغداد",
+    "name:fr": "Jamiat Baghdad",
+    "name:he": "אוניברסיטת בגדאד",
+    "name:it": "Università di Baghdad",
+    "name:ko": "바그다드대",
+    "name:la": "Universitas Bagdatensis",
+    "name:pt": "Universidade de Bagdá",
+    "note": "حي الجامعة محلة 919 و محلة 921",
+    "short_name:en": "UOB",
+    "website": "https://www.uobaghdad.edu.iq/",
+    "wikidata": "Q550376",
+    "wikipedia": "he:אוניברסיטת בגדאד"
+  }
+},
+{
+  "type": "way",
+  "id": 83069915,
+  "center": {
+    "lat": 33.3671075,
+    "lon": 44.4026633
+  },
+  "tags": {
+    "addr:city": "بغداد",
+    "addr:street": "Safiy Ad Din Al-Hilli Street",
+    "amenity": "university",
+    "fixme": "name, name:ar mismatch.",
+    "name": "الجامعة المستنصرية",
+    "name:ar": "الجامعة المستنصرية",
+    "name:en": "Al-Mustansiriya University",
+    "website": "https://uomustansiriyah.edu.iq/"
+  }
+},
+{
+  "type": "way",
+  "id": 83206082,
+  "center": {
+    "lat": 33.3514858,
+    "lon": 44.3857782
+  },
+  "tags": {
+    "addr:street": "شارع باب المعظم",
+    "amenity": "university",
+    "fixme": "name, name:ar mismatch. name, name:ar mismatch.",
+    "name": "كلية الهندسة الجامعة المستنصرية",
+    "name:ar": "كلية الهندسة الجامعة المستنصرية",
+    "name:en": "Engineering Faculty Al-Mustansiriya University"
+  }
+},
+{
+  "type": "way",
+  "id": 83206083,
+  "center": {
+    "lat": 33.3545126,
+    "lon": 44.3924874
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "مجمع كليات باب المعظم",
+    "name:ar": "مجمع كليات باب المعظم",
+    "name:en": "Bab Al-Ma'adam colleges compound"
+  }
+},
+{
+  "type": "way",
+  "id": 83424743,
+  "center": {
+    "lat": 33.3072722,
+    "lon": 44.2661692
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة بغداد - كليه الطب البيطري",
+    "name:ar": "جامعة بغداد - كليه الطب البيطري",
+    "name:en": "Baghdad University - Veterinary College"
+  }
+},
+{
+  "type": "way",
+  "id": 83672623,
+  "center": {
+    "lat": 33.3120225,
+    "lon": 44.4472299
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "الجامعة التكنولوجية",
+    "name:ar": "الجامعة التكنولوجية",
+    "name:en": "University of Technology",
+    "old_name": "جامعة بغداد \\ كلية الهندسة التكنلوجية;اعدادية الصناعة الميكانيكية",
+    "website": "https://uotechnology.edu.iq/",
+    "wikidata": "Q4120423",
+    "wikipedia": "ar:الجامعة التكنولوجية (العراق)"
+  }
+},
+{
+  "type": "way",
+  "id": 85859400,
+  "center": {
+    "lat": 33.3894948,
+    "lon": 44.4132940
+  },
+  "tags": {
+    "amenity": "university",
+    "barrier": "wall",
+    "description": "Business and Economics"
+  }
+},
+{
+  "type": "way",
+  "id": 85916481,
+  "center": {
+    "lat": 33.2623109,
+    "lon": 44.4885735
+  },
+  "tags": {
+    "alt_name": "الجامعة التقنية الوسطى / بغداد / الزعفرانية",
+    "amenity": "university",
+    "name": "الجامعة التقنية الوسطى",
+    "name:ar": "الجامعة التقنية الوسطى",
+    "name:en": "Middle Technical University",
+    "website": "https://mtu.edu.iq/"
+  }
+},
+{
+  "type": "way",
+  "id": 85917071,
+  "center": {
+    "lat": 33.2571357,
+    "lon": 44.4971119
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 85932364,
+  "center": {
+    "lat": 33.3670839,
+    "lon": 44.3670891
+  },
+  "tags": {
+    "amenity": "university",
+    "full_name": "جامعة بغداد - كلية ابن الهيثم للعلوم الصرفة",
+    "name": "كلية ابن الهيثم للعلوم الصرفة",
+    "name:ar": "جامعة بغداد - كلية ابن الهيثم للعلوم الصرفة",
+    "name:en": "Baghdad University - College of Education"
+  }
+},
+{
+  "type": "way",
+  "id": 85932428,
+  "center": {
+    "lat": 33.3703876,
+    "lon": 44.3805292
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة بغداد - كلية الاداره والاقتصاد",
+    "name:ar": "جامعة بغداد - كلية الاداره والاقتصاد",
+    "name:en": "Baghdad University - College of Management and Economics"
+  }
+},
+{
+  "type": "way",
+  "id": 85932429,
+  "center": {
+    "lat": 33.3708642,
+    "lon": 44.3837355
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "المجمع ألعلمي العراقي",
+    "name:ar": "المجمع ألعلمي العراقي",
+    "name:en": "Iraqi Academy of Science"
+  }
+},
+{
+  "type": "way",
+  "id": 85932430,
+  "center": {
+    "lat": 33.3709823,
+    "lon": 44.3822212
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "كلية القانون والسياسه",
+    "name:en": "Baghdad University - College of Law"
+  }
+},
+{
+  "type": "way",
+  "id": 85932444,
+  "center": {
+    "lat": 33.3566031,
+    "lon": 44.3846403
+  },
+  "tags": {
+    "alt_name": "اكاديمية الفنون الجميلة",
+    "alt_name:ar": "اكاديمية الفنون الجميلة",
+    "amenity": "university",
+    "name": "كلية الفنون الجميلة",
+    "name:ar": "كلية الفنون الجميلة",
+    "name:en": "Academy of Fine Arts"
+  }
+},
+{
+  "type": "way",
+  "id": 85932455,
+  "center": {
+    "lat": 33.3582304,
+    "lon": 44.3784164
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الفنون الجميلة قسم المسرح",
+    "name:ar": "كلية الفنون الجميلة قسم المسرح",
+    "name:en": "College of Fine Arts - Theatre"
+  }
+},
+{
+  "type": "way",
+  "id": 85932664,
+  "center": {
+    "lat": 33.3764332,
+    "lon": 44.3256593
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة النهرين مستشفى التعليمي",
+    "name:ar": "جامعة النهرين مستشفى التعليمي",
+    "name:en": "Specialty Teaching Hospital Kadhimiya"
+  }
+},
+{
+  "type": "way",
+  "id": 85932665,
+  "center": {
+    "lat": 33.3738108,
+    "lon": 44.3245110
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "كلية الحقوق جامعة النهرين",
+    "name:ar": "كلية الحقوق جامعة النهرين",
+    "name:en": "College of Law Al- Nahreen University"
+  }
+},
+{
+  "type": "way",
+  "id": 86177138,
+  "center": {
+    "lat": 33.2743270,
+    "lon": 44.3571339
+  },
+  "tags": {
+    "amenity": "university",
+    "barrier": "wall",
+    "name": "كليه الصيدلة الجامعة المستنصرية",
+    "name:ar": "كليه الصيدلة الجامعة المستنصرية",
+    "name:en": "University of Mustansiriyah - College of Pharmacy"
+  }
+},
+{
+  "type": "way",
+  "id": 91321223,
+  "center": {
+    "lat": 33.3662885,
+    "lon": 44.3598039
+  },
+  "tags": {
+    "addr:street": "Corniche St",
+    "amenity": "university",
+    "contact:instagram": "mediraqia",
+    "internet_access": "wlan",
+    "name": "الجامعة العراقية كلية الطب العام",
+    "name:ar": "الجامعة العراقية كلية الطب العام",
+    "name:en": "Al Iraqia University College Of Medicine (IUCOM)",
+    "opening_hours": "Su-Th 08:00-14:00",
+    "website": "https://medic.aliraqia.edu.iq/"
+  }
+},
+{
+  "type": "way",
+  "id": 91327771,
+  "center": {
+    "lat": 33.4113355,
+    "lon": 44.3536712
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "الجامعه المستنصريه",
+    "name:ar": "الجامعه المستنصريه"
+  }
+},
+{
+  "type": "way",
+  "id": 366704800,
+  "center": {
+    "lat": 33.3184473,
+    "lon": 44.3619233
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "university",
+    "name": "كلية التراث الجامعة",
+    "name:ar": "كلية التراث الجامعة",
+    "name:en": "Al-Turath University College",
+    "operator:type": "private",
+    "short_name:en": "TUC",
+    "start_date": "1988",
+    "website": "https://www.turath.edu.iq/",
+    "wikidata": "Q4704901"
+  }
+},
+{
+  "type": "way",
+  "id": 878549903,
+  "center": {
+    "lat": 33.3540870,
+    "lon": 44.3811330
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 891400207,
+  "center": {
+    "lat": 33.3643772,
+    "lon": 44.4072394
+  },
+  "tags": {
+    "amenity": "university",
+    "building": "college",
+    "name": "كلية الرافدين الجامعة",
+    "name:ar": "كلية الرافدين الجامعة",
+    "name:en": "Al-Rafidain University College",
+    "wikidata": "Q4735687"
+  }
+},
+{
+  "type": "way",
+  "id": 912160398,
+  "center": {
+    "lat": 33.3573952,
+    "lon": 44.4437145
+  },
+  "tags": {
+    "building": "school",
+    "name": "مدرسة اشور الابتدائية"
+  }
+},
+{
+  "type": "way",
+  "id": 951275239,
+  "center": {
+    "lat": 33.3109948,
+    "lon": 44.3614694
+  },
+  "tags": {
+    "alt_name:en": "Ashor",
+    "amenity": "exhibition_centre",
+    "building": "yes",
+    "name": "قاعة اشور",
+    "name:en": "Ashur",
+    "ref": "11",
+    "roof:shape": "gabled",
+    "size": "830.8"
+  }
+},
+{
+  "type": "way",
+  "id": 966263808,
+  "center": {
+    "lat": 33.2914098,
+    "lon": 44.2783525
+  },
+  "tags": {
+    "building": "school",
+    "name": "مدرسة اشور",
+    "name:en": "Assur School"
+  }
+},
+{
+  "type": "way",
+  "id": 988540803,
+  "center": {
+    "lat": 33.2790114,
+    "lon": 44.3786360
+  },
+  "tags": {
+    "addr:city": "Baghdad",
+    "addr:postcode": "64074",
+    "addr:street": "شارع ابو نؤاس",
+    "alt_name:en": "Al-Nahrain University",
+    "amenity": "university",
+    "barrier": "fence",
+    "fence_type": "bars",
+    "name": "جامعة النهرين",
+    "name:en": "Nahrain University",
+    "operator": "وزارة التعليم العالي و البحث العلمي",
+    "operator:type": "government",
+    "website": "https://nahrainuniv.edu.iq/",
+    "wikidata": "Q37765",
+    "wikipedia": "en:Nahrain University"
+  }
+},
+{
+  "type": "way",
+  "id": 1066086407,
+  "center": {
+    "lat": 33.4236847,
+    "lon": 44.4223557
+  },
+  "tags": {
+    "addr:city": "بغداد",
+    "addr:street": "الشعب قري مستشفى الزهراء الاهلي",
+    "building": "school",
+    "name": "متوسطة اشور للبنين"
+  }
+},
+{
+  "type": "way",
+  "id": 1093795235,
+  "center": {
+    "lat": 33.3333481,
+    "lon": 44.3617665
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "10",
+    "club": "sport",
+    "name": "نادي اشور الرياضي"
+  }
+},
+{
+  "type": "way",
+  "id": 1093795258,
+  "center": {
+    "lat": 33.3316042,
+    "lon": 44.3617331
+  },
+  "tags": {
+    "alt_name:en": "Ashur; Assur",
+    "building": "apartments",
+    "building:levels": "20",
+    "name": "آشور",
+    "name:en": "Assyria"
+  }
+},
+{
+  "type": "way",
+  "id": 1155758098,
+  "center": {
+    "lat": 33.2713915,
+    "lon": 44.3613136
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة الفراهيدي",
+    "name:en": "Al - Farahidi University",
+    "website": "https://uoalfarahidi.edu.iq/"
+  }
+},
+{
+  "type": "way",
+  "id": 1243452268,
+  "center": {
+    "lat": 33.3345839,
+    "lon": 44.3621384
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "جامعة اشور",
+    "name:en": "Ashur University"
+  }
+},
+{
+  "type": "way",
+  "id": 1243452274,
+  "center": {
+    "lat": 33.3349642,
+    "lon": 44.3627622
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "footway",
+    "layer": "1",
+    "name": "مجسر جامعة اشور"
+  }
+},
+{
+  "type": "way",
+  "id": 1244902208,
+  "center": {
+    "lat": 33.4107764,
+    "lon": 44.3589757
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "الجامعة العراقية",
+    "name:en": "al-iraqia university"
+  }
+},
+{
+  "type": "way",
+  "id": 1245172100,
+  "center": {
+    "lat": 33.4103914,
+    "lon": 44.3615573
+  },
+  "tags": {
+    "addr:street": "شارع عثمان بن عفان",
+    "amenity": "university",
+    "name": "كلية الامام الاعظم الجامعة"
+  }
+},
+{
+  "type": "way",
+  "id": 1288030338,
+  "center": {
+    "lat": 33.3118224,
+    "lon": 44.4508711
+  },
+  "tags": {
+    "club": "sport",
+    "leisure": "fitness_centre",
+    "name": "النادي الاشوري",
+    "name:ar": "النادي الاشوري",
+    "old_name": "نادي تموز الرياضي",
+    "opening_hours": "Mo-Su 16:30-24:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1506933627,
+  "center": {
+    "lat": 33.3779648,
+    "lon": 44.3241912
+  },
+  "tags": {
+    "amenity": "university",
+    "contact:email": "info@colmed-alnahrain.edu.iq",
+    "contact:facebook": "https://www.facebook.com/colmednah/",
+    "contact:website": "https://colmed-alnahrain.edu.iq/",
+    "name": "جامعة النهرين كلية الطب",
+    "name:ar": "جامعة النهرين كلية الطب",
+    "name:en": "Al Nahrain University College of Medicine",
+    "wikipedia": "ar:كلية الطب (جامعة النهرين)"
+  }
+},
+{
+  "type": "way",
+  "id": 1549271850,
+  "center": {
+    "lat": 33.2852147,
+    "lon": 44.2814027
+  },
+  "tags": {
+    "alt_name:en": "albayan university",
+    "amenity": "university",
+    "education": "university",
+    "name": "جامعة البيان",
+    "name:en": "Al Bayan University",
+    "opening_hours": "Sa-We 08:30-15:00",
+    "phone": "+9646111",
+    "website": "https://albayan.edu.iq"
+  }
+},
+{
+  "type": "way",
+  "id": 1549347792,
+  "center": {
+    "lat": 33.2856595,
+    "lon": 44.2600544
+  },
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "الجامعة الامريكية",
+    "name:en": "The American university in Baghdad"
+  }
+}
+
+  ]
+}

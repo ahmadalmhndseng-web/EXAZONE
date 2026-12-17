@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Tabarak 3D</title>
+<style>
+  @font-face { font-family: Taj; src: url(Tajawal-ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: Taj; src: url(Tajawal-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Taj; src: url(Tajawal-Medium.ttf); font-weight: 500; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Taj, sans-serif; }
+  canvas { position: absolute; inset: 0; }
+  .ov { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; pointer-events: none; }
+  #veil { position: absolute; left: 0; right: 0; top: 0; height: 560px; pointer-events: none;
+          background: linear-gradient(to bottom, rgba(255,255,255,.88), rgba(255,255,255,0)); opacity: 0; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #head { top: 230px; font-weight: 800; font-size: 82px; line-height: 1.15; color: #0B2545; }
+  #sub  { top: 345px; font-weight: 500; font-size: 44px; color: #0B2545; }
+  .pin { position: absolute; transform: translate(-50%, -100%); direction: rtl; white-space: nowrap;
+         font-weight: 700; font-size: 34px; color: #0B2545; padding: 6px 16px; border-radius: 26px;
+         background: rgba(255,255,255,.92); box-shadow: 0 6px 18px rgba(11,37,69,.18); }
+  .pin.uni { background: #0B2545; color: #fff; font-size: 40px; }
+  #brand { top: 0; bottom: 0; background: radial-gradient(ellipse 70% 32% at 50% 50%, rgba(6,20,34,.82), rgba(6,20,34,0)); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+  #brand .n { font-weight: 800; font-size: 108px; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  #brand .r { margin-top: 18px; font-weight: 500; font-size: 42px; color: #CFF5F1; }
+  #brand .l { margin-top: 46px; font-weight: 700; font-size: 46px; color: #0B2545; background: #fff; padding: 16px 44px; border-radius: 60px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="veil"></div>
+  <div id="pins"></div>
+  <div id="head" class="ov"></div>
+  <div id="sub" class="ov"></div>
+  <div id="brand" class="ov">
+    <div class="n">د. تبارك عبدالله</div>
+    <div class="r">حشوات تجميلية • تنظيف • قلع • علاج عصب</div>
+    <div class="l">جامعة آشور — بغداد</div>
+  </div>
+  <div id="flash"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
