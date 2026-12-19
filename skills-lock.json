@@ -14,6 +14,27 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "arabic-captions": {
+      "commit": "3f3840df23689373c26f6f316b7d966d4fb72b18",
+      "computedHash": "fd4198187a2afba282ab3aca4aa050d7ad2a778bebdde4021fee37da918b8579",
+      "skillPath": "skills/arabic-captions/SKILL.md",
+      "source": "alfaris/full-production-studio",
+      "sourceType": "github"
+    },
+    "arabic-copywriting-dialects": {
+      "commit": "8b97dcffb648a2e9fa7b36837d76f0d1a0d08b9a",
+      "computedHash": "767affdce3731255287b1e4b9410ad87367057cad1e0375d174ca0e4954cd572",
+      "skillPath": "skills/arabic-copywriting-dialects/SKILL.md",
+      "source": "arabagentskills/skills",
+      "sourceType": "github"
+    },
+    "arabic-writing": {
+      "commit": "7001831e49a510f499a22368966fd14fc271b493",
+      "computedHash": "08228373c6040b06fad692db5e04fab91ce47566cad7edaceb3fd1e481adc596",
+      "skillPath": "skills/arabic-writing/SKILL.md",
+      "source": "ahmeddabak/claude-arabic-writing",
+      "sourceType": "github"
+    },
     "content-strategy": {
       "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
