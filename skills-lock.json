@@ -7,6 +7,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "ads": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "65bf5640f50f409358bc6f1a16faa33d00e822138b4dffd8d044833f53a35209",
+      "skillPath": "skills/ads/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "content-strategy": {
       "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
@@ -61,6 +68,13 @@
       "computedHash": "b786681acbdc232b9fd2e13e4f45823abb74ce7cec2fd85bae9a63af961485a9",
       "skillPath": "talking-head-recut/SKILL.md",
       "source": "jakeschincariol/video-production-skills",
+      "sourceType": "github"
+    },
+    "video": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "b57cfe02c3223e4cae063161021e9b9643bb9399c3989ee1228cbdfeb3a7d871",
+      "skillPath": "skills/video/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     }
   },
