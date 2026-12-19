@@ -27,6 +27,13 @@
       "skillPath": "skills/reverse-any-video/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
+    },
+    "talking-head-recut": {
+      "commit": "f80248b5e2e41286a6ad5662601e0aa41e121201",
+      "computedHash": "b786681acbdc232b9fd2e13e4f45823abb74ce7cec2fd85bae9a63af961485a9",
+      "skillPath": "talking-head-recut/SKILL.md",
+      "source": "jakeschincariol/video-production-skills",
+      "sourceType": "github"
     }
   },
   "version": 2
