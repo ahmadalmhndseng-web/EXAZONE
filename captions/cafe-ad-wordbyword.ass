@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Cairo,84,&H0000D7FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,0,2,60,60,420,-1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,‏{\k22}كم {\k33}مرة {\k45}شربت‏
+Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,‏{\k44}قهوة {\k56}وقلت:‏
+Dialogue: 0,0:00:02.00,0:00:03.00,Default,,0,0,0,,‏{\k13}مب {\k20}هذي {\k27}اللي {\k40}أبيها؟‏
+Dialogue: 0,0:00:03.00,0:00:04.50,Default,,0,0,0,,‏{\k44}عندنا {\k53}الحبّة {\k53}تنحمّص‏
+Dialogue: 0,0:00:04.50,0:00:06.00,Default,,0,0,0,,‏{\k27}كل {\k41}يوم {\k82}الصبح،‏
+Dialogue: 0,0:00:06.00,0:00:07.50,Default,,0,0,0,,‏{\k83}وتوصل {\k67}كوبك‏
+Dialogue: 0,0:00:07.50,0:00:09.00,Default,,0,0,0,,‏{\k150}طازجة.‏
+Dialogue: 0,0:00:09.00,0:00:10.50,Default,,0,0,0,,‏{\k60}قهوة {\k90}مختصة،‏
+Dialogue: 0,0:00:10.50,0:00:12.50,Default,,0,0,0,,‏{\k75}وأجواء {\k62}تخليك {\k63}تقول:‏
+Dialogue: 0,0:00:12.50,0:00:14.50,Default,,0,0,0,,‏{\k100}بقعد {\k100}ساعة‏
+Dialogue: 0,0:00:14.50,0:00:16.00,Default,,0,0,0,,‏{\k150}بعد.‏
+Dialogue: 0,0:00:16.00,0:00:17.50,Default,,0,0,0,,‏{\k71}وبمناسبة {\k79}الافتتاح،‏
+Dialogue: 0,0:00:17.50,0:00:19.00,Default,,0,0,0,,‏{\k41}أول {\k41}كوب {\k68}عليك:‏
+Dialogue: 0,0:00:19.00,0:00:20.50,Default,,0,0,0,,‏{\k75}خصم {\k75}30٪‏
+Dialogue: 0,0:00:20.50,0:00:21.50,Default,,0,0,0,,‏{\k19}لين {\k31}نهاية {\k50}الأسبوع.‏
+Dialogue: 0,0:00:21.50,0:00:23.00,Default,,0,0,0,,‏{\k75}تعال {\k75}جرّب‏
+Dialogue: 0,0:00:23.00,0:00:25.00,Default,,0,0,0,,‏{\k200}الحين!‏
