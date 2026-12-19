@@ -1,0 +1,336 @@
+// Motion Ad Engine — builds a whole ad (DOM + one GSAP timeline) from window.AD (see ad.config.js).
+// Exposes window.tl (paused), window.DURATION, window.CUES (sound cue times), window.SCENE_TIMES.
+(function () {
+  const AD = window.AD, ICONS = window.AD_ICONS;
+  const W = 1080, H = 1920;
+  const LANG = AD.lang || 'ar', RTL = LANG === 'ar';
+  document.documentElement.lang = LANG; document.documentElement.dir = RTL ? 'rtl' : 'ltr';
+  const B = Object.assign({ name: 'Brand', tagline: '', primary: '#E63B2E', secondary: '#FFC233', light: '#FFF5E9', dark: '#1B1410', icon: 'star' }, AD.brand || {});
+  const STYLE_NAME = AD.style || 'swoosh';
+  const stage = document.getElementById('stage');
+  stage.classList.add('st-' + STYLE_NAME);
+
+  // ---------- deterministic randomness (renders must be identical every time)
+  let seed = AD.seed || 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rr = (a, b) => a + (b - a) * rnd();
+
+  // ---------- fonts (loaded from node_modules/@fontsource, works offline)
+  const FONTS = {
+    Cairo: ['cairo', [400, 700, 800, 900], ['arabic', 'latin']],
+    Poppins: ['poppins', [400, 600, 700, 800, 900], ['latin']],
+    Amiri: ['amiri', [400, 700], ['arabic', 'latin']],
+    'Playfair Display': ['playfair-display', [400, 700, 900], ['latin']],
+    Tajawal: ['tajawal', [300, 400, 500, 700, 800], ['arabic', 'latin']],
+    Lalezar: ['lalezar', [400], ['arabic', 'latin']],
+    Changa: ['changa', [400, 600, 800], ['arabic', 'latin']],
+  };
+  const RANGES = {
+    arabic: 'U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF',
+    latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF',
+  };
+  function fontCSS(fam) {
+    const f = FONTS[fam]; if (!f) return '';
+    return f[1].flatMap(w => f[2].map(s => `@font-face{font-family:'${fam}';font-weight:${w};font-display:block;unicode-range:${RANGES[s]};src:url(node_modules/@fontsource/${f[0]}/files/${f[0]}-${s}-${w}-normal.woff2) format('woff2')}`)).join('\n');
+  }
+
+  // ---------- helpers
+  const lum = hex => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const inkOn = bg => lum(bg) > .35 ? B.dark : '#fff';
+  const AR_DIG = '٠١٢٣٤٥٦٧٨٩';
+  const digits = s => (RTL && AD.arabicDigits !== false) ? String(s).replace(/[0-9]/g, d => AR_DIG[d]) : String(s);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // "*word*" marks the accent colour. Words are wrapped whole (never per letter: Arabic letters must stay joined).
+  function rich(text) {
+    let acc = false;
+    return String(text).split('\n').map(line => line.split(' ').filter(x => x !== '').map(word => {
+      let inner = '';
+      for (const part of word.split(/(\*)/)) {
+        if (part === '*') { acc = !acc; continue; }
+        if (part) inner += acc ? `<span class="acc">${esc(part)}</span>` : esc(part);
+      }
+      return `<span class="w">${inner}</span>`;
+    }).join(' ')).join('<br>');
+  }
+  const T = (text, cls = '', style = '') => text ? `<div class="txt ${cls}" style="${style}">${rich(text)}</div>` : '';
+  function svgIcon(name, size, cls = '', style = '') {
+    const ic = ICONS[name] || ICONS.star; const body = ic.body || ic.layers.join('');
+    return `<svg class="${cls}" style="${style}" width="${size}" height="${size}" viewBox="${ic.vb}">${body}</svg>`;
+  }
+  function maskIcon(name, size, cls = '', style = '') {
+    const ic = ICONS[name] || ICONS.star; const body = ic.body || ic.layers.join('');
+    const url = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ic.vb}">${body}</svg>`);
+    return `<div class="mask ${cls}" style="width:${size}px;height:${size}px;-webkit-mask-image:url('${url}');mask-image:url('${url}');${style}"></div>`;
+  }
+  const icon = (name, size, cls, style) => (S.iconMode === 'mono' ? maskIcon(name, size, cls, 'color:var(--accent);' + (style || '')) : svgIcon(name, size, cls, style));
+  const logoMark = size => B.logoImage ? `<img src="${B.logoImage}" style="width:${size}px;height:${size}px;object-fit:contain">` : maskIcon(B.icon, size);
+  const CHECK = c => `<svg width="34" height="34" viewBox="0 0 30 30"><path d="M5 16 L12 23 L25 8" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const BTN_ICONS = {
+    whatsapp: '<svg width="62" height="62" viewBox="0 0 32 32"><path d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.6 9.6c.4-.4 1-.4 1.3 0l1.5 2c.3.4.2.9-.1 1.2l-.8.8c.8 1.8 2.3 3.3 4.1 4.1l.8-.8c.3-.3.8-.4 1.2-.1l2 1.5c.4.3.4.9 0 1.3l-1 1c-.8.8-2 1-3 .6-3.3-1.4-5.9-4-7.3-7.3-.4-1-.2-2.2.6-3z" fill="currentColor"/></svg>',
+    call: '<svg width="58" height="58" viewBox="0 0 32 32"><path d="M8 4c.8-.8 2-.8 2.6 0l3 4c.6.8.4 1.8-.2 2.4l-1.6 1.6c1.6 3.6 4.6 6.6 8.2 8.2l1.6-1.6c.6-.6 1.6-.8 2.4-.2l4 3c.8.6.8 1.8 0 2.6l-2 2c-1.6 1.6-4 2-6 1.2C13.4 24.6 7.4 18.6 4.8 12c-.8-2-.4-4.4 1.2-6z" fill="currentColor"/></svg>',
+    download: '<svg width="58" height="58" viewBox="0 0 32 32"><path d="M16 4v16m-7-7 7 7 7-7M5 26h22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    location: '<svg width="58" height="58" viewBox="0 0 32 32"><path d="M16 30C10 22 6 18 6 12a10 10 0 0 1 20 0c0 6-4 10-10 18z" fill="currentColor"/><circle cx="16" cy="12" r="4" fill="var(--btn)"/></svg>',
+    book: '<svg width="58" height="58" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 13h24M10 3v6M22 3v6M11 20l3 3 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    shop: '<svg width="58" height="58" viewBox="0 0 32 32"><path d="M6 10h20l-2 18H8z" fill="currentColor"/><path d="M11 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+  };
+
+  // ---------- cue + timing bookkeeping
+  const CUES = { whoosh: [], pops: [], hits: [] };
+  const cue = (k, t) => CUES[k].push(+t.toFixed(2));
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const wipeFrom = RTL ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+
+  // ================= STYLES =================
+  // Each style decides: fonts, colour surfaces per scene, how text/items/logos enter, scene transitions, overlays.
+  const STYLES = {
+    swoosh: {
+      label: 'Swoosh (clean app-launch, two colours + flowing line)',
+      fonts: { ar: ['Cairo', 'Cairo'], en: ['Poppins', 'Poppins'] }, headW: 900, speed: 1, mood: 'energetic', bpm: 120, iconMode: 'color',
+      surface(i) {
+        const A = { bg: B.primary, ink: '#fff', accent: B.secondary, sub: 'rgba(255,255,255,.85)', card: '#fff', cardInk: B.dark, cardSub: '#8a7a70', pill: '#fff', pillInk: B.primary, stampAcc: B.dark, btn: '#fff', btnInk: B.primary, price: B.primary, priceInk: '#fff' };
+        const L = { bg: B.light, ink: B.dark, accent: B.primary, sub: '#8a7a70', card: '#fff', cardInk: B.dark, cardSub: '#8a7a70', pill: B.primary, pillInk: '#fff', stampAcc: B.secondary, btn: B.primary, btnInk: '#fff' };
+        return i % 2 ? L : A;
+      },
+      textIn(el, t, d = .5) { tl.fromTo(el, { clipPath: wipeFrom }, { clipPath: 'inset(0 0 0 0%)', duration: d, ease: 'power2.inOut', immediateRender: true }, t); },
+      itemsIn(els, t) { tl.from(els, { x: RTL ? 500 : -500, opacity: 0, duration: .5, stagger: .2, ease: 'back.out(1.6)' }, t); els.forEach((e, i) => cue('pops', t + i * .2 + .1)); },
+      popIn(el, t) { tl.from(el, { scale: 0, rotation: -15, duration: .5, ease: 'back.out(2.2)' }, t); cue('pops', t); },
+      setup() {
+        stage.insertAdjacentHTML('beforeend', `<svg id="swoosh" viewBox="0 0 ${W} ${H}"><path id="sw" d="M1200 1500 C 800 1650 300 1500 380 1200 C 450 950 900 1050 700 700 C 560 450 200 500 -150 380" fill="none" stroke-width="44" stroke-linecap="round"/></svg>`);
+        this.sw = document.getElementById('sw'); this.L = this.sw.getTotalLength(); gsap.set(this.sw, { strokeDasharray: this.L, strokeDashoffset: this.L });
+      },
+      transition(t, prev, next, surf) {
+        tl.set(this.sw, { stroke: surf.bg, strokeDashoffset: this.L }, t - .3);
+        tl.to(this.sw, { strokeDashoffset: 0, duration: .35, ease: 'power2.in' }, t - .3);
+        tl.to(this.sw, { strokeDashoffset: -this.L, duration: .35, ease: 'power2.out' }, t + .05);
+        tl.fromTo(next, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none', immediateRender: false }, t);
+        cue('whoosh', t - .3);
+      },
+    },
+
+    kinetic: {
+      label: 'Kinetic (bold typography, hard cuts, flashes — high energy)',
+      fonts: { ar: ['Cairo', 'Cairo'], en: ['Poppins', 'Poppins'] }, headW: 900, speed: .85, mood: 'energetic', bpm: 128, iconMode: 'color',
+      surface(i) {
+        const D = '#0B0B0B';
+        return [
+          { bg: D, ink: '#fff', accent: B.primary, sub: '#9a9a9a', card: '#1c1c1c', cardInk: '#fff', cardSub: '#9a9a9a', pill: B.primary, pillInk: '#fff', stampAcc: '#fff', btn: B.primary, btnInk: '#fff' },
+          { bg: B.primary, ink: '#fff', accent: inkOn(B.primary) === '#fff' ? D : '#fff', sub: 'rgba(255,255,255,.85)', card: D, cardInk: '#fff', cardSub: '#bbb', pill: D, pillInk: '#fff', stampAcc: B.primary, btn: D, btnInk: '#fff', price: B.primary, priceInk: '#fff' },
+          { bg: '#fff', ink: D, accent: B.primary, sub: '#777', card: '#F1F1F1', cardInk: D, cardSub: '#777', pill: D, pillInk: '#fff', stampAcc: B.primary, btn: B.primary, btnInk: '#fff' },
+        ][i % 3];
+      },
+      textIn(el, t) { tl.from(el.querySelectorAll('.w'), { scale: 2.6, opacity: 0, filter: 'blur(14px)', duration: .4, stagger: .07, ease: 'power4.out' }, t); },
+      itemsIn(els, t) { tl.from(els, { x: i => (i % 2 ? 1 : -1) * 1200, skewX: i => (i % 2 ? -25 : 25), duration: .38, stagger: .1, ease: 'power4.out' }, t); els.forEach((e, i) => cue('pops', t + i * .1 + .15)); },
+      popIn(el, t) { tl.from(el, { scale: 3.5, opacity: 0, duration: .35, ease: 'power4.out' }, t); cue('pops', t + .1); },
+      setup() { stage.insertAdjacentHTML('beforeend', '<div id="flash"></div>'); },
+      sceneExtra(s) { return `<div class="wm">${esc(B.name)} ${esc(B.name)}</div>`; },
+      onScene(el, t, dur) { const wm = el.querySelector('.wm'); if (wm) tl.fromTo(wm, { x: RTL ? -300 : 300 }, { x: RTL ? 300 : -300, duration: dur + .4, ease: 'none', immediateRender: true }, t); },
+      transition(t, prev, next) {
+        tl.set(next, { opacity: 1 }, t);
+        tl.from(next.querySelector('.inner'), { scale: 1.25, duration: .35, ease: 'power3.out' }, t);
+        tl.fromTo('#flash', { opacity: .9 }, { opacity: 0, duration: .16, ease: 'none', immediateRender: false }, t);
+        tl.to(prev.querySelector('.inner'), { scale: .8, opacity: 0, duration: .12, ease: 'power2.in' }, t - .12);
+        cue('whoosh', t - .15);
+      },
+    },
+
+    luxury: {
+      label: 'Luxury (dark + gold, serif, slow elegant fades)',
+      fonts: { ar: ['Amiri', 'Tajawal'], en: ['Playfair Display', 'Poppins'] }, headW: 700, speed: 1.3, mood: 'luxury', bpm: 84, iconMode: 'mono',
+      surface(i) {
+        const gold = B.gold || '#D4AF6A';
+        return { bg: '#0D0D10', bgCss: i % 2 ? 'radial-gradient(circle at 50% 38%,#26232a 0%,#0b0b0d 72%)' : 'radial-gradient(circle at 50% 62%,#24242b 0%,#0b0b0d 72%)', ink: '#F4EDE1', accent: gold, sub: '#a89f90', card: 'rgba(255,255,255,.04)', cardInk: '#F4EDE1', cardSub: '#a89f90', pill: 'transparent', pillInk: gold, stampAcc: gold, btn: gold, btnInk: '#111', star: gold, glow: gold };
+      },
+      textIn(el, t) { tl.from(el, { y: 40, opacity: 0, filter: 'blur(10px)', duration: .9, ease: 'power2.out' }, t); },
+      itemsIn(els, t) { tl.from(els, { y: 50, opacity: 0, duration: .7, stagger: .25, ease: 'power2.out' }, t); },
+      popIn(el, t) { tl.from(el, { scale: .85, opacity: 0, duration: .9, ease: 'power2.out' }, t); },
+      setup() {
+        const gold = B.gold || '#D4AF6A';
+        stage.insertAdjacentHTML('beforeend', `<div class="ovl" style="background:radial-gradient(circle,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+          <div class="ovl" id="frame" style="inset:44px;border:2px solid ${gold};opacity:.45"></div>
+          <div class="ovl" id="gline" style="inset:auto 0 auto 0;top:50%;height:3px;background:linear-gradient(90deg,transparent,${gold},transparent);transform:scaleX(0)"></div>`);
+        tl.from('#frame', { scale: 1.06, opacity: 0, duration: 1.4, ease: 'power2.out' }, 0);
+      },
+      transition(t, prev, next) {
+        tl.to(prev.querySelector('.inner'), { opacity: 0, y: -30, duration: .45, ease: 'power2.in' }, t - .45);
+        tl.fromTo('#gline', { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: .5, ease: 'power2.inOut', immediateRender: false }, t - .45);
+        tl.to('#gline', { opacity: 0, duration: .3 }, t + .05);
+        tl.fromTo(next, { opacity: 0 }, { opacity: 1, duration: .6, ease: 'none', immediateRender: false }, t);
+        cue('whoosh', t - .45);
+      },
+    },
+
+    pop: {
+      label: 'Pop (playful colours, sticker cards, elastic bounces, confetti)',
+      fonts: { ar: ['Lalezar', 'Cairo'], en: ['Poppins', 'Poppins'] }, headW: 400, speed: 1, mood: 'energetic', bpm: 124, iconMode: 'color',
+      surface(i) {
+        const bgs = [B.primary, '#FFD23F', '#3EC1F3', '#FF5DA2', '#7B61FF'];
+        const bg = bgs[i % bgs.length], ink = inkOn(bg);
+        const accent = bg === B.primary ? '#FFD23F' : (ink === '#fff' ? '#FFD23F' : (bg === '#FFD23F' ? B.primary : '#fff'));
+        return { bg, ink, accent: lum(accent) === lum(bg) ? B.dark : accent, sub: ink === '#fff' ? 'rgba(255,255,255,.9)' : 'rgba(27,20,16,.75)', card: '#fff', cardInk: B.dark, cardSub: '#777', pill: '#fff', pillInk: B.dark, stampAcc: B.primary, btn: B.primary, btnInk: '#fff', price: B.primary, priceInk: '#fff', star: bg === '#FFD23F' ? B.dark : '#FFD23F', headW: 400 };
+      },
+      textIn(el, t) { tl.from(el.querySelectorAll('.w'), { scale: 0, rotation: () => rr(-25, 25), duration: .6, stagger: .08, ease: 'elastic.out(1,.5)' }, t); cue('pops', t); },
+      itemsIn(els, t) { els.forEach((e, i) => gsap.set(e, { rotation: i % 2 ? 2.5 : -2.5 })); tl.from(els, { scale: 0, rotation: i => (i % 2 ? 18 : -18), duration: .6, stagger: .15, ease: 'elastic.out(1,.55)' }, t); els.forEach((e, i) => cue('pops', t + i * .15)); },
+      popIn(el, t) { tl.from(el, { scale: 0, rotation: -180, duration: .7, ease: 'elastic.out(1,.5)' }, t); cue('pops', t); },
+      sceneExtra() { const cols = ['#fff', '#FFD23F', '#1B1410', '#3EC1F3', '#FF5DA2']; let h = ''; for (let k = 0; k < 16; k++) h += `<i class="confetti" style="background:${cols[k % 5]};width:${rr(16, 34)}px;height:${rr(16, 34)}px;border-radius:${k % 3 ? '50%' : '6px'}"></i>`; return h; },
+      onScene(el, t) {
+        el.querySelectorAll('.confetti').forEach(c => { const a = rr(0, Math.PI * 2), r = rr(380, 620);
+          tl.fromTo(c, { x: 0, y: 0, scale: 0, opacity: 1 }, { x: Math.cos(a) * r, y: Math.sin(a) * r, scale: 1, rotation: rr(-200, 200), duration: .8, ease: 'power3.out', immediateRender: true }, t + .05);
+          tl.to(c, { opacity: 0, duration: .4 }, t + .7); });
+      },
+      transition(t, prev, next) {
+        tl.set(next, { opacity: 1 }, t - .2);
+        tl.fromTo(next, { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(150% at 50% 55%)', duration: .55, ease: 'power3.inOut', immediateRender: true }, t - .2);
+        cue('whoosh', t - .25);
+      },
+    },
+
+    neon: {
+      label: 'Neon (dark, glowing outlines, glitch flicker — night/tech/gaming)',
+      fonts: { ar: ['Changa', 'Changa'], en: ['Changa', 'Changa'] }, headW: 800, speed: .95, mood: 'energetic', bpm: 124, iconMode: 'mono',
+      surface(i) {
+        const glow = B.primary, cyan = B.neon || '#22E4FF';
+        return { bg: i % 2 ? '#0B0718' : '#07070D', ink: '#fff', accent: cyan, sub: '#b7b3d6', card: 'transparent', cardInk: '#fff', cardSub: '#b7b3d6', pill: 'transparent', pillInk: '#fff', stampAcc: cyan, btn: glow, btnInk: '#fff', glow, star: cyan };
+      },
+      flick(els, t, stagger = 0) {
+        gsap.set(els, { opacity: 0 });
+        tl.to(els, { keyframes: [{ opacity: 1, duration: .04 }, { opacity: .15, duration: .05 }, { opacity: 1, duration: .04 }, { opacity: .35, duration: .06 }, { opacity: 1, duration: .08 }], stagger }, t);
+        tl.from(els, { x: () => rr(-30, 30), skewX: () => rr(-12, 12), duration: .3, stagger, ease: 'steps(4)' }, t);
+      },
+      textIn(el, t) { this.flick(el, t); },
+      itemsIn(els, t) { this.flick(els, t, .15); els.forEach((e, i) => cue('pops', t + i * .15)); },
+      popIn(el, t) { this.flick(el, t); tl.from(el, { scale: 1.3, duration: .35 }, t); cue('pops', t); },
+      setup() {
+        stage.insertAdjacentHTML('beforeend', `<div class="ovl" style="background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px)"></div>
+          <div class="ovl" style="background:radial-gradient(circle,transparent 50%,rgba(0,0,0,.6) 100%)"></div>
+          <div class="ovl" id="glitch" style="opacity:0"><i style="position:absolute;left:0;right:0;top:22%;height:70px;background:${B.primary}"></i><i style="position:absolute;left:0;right:0;top:58%;height:40px;background:${B.neon || '#22E4FF'}"></i><i style="position:absolute;left:0;right:0;top:76%;height:16px;background:#fff"></i></div>`);
+      },
+      sceneExtra() { return `<div style="position:absolute;left:-20%;right:-20%;bottom:-6%;height:42%;transform:perspective(500px) rotateX(62deg);background-image:linear-gradient(var(--glow) 2px,transparent 2px),linear-gradient(90deg,var(--glow) 2px,transparent 2px);background-size:120px 120px;opacity:.28;z-index:0"></div>`; },
+      transition(t, prev, next) {
+        tl.set(next, { opacity: 1 }, t);
+        tl.fromTo('#glitch', { opacity: 1, x: -60 }, { x: 80, opacity: 0, duration: .18, ease: 'steps(3)', immediateRender: false }, t - .05);
+        tl.fromTo(next, { x: -24 }, { keyframes: [{ x: 18, duration: .04 }, { x: -10, duration: .04 }, { x: 0, duration: .05 }], immediateRender: false }, t);
+        cue('whoosh', t - .1);
+      },
+    },
+  };
+  const S = STYLES[STYLE_NAME] || STYLES.swoosh;
+  const [fHead, fBody] = S.fonts[RTL ? 'ar' : 'en'];
+  document.head.insertAdjacentHTML('beforeend', `<style>${fontCSS(fHead)}\n${fBody !== fHead ? fontCSS(fBody) : ''}</style>`);
+  stage.style.setProperty('--fHead', `'${fHead}'`); stage.style.setProperty('--fBody', `'${fBody}'`); stage.style.setProperty('--headW', S.headW);
+
+  // ================= SCENES =================
+  // build(s) -> inner HTML ; anim(el, t, k, s) adds tweens. `k` = style speed factor for internal offsets.
+  const ringSVG = (id, size, r, path) => `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><path class="${id}" d="${path || `M${size / 2} ${size / 2 - r} A${r} ${r} 0 1 0 ${size / 2 + r} ${size / 2}`}" fill="none" stroke="${S.iconMode === 'mono' ? 'var(--accent)' : 'currentColor'}" stroke-width="12" stroke-linecap="round"/></svg>`;
+  const draw = (path, t, d, ease = 'power2.inOut') => { const L = path.getTotalLength(); gsap.set(path, { strokeDasharray: L, strokeDashoffset: L }); tl.to(path, { strokeDashoffset: 0, duration: d, ease }, t); return L; };
+  const fit = (txt, max) => { txt = txt || ''; const w = /[A-Za-z]/.test(txt) ? .72 : .6; return Math.round(Math.min(max, 520 / (Math.max(1, txt.length) * w))); };
+  const FLOATS = [[470, 'right', 140], [560, 'left', 140], [1290, 'right', 200], [1230, 'left', 190]];
+
+  const SCENES = {
+    logo: { dur: 1.5,
+      build: s => `<div class="logoWrap">${ringSVG('ring', 440, 200, 'M220 20 A200 200 0 1 1 219.9 20')}<div class="mk">${logoMark(230)}</div></div>${T(s.title || B.name, 'head', 'font-size:110px;margin-top:20px')}`,
+      anim(el, t, k) { draw(el.querySelector('.ring'), t + .05, .6 * k); S.popIn(el.querySelector('.mk'), t + .35 * k); S.textIn(el.querySelector('.txt'), t + .65 * k); } },
+
+    hook: { dur: 2,
+      build: s => (s.icons || []).slice(0, 4).map((n, i) => icon(n, FLOATS[i][2], 'float', `top:${FLOATS[i][0]}px;${FLOATS[i][1]}:${150 + (i % 2) * 20}px`)).join('') + T(s.small, 'sub', 'font-size:70px;margin-bottom:30px') + T(s.big, 'head', `font-size:${s.bigSize || 220}px`),
+      anim(el, t, k) { const tx = el.querySelectorAll('.txt'); if (tx[1]) { S.textIn(tx[0], t + .1 * k); S.textIn(tx[1], t + .4 * k); } else S.textIn(tx[0], t + .2 * k);
+        const fl = el.querySelectorAll('.float'); if (fl.length) { tl.from(fl, { scale: 0, rotation: -30, duration: .5, stagger: .08, ease: 'back.out(2)' }, t + .3 * k); tl.to(fl, { y: '-=40', duration: 1.4 * k, stagger: .1, ease: 'sine.inOut' }, t + .7 * k); }
+        tl.to(tx[tx.length - 1], { scale: 1.08, duration: .15, yoyo: true, repeat: 1 }, t + 1.25 * k); } },
+
+    hero: { dur: 2.7,
+      build(s) {
+        const ic = ICONS[s.icon] || ICONS.star; let art;
+        if (s.build !== false && ic.layers && S.iconMode !== 'mono') art = `<svg class="art" width="720" height="720" viewBox="${ic.vb}"><ellipse class="shadow" cx="100" cy="182" rx="80" ry="9" fill="rgba(0,0,0,.22)"/>${ic.layers.map(l => `<g class="layer">${l}</g>`).join('')}</svg>`;
+        else art = `<div class="art">${icon(s.icon, 620)}</div>`;
+        let sp = ''; for (let i = 0; i < 6; i++) sp += icon('sparkle', rr(50, 90), 'float spk', `left:${[120, 820, 160, 860, 470, 520][i]}px;top:${[620, 700, 1240, 1180, 560, 1420][i]}px`);
+        return T(s.title, 'head', 'font-size:110px;position:absolute;top:260px;left:90px;right:90px') + sp + art + T(s.sub, 'sub', 'font-size:56px;position:absolute;bottom:300px;left:90px;right:90px');
+      },
+      anim(el, t, k, s) {
+        const layers = el.querySelectorAll('.layer'); let after = .2 * k;
+        if (layers.length) { tl.from(layers, { y: -1100, duration: .42, stagger: .22, ease: 'bounce.out' }, t + .05); tl.from(el.querySelector('.shadow'), { scale: .2, transformOrigin: '100px 182px', opacity: 0, duration: .6 }, t + .05); layers.forEach((l, i) => cue('pops', t + .3 + i * .22)); after = .25 + layers.length * .22; }
+        else { S.popIn(el.querySelector('.art'), t + .1 * k); tl.to(el.querySelector('.art'), { rotation: 4, scale: 1.05, duration: 1.6 * k, ease: 'sine.inOut' }, t + .7 * k); }
+        tl.from(el.querySelectorAll('.spk'), { scale: 0, rotation: -90, duration: .5, stagger: .07, ease: 'back.out(3)' }, t + after);
+        const tx = el.querySelectorAll('.txt'); tx.forEach((x, i) => S.textIn(x, t + after + i * .3 * k));
+        if (layers.length) tl.to(el.querySelector('.art'), { scale: 1.06, duration: 1, ease: 'sine.inOut' }, t + after + .2);
+      } },
+
+    pills: { dur: 2.1,
+      build: s => T(s.title, 'head', 'font-size:105px;margin-bottom:60px') + (s.items || []).map(x => `<div class="pill"><span class="dot">${CHECK('currentColor')}</span>${esc(x)}</div>`).join(''),
+      anim(el, t, k) { S.textIn(el.querySelector('.txt'), t + .05); S.itemsIn([...el.querySelectorAll('.pill')], t + .45 * k); } },
+
+    cards: { dur: 2.4,
+      build: s => T(s.title, 'head', 'font-size:115px;margin-bottom:46px') + (s.items || []).map(x => `<div class="card"><div><div class="nm">${esc(x.name)}</div>${x.desc ? `<div class="ds">${esc(x.desc)}</div>` : ''}</div>${x.price != null ? `<div class="price">${x.old != null ? `<s>${digits(x.old)}</s>` : ''}${digits(x.price)} <small>${esc(s.currency || '')}</small></div>` : ''}</div>`).join(''),
+      anim(el, t, k) { S.textIn(el.querySelector('.txt'), t + .05); S.itemsIn([...el.querySelectorAll('.card')], t + .35 * k); const pr = el.querySelectorAll('.price'); if (pr.length) tl.from(pr, { scale: 0, duration: .35, stagger: .2, ease: 'back.out(3)' }, t + .75 * k); } },
+
+    stamp: { dur: 2,
+      build: s => { const l = s.lines || []; return T(s.title, 'head', 'font-size:115px;margin-bottom:60px') + `<div class="stamp"><div class="head" style="font-size:58px;font-weight:800">${esc(l[0] || '')}</div><div class="head" style="font-size:${fit(l[1], 150)}px;line-height:1.15">${esc(l[1] || '')}</div><div class="head l2" style="font-size:${fit(l[2], 105)}px;line-height:1.2">${esc(l[2] || '')}</div></div>`; },
+      anim(el, t, k) { S.textIn(el.querySelector('.txt'), t + .05); const st = el.querySelector('.stamp');
+        tl.from(st, { scale: 3, rotation: -25, opacity: 0, duration: .45, ease: 'power4.in' }, t + .4 * k); cue('hits', t + .4 * k + .45);
+        tl.to(st, { scale: 1.05, duration: .12, yoyo: true, repeat: 1 }, t + .4 * k + .45); tl.to(st, { rotation: 6, duration: .8, ease: 'sine.inOut' }, t + .4 * k + .7); } },
+
+    counter: { dur: 2.1,
+      build: s => T(s.title, 'head', 'font-size:105px;margin-bottom:30px') + `<div class="counter ltr">${esc(s.prefix || '')}<span class="num">${digits(s.from || 0)}</span>${esc(s.suffix || '')}</div><div class="bar"><i></i></div>` + T(s.label, 'sub', 'font-size:60px;margin-top:40px'),
+      anim(el, t, k, s) { const tx = el.querySelectorAll('.txt'); S.textIn(tx[0], t + .05); S.popIn(el.querySelector('.counter'), t + .3 * k);
+        const o = { v: s.from || 0 }, num = el.querySelector('.num');
+        tl.to(o, { v: s.to, duration: 1.1 * k, ease: 'power2.out', onUpdate: () => { num.textContent = digits(Math.round(o.v).toLocaleString('en-US')); } }, t + .35 * k);
+        tl.to(el.querySelector('.bar i'), { scaleX: 1, duration: 1.1 * k, ease: 'power2.out' }, t + .35 * k);
+        if (tx[1]) S.textIn(tx[1], t + 1.1 * k); } },
+
+    path: { dur: 2.4,
+      build: s => T(s.title, 'head', 'font-size:110px;position:absolute;top:300px;left:90px;right:90px') +
+        `<svg width="1080" height="700" viewBox="0 0 1080 700" style="position:absolute;top:880px;left:0"><path class="road" d="${RTL ? 'M960 600 H760 V460 H560 V320 H360 V180 H140' : 'M120 600 H320 V460 H520 V320 H720 V180 H940'}" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><g class="pinG" transform="translate(${RTL ? 140 : 940},180)"><circle r="26" fill="var(--accent)"/></g><g class="mover"><circle cy="-48" r="88" fill="var(--card)" style="filter:drop-shadow(0 10px 20px rgba(0,0,0,.25))"/><g transform="translate(-65,-100)${RTL ? '' : ' scale(-1,1) translate(-130,0)'}">${(ICONS[s.icon || 'scooter'] || ICONS.scooter).body || ''}</g></g></svg>` +
+        `<div class="notif" style="position:absolute;top:1560px"><div class="ck">${CHECK('var(--priceInk,var(--btnInk))')}</div><div>${esc(s.notif || '')}<small>${esc(s.notifSub || '')}</small></div></div>`,
+      anim(el, t, k) { S.textIn(el.querySelector('.txt'), t + .05); const road = el.querySelector('.road'), mv = el.querySelector('.mover');
+        const L = draw(road, t + .4 * k, 1.2 * k, 'none'); const p0 = road.getPointAtLength(0); mv.setAttribute('transform', `translate(${p0.x},${p0.y})`);
+        const o = { p: 0 }; tl.to(o, { p: 1, duration: 1.2 * k, ease: 'none', onUpdate() { const pt = road.getPointAtLength(o.p * L); mv.setAttribute('transform', `translate(${pt.x},${pt.y})`); } }, t + .4 * k);
+        tl.from(el.querySelector('.pinG circle'), { scale: 0, duration: .4, ease: 'back.out(3)' }, t + 1.55 * k); cue('pops', t + 1.55 * k);
+        tl.from(el.querySelector('.notif'), { y: 120, opacity: 0, duration: .45, ease: 'back.out(2)' }, t + 1.55 * k); } },
+
+    tagline: { dur: 1.7,
+      build: s => `<div class="logoWrap">${ringSVG('arc', 440, 205)}<div class="mk">${logoMark(230)}</div></div>` + T(B.name, 'head', 'font-size:120px;margin-top:10px') + T(s.text || B.tagline, 'sub', 'font-size:76px;margin-top:20px;color:var(--ink)'),
+      anim(el, t, k) { S.popIn(el.querySelector('.mk'), t + .05); const arc = el.querySelector('.arc'); const L = draw(arc, t + .1, .6 * k);
+        const tx = el.querySelectorAll('.txt'); S.textIn(tx[0], t + .3 * k); if (tx[1]) S.textIn(tx[1], t + .65 * k);
+        tl.to(arc, { strokeDashoffset: -L, duration: .4, ease: 'power2.in' }, t + 1.15 * k); } },
+
+    cta: { dur: 3.6,
+      build(s) {
+        const b = s.button || {}; const kind = b.kind || 'whatsapp';
+        return `<div class="logoTile mk">${logoMark(190)}</div>` + T(B.name, 'head nmT', 'font-size:110px;margin-top:24px') + T(s.sub, 'sub up', 'font-size:46px') +
+          (s.rating ? `<div class="stars ltr up" style="margin-top:8px"><span>★★★★★</span> ${digits(s.rating)}</div>` : '') + T(s.cta || (RTL ? 'اطلب *الآن*' : 'Order *now*'), 'head ctaT', 'font-size:140px;margin-top:30px') +
+          `<div class="btnWrap"><div class="btn ${kind === 'whatsapp' ? 'whatsapp' : ''}">${BTN_ICONS[kind] || ''}${esc(b.text || '')}</div><svg width="900" height="260" viewBox="0 0 900 260"><path class="ring2" d="M450 18 C720 14 880 60 880 130 C880 205 700 244 450 244 C190 244 22 205 22 130 C22 62 170 22 420 22" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/></svg></div>` +
+          (s.phone ? `<div class="ltr head late" style="font-size:56px;margin-top:40px;font-weight:800">${esc(s.phone)}</div>` : '') + T(s.note, 'sub late', 'font-size:40px;margin-top:6px');
+      },
+      anim(el, t, k) {
+        const q = c => [...el.querySelectorAll(c)];
+        S.popIn(el.querySelector('.mk'), t + .05);
+        tl.from(q('.nmT, .up'), { y: 50, opacity: 0, duration: .4, stagger: .1 }, t + .3 * k);
+        S.textIn(el.querySelector('.ctaT'), t + .65 * k);
+        S.popIn(el.querySelector('.btn'), t + 1.05 * k);
+        if (q('.late').length) tl.from(q('.late'), { y: 40, opacity: 0, duration: .35, stagger: .1 }, t + 1.25 * k);
+        draw(el.querySelector('.ring2'), t + 1.4 * k, .7);
+        tl.to(el.querySelector('.btn'), { scale: 1.06, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, t + 1.8 * k);
+      } },
+  };
+
+  // ================= ASSEMBLE =================
+  S.setup && S.setup();
+  const surfVars = sf => Object.entries(sf).map(([key, v]) => `--${key}:${v}`).join(';');
+  let t = 0, prev = null; const SCENE_TIMES = [];
+  (AD.scenes || []).forEach((s, i) => {
+    const def = SCENES[s.type]; if (!def) { console.error('unknown scene type', s.type); return; }
+    const sf = Object.assign({}, S.surface(i), s.surface || {});
+    const el = document.createElement('div'); el.className = 'scene sc-' + s.type;
+    el.setAttribute('style', surfVars(sf));
+    el.innerHTML = (S.sceneExtra ? S.sceneExtra(s) : '') + `<div class="inner">${def.build(s)}</div>`;
+    stage.insertBefore(el, document.getElementById('swoosh') || document.getElementById('flash') || stage.querySelector('.ovl'));
+    const k = S.speed; const dur = (s.dur || def.dur) * k;
+    if (!prev) tl.set(el, { opacity: 1 }, 0); else { S.transition(t, prev, el, sf); tl.set(prev, { opacity: 0 }, t + .7); }
+    def.anim(el, t, k, s); S.onScene && S.onScene(el, t, dur);
+    SCENE_TIMES.push({ type: s.type, start: +t.toFixed(2), dur: +dur.toFixed(2) });
+    t += dur; prev = el;
+  });
+  tl.set({}, {}, t);
+  window.tl = tl; window.DURATION = +t.toFixed(2); window.SCENE_TIMES = SCENE_TIMES;
+  window.CUES = Object.assign(CUES, { mood: S.mood, bpm: S.bpm, duration: window.DURATION, style: STYLE_NAME });
+  window.AD_STYLES = Object.fromEntries(Object.entries(STYLES).map(([n, v]) => [n, v.label]));
+  if (!location.search.includes('render')) { tl.repeat(-1); tl.play(); }
+})();
