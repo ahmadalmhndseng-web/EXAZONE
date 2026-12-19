@@ -1,0 +1,22 @@
+{
+  "name": "cafe-pop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/changa": "^5.3.1",
+    "@fontsource/lalezar": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/tajawal": "^5.3.1",
+    "gsap": "^3.15.1"
+  }
+}
