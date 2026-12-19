@@ -1,5 +1,26 @@
 {
   "skills": {
+    "ad-creative": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "d5938e4e53e60fc935906faf8288ba17c455632efd1b4b8b95eb99fcee2a268b",
+      "skillPath": "skills/ad-creative/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "content-strategy": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "97dc068369c333513f644050f39315cb745d73d4",
       "computedHash": "eef1286b68248a1e06278bc21833a44f61d0bc9bea17a3191cc2a254b15313c7",
@@ -26,6 +47,13 @@
       "computedHash": "7caabe833b4754547172f08c37654a237212b8fa91852f68c722c8c9aee4914b",
       "skillPath": "skills/reverse-any-video/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
     "talking-head-recut": {
