@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# local tools and secrets
+.env
+.venv-whisper/
+.claude/skills/facecammaxxing/.venv/
+.claude/skills/facecammaxxing/models/
