@@ -28,6 +28,34 @@
       "source": "arabagentskills/skills",
       "sourceType": "github"
     },
+    "arabic-hooks": {
+      "commit": "3f3840df23689373c26f6f316b7d966d4fb72b18",
+      "computedHash": "94b29d42dda6dc0dad57e0129922d6ec86c06f16460927e42b8968372122ee0d",
+      "skillPath": "skills/arabic-hooks/SKILL.md",
+      "source": "alfaris/full-production-studio",
+      "sourceType": "github"
+    },
+    "arabic-motion-graphics": {
+      "commit": "c437efea1daf9b1fce2b86f92a4098f2fd9df4bc",
+      "computedHash": "2a1bbbd91a557ff3913c3e41ad8ef84267cf3b645cd6f19bb8f8fd7f35593086",
+      "skillPath": "skills/arabic-motion-graphics/SKILL.md",
+      "source": "sudadom/arabic-motion-graphics-skill",
+      "sourceType": "github"
+    },
+    "arabic-motion-typography": {
+      "commit": "3f3840df23689373c26f6f316b7d966d4fb72b18",
+      "computedHash": "fa9257d2ff9b7bae68ccaf6b1f0cd6b42a466e9b2c9b1656dcc06187915c3666",
+      "skillPath": "skills/arabic-motion-typography/SKILL.md",
+      "source": "alfaris/full-production-studio",
+      "sourceType": "github"
+    },
+    "arabic-transcript-cleanup": {
+      "commit": "3f3840df23689373c26f6f316b7d966d4fb72b18",
+      "computedHash": "ce0723a67b7d09464ea8b348eb0eef537c36233c22754f3c0dee9d2d53a895f3",
+      "skillPath": "skills/arabic-transcript-cleanup/SKILL.md",
+      "source": "alfaris/full-production-studio",
+      "sourceType": "github"
+    },
     "arabic-writing": {
       "commit": "7001831e49a510f499a22368966fd14fc271b493",
       "computedHash": "08228373c6040b06fad692db5e04fab91ce47566cad7edaceb3fd1e481adc596",
@@ -54,6 +82,20 @@
       "computedHash": "eef1286b68248a1e06278bc21833a44f61d0bc9bea17a3191cc2a254b15313c7",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "humanizer-ar-egt": {
+      "commit": "ce81047931f9f092467525dd9e2ca1e078632215",
+      "computedHash": "d2eeb457e584963e28bc6e7e0527627948d50e77a4a779f99ca2bf6513a11231",
+      "skillPath": "skills/humanizer-ar-egt/SKILL.md",
+      "source": "othmanadi/humanizer-semitic",
+      "sourceType": "github"
+    },
+    "humanizer-ar-msa": {
+      "commit": "ce81047931f9f092467525dd9e2ca1e078632215",
+      "computedHash": "1471403179a7f1fcc0c0abb539c1217d4f5e34ab2dcb7266e853878bdfcc1264",
+      "skillPath": "skills/humanizer-ar-msa/SKILL.md",
+      "source": "othmanadi/humanizer-semitic",
       "sourceType": "github"
     },
     "hyperframes": {
