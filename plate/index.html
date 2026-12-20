@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLATE — The Art of Five</title>
+<meta name="claude:search" content="PLATE — The Art of Five is a single-screen restaurant website with five signature dishes shown on identical white porcelain plates from directly overhead. Browse the oversized slider, pick a portion, read ingredients and allergens, and order through a persistent cart with delivery or pickup. Pure white editorial design with orange accents; also called a restaurant menu slider or food ordering page.">
+<meta name="description" content="Five signature dishes, one plate. PLATE — The Art of Five.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23FF7900' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FF7900'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda-italic.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-mono-500.woff2) format("woff2")}
+
+:root{
+  --orange:#FF7900; --orange-d:#e56d00; --ink:#14110d; --text:#55524d; --mute:#8d8a85; --line:#ebe9e6; --paper:#fff;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.65,0,.15,1); --out:cubic-bezier(.2,.8,.2,1);
+  --dur:700ms;
+  --pad:clamp(20px,3.6vw,64px);
+  --nav:76px;
+  --t:clamp(52px,9.4vh,84px); --gap:clamp(8px,1.7vh,18px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* ───────── nav ───────── */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);z-index:30;background:linear-gradient(#fff 60%,rgba(255,255,255,0))}
+.brand{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink)}
+.brand b{font:600 22px/1 var(--serif);letter-spacing:.26em;margin-right:-.26em}
+.brand i{width:1px;height:12px;background:#cfccc7;align-self:center}
+.brand small{font:600 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.links{display:flex;gap:clamp(18px,3vw,44px);position:absolute;left:50%;transform:translateX(-50%)}
+.links button{font:600 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:10px 0;position:relative;transition:color .3s}
+.links button:hover,.links button[aria-current]{color:var(--ink)}
+.links button[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange)}
+.cartBtn{display:flex;align-items:center;gap:10px;font:600 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 4px}
+.cartBtn .n{min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font:500 11px/1 var(--mono);letter-spacing:0;background:var(--line);color:var(--ink);transition:background .3s,color .3s}
+.cartBtn.has .n{background:var(--orange);color:var(--ink)}
+.cartBtn .tot{font:400 12px/1 var(--mono);letter-spacing:0;color:var(--mute)}
+
+/* ───────── layout ───────── */
+.app{height:100dvh;padding-top:var(--nav);display:grid;grid-template-columns:minmax(330px,35vw) 1fr clamp(108px,9.2vw,148px);grid-template-areas:"info stage thumbs";position:relative}
+.info{grid-area:info;position:relative;z-index:5;padding:0 0 clamp(18px,3.4vh,40px) var(--pad);display:flex;flex-direction:column;justify-content:center;min-height:0}
+.stage{grid-area:stage;position:relative;container-type:size;min-width:0;min-height:0}
+.thumbs{grid-area:thumbs;position:relative;z-index:5;display:flex;align-items:center;justify-content:center;padding-right:clamp(12px,2.2vw,40px)}
+
+/* ───────── info ───────── */
+.meta{display:flex;align-items:center;gap:14px;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:clamp(14px,3vh,34px)}
+.meta .idx{font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink)}
+.meta .idx b{color:var(--orange);font-weight:500}
+.meta .bar{width:34px;height:1px;background:var(--orange)}
+h1{font-family:var(--serif);font-weight:500;font-size:min(4.9vw,10vh);line-height:.94;letter-spacing:-.025em;margin-bottom:clamp(14px,3vh,30px);white-space:nowrap}
+h1 span{display:block}
+h1 .l2{font-style:italic;font-weight:400;color:var(--ink);padding-left:.06em}
+.desc{font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.7;color:var(--text);max-width:36ch;margin-bottom:clamp(14px,3vh,30px)}
+.priceRow{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(12px,2vh,20px)}
+.price{font:500 clamp(26px,2.3vw,34px)/1 var(--mono);letter-spacing:-.03em}
+.unit{font:400 11.5px/1 var(--mono);color:var(--mute)}
+.portions{display:flex;gap:6px;margin-bottom:clamp(14px,2.6vh,26px);flex-wrap:wrap}
+.portion{padding:11px 16px 10px;border:1px solid var(--line);border-radius:999px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text);transition:border-color .3s,color .3s,background .3s}
+.portion:hover{border-color:#cfccc7}
+.portion[aria-checked=true]{border-color:var(--orange);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--orange)}
+.actions{display:flex;align-items:center;gap:12px;margin-bottom:clamp(12px,2.2vh,22px)}
+.qty{display:flex;align-items:center;height:52px;border:1px solid var(--line);border-radius:999px;padding:0 6px}
+.qty button{width:34px;height:34px;border-radius:50%;font:400 18px/1 var(--sans);color:var(--text);transition:background .2s}
+.qty button:hover{background:#f4f2ef}
+.qty output{min-width:26px;text-align:center;font:500 14px/1 var(--mono)}
+.order{height:52px;padding:0 30px 0 32px;border-radius:999px;background:var(--orange);color:var(--ink);font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:14px;transition:background .25s,transform .25s var(--out),box-shadow .25s}
+.order svg{width:18px;height:18px;transition:transform .3s var(--out)}
+.order:hover{background:var(--orange-d);transform:translateY(-1px);box-shadow:0 14px 28px -14px rgba(255,121,0,.8)}
+.order:hover svg{transform:translateX(4px)}
+.order:active{transform:translateY(0)}
+.detailsBtn{align-self:flex-start;display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.detailsBtn span{color:var(--orange);font:500 15px/1 var(--mono);transition:transform .3s var(--out)}
+.detailsBtn:hover span{transform:rotate(90deg)}
+.pager{display:flex;align-items:center;gap:8px;margin-top:clamp(12px,3vh,34px)}
+.pager button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s,background .3s}
+.pager button:hover{border-color:var(--orange)}
+.pager svg{width:16px;height:16px}
+.pager span{font:400 10.5px/1 var(--mono);color:var(--mute);margin-left:10px;letter-spacing:.04em}
+
+/* details panel */
+.detail{position:absolute;inset:0 0 0 0;z-index:10;background:#fff;padding:0 clamp(20px,2.4vw,40px) 0 var(--pad);display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform:translateX(-18px);transition:opacity .45s var(--out),transform .45s var(--out),visibility 0s .45s}
+.detail.open{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--out),transform .45s var(--out)}
+.detail h2{font:500 clamp(26px,2.3vw,36px)/1.05 var(--serif);letter-spacing:-.015em;margin-bottom:6px}
+.detail h2 em{font-weight:400}
+.detail h3{font:600 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:clamp(14px,3vh,28px) 0 12px;display:flex;align-items:center;gap:10px}
+.detail h3::before{content:"";width:18px;height:1px;background:var(--orange)}
+.detail ul{list-style:none;columns:2;column-gap:22px;font-size:13.5px;line-height:1.5;color:var(--text)}
+.detail li{padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px 8px;border:1px solid var(--line);border-radius:999px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.chip.al::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.detail .note{font-size:11.5px;line-height:1.6;color:var(--mute);margin-top:14px;max-width:44ch}
+.detail .close{position:absolute;top:2px;right:clamp(14px,2vw,32px);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.detail .close:hover{border-color:var(--orange)}
+
+/* ───────── stage ───────── */
+.slide{--S:min(99cqh,120cqw);position:absolute;left:50%;top:50%;width:var(--S);height:var(--S);margin:calc(var(--S)/-2) 0 0 calc(var(--S)/-2);visibility:hidden;will-change:transform,opacity;pointer-events:none}
+.slide.on{visibility:visible}
+.slide canvas,.slide img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.slide.photo img{object-fit:cover}
+
+/* ───────── thumbs ───────── */
+.rail{position:relative;display:flex;flex-direction:column;gap:var(--gap);padding-left:34px}
+.thumb{width:var(--t);height:var(--t);border-radius:50%;position:relative;opacity:.5;transform:scale(.88);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);display:block}
+.thumb canvas,.thumb img{width:100%;height:100%;border-radius:50%;display:block;opacity:0;transition:opacity .6s}
+.thumb.ready canvas,.thumb.ready img{opacity:1}
+.thumb:hover{opacity:.85}
+.thumb[aria-current=true]{opacity:1;transform:scale(1)}
+.thumb::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--orange);opacity:0;transform:scale(.92);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.thumb[aria-current=true]::after{opacity:1;transform:none}
+.thumb em{position:absolute;left:-24px;top:50%;transform:translateY(-50%);font:400 10px/1 var(--mono);color:var(--mute);font-style:normal;transition:color var(--dur)}
+.thumb[aria-current=true] em{color:var(--orange)}
+.marker{position:absolute;left:0;top:0;width:2px;height:var(--t);background:var(--orange);border-radius:2px;transform:translateY(calc(var(--i,0)*(var(--t) + var(--gap))));transition:transform var(--dur) var(--ease)}
+
+/* ───────── cart drawer ───────── */
+.scrim{position:fixed;inset:0;background:rgba(20,17,13,.22);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;z-index:40}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s;box-shadow:-30px 0 60px -40px rgba(20,17,13,.35)}
+.drawer.on{transform:none;visibility:visible;transition:transform .55s var(--ease)}
+.dHead{display:flex;align-items:center;justify-content:space-between;padding:26px 30px 18px}
+.dHead h2{font:500 30px/1 var(--serif);letter-spacing:-.02em}
+.dHead h2 em{font-weight:400}
+.xbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s}
+.xbtn:hover{border-color:var(--orange)}
+.xbtn svg{width:14px;height:14px}
+.dBody{flex:1;overflow:auto;padding:0 30px;scrollbar-width:thin}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f5f3f0;border-radius:999px;padding:4px;margin:6px 0 16px;position:relative}
+.seg button{position:relative;z-index:1;padding:13px 0 12px;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.seg button[aria-checked=true]{color:var(--ink)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:transform .45s var(--ease)}
+.seg[data-mode=pickup] i{transform:translateX(100%)}
+.fulfil{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:8px;font-size:13px;color:var(--text);line-height:1.55}
+.fulfil label{display:block;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:9px}
+.fulfil input,.fulfil select{width:100%;font:500 14px/1.2 var(--sans);color:var(--ink);padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;outline:0;appearance:none;-webkit-appearance:none}
+.fulfil input:focus,.fulfil select:focus{border-color:var(--orange)}
+.fulfil input.err{border-color:#d33}
+.fulfil .eta{margin-top:10px;font:400 11.5px/1.4 var(--mono);color:var(--mute)}
+.errmsg{color:#c62828;font-size:12px;margin-top:8px}
+.lines{list-style:none;margin-top:8px}
+.line{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .ph{width:62px;height:62px}
+.line .ph canvas,.line .ph img{width:100%;height:100%;border-radius:50%;display:block}
+.line h4{font:500 19px/1.1 var(--serif);letter-spacing:-.01em}
+.line .sub{font:400 11px/1.4 var(--mono);color:var(--mute);margin:5px 0 9px}
+.line .q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:30px}
+.line .q button{width:28px;height:28px;font-size:15px;color:var(--text)}
+.line .q output{min-width:22px;text-align:center;font:500 12px/1 var(--mono)}
+.line .rt{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.line .rt b{font:500 14px/1 var(--mono)}
+.line .rm{font:600 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid transparent}
+.line .rm:hover{color:var(--ink);border-color:var(--ink)}
+.empty{text-align:center;padding:56px 10px;color:var(--text)}
+.empty h3{font:500 26px/1.1 var(--serif);margin-bottom:10px;color:var(--ink)}
+.empty p{font-size:13.5px;line-height:1.6;margin-bottom:22px}
+.ghost{padding:14px 26px;border:1px solid var(--ink);border-radius:999px;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.ghost:hover{background:var(--ink);color:#fff}
+.dFoot{padding:20px 30px 26px;border-top:1px solid var(--line);background:#fff}
+.sum{display:grid;gap:9px;margin-bottom:16px;font-size:13px;color:var(--text)}
+.sum div{display:flex;justify-content:space-between}
+.sum span:last-child{font-family:var(--mono);color:var(--ink)}
+.sum .total{padding-top:12px;margin-top:4px;border-top:1px solid var(--line);align-items:baseline;color:var(--ink);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.sum .total span:last-child{font-size:24px;letter-spacing:-.03em;font-weight:500}
+.sum .hint{font-size:11.5px;color:var(--mute)}
+.sum .hint b{color:var(--orange);font-weight:600}
+.place{width:100%;height:56px;border-radius:999px;background:var(--orange);color:var(--ink);font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;transition:background .25s,opacity .25s}
+.place:hover{background:var(--orange-d)}
+.place:disabled{opacity:.35;cursor:not-allowed}
+.fine{text-align:center;font-size:10.5px;color:var(--mute);margin-top:12px}
+.done{text-align:center;padding:50px 6px}
+.done .ring{width:68px;height:68px;border-radius:50%;border:1.5px solid var(--orange);margin:0 auto 24px;display:grid;place-items:center}
+.done .ring svg{width:26px;height:26px;stroke:var(--orange)}
+.done h3{font:500 34px/1.05 var(--serif);letter-spacing:-.02em;margin-bottom:12px}
+.done h3 em{font-weight:400}
+.done p{font-size:13.5px;line-height:1.7;color:var(--text);margin-bottom:6px}
+.done .no{font:500 13px/1 var(--mono);color:var(--ink);margin:18px 0 28px}
+
+/* info dialog */
+dialog{border:0;padding:0;background:#fff;max-width:min(520px,92vw);width:100%;margin:auto;border-radius:4px;box-shadow:0 40px 100px -30px rgba(20,17,13,.45);color:var(--ink)}
+dialog::backdrop{background:rgba(20,17,13,.28)}
+dialog .in{padding:40px 40px 36px;position:relative}
+dialog h2{font:500 38px/1 var(--serif);letter-spacing:-.02em;margin-bottom:18px}
+dialog h2 em{font-weight:400}
+dialog p{font-size:14.5px;line-height:1.75;color:var(--text)}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin-top:6px;font-size:14px}
+dialog dt{color:var(--mute)} dialog dd{font-family:var(--mono);font-size:13px}
+dialog .close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+
+.bump{animation:bump .5s var(--out)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:15px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s var(--out);z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--orange)}
+
+/* ───────── responsive ───────── */
+@media (max-width:1100px){
+  .app{grid-template-columns:minmax(300px,38vw) 1fr 110px}
+  h1{font-size:min(5.2vw,9.4vh)}
+  .links{display:none}
+}
+@media (max-width:820px){
+  :root{--nav:60px;--t:clamp(46px,7.4vh,60px);--gap:10px}
+  .brand small,.brand i{display:none}
+  .cartBtn .tot{display:none}
+  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,40fr) auto minmax(0,auto);grid-template-areas:"stage" "thumbs" "info";overflow:hidden}
+  .stage{min-height:0}
+  .slide{--S:min(112cqh,106cqw)}
+  .thumbs{padding:6px 0 4px}
+  .rail{flex-direction:row;padding:0 0 12px}
+  .thumb em{display:none}
+  .marker{top:auto;bottom:0;left:0;width:var(--t);height:2px;transform:translateX(calc(var(--i,0)*(var(--t) + var(--gap))))}
+  .info{padding:6px var(--pad) 14px;justify-content:flex-start;overflow-y:auto;min-height:0}
+  .meta{margin-bottom:8px}
+  h1{font-size:clamp(34px,10.6vw,52px);margin-bottom:10px;line-height:.95}
+  h1 span{display:inline}
+  h1 .l2{margin-left:.22em}
+  .desc{font-size:13px;line-height:1.55;max-width:none;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .priceRow{margin-bottom:10px}
+  .portions{margin-bottom:12px;flex-wrap:nowrap}
+  .portion{padding:10px 12px 9px;font-size:9.5px;letter-spacing:.1em}
+  .actions{margin-bottom:8px}
+  .qty,.order{height:48px}
+  .order{flex:1;justify-content:center;padding:0 18px}
+  .pager{display:none}
+  .detail{padding:0 var(--pad);background:#fff}
+  .detail ul{columns:1;font-size:13px}
+  .detail ul{columns:2}
+  .toast{bottom:16px}
+}
+@media (max-width:820px) and (max-height:700px){ .desc{-webkit-line-clamp:2} .meta{display:none} }
+@media (max-height:720px) and (min-width:821px){
+  .desc{line-height:1.55;margin-bottom:12px}.meta{margin-bottom:12px}.pager{display:none}.portions{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important} .thumb,.marker,.thumb::after{transition-duration:.01ms!important} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#" aria-label="PLATE — The Art of Five"><b>PLATE</b><i></i><small>The Art of Five</small></a>
+  <nav class="links" aria-label="Primary">
+    <button type="button" aria-current="page" data-nav="menu">Menu</button>
+    <button type="button" data-nav="story">Story</button>
+    <button type="button" data-nav="visit">Visit</button>
+  </nav>
+  <button type="button" class="cartBtn" id="cartBtn" aria-haspopup="dialog" aria-controls="cart">Cart <span class="n" id="cartN">0</span><span class="tot" id="cartTot"></span></button>
+</header>
+
+<main class="app" id="app">
+  <section class="info" id="info" aria-live="polite">
+    <div class="meta swap"><span class="idx"><b id="idxNow">01</b> / <span id="idxAll">05</span></span><span class="bar"></span><span id="cat">Brunch</span></div>
+    <h1 id="title" class="swap"><span class="l1"></span><span class="l2"></span></h1>
+    <p class="desc swap" id="desc"></p>
+    <div class="priceRow swap"><div class="price" id="price">$0.00</div><div class="unit" id="unit"></div></div>
+    <div class="portions swap" id="portions" role="radiogroup" aria-label="Portion size"></div>
+    <div class="actions">
+      <div class="qty" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="Decrease quantity">−</button><output id="qVal" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
+      <button type="button" class="order" id="orderBtn">Order now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    </div>
+    <button type="button" class="detailsBtn swap" id="detailsBtn" aria-expanded="false" aria-controls="detail">Ingredients &amp; allergens <span>+</span></button>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="Previous dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" aria-label="Next dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      <span>← → / scroll</span>
+    </div>
+
+    <div class="detail" id="detail" role="region" aria-label="Ingredients and allergens">
+      <button type="button" class="close xbtn" id="detailClose" aria-label="Close details"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+      <h2 id="dName"></h2>
+      <h3>Ingredients</h3><ul id="dIng"></ul>
+      <h3>Allergens</h3><div class="chips" id="dAll"></div>
+      <h3>Dietary</h3><div class="chips" id="dDiet"></div>
+      <p class="note">Prepared in a kitchen that handles gluten, nuts, dairy, egg, fish and soy. Please tell us about any allergy when you order.</p>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Signature dishes"></section>
+
+  <aside class="thumbs" aria-label="Choose a dish"><div class="rail" id="rail"><span class="marker" id="marker"></span></div></aside>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Your order" aria-hidden="true">
+  <div class="dHead"><h2>Your <em>order</em></h2><button type="button" class="xbtn" id="cartClose" aria-label="Close cart"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button></div>
+  <div class="dBody" id="dBody"></div>
+  <div class="dFoot" id="dFoot"></div>
+</aside>
+
+<dialog id="infoDlg"><div class="in"><button type="button" class="close xbtn" id="dlgClose" aria-label="Close"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button><div id="dlgBody"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="menu.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
