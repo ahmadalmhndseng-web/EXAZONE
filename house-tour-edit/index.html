@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"CairoX";font-weight:700;src:url("fonts/cairo-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;}
+@font-face{font-family:"CairoX";font-weight:900;src:url("fonts/cairo-arabic-900-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;}
+@font-face{font-family:"CairoX";font-weight:700;src:url("fonts/cairo-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:"CairoX";font-weight:900;src:url("fonts/cairo-latin-900-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"CairoX",sans-serif;font-weight:900;direction:rtl}
+#vw{position:absolute;inset:0;transform-origin:50% 42%}
+#vid{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:contrast(1.07) saturate(1.14) brightness(1.03)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);z-index:3;pointer-events:none}
+#shade{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));z-index:3;opacity:0}
+.hook{position:absolute;left:0;right:0;top:300px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pill{padding:18px 46px;border-radius:60px;background:rgba(10,12,20,.78);color:#fff;font-size:68px;line-height:1.25;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.pill.price{background:#FFD23F;color:#10131c;font-size:76px}
+.chip{position:absolute;right:56px;top:210px;z-index:6;padding:14px 40px;border-radius:44px;background:rgba(10,12,20,.78);color:#fff;font-size:54px;border:3px solid #35E0D2;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.chip b{color:#35E0D2;margin-left:14px}
+.cta{position:absolute;left:90px;right:90px;top:1380px;z-index:6;padding:36px 30px;border-radius:40px;background:#FF3D6E;color:#fff;font-size:66px;text-align:center;box-shadow:0 26px 60px rgba(255,61,110,.45)}
+#prog{position:absolute;left:0;top:0;height:10px;width:1080px;background:#35E0D2;z-index:9;transform-origin:right center}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65.78" data-width="1080" data-height="1920">
+  <div id="vw"><video id="vid" data-start="0" data-duration="65.78" data-track-index="0" src="raw.mp4" muted playsinline></video></div>
+  <div id="vig"></div>
+  <div id="shade"></div>
+
+  <div class="hook" id="hook">
+    <div class="pill" id="h1">بيت للبيع في العظمية</div>
+    <div class="pill price" id="h2">سعر المتر 4 ونص فقط</div>
+  </div>
+
+  <div class="chip" id="c1"><b>◆</b>الصالون</div>
+  <div class="chip" id="c2"><b>◆</b>المطبخ</div>
+  <div class="chip" id="c3"><b>◆</b>المكتبة</div>
+  <div class="chip" id="c4"><b>◆</b>غرفة النوم</div>
+  <div class="chip" id="c5"><b>◆</b>الشارع</div>
+
+  <div class="cta" id="cta">احجز معاينتك الآن</div>
+  <div id="prog"></div>
+
+  <audio id="a-voice" data-start="0" data-duration="65.78" data-track-index="2" src="voice.m4a" data-volume="1"></audio>
+  <audio id="a-bed" data-start="0" data-duration="65.78" data-track-index="3" src="bed.m4a" data-volume="0.14"></audio>
+  <audio id="a-sfx" data-start="0" data-duration="65.78" data-track-index="4" src="sfx.m4a" data-volume="0.45"></audio>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const END = 65.78;
+const cuts = [0,6.067,8.4,12.8,16.733,19.333,26.5,28.833,34.533,38.767,41.8,43.9,46.233,53.167,56.033,57.467,59.667,63.167,END];
+
+/* camera: a slow push-in or pull-back inside every shot, so each cut lands on a fresh move */
+for (let i = 0; i < cuts.length - 1; i++) {
+  const a = i % 2 === 0 ? 1.0 : 1.07, b = i % 2 === 0 ? 1.07 : 1.0;
+  tl.fromTo("#vw", { scale: a }, { scale: b, duration: cuts[i+1] - cuts[i], ease: "sine.inOut", immediateRender: i === 0 }, cuts[i]);
+}
+
+/* hook (0.3 – 3.4s) */
+tl.to("#shade", { opacity: 1, duration: 0.4 }, 0.2);
+tl.from("#h1", { y: -60, scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.4);
+tl.from("#h2", { y: 60, scale: 0.8, opacity: 0, duration: 0.6, ease: "back.out(1.8)" }, 0.8);
+tl.to("#hook", { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, 3.2);
+tl.to("#shade", { opacity: 0, duration: 0.4 }, 3.2);
+
+/* room chips: slide in from the edge, hold, slide out */
+const chips = [["#c1", 22.3, 26.2], ["#c2", 29.4, 33.5], ["#c3", 44.2, 46.0], ["#c4", 51.4, 55.6], ["#c5", 57.8, 62.0]];
+chips.forEach(([id, a, b]) => {
+  tl.from(id, { x: 260, opacity: 0, duration: 0.5, ease: "expo.out" }, a);
+  tl.to(id, { x: 260, opacity: 0, duration: 0.4, ease: "power2.in" }, b);
+});
+
+/* CTA at the end, above the burned-in price line */
+tl.from("#cta", { y: 120, scale: 0.7, opacity: 0, duration: 0.7, ease: "back.out(1.8)" }, 62.6);
+
+tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: END, ease: "none" }, 0);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
