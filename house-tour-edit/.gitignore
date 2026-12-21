@@ -1,4 +1,7 @@
 raw.mp4
+raw_ext.mp4
+house-tour*.mp4
+render.log
 renders/
 .hyperframes/
 *.wav
