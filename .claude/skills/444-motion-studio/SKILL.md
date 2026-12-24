@@ -1,6 +1,6 @@
 ---
 name: 444-motion-studio
-description: Directs, builds, inspects, and exports studio-grade 3D films, motion graphics, and interactive worlds with Claude Opus 5.6. Routes each shot to the right engine (Claude 3D Builds, Three.js r187, Blender 5.2 LTS + MCP, HyperFrames, or Unreal 5.9), enforces a single deterministic timing.json clock, runs blind A/B visual QA + hex color probes + loop seam checks, synthesizes frame-locked sound, and masters bt709 MP4 video.
+description: Directs, builds, inspects, and exports studio-grade 3D films, motion graphics, and interactive worlds with Claude Opus 5.6. Routes each shot to the right engine (Claude 3D Builds, Three.js r187, Blender 5.2 LTS + MCP, HyperFrames, or Unreal 5.9), enforces a single deterministic timing.json clock, runs blind A/B visual QA + hex color probes + loop seam checks, synthesizes frame-locked sound, and masters bt709 MP4 video. Use when the user asks for a 3D film or 3D product shot, a mechanical or photoreal hero prop, an interactive 3D/WebGL world, a mixed-engine launch film, or names 444 or Motion Studio (فيلم 3D، موشن ثلاثي الأبعاد، مشهد تفاعلي). Not for cutting talking-head footage, captions, or a 2D brand showreel; use the dedicated skills for those.
 license: MIT
 ---
 
@@ -55,11 +55,11 @@ Before encoding the master file, verify with lightweight Python checks (Pillow +
 - **Contact & clipping:** zero mesh penetration frames between props and characters.
 - **Loop seam check:** pixel delta between final frame and frame 0 stays at or below the 90th percentile of normal frame-to-frame motion.
 - **Procedural audio (`Tone.js` / `MMAudio` / Python synth):** every visual hit peaks **1 frame after** contact, never early. Layer low body (<80 Hz) + crisp click. Duck music bed 8-10 dB on hits with 0.2s recovery. Master at `-14 LUFS`, true peak `<= -1 dBTP`, and verify via exported spectrogram PNG.
-- **FFmpeg master encode:** always include `-nostdin` (prevents agent hangs) and explicit `bt709` color tags (`-colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart`).
+- **FFmpeg master encode:** always include `-nostdin` (prevents agent hangs) and, for RGB/PNG frames, convert to bt709 as well as tagging it (`-vf "scale=out_color_matrix=bt709:out_range=tv" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart`). Tags alone leave bt601 pixels labeled bt709, which shifts brand colors. If the command already has a `-vf` chain, append the `scale` step to it. Re-run the color probe on a frame decoded from the final MP4.
 
 ## 6. Post-Shot Debrief (Keep Rules Under 80 Lines)
 
 After every finished clip:
 1. Note the single bug or bottleneck that cost the most time.
 2. Add at most 3 lines to your project `CLAUDE.md` or automated checker.
-3. Delete 2 lines that added no value.
+3. Propose up to 2 lines that added no value for removal. Show them to the user and delete them only after an explicit yes; this always needs permission, whatever the checking budget in section 1 says.
