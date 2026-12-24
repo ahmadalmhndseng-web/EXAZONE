@@ -1,0 +1,1 @@
+{"name":"ahmed-edit-reel","private":true,"type":"module","scripts":{"check":"node capture.mjs check","render":"node capture.mjs render"},"dependencies":{"@fontsource-variable/alexandria":"^5.3.1","@fontsource-variable/cairo":"^5.3.1","@fontsource-variable/rubik":"^5.3.1"}}

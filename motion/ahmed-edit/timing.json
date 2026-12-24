@@ -1,0 +1,17 @@
+{
+  "fps": 60, "duration": 15, "bpm": 120, "size": [1080, 1920],
+  "palette": { "ink": "#121014", "bone": "#f4efe5", "cobalt": "#2436f0", "tangerine": "#ff5a1f", "lime": "#d2f53c", "grey": "#8d8a86" },
+  "scenes": { "hook": 0, "titleRaw": 2.5, "timeline": 3.5, "titleMotion": 6.5, "curve": 7.5, "shapes": 8.25, "rows": 9.25, "match": 10, "burst": 11, "lockup": 11.5 },
+  "sweep": [1.2, 1.95],
+  "steps": { "cut": 3.5, "colour": 4.25, "sound": 5.0, "text": 5.75 },
+  "razor": [3.75, 4.0],
+  "captions": [5.75, 6.0, 6.25],
+  "shapeEvery": 0.25, "matchEvery": 0.125,
+  "lock": { "name": 11.5, "edit": 12.0, "s1": 12.5, "s2": 12.75, "cta": 13.25 },
+  "copy": {
+    "hookA": "فيديوك", "hookRaw": "خام؟", "hookDone": "جاهز",
+    "titleRaw": ["مونتاج", "فيديو", "الخام"], "steps": ["قص", "تلوين", "صوت", "نصوص"],
+    "captions": ["نص", "يتحرك", "على الإيقاع"], "titleMotion": ["موشن", "كرافيك"],
+    "name": "ahmed", "edit": "edit", "s1": "مونتاج موشن كرافيك", "s2": "مونتاج فيديو الخام", "cta": "أرسل فيديوك الخام"
+  }
+}
