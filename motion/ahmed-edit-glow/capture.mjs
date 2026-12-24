@@ -29,11 +29,12 @@ if (mode === 'stills') {
   for (const t of times) { const ok = a[t] === b[t]; console.log(`repeat t=${t}: ${ok ? 'identical' : 'DIFFERENT'}`); if (!ok) process.exitCode = 1; }
 } else if (mode === 'render') {
   const out = path.join(root, 'out'), frames = path.join(out, 'frames'), n = T.fps * T.duration, jobs = 4;
-  fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
+  const [from, to] = rest.length ? rest.map(v => Math.round(v * T.fps)) : [0, n];   // render <start s> <end s> redoes one part
+  if (!rest.length) fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
   await Promise.all(Array.from({ length: jobs }, async (_, j) => { const p = await open();
-    for (let i = j; i < n; i += jobs) fs.writeFileSync(path.join(frames, `${String(i).padStart(4, '0')}.png`), await shot(p, i / T.fps)); }));
+    for (let i = from + j; i < to; i += jobs) fs.writeFileSync(path.join(frames, `${String(i).padStart(4, '0')}.png`), await shot(p, i / T.fps)); }));
   const args = ['-nostdin', '-v', 'error', '-y', '-framerate', `${T.fps}`, '-i', path.join(frames, '%04d.png'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'silent.mp4')];
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '20M', '-bufsize', '30M', '-x264-params', 'aq-mode=3', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'silent.mp4')];
   process.exitCode = await new Promise(ok => spawn('ffmpeg', args, { stdio: 'inherit' }).on('close', ok));
 }
 await browser.close(); server.close();

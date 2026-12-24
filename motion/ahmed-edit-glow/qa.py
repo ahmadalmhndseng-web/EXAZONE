@@ -22,9 +22,11 @@ for i in range(0, len(Y) - 4, 2):
 worst = max(sum(t <= e[0] < t + 1 for e in ev) for t in np.arange(0, 14, .1)); R[f"flash swings in the worst second: {worst} (limit 6)"] = worst <= 6
 e = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-af", "ebur128=peak=true:framelog=quiet", "-f", "null", "-"], stderr=subprocess.PIPE, text=True).stderr
 I, pk = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+)", e)[-1]); R[f"{I} LUFS, true peak {pk} dBTP"] = abs(I + 14) <= 1 and pk <= -1
-A = np.frombuffer(ff("-i", f, "-ac", "1", "-ar", "48000", "-f", "s16le", "-"), np.int16).astype(np.float32) / 32768; late = []
-for t in (1.75, 5.35, 7.0, 9.0, 9.5, 14.0):
-    env = np.abs(A[int((t - .03) * 48000):int((t + .08) * 48000)]).reshape(-1, 48).max(1); late.append((np.argmax(env > env.max() / 2) - 30) / 1000 * 60)   # first millisecond above half the local peak
+band = lambda flt: np.frombuffer(ff("-i", f, "-af", flt, "-ac", "1", "-ar", "48000", "-f", "s16le", "-"), np.int16).astype(np.float32) / 32768
+# clicks and snaps are timed above 1.5 kHz; the logo boom is timed below 150 Hz, because a riser leads into it on purpose
+hi, lo, late = band("highpass=f=1500:p=2,highpass=f=1500:p=2"), band("lowpass=f=150:p=2"), []
+for t, A in ((1.75, lo), (5.35, hi), (7.0, hi), (9.0, hi), (9.5, hi), (14.0, hi)):
+    i0 = int(round((t - .03) * 48000)); env = np.abs(A[i0:i0 + 110 * 48]).reshape(-1, 48).max(1); late.append((np.argmax(env > env.max() / 2) - 30) / 1000 * 60)   # first millisecond above half the local peak
 R["sound after picture, in frames: " + " ".join(f"{q:.1f}" for q in late)] = all(-.3 <= q <= 3 for q in late)
 for k, ok in R.items(): print("PASS" if ok else "FAIL", k)
 sys.exit(not all(R.values()))

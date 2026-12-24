@@ -144,7 +144,7 @@ function work(t) {
 
 // ---- 4. the finished reel, full screen, cut on the beat
 function reel(t) {
-  const K = T.words, i = K.reduce((n, k, j) => t >= k ? j : n, 0), u = t - K[i], out = inQ(prog(t, T.collapse - .22, .22)), p = outExpo(prog(u, 0, .35));
+  const K = T.words, i = K.reduce((n, k, j) => t >= k ? j : n, 0), u = t - K[i], out = inQ(prog(t, T.collapse - .15, .15)), p = outExpo(prog(u, 0, .35));
   x.save(); if (out > 0) { x.translate(W / 2, MY); x.scale(1 - .25 * out, 1 - .994 * out); x.translate(-W / 2, -MY); }
   shot('graded', 'baba'[i], [30, 3, 14, 26][i] * .8 + u * 22, 0, 0, W, H, { zoom: [1.06, 1.12, 1.3, 1.08][i] + .22 * (1 - p) + u * .06, dy: 150, dx: [0, 0, -60, 0][i] + 260 * (1 - p) * (i % 2 ? 1 : -1), rot: .05 * (1 - p) * (i % 2 ? 1 : -1) });
   const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, 'rgba(8,3,1,.86)'); g.addColorStop(1, 'rgba(8,3,1,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 900);
@@ -170,7 +170,7 @@ function end(t) {
     alpha(prog(t, E.cta + .08, .2), () => { text(C.cta, 66, 25, 70, P.white, 800); at(-w / 2 + 94, 0, 1 - .14 * press, 0, () => { x.fillStyle = P.ember; rr(-58, -58, 116, 116, 34); x.fill(); x.strokeStyle = P.white; x.lineWidth = 10; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(0, 25); x.lineTo(0, -25); x.moveTo(-21, -5); x.lineTo(0, -26); x.lineTo(21, -5); x.stroke(); }); });
     if (ring > 0 && ring < 1) { x.strokeStyle = rgba(P.hot, 1 - ring); x.lineWidth = 8 * (1 - ring); const g = 60 * outExpo(ring); rr(-w / 2 - g, -90 - g, w + 2 * g, 180 + 2 * g, 60 + g); x.stroke(); }
   });
-  if (t >= E.click - .5) { const c = outExpo(prog(t, E.click - .5, .42)); at(mix(700, 200, c), mix(1840, 1400, c), 1.4 - .16 * press, 0, pointer); }
+  if (t >= E.click - .5) { const c = outExpo(prog(t, E.click - .5, .42)); at(mix(700, 166, c), mix(1840, 1424, c), 1.4 - .16 * press, 0, pointer); }
 }
 
 const scenes = [[0, spark], [SP.logo, ui], [T.words[0], reel], [T.collapse, end]];
