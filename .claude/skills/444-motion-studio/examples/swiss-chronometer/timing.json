@@ -1,0 +1,13 @@
+{
+  "fps": 60,
+  "duration": 10,
+  "size": [1080, 1920],
+  "grid": { "x0": 60, "y0": 80, "module": 160, "cols": 6, "rows": 11 },
+  "palette": { "obsidian": "#0b0c0e", "chalk": "#f1efe8" },
+  "beats": { "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9 },
+  "words": ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"],
+  "groundFlip": 2.94,
+  "hand": { "form": 7.98, "sweepStart": 8.25, "sweepEnd": 9.62, "settled": 9.96 },
+  "rollToZero": 9.56,
+  "footer": { "in": 9.68, "out": 0.9, "text": ["Ten seconds,", "one revolution"] }
+}

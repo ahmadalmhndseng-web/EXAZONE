@@ -8,6 +8,10 @@ license: MIT
 
 Goal: take one clear creative brief and ship a film or interactive 3D shot that stops a feed on frame 1, with every frame reproducible and every defect measured in code.
 
+Bundled files, read only when needed:
+- `references/director-prompts.md`: 18 ready briefs by engine. When the user names one by number or subject, read it, then `references/director-prompts-notes.md` for what runs where and licence limits.
+- `examples/swiss-chronometer/`: brief 13, built. Reuse its `capture.mjs` (repeat-frame check, render) and `qa.py` for other browser films.
+
 ## 1. Opus 5.6 Effort, Cost & Look Rules
 
 - **Default effort:** run at `medium`. Promote only `director` and `reviewer` passes to `high`. Keep FFmpeg, capture, and audio glue at `low` (or Sonnet 5.6 on raw API). Avoid blind `max` effort: Artificial Analysis measured `$11.37/task` at `max` vs `$1.42/task` at `low` for only +6 points.

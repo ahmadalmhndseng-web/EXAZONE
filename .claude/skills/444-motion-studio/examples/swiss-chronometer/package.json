@@ -1,0 +1,13 @@
+{
+  "name": "swiss-chronometer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node capture.mjs check",
+    "render": "node capture.mjs render"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "gsap": "^3.15.1"
+  }
+}
