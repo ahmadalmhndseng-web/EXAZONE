@@ -24,10 +24,10 @@ from .media import read_audio
 
 ASPECT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 STOP = set("""و في من على عن الى إلى هذا هذه هذي ذلك التي الذي اللي هو هي هم انا أنا انت أنت نحن احنا كان كانت يكون مع او أو ثم لكن بس لان لأن اذا إذا كل بعد قبل
-راح رح مو ما لا لم لن قد يا اي أي شي شيء هاي هناك هنا اليوم جدا جداً كلش بكم لكم عليكم اهلا أهلا وسهلا مرحبا السلام
+الاول الأول الاولى الثاني الثانية الثالث الثالثة الرابع الخامس الاخير الأخير اول أول ثاني ثالث اغلب أغلب بعض حتى واحد اثنين ثلاثة راح رح مو ما لا لم لن قد يا اي أي شي شيء هاي هناك هنا اليوم جدا جداً كلش بكم لكم عليكم اهلا أهلا وسهلا مرحبا السلام
 the a an and or but so of to in on at for with from by is are was were be been it this that these those i you he she we they my your his her our their
 not no do does did have has had will would can could should just very here there what when how why who if then than as about into out up down all most
-one two three hello hi welcome today now going get make tell""".split())
+one two three first second third last next every some many much hello hi welcome today now going get make tell""".split())
 PUNCT = "،؛؟.,!?:;…\"'«»()[]"
 
 
@@ -129,7 +129,8 @@ def words_on_timeline(segs, analyses, fps):
 
 # --- captions -----------------------------------------------------------------------------------
 
-def group_words(words, max_words, max_chars=26, gap=0.45):
+def group_words(words, max_words, max_chars=26, gap=0.25):
+    """Break at pauses and sentence ends, so a caption does not run from one sentence into the next."""
     groups, cur = [], []
     for i, w in enumerate(words):
         if cur and (len(cur) >= max_words or w["s"] - cur[-1]["e"] > gap or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > max_chars

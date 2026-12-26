@@ -93,6 +93,15 @@ def test_caption_highlight_follows_the_spoken_word():
     assert render(lambda cv: draw.draw_captions(cv, layer, 2.0, 2.0)).sum() == 0
 
 
+def test_caption_words_never_touch_while_popping_in():
+    layer = {"font": SPEC, "size": 60, "x": 400, "y": 150, "color": "#ffffff", "anim_in": "pop", "highlight": {"mode": "pop", "color": "#ffe600"},
+             "stroke": {"width": 0.16, "color": "#000000"}, "word_space": 0.40,
+             "groups": [{"s": 0, "e": 2, "words": [{"w": "المحتوى", "s": 0, "e": 1}, {"w": "القوي", "s": 1, "e": 2}]}]}
+    for t in (0.12, 0.2, 0.3, 1.0, 1.1):
+        cols = np.flatnonzero(render(lambda cv: draw.draw_captions(cv, layer, t, 2.0))[..., 3].any(0))
+        assert np.diff(cols).max() > 3, t
+
+
 def test_captions_without_a_highlight():
     layer = {"font": SPEC, "size": 60, "x": 400, "y": 150, "color": "#ffffff", "anim_in": "none", "highlight": None,
              "groups": [{"s": 0, "e": 2, "words": [{"w": "أول", "s": 0, "e": 1}]}]}

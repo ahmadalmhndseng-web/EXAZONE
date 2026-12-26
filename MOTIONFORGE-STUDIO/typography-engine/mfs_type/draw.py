@@ -120,13 +120,20 @@ def draw_captions(cv, layer, t, length):
     if layer.get("box"):
         _box(cv, lay, layer["box"], size, ease.clamp(age / 0.08))
     active = max((i for i, w in enumerate(g["words"]) if w["s"] <= t), default=-1)
-    pseudo = {**layer, "stagger": 0.0}
+    pose = {**layer, "stagger": 0.0, "anim_out": "none", "out_time": 0}
+    by_word = layer.get("reveal", "group") == "word"
+    whole = animate.state(pose, 0, 1, age, 99, size)
+    if not by_word:  # the caption enters as one piece, so its words keep their distance
+        cx, cy = (lay.bounds[0] + lay.bounds[2]) / 2, (lay.bounds[1] + lay.bounds[3]) / 2
+        cv.translate(cx + whole["dx"], cy + whole["dy"])
+        cv.rotate(whole["rot"])
+        cv.scale(whole["sx"] or 1e-3, whole["sy"] or 1e-3)
+        cv.translate(-cx, -cy)
     for u in lay.units:
         if u.ink.isEmpty():
             continue
         w = g["words"][u.word]
-        reveal = layer.get("reveal", "group")
-        st = animate.state({**pseudo, "anim_out": "none", "out_time": 0}, 0, 1, (t - w["s"]) if reveal == "word" else age, 99, size)
+        st = animate.state(pose, 0, 1, t - w["s"], 99, size) if by_word else {**animate.state(pose, 0, 1, 50, 99, size), "alpha": whole["alpha"], "blur": whole["blur"]}
         if st["alpha"] <= 0:
             continue
         on = u.word == active

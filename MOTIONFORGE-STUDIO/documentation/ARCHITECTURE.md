@@ -92,4 +92,5 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
 * Matting targets **people**. Products and objects need a roto shape.
 * RobustVideoMatting is GPL-3.0: fine for making videos, but redistributing the studio with that model
   carries GPL obligations. It is downloaded, not committed.
+* The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

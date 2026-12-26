@@ -91,7 +91,7 @@ def _page(project, tl, report, n):
             what = x.get("text") or x.get("headline") or x.get("title") or x["type"].replace("_", " ")
         place = "behind the person" if x["id"] in behind else ""
         rows += f"<tr><td><code>{e(x['id'])}</code></td><td dir=auto>{e(str(what))}</td><td>{when}</td><td>{place}</td></tr>"
-    checks = "".join(f"<li class={i['level']}><b>{e(i['check'])}</b> <span dir=auto>{e(i['message'])}</span></li>" for i in report["items"])
+    checks = "".join(f"<li class={i['level']}><b>{e(i['check'])}</b> {e(i['message'])}</li>" for i in report["items"])
     history = "".join(f"<li><b>{e(d['reviewer'])}</b> {d['decision'].replace('_', ' ')} ({e(d['round'])}): <span dir=auto>{e(d['statement'])}</span></li>" for d in _decisions(project))
     return f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>{e(project.data['name'])}, review round {n}</title>

@@ -1,0 +1,66 @@
+# MotionForge Studio
+
+Automatic video editing with a person's approval before anything is exported. Standalone: it shares nothing with
+any other project.
+
+Give it talking-head footage or silent clips. It cuts the pauses, reframes to the face, cuts the person out of the
+background, puts type behind and in front of them, adds word-timed Arabic or English captions, graphics, music and
+effects, checks its own work, and shows you a preview. After you approve, it exports an MP4 and an editable layered project.
+
+## Install
+
+```bash
+./setup.sh          # own virtual environment, then about 1.2 GB of model downloads, each verified by checksum
+```
+
+Needs Python 3.11+ and FFmpeg with x264, ProRes and zscale. On Linux also `libegl1 libgl1`. No GPU needed.
+
+## Make a video
+
+```bash
+source .venv/bin/activate
+mfs new projects/client1 talk.mp4 --style viral --headline "سر التسويق" --cta "ابدأ اليوم" --cta-button "راسلنا" --cta-handle "@client"
+mfs edit projects/client1        # analyses the footage and builds the timeline
+mfs preview projects/client1     # renders, checks, opens a review round
+
+mfs layers projects/client1                                   # what is in the video, front to back
+mfs set projects/client1 hero-1 text "كلمات جديدة"             # change anything
+mfs move projects/client1 hero-1 front                        # or behind-subject
+mfs undo projects/client1
+
+mfs approve projects/client1 --reviewer "Name" --said "approved"
+mfs export projects/client1      # refused unless exactly this version was approved
+```
+
+Options for `new` and `edit`: `--style --aspect (9:16 4:5 1:1 16:9) --headline --keywords "a,b" --name --role --badge
+--cta --cta-button --cta-handle --max-duration --language --music none --brief file.json`.
+Add your own music or logo with `mfs add P song.mp3 --as music` and `mfs add P logo.png --as logo`; cuts and entrances
+follow the beat if the music has a steady one.
+
+## Styles
+
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro`.
+Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
+
+## What you get
+
+| Path in the project | Content |
+|---|---|
+| `renders/<name>-final.mp4` | H.264, full size, -14 LUFS |
+| `package/layers/*.mov` | plate, cut-out person and every graphic, ProRes with alpha |
+| `package/audio/*.wav` | voice, music and effects stems |
+| `package/timeline.xml` | stacks those layers in Premiere Pro or DaVinci Resolve |
+| `timeline.json` | the native editable project |
+| `sources/` | read-only, checksummed copies of your footage |
+
+## Good to know
+
+* **Read the captions before approving.** Speech recognition makes mistakes, more so in dialect. Fix a word with
+  `mfs set P captions groups.0.words.1.w "الناس"`. Running `mfs edit` again rebuilds the captions, so fix words last.
+* Cutting out works on **people**. For a product, draw a roto shape (see `documentation/TIMELINE.md`).
+* On a tight close-up there may be no room for type behind the person. The studio then leaves its own keywords out and
+  says so; a wider shot gives it space.
+* The built-in music is synthesised: free of rights, but simple. For client work, add a licensed track.
+* The layered package is large: about 85 MB per second of video. `mfs export --no-package` skips it.
+
+More: `documentation/ARCHITECTURE.md`, `documentation/TIMELINE.md`, `documentation/TESTING.md`.

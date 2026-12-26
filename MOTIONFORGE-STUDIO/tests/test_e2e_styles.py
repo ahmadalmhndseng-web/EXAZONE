@@ -26,6 +26,16 @@ def test_style_definition_refers_only_to_things_that_exist(name):
     assert set(s["graphics"]) <= set(GRAPHICS) | {"dust", "sparks", "confetti", "border", "corners"}
 
 
+def test_automatic_keywords_and_caption_breaks():
+    from mfs_core.director import group_words, pick_keywords
+    text = "السر الأول هو المحتوى القوي السر الثاني هو التصوير".split()
+    words = [{"w": w, "s": i * 0.6 + (0.35 if i >= 5 else 0), "e": i * 0.6 + 0.55 + (0.35 if i >= 5 else 0)} for i, w in enumerate(text)]
+    assert [w["w"] for w in pick_keywords(words, 2)] == ["المحتوى", "التصوير"]
+    groups = [[w["w"] for w in g["words"]] for g in group_words(words, 5)]
+    assert sum(groups, []) == text
+    assert ["المحتوى", "القوي", "السر"] not in [g[-3:] for g in groups] and any(g[0] == "السر" and "الثاني" in g for g in groups)
+
+
 def test_length_limit_ends_after_a_whole_word():
     from mfs_core.director import cut
     words = [{"w": "w", "s": i * 0.5 + 0.1, "e": i * 0.5 + 0.45} for i in range(12)]
