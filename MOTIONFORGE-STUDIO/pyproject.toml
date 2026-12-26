@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motionforge-studio"
+version = "0.1.0"
+description = "Standalone automatic video editing with human review"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "opencv-python-headless>=4.10",
+  "skia-python>=138",
+  "uharfbuzz>=0.45",
+  "fonttools[woff]>=4.55",
+  "onnxruntime>=1.20",
+  "ai-edge-litert>=2.0",
+  "sherpa-onnx>=1.12",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "edge-tts>=7"]
+
+[project.scripts]
+mfs = "mfs_core.cli:main"
+
+[tool.setuptools]
+packages = ["mfs_core", "mfs_footage", "mfs_isolation", "mfs_roto", "mfs_type", "mfs_motion", "mfs_comp", "mfs_audio", "mfs_timeline", "mfs_render", "mfs_review", "mfs_qc", "mfs_project"]
+
+[tool.setuptools.package-dir]
+mfs_core = "studio-core/mfs_core"
+mfs_footage = "footage-intelligence/mfs_footage"
+mfs_isolation = "subject-isolation/mfs_isolation"
+mfs_roto = "rotoscoping-engine/mfs_roto"
+mfs_type = "typography-engine/mfs_type"
+mfs_motion = "motion-graphics-engine/mfs_motion"
+mfs_comp = "smart-compositing/mfs_comp"
+mfs_audio = "audio-intelligence/mfs_audio"
+mfs_timeline = "layer-timeline/mfs_timeline"
+mfs_render = "render-engine/mfs_render"
+mfs_review = "review-engine/mfs_review"
+mfs_qc = "quality-control/mfs_qc"
+mfs_project = "project-manager/mfs_project"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs downloaded models or real footage"]
