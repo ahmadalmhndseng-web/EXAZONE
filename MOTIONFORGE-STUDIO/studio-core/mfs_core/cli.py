@@ -1,0 +1,214 @@
+"""mfs: the MotionForge Studio command line."""
+import argparse
+import json
+import sys
+import time
+
+from . import jsonio, models, paths
+from .errors import StudioError
+
+
+def _value(text):
+    """Numbers, lists and true/false are read as JSON; anything else is text."""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return text
+
+
+def _show(report):
+    mark = {"pass": "ok  ", "warn": "WARN", "fail": "FAIL"}
+    for i in report["items"]:
+        print(f"  {mark[i['level']]} {i['check']}: {i['message']}")
+
+
+def _brief(p, a):
+    b = p.data["brief"]
+    if a.brief:
+        b.update(jsonio.load(a.brief))
+    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music"):
+        if (v := getattr(a, k)) is not None:
+            b[k] = v
+    if a.keywords:
+        b["keywords"] = [k.strip() for k in a.keywords.split(",") if k.strip()]
+    if a.max_duration:
+        b["max_duration"] = a.max_duration
+    cta = {k: v for k, v in (("headline", a.cta), ("button", a.cta_button), ("handle", a.cta_handle)) if v}
+    if cta:
+        b["cta"] = {**(b.get("cta") or {}), **cta}
+    p.save()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="mfs", description="MotionForge Studio: automatic editing with human review")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    cmd = lambda n, h: sub.add_parser(n, help=h, description=h)
+    cmd("setup", "Download and verify the models")
+    cmd("doctor", "Check that everything the studio needs is present")
+    cmd("styles", "List the editing styles")
+    c = cmd("new", "Create a project from one or more videos")
+    c.add_argument("project")
+    c.add_argument("videos", nargs="+")
+    briefed = [c]
+    c = cmd("add", "Add a video, or an asset such as music or a logo")
+    c.add_argument("project")
+    c.add_argument("file")
+    c.add_argument("--as", dest="role", help="asset name: music, logo, or your own")
+    for n, h in (("analyze", "Study the footage again"), ("status", "Show where the project stands"), ("layers", "List the layers, front to back"),
+                 ("preview", "Render a preview, check it and open a review round"), ("undo", "Undo the last timeline change")):
+        cmd(n, h).add_argument("project")
+    c = cmd("edit", "Build the timeline automatically (keeps the old one in the undo history)")
+    c.add_argument("project")
+    briefed.append(c)
+    for c in briefed:
+        for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music"):
+            c.add_argument(f"--{o}")
+        c.add_argument("--max-duration", type=float)
+        c.add_argument("--brief", help="JSON file with any of these")
+    c = cmd("set", "Change one setting: mfs set P hero-1 text 'new words'   mfs set P audio music.gain_db -12")
+    for a in ("project", "target", "path", "value"):
+        c.add_argument(a)
+    c = cmd("move", "Restack a layer")
+    c.add_argument("project")
+    c.add_argument("layer")
+    c.add_argument("where", choices=["front", "behind-subject", "above", "below"])
+    c.add_argument("other", nargs="?")
+    c = cmd("add-layer", "Add a layer given as JSON")
+    c.add_argument("project")
+    c.add_argument("json")
+    c.add_argument("--behind-subject", action="store_true")
+    c = cmd("remove-layer", "Remove a layer")
+    c.add_argument("project")
+    c.add_argument("layer")
+    for n, h, w in (("approve", "Record a person's approval of the latest preview", "--said"), ("changes", "Record a person's change request", "--said")):
+        c = cmd(n, h)
+        c.add_argument("project")
+        c.add_argument("--reviewer", required=True, help="name of the person who decided")
+        c.add_argument(w, required=True, help="what they said, in their own words")
+    c = cmd("export", "Render the approved version: final MP4 and editable package")
+    c.add_argument("project")
+    c.add_argument("--no-package", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        return _run(a)
+    except (StudioError, ValueError, FileNotFoundError) as e:
+        print(f"mfs: {e}", file=sys.stderr)
+        return 1
+
+
+def _run(a):
+    t0 = time.time()
+    say = lambda m: print(f"[{time.time() - t0:5.0f}s] {m}", flush=True)
+    if a.cmd == "setup":
+        for n, m in models.REGISTRY.items():
+            if n != "whisper-base":
+                had = models.is_installed(n)
+                models.get(n)
+                print(f"{n}: {'present' if had else 'installed'} ({m['use']}, {m['license']})")
+        return 0
+    if a.cmd == "doctor":
+        return _doctor()
+    if a.cmd == "styles":
+        from .director import styles
+        for n, s in styles().items():
+            print(f"{n:12} {s['label_ar']}  {s['description']}")
+        return 0
+    from mfs_project.project import Project
+    from mfs_timeline import timeline as T
+
+    from . import pipeline as P
+    if a.cmd == "new":
+        p = Project.create(a.project)
+        for v in a.videos:
+            p.add_source(v)
+        _brief(p, a)
+        print(f"Created {p.root} with {len(a.videos)} source file(s). Your originals were copied, not changed.")
+        return 0
+    p = Project(a.project)
+    doc = T.Document(p)
+    if a.cmd == "add":
+        if a.role:
+            p.add_asset(a.role, a.file)
+            print(f"Added {a.role}")
+        else:
+            print(f"Added source {p.add_source(a.file)}")
+    elif a.cmd == "analyze":
+        for r in P.analyze(p, say):
+            i = r["info"]
+            print(f"{r['id']}: {i['width']}x{i['height']}, {i['duration']:.1f}s, {len(r['scan']['cuts'])} shots, face seen {len(r['faces'])} times, {len(r['speech']['words'])} words")
+            print(" ".join(w["w"] for w in r["speech"]["words"]))
+    elif a.cmd == "edit":
+        _brief(p, a)
+        _, notes = P.edit(p, say)
+        print("\n".join(notes))
+    elif a.cmd == "preview":
+        d, rep = P.preview(p, say)
+        _show(rep)
+        print(f"Review page: {d / 'index.html'}\nVideo: {d / 'preview.mp4'}")
+        print("Waiting for a person to approve or ask for changes." if rep["ok"] else "Fix the failures before asking for approval.")
+        return 0 if rep["ok"] else 1
+    elif a.cmd == "status":
+        print(f"{p.data['name']}: {p.state}")
+        for e in p.data["log"][-8:]:
+            print(f"  {e['at']} {e['state']} {e['note']}")
+    elif a.cmd == "layers":
+        tl = doc.load()
+        behind = set(T.behind(tl))
+        for x in reversed(tl["layers"]):
+            what = x.get("text") or x.get("headline") or x.get("title") or ""
+            when = f"{x['start']:6.2f}-{x['end']:6.2f}" if "start" in x else " " * 13
+            print(f"{x['id']:22} {x['type']:12} {when} {'behind person ' if x['id'] in behind else ''}{'(off) ' if not x.get('enabled', True) else ''}{what}")
+    elif a.cmd == "undo":
+        left = doc.undo()
+        p.advance("edited", "undo")
+        print(f"Undone. {left} earlier version(s) left.")
+    elif a.cmd in ("set", "move", "add-layer", "remove-layer"):
+        fn = {"set": lambda t: T.set_value(t, a.target, a.path, _value(a.value)), "move": lambda t: T.reorder(t, a.layer, a.where, a.other),
+              "add-layer": lambda t: T.add_layer(t, json.loads(a.json), a.behind_subject), "remove-layer": lambda t: T.remove_layer(t, a.layer)}[a.cmd]
+        note = " ".join(str(v) for k, v in vars(a).items() if k not in ("cmd", "project") and v not in (None, False))[:120]
+        print("Changed. Render a new preview to review it." if P.change(p, fn, f"{a.cmd} {note}") else "Nothing to change.")
+    elif a.cmd in ("approve", "changes"):
+        from mfs_review import review
+        e = (review.approve if a.cmd == "approve" else review.request_changes)(p, a.reviewer, a.said)
+        print(f"Recorded: {e['decision'].replace('_', ' ')} by {e['reviewer']} ({e['round']})")
+    elif a.cmd == "export":
+        facts, rep = P.export(p, not a.no_package, say)
+        _show(rep)
+        print(f"Final: {facts['file']}")
+        if "package" in facts:
+            print(f"Editable package: {p.path('package')} ({len(facts['package']['layers'])} layers)")
+    return 0
+
+
+def _doctor():
+    import shutil
+    bad = 0
+
+    def row(name, ok, note=""):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok  ' if ok else 'MISSING'} {name} {note}")
+    for t in ("ffmpeg", "ffprobe"):
+        row(t, shutil.which(t) is not None)
+    if shutil.which("ffmpeg"):
+        import subprocess
+        enc = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
+        flt = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+        for e in ("libx264", "prores_ks", "ffv1"):
+            row(f"encoder {e}", e in enc)
+        for f in ("zscale", "ebur128", "alimiter", "tonemap"):
+            row(f"filter {f}", f" {f} " in flt)
+    try:
+        import skia
+        row("skia", True, skia.__version__)
+    except ImportError as e:
+        row("skia", False, f"{e}. On Debian or Ubuntu: apt install libegl1 libgl1")
+    for n in models.REGISTRY:
+        if n != "whisper-base":
+            row(f"model {n}", models.is_installed(n), "" if models.is_installed(n) else "run: mfs setup")
+    print(f"studio: {paths.ROOT}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

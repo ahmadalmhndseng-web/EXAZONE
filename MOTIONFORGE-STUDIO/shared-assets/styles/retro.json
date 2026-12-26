@@ -1,0 +1,81 @@
+{
+  "id": "retro",
+  "label_ar": "ريترو",
+  "description": "Warm film, playful swinging type, rough outline",
+  "fonts": {
+    "display": "rakkas:400 / anton:400",
+    "body": "lemonada:700 / montserrat:700"
+  },
+  "palette": {
+    "text": "#fff3dc",
+    "accent": "#ff7a3d",
+    "accent2": "#2aa198",
+    "bg": "#3b1f2b"
+  },
+  "look": "film",
+  "background_fx": {
+    "sat": 0.7
+  },
+  "pace": {
+    "max_pause": 0.45,
+    "punch": 0.03,
+    "alt_zoom": 1.08,
+    "push": 0.01,
+    "max_shot": 4,
+    "shot": 1.8
+  },
+  "hero": {
+    "anim_in": "swing",
+    "anim_out": "pop",
+    "stagger": 0.1,
+    "count": 3,
+    "style": {
+      "color": "#ff7a3d",
+      "stroke": {
+        "width": 0.1,
+        "color": "#fff3dc"
+      },
+      "shadow": {
+        "blur": 0,
+        "dx": 0.05,
+        "dy": 0.06,
+        "color": "#3b1f2bff"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.054,
+    "max_words": 4,
+    "anim_in": "stretch",
+    "reveal": "group",
+    "highlight": {
+      "mode": "color",
+      "color": "#ffb347"
+    },
+    "style": {
+      "stroke": {
+        "width": 0.14,
+        "color": "#3b1f2b"
+      }
+    }
+  },
+  "graphics": [
+    "border",
+    "light_leak"
+  ],
+  "transition": {
+    "kind": "wipe",
+    "time": 0.5,
+    "every": 3,
+    "color": "#ff7a3d"
+  },
+  "sfx": {
+    "hero": "pop",
+    "cut": "click",
+    "caption": null
+  },
+  "music": {
+    "mood": "chill",
+    "gain_db": -9
+  }
+}

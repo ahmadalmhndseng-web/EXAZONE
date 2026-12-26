@@ -1,0 +1,75 @@
+{
+  "id": "educational",
+  "label_ar": "تعليمي",
+  "description": "Clear cards, counters, highlighted key words",
+  "fonts": {
+    "display": "tajawal:900 / montserrat:900",
+    "body": "tajawal:700 / montserrat:700"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#2ee6a6",
+    "accent2": "#ffcf33",
+    "bg": "#0f2027"
+  },
+  "look": "clean",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.5,
+    "punch": 0,
+    "alt_zoom": 1.08,
+    "push": 0.01,
+    "max_shot": 5,
+    "shot": 2.2
+  },
+  "hero": {
+    "anim_in": "drop",
+    "anim_out": "fade",
+    "stagger": 0.08,
+    "count": 3,
+    "style": {
+      "color": "#2ee6a6",
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.058,
+    "max_words": 5,
+    "anim_in": "rise",
+    "reveal": "group",
+    "highlight": {
+      "mode": "fill",
+      "color": "#2ee6a6"
+    },
+    "style": {
+      "box": {
+        "color": "#0f2027d0",
+        "pad": 0.4,
+        "radius": 0.3
+      }
+    }
+  },
+  "graphics": [
+    "progress_bar",
+    "lower_third"
+  ],
+  "transition": {
+    "kind": "iris",
+    "time": 0.6,
+    "every": 4,
+    "color": "#2ee6a6"
+  },
+  "sfx": {
+    "hero": "pop",
+    "cut": "swish",
+    "caption": null
+  },
+  "music": {
+    "mood": "corporate",
+    "gain_db": -13
+  }
+}

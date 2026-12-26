@@ -12,6 +12,8 @@ def analyze(project, ident, say=lambda m: None):
     video, audio = project.path("work", f"{ident}.mp4"), project.path("work", f"{ident}.wav")
     say(f"{ident}: making a working copy")
     info = conform(src, video, audio, cfg["project"]["fps"], cfg["project"]["max_source_height"], cfg["audio"]["sample_rate"])
+    for old in project.path("work").glob(f"mattes/{ident}_*.mkv"):
+        old.unlink()  # made from the previous working copy
     say(f"{ident}: scanning shots and faces")
     scan = visual.scan(video, info["fps"])
     faces = visual.track_faces(video, info["width"], info["height"], info["fps"])

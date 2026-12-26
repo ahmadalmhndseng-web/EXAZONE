@@ -1,0 +1,74 @@
+{
+  "id": "podcast",
+  "label_ar": "بودكاست",
+  "description": "Calm conversation, boxed captions, waveform and name bar",
+  "fonts": {
+    "display": "cairo:900 / montserrat:900",
+    "body": "cairo:700 / montserrat:700"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#7c5cff",
+    "accent2": "#22d3a6",
+    "bg": "#12101c"
+  },
+  "look": "clean",
+  "background_fx": {
+    "darken": 0.18,
+    "blur": 6
+  },
+  "pace": {
+    "max_pause": 0.55,
+    "punch": 0,
+    "alt_zoom": 1.1,
+    "push": 0,
+    "max_shot": 6,
+    "shot": 3
+  },
+  "hero": {
+    "anim_in": "rise",
+    "anim_out": "fade",
+    "stagger": 0.08,
+    "count": 2,
+    "style": {
+      "color": "#ffffff",
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.06,
+    "max_words": 5,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": {
+      "mode": "box",
+      "color": "#7c5cff",
+      "text": "#ffffff"
+    },
+    "style": {
+      "shadow": {
+        "blur": 0.15,
+        "dy": 0.04,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "graphics": [
+    "waveform",
+    "lower_third"
+  ],
+  "transition": null,
+  "sfx": {
+    "hero": "pop",
+    "cut": null,
+    "caption": null
+  },
+  "music": {
+    "mood": "chill",
+    "gain_db": -15
+  }
+}

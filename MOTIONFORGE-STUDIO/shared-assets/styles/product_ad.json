@@ -1,0 +1,87 @@
+{
+  "id": "product_ad",
+  "label_ar": "إعلان منتج",
+  "description": "Bold offer type, outlined person, price badges, confetti",
+  "fonts": {
+    "display": "changa:800 / anton:400",
+    "body": "cairo:900 / montserrat:900"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#ff5a1f",
+    "accent2": "#ffd400",
+    "bg": "#1b0f2e"
+  },
+  "look": "vivid",
+  "background_fx": {
+    "darken": 0.08
+  },
+  "subject": {
+    "outline": {
+      "width": 9,
+      "color": "#ffffff"
+    }
+  },
+  "pace": {
+    "max_pause": 0.35,
+    "punch": 0.05,
+    "alt_zoom": 1.1,
+    "push": 0.02,
+    "max_shot": 3.2,
+    "shot": 1.4
+  },
+  "hero": {
+    "anim_in": "pop",
+    "anim_out": "pop",
+    "stagger": 0.1,
+    "count": 3,
+    "style": {
+      "color": "#ffd400",
+      "stroke": {
+        "width": 0.08,
+        "color": "#1b0f2e"
+      },
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.064,
+    "max_words": 4,
+    "anim_in": "pop",
+    "reveal": "group",
+    "highlight": {
+      "mode": "box",
+      "color": "#ff5a1f",
+      "text": "#ffffff"
+    },
+    "style": {
+      "stroke": {
+        "width": 0.12,
+        "color": "#1b0f2e"
+      }
+    }
+  },
+  "graphics": [
+    "badge",
+    "confetti"
+  ],
+  "transition": {
+    "kind": "bars",
+    "time": 0.5,
+    "every": 3,
+    "color": "#ff5a1f"
+  },
+  "sfx": {
+    "hero": "pop",
+    "cut": "whoosh",
+    "caption": null
+  },
+  "music": {
+    "mood": "energetic",
+    "gain_db": -9
+  }
+}

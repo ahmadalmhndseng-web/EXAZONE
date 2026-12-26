@@ -1,0 +1,186 @@
+"""Automatic checks. A 'fail' blocks approval and export; a 'warn' is shown to the reviewer.
+
+Every check reads the real thing: the rendered file, or the same renderer that makes it.
+"""
+import re
+import subprocess
+
+import numpy as np
+
+from mfs_comp import placement
+from mfs_comp.stack import crop_matrix
+from mfs_core import jsonio
+from mfs_core.errors import SourceTampered
+from mfs_core.media import ffmpeg_log, probe
+from mfs_render.render import Renderer
+from mfs_roto.refine import matte_report
+from mfs_timeline import timeline as T
+from mfs_type.draw import text_layout
+
+
+def item(check, level, message):
+    return {"check": check, "level": level, "message": message}
+
+
+def sources(project):
+    try:
+        r = project.verify_sources()
+        gone = sum(x["original"] != "unchanged" for x in r)
+        return [item("source footage", "pass", f"{len(r)} files match their import checksum" + (f"; {gone} originals are no longer at their old path" if gone else ""))]
+    except SourceTampered as e:
+        return [item("source footage", "fail", str(e))]
+
+
+def _rgb(c):
+    c = c.lstrip("#")
+    return np.array([int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+
+
+def _lum(rgb):
+    x = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    return float(x @ [0.2126, 0.7152, 0.0722])
+
+
+def contrast(a, b):
+    x, y = sorted((_lum(np.asarray(a, float)), _lum(np.asarray(b, float))))
+    return (y + 0.05) / (x + 0.05)
+
+
+def _place(x, text=None, y=None):
+    b = text_layout({**x, "text": text or x["text"]}).bounds
+    return [x["x"] + b[0], (y or x["y"]) + b[1], x["x"] + b[2], (y or x["y"]) + b[3]]
+
+
+def layout(project, tl):
+    """Text inside the frame and safe area, readable speed, contrast, visible behind the person, clear of the face."""
+    out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
+    fps, n = tl["canvas"]["fps"], tl["duration_frames"]
+    r = Renderer(project, tl, 270 if W < H else 480)
+    r.prepare()
+    behind, k = set(T.behind(tl)), r.w / W
+    texts = [x for x in tl["layers"] if x["type"] in ("text", "captions") and x.get("enabled", True)]
+    boxes = []
+    for x in texts:
+        if x["type"] == "text":
+            moments = [(x["start"], x["end"], _place(x), x["text"])]
+        else:
+            moments = [(x["start"] + g["s"], x["start"] + g["e"], _place(x, " ".join(w["w"] for w in g["words"]), g.get("y")), " ".join(w["w"] for w in g["words"])) for g in x["groups"]]
+        for a, b, box, words in moments:
+            if x.get("scale", 1) == 1 and not x.get("keyframes"):
+                boxes.append((x, a, b, box, words))
+    for x, a, b, box, words in boxes:
+        name = f"'{words}'"
+        if box[0] < 0 or box[1] < 0 or box[2] > W or box[3] > H:
+            out.append(item("text in frame", "fail", f"{name} runs out of the picture"))
+        elif box[0] < 0.03 * W or box[2] > 0.97 * W or (H > W and (box[1] < 0.05 * H or box[3] > 0.86 * H)):
+            out.append(item("safe area", "warn", f"{name} is close to the edge, where apps draw their buttons"))
+        if len(words) / max(b - a, 0.01) > 27 and b - a < 1.5:
+            out.append(item("reading speed", "warn", f"{name} is on screen for only {b - a:.2f}s"))
+    if not any(i["check"] == "text in frame" for i in out):
+        out.append(item("text in frame", "pass", f"{len(boxes)} text moments are inside the picture"))
+    for x, a, b, box, words in boxes:  # overlaps between different layers in front
+        for x2, a2, b2, box2, words2 in boxes:
+            if x["id"] < x2["id"] and max(a, a2) + 0.05 < min(b, b2) and not {x["id"], x2["id"]} & behind:
+                if min(box[2], box2[2]) > max(box[0], box2[0]) and min(box[3], box2[3]) > max(box[1], box2[1]):
+                    out.append(item("overlap", "warn", f"'{words}' and '{words2}' overlap around {max(a, a2):.1f}s"))
+    # contrast and visibility, from real frames
+    analyses = {s["id"]: jsonio.load(project.path("analysis", f"{s['id']}.json")) for s in project.data["sources"]}
+    seen_faces = 0
+    sample = [q for q in boxes if q[0]["type"] == "text"] + [q for q in boxes if q[0]["type"] == "captions"][::3]
+    for x, a, b, box, words in sample:
+        f = min(n - 1, int((a + b) / 2 * fps))
+        _, plate, alpha = next(iter(r.plates(f, f + 1, force_matte=x["id"] in behind)))
+        x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
+        zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
+        if x["id"] in behind and alpha is not None:
+            vis, worst = placement.visibility(x, [alpha], W, H)
+            if vis < 0.45 or worst < 0.25:
+                out.append(item("text behind person", "fail", f"'{words}' is only {vis:.0%} visible behind the person"))
+            else:
+                out.append(item("text behind person", "pass", f"'{words}' is {vis:.0%} visible behind the person"))
+        bg = _rgb(x["box"]["color"]) if x.get("box") else zone.reshape(-1, 3).mean(0) if zone.size else np.zeros(3)
+        ink = _rgb((x.get("gradient") or [x.get("color", "#ffffff")])[0])
+        if x.get("shadow") and not x.get("box"):
+            bg = bg * 0.72
+        c = contrast(ink, bg)
+        if x.get("stroke"):
+            c = max(c, min(contrast(ink, _rgb(x["stroke"]["color"])), 21))
+        if x.get("glow"):
+            c *= 1.2
+        if c < 2.0:
+            out.append(item("contrast", "warn", f"'{words}' is hard to read on its background (contrast {c:.1f}:1)"))
+        if x["id"] not in behind:
+            seg = next(s for s in tl["segments"] if s["start"] <= f < s["start"] + T.length(s))
+            src = seg["in"] + min(f - seg["start"], seg["out"] - seg["in"] - 1)
+            face = min((q for q in analyses[seg["source"]]["faces"] if abs(q["f"] - src) < fps), key=lambda q: abs(q["f"] - src), default=None)
+            if face:
+                seen_faces += 1
+                info = analyses[seg["source"]]["info"]
+                m, _ = crop_matrix(seg, src - seg["in"], info["width"], info["height"], W, H)
+                fx, fy, fw, fh = face["box"]
+                q = [fx * m[0, 0] + m[0, 2], fy * m[1, 1] + m[1, 2], (fx + fw) * m[0, 0] + m[0, 2], (fy + fh) * m[1, 1] + m[1, 2]]
+                ov = max(0, min(box[2], q[2]) - max(box[0], q[0])) * max(0, min(box[3], q[3]) - max(box[1], q[1]))
+                if ov > 0.12 * (q[2] - q[0]) * (q[3] - q[1]):
+                    out.append(item("face covered", "warn", f"'{words}' covers the face at {f / fps:.1f}s"))
+    if not any(i["check"] == "contrast" for i in out) and sample:
+        out.append(item("contrast", "pass", "text stands out from its background"))
+    if seen_faces and not any(i["check"] == "face covered" for i in out):
+        out.append(item("face covered", "pass", "no text covers the face"))
+    for s in tl["segments"]:  # matte stability
+        if r.needs_matte(s):
+            m = min(T.length(s), 45)
+            rep = matte_report(al for _, _, al in r.plates(s["start"], s["start"] + m))
+            if rep["coverage"] < 0.01 and any(x["id"] in behind for x in texts if x["start"] * fps < s["start"] + m and x["end"] * fps > s["start"]):
+                out.append(item("person cut-out", "warn", f"no person was found at {s['start'] / fps:.1f}s"))
+            elif rep["flicker"] > 0.02:
+                out.append(item("person cut-out", "warn", f"the cut-out flickers around {s['start'] / fps:.1f}s"))
+    if r.subject and any(r.needs_matte(s) for s in tl["segments"]) and not any(i["check"] == "person cut-out" for i in out):
+        out.append(item("person cut-out", "pass", "steady"))
+    return out
+
+
+def file(project, tl, path, final=False):
+    """Checks on the rendered MP4."""
+    out, cfg, c, n = [], project.config["audio"], tl["canvas"], tl["duration_frames"]
+    i, dur = probe(path), T.seconds(tl)
+    bad = []
+    if final and (i["width"], i["height"]) != (c["w"], c["h"]):
+        bad.append(f"size is {i['width']}x{i['height']}")
+    if i["frames"] != n:
+        bad.append(f"{i['frames']} frames instead of {n}")
+    if abs(i["fps"] - c["fps"]) > 0.01 or i["variable_fps"]:
+        bad.append(f"frame rate is {i['fps']:.3f}")
+    if (i["codec"], i["pix_fmt"], i["transfer"]) != ("h264", "yuv420p", "bt709"):
+        bad.append(f"format is {i['codec']} {i['pix_fmt']} {i['transfer']}")
+    if not i["has_audio"]:
+        bad.append("no audio track")
+    elif abs(i["audio_duration"] - dur) > 0.06:
+        bad.append(f"sound is {i['audio_duration']:.2f}s, picture {dur:.2f}s")
+    out.append(item("file format", "fail" if bad else "pass", "; ".join(bad) or f"H.264 {i['width']}x{i['height']}, {c['fps']} fps, {dur:.1f}s, picture and sound equally long"))
+    r = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(path), "-f", "null", "-"], capture_output=True, text=True)
+    out.append(item("decodes cleanly", "fail" if r.returncode or r.stderr.strip() else "pass", r.stderr.strip()[:200] or "every frame decodes"))
+    log = ffmpeg_log("-i", path, "-vf", "blackdetect=d=0.4:pix_th=0.06:pic_th=0.98,freezedetect=n=0.0006:d=1.5", "-an", "-f", "null", "-")
+    black = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", log)
+    out.append(item("black frames", "fail" if black else "pass", "black at " + ", ".join(f"{a}-{b}s" for a, b in black) if black else "none"))
+    froze = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", log)]
+    card = min((x["start"] for x in tl["layers"] if x["type"] == "end_card" and x.get("enabled", True)), default=dur)
+    froze = [x for x in froze if x < card]  # an end card is meant to hold still
+    if froze:
+        out.append(item("frozen picture", "warn", "picture stands still from " + ", ".join(f"{x:.1f}s" for x in froze)))
+    if i["has_audio"]:
+        from mfs_audio.mix import measure
+        m = measure(path)
+        if m["lufs"] < -60 or np.isnan(m["lufs"]):
+            quiet = not tl["audio"].get("music") and not tl["audio"].get("sfx")
+            out.append(item("loudness", "warn" if quiet else "fail", "the video is silent"))
+        else:
+            ok = abs(m["lufs"] - cfg["target_lufs"]) <= 1.0
+            peak = m["peak_db"] <= cfg["true_peak_db"] + 0.5
+            out.append(item("loudness", "pass" if ok and peak else "warn", f"{m['lufs']:.1f} LUFS (target {cfg['target_lufs']:g}), peak {m['peak_db']:.1f} dBTP"))
+    return out
+
+
+def run(project, tl, path, final=False):
+    items = [*sources(project), *file(project, tl, path, final), *layout(project, tl)]
+    order = {"fail": 0, "warn": 1, "pass": 2}
+    return {"ok": not any(i["level"] == "fail" for i in items), "timeline_hash": T.content_hash(tl), "items": sorted(items, key=lambda i: order[i["level"]])}

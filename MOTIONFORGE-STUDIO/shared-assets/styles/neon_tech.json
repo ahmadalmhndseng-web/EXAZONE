@@ -1,0 +1,82 @@
+{
+  "id": "neon_tech",
+  "label_ar": "تقني نيون",
+  "description": "Glowing type, dark background, glitch sounds",
+  "fonts": {
+    "display": "changa:800 / bebas-neue:400",
+    "body": "cairo:700 / montserrat:700"
+  },
+  "palette": {
+    "text": "#eafcff",
+    "accent": "#00f0ff",
+    "accent2": "#ff2bd6",
+    "bg": "#07060f"
+  },
+  "look": "neon",
+  "background_fx": {
+    "darken": 0.35,
+    "sat": 0.6
+  },
+  "pace": {
+    "max_pause": 0.35,
+    "punch": 0.05,
+    "alt_zoom": 1.1,
+    "push": 0.02,
+    "max_shot": 3.5,
+    "shot": 1.5
+  },
+  "hero": {
+    "anim_in": "flip",
+    "anim_out": "fade",
+    "stagger": 0.08,
+    "count": 3,
+    "style": {
+      "color": "#eafcff",
+      "glow": {
+        "color": "#00f0ff",
+        "blur": 0.35
+      }
+    }
+  },
+  "captions": {
+    "size": 0.058,
+    "max_words": 4,
+    "anim_in": "slide_left",
+    "reveal": "word",
+    "highlight": {
+      "mode": "color",
+      "color": "#00f0ff"
+    },
+    "style": {
+      "shadow": {
+        "blur": 0.15,
+        "dy": 0.04,
+        "color": "#000000b0"
+      },
+      "glow": {
+        "color": "#00f0ff70",
+        "blur": 0.3
+      }
+    }
+  },
+  "graphics": [
+    "corners",
+    "sparks",
+    "progress_bar"
+  ],
+  "transition": {
+    "kind": "flash",
+    "time": 0.16,
+    "every": 2,
+    "color": "#00f0ff"
+  },
+  "sfx": {
+    "hero": "glitch",
+    "cut": "glitch",
+    "caption": null
+  },
+  "music": {
+    "mood": "tech",
+    "gain_db": -10
+  }
+}

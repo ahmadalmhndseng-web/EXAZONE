@@ -1,0 +1,64 @@
+{
+  "id": "minimal",
+  "label_ar": "بسيط",
+  "description": "Lots of air, small type, almost no effects",
+  "fonts": {
+    "display": "almarai:800 / montserrat:700",
+    "body": "almarai:700 / montserrat:500"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#ffffff",
+    "accent2": "#cfcfcf",
+    "bg": "#111111"
+  },
+  "look": "clean",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.6,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0.03,
+    "max_shot": 8,
+    "shot": 2.6
+  },
+  "hero": {
+    "anim_in": "mask_up",
+    "anim_out": "mask_down",
+    "stagger": 0.07,
+    "count": 1,
+    "style": {
+      "color": "#ffffff",
+      "shadow": {
+        "blur": 0.3,
+        "dy": 0.02,
+        "color": "#00000070"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.046,
+    "max_words": 5,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": null,
+    "style": {
+      "shadow": {
+        "blur": 0.2,
+        "dy": 0.03,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "graphics": [],
+  "transition": null,
+  "sfx": {
+    "hero": null,
+    "cut": null,
+    "caption": null
+  },
+  "music": {
+    "mood": "chill",
+    "gain_db": -12
+  }
+}

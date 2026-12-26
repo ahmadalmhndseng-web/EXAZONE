@@ -1,0 +1,37 @@
+"""The studio must stand alone: no reference to, or use of, any other project."""
+import ast
+import re
+import sys
+
+from mfs_core import paths
+
+CODE = [p for p in paths.ROOT.glob("*/**/*.py") if not {".venv", ".cache", "build"} & set(p.parts)]
+
+
+def test_no_reference_to_motionforge_ai():
+    for p in [*CODE, paths.ROOT / "pyproject.toml", paths.CONFIG]:
+        if p.name != "test_independence.py":
+            assert not re.search(r"motionforge[\s_-]*ai\b", p.read_text(encoding="utf-8"), re.I), p
+
+
+def test_imports_come_only_from_the_studio_its_dependencies_or_python():
+    allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "ai_edge_litert", "sherpa_onnx", "soundfile",
+               "pytest", "edge_tts", "media", "e2e", "test_type_motion"}
+    for p in CODE:
+        for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+            mods = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module] if isinstance(n, ast.ImportFrom) and not n.level else []
+            for m in mods:
+                top = m.split(".")[0]
+                assert top in allowed or top.startswith("mfs_") or top in sys.stdlib_module_names, f"{p}: {m}"
+
+
+def test_engines_do_not_import_the_pipeline():
+    for p in CODE:
+        if "mfs_core" not in p.parts and "tests" not in p.parts:
+            assert not re.search(r"mfs_core(\.| import )(pipeline|director|cli)", p.read_text(encoding="utf-8")), p
+
+
+def test_every_engine_directory_exists():
+    for d in ("studio-core footage-intelligence subject-isolation rotoscoping-engine typography-engine motion-graphics-engine smart-compositing "
+              "audio-intelligence layer-timeline render-engine review-engine quality-control project-manager shared-assets tests documentation").split():
+        assert (paths.ROOT / d).is_dir(), d

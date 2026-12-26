@@ -1,0 +1,72 @@
+{
+  "id": "corporate",
+  "label_ar": "شركات",
+  "description": "Clean blue, name bar, calm slides",
+  "fonts": {
+    "display": "ibm-plex-sans-arabic:700 / montserrat:700",
+    "body": "ibm-plex-sans-arabic:500 / montserrat:500"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#2f80ff",
+    "accent2": "#00c2a8",
+    "bg": "#0c1a33"
+  },
+  "look": "cool",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.5,
+    "punch": 0,
+    "alt_zoom": 1.06,
+    "push": 0.02,
+    "max_shot": 6,
+    "shot": 2.4
+  },
+  "hero": {
+    "anim_in": "slide_right",
+    "anim_out": "fade",
+    "stagger": 0.07,
+    "count": 2,
+    "style": {
+      "color": "#ffffff",
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.052,
+    "max_words": 6,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": null,
+    "style": {
+      "box": {
+        "color": "#0c1a33d9",
+        "pad": 0.45,
+        "radius": 0.18
+      }
+    }
+  },
+  "graphics": [
+    "lower_third",
+    "progress_bar"
+  ],
+  "transition": {
+    "kind": "wipe",
+    "time": 0.6,
+    "every": 4,
+    "color": "#2f80ff"
+  },
+  "sfx": {
+    "hero": "whoosh",
+    "cut": "swish",
+    "caption": null
+  },
+  "music": {
+    "mood": "corporate",
+    "gain_db": -10
+  }
+}

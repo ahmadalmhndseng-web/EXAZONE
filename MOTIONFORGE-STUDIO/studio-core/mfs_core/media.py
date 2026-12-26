@@ -101,15 +101,17 @@ TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt70
 
 
 class FrameWriter:
-    """Pipe raw frames to an encoder. mode: h264, prores4444 (RGBA in, straight alpha), gray (FFV1)."""
+    """Pipe raw frames to an encoder. mode: h264, prores422, prores4444 (RGBA in, straight alpha), gray (FFV1)."""
 
     def __init__(self, path, width, height, fps, mode="h264", crf=16, preset="medium", threads=0):
-        pix = {"h264": "rgb24", "prores4444": "rgba", "gray": "gray"}[mode]
+        pix = {"h264": "rgb24", "prores422": "rgb24", "prores4444": "rgba", "gray": "gray"}[mode]
         cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", pix,
                "-s", f"{width}x{height}", "-r", str(fps), "-i", "-", "-an"]
         if mode == "h264":
             cmd += ["-vf", RGB_TO_709 + ",format=yuv420p", "-c:v", "libx264", "-crf", str(crf), "-preset", preset,
                     "-profile:v", "high", "-threads", str(threads), "-g", str(int(fps * 2)), "-movflags", "+faststart", *TAGS]
+        elif mode == "prores422":
+            cmd += ["-vf", RGB_TO_709 + ",format=yuv422p10le", "-c:v", "prores_ks", "-profile:v", "hq", "-vendor", "apl0", *TAGS]
         elif mode == "prores4444":
             cmd += ["-vf", RGB_TO_709 + ",format=yuva444p10le", "-c:v", "prores_ks", "-profile:v", "4444",
                     "-alpha_bits", "16", "-vendor", "apl0", *TAGS]

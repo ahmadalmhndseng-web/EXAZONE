@@ -1,0 +1,72 @@
+{
+  "id": "documentary",
+  "label_ar": "وثائقي",
+  "description": "Film look, restrained type, name bar",
+  "fonts": {
+    "display": "aref-ruqaa:700 / playfair-display:700",
+    "body": "almarai:400 / montserrat:500"
+  },
+  "palette": {
+    "text": "#f2ede3",
+    "accent": "#c96f4a",
+    "accent2": "#8fa58a",
+    "bg": "#171411"
+  },
+  "look": "film",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.9,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0.05,
+    "max_shot": 9,
+    "shot": 3
+  },
+  "hero": {
+    "anim_in": "fade",
+    "anim_out": "fade",
+    "stagger": 0.2,
+    "count": 1,
+    "style": {
+      "color": "#f2ede3",
+      "shadow": {
+        "blur": 0.3,
+        "dy": 0.03,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.046,
+    "max_words": 7,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": null,
+    "style": {
+      "shadow": {
+        "blur": 0.2,
+        "dy": 0.04,
+        "color": "#000000d0"
+      }
+    }
+  },
+  "graphics": [
+    "lower_third",
+    "corners"
+  ],
+  "transition": {
+    "kind": "dip",
+    "time": 0.6,
+    "every": 2,
+    "color": "#000000"
+  },
+  "sfx": {
+    "hero": null,
+    "cut": null,
+    "caption": null
+  },
+  "music": {
+    "mood": "cinematic",
+    "gain_db": -13
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "viral",
+  "label_ar": "ريلز سريع",
+  "description": "Fast cuts, big slammed words, word-by-word captions",
+  "fonts": {
+    "display": "cairo:900 / anton:400",
+    "body": "tajawal:900 / montserrat:900"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#ffe600",
+    "accent2": "#ff2d55",
+    "bg": "#0d0d12"
+  },
+  "look": "vivid",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.28,
+    "punch": 0.07,
+    "alt_zoom": 1.12,
+    "push": 0.02,
+    "max_shot": 2.8,
+    "shot": 1.2
+  },
+  "hero": {
+    "anim_in": "slam",
+    "anim_out": "pop",
+    "stagger": 0.09,
+    "count": 4,
+    "style": {
+      "color": "#ffe600",
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.078,
+    "max_words": 3,
+    "anim_in": "pop",
+    "reveal": "group",
+    "highlight": {
+      "mode": "pop",
+      "color": "#ffe600"
+    },
+    "style": {
+      "stroke": {
+        "width": 0.16,
+        "color": "#000000"
+      },
+      "shadow": {
+        "blur": 0.1,
+        "dy": 0.06,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "graphics": [
+    "progress_bar",
+    "burst"
+  ],
+  "transition": {
+    "kind": "flash",
+    "time": 0.18,
+    "every": 2
+  },
+  "sfx": {
+    "hero": "impact",
+    "cut": "swish",
+    "caption": null
+  },
+  "music": {
+    "mood": "energetic",
+    "gain_db": -9
+  }
+}

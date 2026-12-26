@@ -6,12 +6,20 @@ the slow model again; only showing new parts of the footage does.
 import os
 import re
 
+import cv2
 import numpy as np
 
 from mfs_core import models
 from mfs_core.media import FrameReader, FrameWriter
 
 WARMUP = 6  # frames the recurrent model needs to settle
+
+
+def matte_size(info, limit=2_100_000):
+    """Mattes of 4K footage are made at about 1080p; edges gain nothing above that and it takes four times as long."""
+    w, h = info["width"], info["height"]
+    k = min(1.0, (limit / (w * h)) ** 0.5)
+    return round(w * k / 2) * 2, round(h * k / 2) * 2
 
 
 class Matter:
@@ -62,14 +70,15 @@ class MatteStore:
         if self.find(source, a, b):
             return 0
         w, h, fps = info["width"], info["height"], info["fps"]
+        mw, mh = matte_size(info)
         first = max(0, a - WARMUP)
         matter = Matter(self.cfg["model"], self.cfg["working_long_side"], self.cfg["threads"])
         out = self.folder / f"{source}_{a}_{b}.mkv"
         tmp = out.with_name("." + out.name)
         say(f"{source}: isolating the person, frames {a}-{b}")
-        with FrameWriter(tmp, w, h, fps, "gray") as wr:
+        with FrameWriter(tmp, mw, mh, fps, "gray") as wr:
             for i, frame in enumerate(FrameReader(video, first, b, fps, w, h), first):
-                m = matter(frame)
+                m = matter(frame if (mw, mh) == (w, h) else cv2.resize(frame, (mw, mh), interpolation=cv2.INTER_AREA))
                 if i >= a:
                     wr.write(m)
         tmp.replace(out)
@@ -80,4 +89,4 @@ class MatteStore:
         if not hit:
             raise KeyError(f"No matte for {source} frames {a}-{b}")
         p, off = hit
-        return FrameReader(p, off, off + b - a, info["fps"], info["width"], info["height"], gray=True)
+        return FrameReader(p, off, off + b - a, info["fps"], *matte_size(info), gray=True)
