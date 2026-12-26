@@ -94,7 +94,12 @@ def layout(project, tl):
         zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
         if x["id"] in behind and alpha is not None:
             vis, worst = placement.visibility(x, [alpha], W, H)
-            if vis < 0.45 or worst < 0.25:
+            if x.get("clear"):  # every frame, entrance and exit included
+                hit = [g for g, _, al in r.plates(int(np.ceil(a * fps)), min(n, int(b * fps)), force_matte=True)
+                       if (px := r.canvas_back.draw([{**x, "shadow": None, "glow": None}], (g + 1e-4) / fps, r.ctx)) is not None and placement.touching(px[..., 3] / 255, al) > 0.002]
+                out.append(item("text apart from person", "fail" if hit else "pass",
+                                f"'{words}' touches the person at {hit[0] / fps:.1f}s" if hit else f"'{words}' is behind and never touches the person ({int(b * fps) - int(np.ceil(a * fps))} frames checked)"))
+            elif vis < 0.45 or worst < 0.25:
                 out.append(item("text behind person", "fail", f"'{words}' is only {vis:.0%} visible behind the person"))
             else:
                 out.append(item("text behind person", "pass", f"'{words}' is {vis:.0%} visible behind the person"))

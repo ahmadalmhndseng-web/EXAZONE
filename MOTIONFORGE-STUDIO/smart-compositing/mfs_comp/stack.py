@@ -144,7 +144,12 @@ def compose(plate, alpha, back, front, video=None, subject=None, scale=1.0):
         if outline:
             ring, c = _ring(alpha, outline, scale)
             new = new * (1 - ring) + ring * c
-        plate = np.clip(plate + (1 - alpha[..., None]) * (new - old), 0, 1)
+        a = alpha[..., None]
+        person = plate - (1 - a) * old
+        # The person can add at most `a` of light. More is a leftover of the old background, seen as specks over the type.
+        change = np.clip(np.abs(new - old).max(-1, keepdims=True) / 0.1, 0, 1)
+        person += change * (np.clip(person, 0, a) - person)
+        plate = np.clip(person + (1 - a) * new, 0, 1)
     elif back is not None:
         plate = over(plate, back)
     return over(plate, front) if front is not None else plate

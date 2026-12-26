@@ -45,7 +45,9 @@ class Renderer:
 
     @functools.lru_cache(maxsize=32)
     def info(self, source):
-        return jsonio.load(self.p.path("analysis", f"{source}.json"))["info"]
+        a = jsonio.load(self.p.path("analysis", f"{source}.json"))
+        faces = a.get("faces")
+        return {**a["info"], "face": float(np.median([f["box"][2] for f in faces])) if faces else None}
 
     @functools.lru_cache(maxsize=32)
     def _asset(self, name):

@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 import pytest
+import skia
 
 import media as M
 from mfs_comp import grade, placement, stack
@@ -95,6 +96,56 @@ def test_placement_goes_behind_but_stays_readable():
     p = placement.place_behind("سر النجاح", "cairo:900", [person], w, h)
     assert p and 0.76 <= p["visible"] < 0.99 and p["worst_word"] >= 0.7
     assert placement.place_behind("سر النجاح", "cairo:900", [np.ones_like(person)], w, h) is None
+
+
+@pytest.mark.parametrize("spec,stroke", [("cairo:900 / anton:400", 0.08), ("amiri:700 / playfair-display:700", 0)])
+@pytest.mark.parametrize("text", ["ماك بوك\nبأنسب سعر", "36GB RAM", "كل الموديلات"])
+def test_clear_placement_is_never_touched_even_while_arriving(spec, stroke, text):
+    from mfs_type import animate, draw
+    w, h = 1080, 1920
+    y, x = np.mgrid[0:h // 4, 0:w // 4] * 4.0
+    people = [((np.hypot(x - cx, (y - 900) / 1.25) < 130) | ((y > 1080) & (abs(x - cx) < 330))).astype(np.float32) for cx in (560, 620, 690)]
+    p = placement.place_clear(text, spec, people, w, h, stroke=stroke)
+    assert p and p["x"] == w / 2
+    for name in set(animate.CONTAINED.values()):
+        L = {"id": "a", "type": "text", "text": text, "font": spec, "line_height": 1.0, "color": "#ffffff", "anim_in": name, "anim_out": name, "clear": True, **p}
+        if stroke:
+            L["stroke"] = {"width": stroke, "color": "#000000"}
+        for t in np.linspace(0.01, 1.99, 40):
+            px = np.zeros((h // 4, w // 4, 4), np.uint8)
+            s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w // 4, h // 4, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), px, w)
+            s.getCanvas().scale(0.25, 0.25)
+            draw.draw_text(s.getCanvas(), L, t, 2.0)
+            s.flushAndSubmit()
+            assert all(placement.touching(px[..., 3] / 255, m) == 0 for m in people), (name, t)
+    assert placement.place_clear(text, spec, [np.ones_like(people[0])], w, h) is None
+
+
+def test_nothing_of_the_old_background_shows_over_type_behind_the_head():
+    """Regression: bright lines of the old background showed as specks on the type along the hair."""
+    from mfs_roto.refine import CLEAN_EDGE, Refiner
+    h, w = 240, 240
+    y, x = np.mgrid[0:h, 0:w]
+    d = np.hypot(x - 120, y - 150)
+    matte = np.clip((74 - d) / 8, 0, 1).astype(np.float32)  # a loose edge, 8 px wide
+    bg = np.where(((x // 6 + y // 6) % 2)[..., None] == 1, 0.95, 0.1).astype(np.float32) * np.ones(3, np.float32)
+    hair = np.full((h, w, 3), 0.08, np.float32)
+    true = np.clip((72 - d) / 2, 0, 1)[..., None].astype(np.float32)
+    plate = hair * true + bg * (1 - true)
+    back = np.zeros((h, w, 4), np.uint8)
+    back[:] = (255, 212, 0, 255)
+    out = stack.compose(plate, Refiner(**CLEAN_EDGE)(matte), back, None, {}, {"shadow": 0})
+    outside = d > 76
+    assert np.abs(out[outside] - np.array([1, 212 / 255, 0])).max() < 0.01
+    assert out[(d > 60) & (d < 80)][:, 2].max() < 0.3  # the type and the hair have almost no blue; the old background has
+
+
+def test_model_works_at_more_detail_when_the_person_is_small():
+    from mfs_isolation.matting import working_side
+    tall = {"width": 576, "height": 1072}
+    assert working_side({**tall, "face": 95}) > 1000
+    assert working_side({**tall, "face": 260}) == 512 == working_side(tall)
+    assert working_side({"width": 3840, "height": 2160, "face": 60}) == 1280
 
 
 def test_front_placement_keeps_clear_of_faces_or_gives_up():

@@ -22,6 +22,16 @@ def matte_size(info, limit=2_100_000):
     return round(w * k / 2) * 2, round(h * k / 2) * 2
 
 
+FACE = 92  # a face narrower than this in the model's working picture gets a loose edge around the hair
+
+
+def working_side(info, base=512, limit=1280):
+    """Long side the model works at: more for a small person in a big frame, whose edge is lost at the usual size."""
+    long = max(info["width"], info["height"])
+    want = FACE / info["face"] * long if info.get("face") else base
+    return int(min(long, max(base, min(want, limit))))
+
+
 class Matter:
     def __init__(self, model="rvm_mobilenetv3", long_side=512, threads=0):
         import onnxruntime as ort
@@ -72,7 +82,7 @@ class MatteStore:
         w, h, fps = info["width"], info["height"], info["fps"]
         mw, mh = matte_size(info)
         first = max(0, a - WARMUP)
-        matter = Matter(self.cfg["model"], self.cfg["working_long_side"], self.cfg["threads"])
+        matter = Matter(self.cfg["model"], working_side(info, self.cfg["working_long_side"]) * max(mw, mh) // max(w, h), self.cfg["threads"])
         out = self.folder / f"{source}_{a}_{b}.mkv"
         tmp = out.with_name("." + out.name)
         say(f"{source}: isolating the person, frames {a}-{b}")

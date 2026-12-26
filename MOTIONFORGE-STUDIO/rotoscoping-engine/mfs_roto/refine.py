@@ -2,7 +2,10 @@
 import cv2
 import numpy as np
 
-DEFAULTS = {"black": 0.04, "white": 0.96, "choke": 0.0, "feather": 0.0, "stabilize": 0.5, "fill_holes": True, "min_area": 0.0008}
+DEFAULTS = {"smooth": 0.0, "black": 0.04, "white": 0.96, "choke": 0.0, "feather": 0.0, "stabilize": 0.5, "fill_holes": True, "min_area": 0.0008}
+
+# For type right behind the head: half-transparent rims, which show the old background over the type, become clean edges.
+CLEAN_EDGE = {"smooth": 0.9, "black": 0.36, "white": 0.82}
 
 
 class Refiner:
@@ -22,6 +25,8 @@ class Refiner:
         """uint8 or float matte -> float32 0..1"""
         s = self.s
         a = alpha.astype(np.float32) / (255 if alpha.dtype == np.uint8 else 1)
+        if s["smooth"]:  # before the levels: rounds the ragged edge that compressed footage gives, without softening it
+            a = cv2.GaussianBlur(a, (0, 0), s["smooth"])
         a = np.clip((a - s["black"]) / (s["white"] - s["black"]), 0, 1)
         a = self._islands(a)
         if s["choke"]:

@@ -26,7 +26,7 @@ def _brief(p, a):
     b = p.data["brief"]
     if a.brief:
         b.update(jsonio.load(a.brief))
-    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music"):
+    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind"):
         if (v := getattr(a, k)) is not None:
             b[k] = v
     if a.keywords:
@@ -63,6 +63,7 @@ def main(argv=None):
     for c in briefed:
         for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music"):
             c.add_argument(f"--{o}")
+        c.add_argument("--behind", choices=["overlap", "clear"], help="type behind the person: partly covered, or fully separate")
         c.add_argument("--max-duration", type=float)
         c.add_argument("--brief", help="JSON file with any of these")
     c = cmd("transcript", "Print the words, or load them corrected: mfs transcript P --load words.txt")

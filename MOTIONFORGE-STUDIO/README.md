@@ -59,6 +59,8 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
   `mfs transcript P > words.txt`, edit the file, then `mfs transcript P --load words.txt` and `mfs edit P`. The words are timed again
   and every later edit uses them. `256GB{two hundred fifty six gigabytes}` shows the short form, timed by the spoken one.
   `mfs set P captions groups.0.words.1.w "الناس"` changes a word in the current timeline only.
+* **Type behind the person:** `mfs edit P --behind overlap` (the default) lets the head cover part of the type. `--behind clear` keeps
+  the type on the same layer but where neither head nor body ever touches it; every frame is checked.
 * Cutting out works on **people**. For a product, draw a roto shape (see `documentation/TIMELINE.md`).
 * On a tight close-up there may be no room for type behind the person. The studio then leaves its own keywords out and
   says so; a wider shot gives it space.

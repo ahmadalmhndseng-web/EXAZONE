@@ -14,7 +14,7 @@
 | Type | Main settings |
 |---|---|
 | `video` | `look`: clean cinematic vivid warm luxury cool film neon mono none. `background_fx`: `darken`, `blur`, `sat` |
-| `subject` | `matte`: `choke` `feather` `stabilize` `black` `white`. `shapes`, `outline` (`width`, `color`), `shadow` |
+| `subject` | `matte`: `smooth` `choke` `feather` `stabilize` `black` `white`. `shapes`, `outline` (`width`, `color`), `shadow` |
 | `text` | `text font size x y width color gradient stroke shadow glow box unit(word, letter) anim_in anim_out stagger` |
 | `captions` | `groups[].words[].{w,s,e}`, `highlight` (`mode`: color pop box fill), `reveal`: group or word |
 | graphics | `shape lower_third progress_bar counter bars badge burst image waveform particles end_card frame light_leak transition` |

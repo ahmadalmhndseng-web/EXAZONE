@@ -5,6 +5,7 @@ brief (every field optional):
   headline  shown first, behind the person     keywords  [..] shown behind the person when they are said
   name, role   name bar                        cta {"headline", "button", "handle"}   end card
   badge     offer text such as "خصم 50%"       max_duration  seconds
+  behind    "overlap" (the person covers part of the type) | "clear" (on the layer behind, but never touched by the person)
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re
@@ -16,7 +17,9 @@ from mfs_comp import placement
 from mfs_footage import editing
 from mfs_footage.speech import is_arabic
 from mfs_render.render import Renderer
+from mfs_roto.refine import CLEAN_EDGE
 from mfs_timeline import timeline as T
+from mfs_type.animate import CONTAINED
 from mfs_type.layout import direction, fit_size
 
 from . import jsonio, paths
@@ -233,7 +236,9 @@ def hero_moments(words, brief, st, end):
 
 
 def _mattes(r, t0, t1, n=6):
-    """Mattes as they appear in the output picture during a moment."""
+    """Mattes as they appear in the output picture during a moment. n=None: every frame."""
+    if n is None:
+        return [al for _, _, al in r.plates(int(t0 * r.fps), min(int(np.ceil(t1 * r.fps)) + 1, r.tl["duration_frames"]), force_matte=True)]
     out = []
     for t in np.linspace(t0, max(t0, t1 - 0.05), n):
         f = min(int(t * r.fps), r.tl["duration_frames"] - 1)
@@ -249,6 +254,7 @@ def add_heroes(project, tl, moments, st, analyses, cap, optional, say):
     w, h = tl["canvas"]["w"], tl["canvas"]["h"]
     H, fps = st["hero"], tl["canvas"]["fps"]
     r = Renderer(project, tl, 270 if w < h else 480)
+    clear = project.data["brief"].get("behind", "overlap") == "clear"
     back, front, notes = [], [], []
     for i, (text, a, b) in enumerate(moments):
         for s in tl["segments"]:  # matte only what the moment shows
@@ -258,9 +264,15 @@ def add_heroes(project, tl, moments, st, analyses, cap, optional, say):
             text = text.upper()
         base = {"id": f"hero-{i + 1}", "type": "text", "text": text, "font": st["fonts"]["display"], "start": a, "end": b, "line_height": 1.0,
                 "anim_in": H["anim_in"], "anim_out": H["anim_out"], "stagger": H["stagger"], **H["style"]}
-        mattes = _mattes(r, a, b)
+        if clear:
+            base.update({k: CONTAINED.get(base[k], base[k]) for k in ("anim_in", "anim_out")})
+        mattes = _mattes(r, a, b, None if clear else 6)
         person = float(np.mean([m.mean() for m in mattes]))
-        spot = placement.place_behind(text, base["font"], mattes, w, h) if person > 0.01 else None
+        if clear and person > 0.01 and (spot := placement.place_clear(text, base["font"], mattes, w, h, stroke=H["style"].get("stroke", {}).get("width", 0))):
+            back.append({**base, **spot, "clear": True})
+            notes.append(f"'{text}' is on the layer behind the person and never touches them")
+            continue
+        spot = None if clear else placement.place_behind(text, base["font"], mattes, w, h) if person > 0.01 else None
         if spot:
             vis = {k: spot.pop(k) for k in ("visible", "worst_word")}
             back.append({**base, **spot})
@@ -269,7 +281,7 @@ def add_heroes(project, tl, moments, st, analyses, cap, optional, say):
         avoid = _face_boxes(tl["segments"], analyses, fps, (w, h), a, b)
         if cap:
             avoid.append([0, cap["y"] - 1.45 * cap["size"], w, h])
-        why = "there is no person in the picture" if person <= 0.01 else "it could not be read behind the person"
+        why = "there is no person in the picture" if person <= 0.01 else "there is no free room behind the person" if clear else "it could not be read behind the person"
         if spot := placement.place_front(text, base["font"], w, h, avoid):
             front.append({**base, **spot})
             notes.append(f"'{text}' is in front, clear of the face: {why}")
@@ -345,6 +357,8 @@ def direct(project, analyses, say=lambda m: None):
     name = brief.get("style") or choose_style(analyses, brief)
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
+    if brief.get("behind", "overlap") not in ("overlap", "clear"):
+        raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:
         raise StudioError(f"Unknown aspect '{brief['aspect']}'. Available: {', '.join(ASPECT)}")
     st, size, fps = known[name], ASPECT[brief.get("aspect", "9:16")], project.fps
@@ -377,7 +391,7 @@ def direct(project, analyses, say=lambda m: None):
     source = sum(a["info"]["duration"] for a in analyses)
     notes.append(f"{len(segs)} cuts, {source:.1f}s of footage became {end:.1f}s")
     tl["layers"] = [{"id": "footage", "type": "video", "look": st["look"], "background_fx": st["background_fx"]},
-                    {"id": "person", "type": "subject", "matte": {}, "shapes": [], "shadow": 0.35, **st.get("subject", {})}]
+                    {"id": "person", "type": "subject", "matte": dict(CLEAN_EDGE), "shapes": [], "shadow": 0.15, **st.get("subject", {})}]
     tl["audio"]["music"] = m
 
     words = words_on_timeline(segs, analyses, fps)

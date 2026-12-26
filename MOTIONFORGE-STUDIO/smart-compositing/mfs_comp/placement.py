@@ -66,6 +66,66 @@ def place_behind(text, spec, mattes, w, h, line_height=1.0, want=(0.76, 0.96), t
     return best[1] if best else None
 
 
+def person_mask(mattes, w, h, k=0.25):
+    """Everywhere the person is at any moment, as a boolean picture at k scale. Specks of the matte are ignored."""
+    size = (round(w * k), round(h * k))
+    u = np.max([cv2.resize(np.asarray(m, np.float32), size, interpolation=cv2.INTER_AREA) for m in mattes], 0) > 0.2
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(u.astype(np.uint8))
+    if n < 2:
+        return u
+    area = stats[1:, cv2.CC_STAT_AREA]
+    return np.isin(lab, 1 + np.flatnonzero(area >= 0.03 * area.max()))
+
+
+def place_clear(text, spec, mattes, w, h, line_height=1.0, stroke=0.0, gap=0.03, top=SAFE["top"], bottom=0.62):
+    """Size and position for type on the layer behind the person that the person never touches.
+
+    mattes: every frame of the moment. gap: free space around the type, as a part of the short side.
+    Returns {"size", "x", "y", "width"} or None if only small type would fit.
+    """
+    k, u = 0.25, min(w, h)
+    busy = person_mask(mattes, w, h, k)
+    total = np.pad(busy.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+
+    def taken(a, b, c, d):
+        a, c = (int(np.clip(v * k, 0, busy.shape[1])) for v in (a, c + 1 / k))
+        b, d = (int(np.clip(v * k, 0, busy.shape[0])) for v in (b, d + 1 / k))
+        return total[d, c] - total[b, c] - total[d, a] + total[b, a] > 0
+    left, right = SAFE["left"] * w, w * (1 - SAFE["right"])
+    def search(sides):
+        best = None
+        for part in (1.0, 0.8, 0.62, 0.48):
+            room = round((right - left) * part, 1)
+            for frac in (0.36, 0.31, 0.27, 0.23, 0.19, 0.16, 0.13, 0.10):
+                size = fit_size(text, spec, room, h * frac, line_height)
+                lay = text_layout({"text": text, "font": spec, "size": size, "width": room, "line_height": line_height})
+                a, b, c, d = lay.bounds
+                if (d - b) < 0.05 * u or best and size <= best["size"]:
+                    continue
+                pad = gap * u + stroke * size / 2
+                rows = []
+                for i in range(len(lay.lines)):
+                    v = [(q.x + q.ink.left(), q.y + q.ink.top(), q.x + q.ink.right(), q.y + q.ink.bottom()) for q in lay.units if q.line == i and not q.ink.isEmpty()]
+                    if v:
+                        rows.append((min(q[0] for q in v), min(q[1] for q in v), max(q[2] for q in v), max(q[3] for q in v)))
+                for x in (left - a, right - c) if sides else (w / 2,):
+                    ys = np.linspace(top * h - b, bottom * h - d, 24) if bottom * h - d > top * h - b else []
+                    free = [y for y in ys if not any(taken(x + p - pad, y + q - pad, x + s + pad, y + t + pad) for p, q, s, t in rows)]
+                    if free:  # the lowest free place: closest to the person, so the depth still reads
+                        best = {"size": size, "x": round(float(x), 1), "y": round(float(max(free)), 1), "width": room}
+                        break
+        return best
+    middle, side = search(False), search(True)
+    return side if side and (not middle or side["size"] > 1.3 * middle["size"]) else middle
+
+
+def touching(layer_alpha, matte):
+    """How much of a drawn layer (0-1) the person covers, as a part of the layer."""
+    a = np.asarray(layer_alpha, np.float32)
+    m = cv2.resize(np.asarray(matte, np.float32), a.shape[::-1], interpolation=cv2.INTER_AREA)
+    return float((a * (m > 0.2)).sum() / max(a.sum(), 1e-6))
+
+
 def place_front(text, spec, w, h, avoid, line_height=1.0, top=SAFE["top"], bottom=1 - SAFE["bottom"]):
     """Largest spot in front that keeps clear of every box in `avoid` ([left, top, right, bottom] pixels), or None."""
     for frac in (0.15, 0.12, 0.095, 0.075):

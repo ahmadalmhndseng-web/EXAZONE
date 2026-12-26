@@ -18,6 +18,9 @@ def pop(p, z, i):
 def slam(p, z, i):
     k = 1 + 1.6 * (1 - ease.out_expo(p))
     return _s(sx=k, sy=k, alpha=ease.clamp(p * 4), blur=(1 - ease.out_expo(p)) * 0.12 * z)
+def grow(p, z, i):  # like slam and pop, but never larger than the resting word
+    k = 0.72 + 0.28 * ease.out_expo(p)
+    return _s(sx=k, sy=k, alpha=ease.clamp(p * 4))
 def slide_right(p, z, i): return _s(dx=-(1 - ease.out_expo(p)) * 2.2 * z, alpha=ease.clamp(p * 3))
 def slide_left(p, z, i): return _s(dx=(1 - ease.out_expo(p)) * 2.2 * z, alpha=ease.clamp(p * 3))
 def mask_up(p, z, i): return _s(dy=(1 - ease.out_quint(p)) * 1.25 * z, clip=True, alpha=0.0 if p <= 0 else 1.0)
@@ -32,10 +35,15 @@ def swing(p, z, i): return _s(rot=(1 - ease.out_elastic(p)) * (14 if i % 2 else 
 def none(p, z, i): return _s(alpha=1.0 if p > 0 else 0.0)
 
 
-ANIMATIONS = {f.__name__: f for f in (none, fade, rise, drop, pop, slam, slide_right, slide_left, mask_up, mask_down,
+ANIMATIONS = {f.__name__: f for f in (none, fade, rise, drop, pop, slam, grow, slide_right, slide_left, mask_up, mask_down,
                                       type_on, blur_in, stretch, flip, swing)}
-DURATION = {"none": 0.001, "type_on": 0.001, "slam": 0.28, "pop": 0.36, "stretch": 0.7, "swing": 0.8, "mask_up": 0.55,
+DURATION = {"none": 0.001, "type_on": 0.001, "slam": 0.28, "grow": 0.3, "pop": 0.36, "stretch": 0.7, "swing": 0.8, "mask_up": 0.55,
             "mask_down": 0.55, "blur_in": 0.6, "fade": 0.4}
+
+
+# What to use instead when a word may not leave its resting place, not even while it arrives.
+CONTAINED = {"slam": "grow", "pop": "grow", "drop": "mask_down", "rise": "mask_up", "slide_right": "mask_up", "slide_left": "mask_up",
+             "blur_in": "fade", "stretch": "grow", "swing": "grow"}
 
 
 def state(layer, i, count, t, length, size):

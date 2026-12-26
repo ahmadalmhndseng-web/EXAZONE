@@ -98,7 +98,12 @@ def draw_text(cv, layer, t, length):
             cv.save()
             if st["clip"]:
                 a, b, c, d = lay.lines[u.line]
-                cv.clipRect(skia.Rect(a - size, min(b, u.y + u.ink.top()) - 0.05 * size, c + size, max(d, u.y + u.ink.bottom()) + 0.05 * size))
+                if layer.get("clear"):  # the word may not show outside its resting place, so clip to the line's ink
+                    ink = [(v.y + v.ink.top(), v.y + v.ink.bottom()) for v in lay.units if v.line == u.line and not v.ink.isEmpty()]
+                    edge = (layer.get("stroke") or {}).get("width", 0) / 2 * size + 0.02 * size
+                    cv.clipRect(skia.Rect(a - size, min(q[0] for q in ink) - edge, c + size, max(q[1] for q in ink) + edge))
+                else:
+                    cv.clipRect(skia.Rect(a - size, min(b, u.y + u.ink.top()) - 0.05 * size, c + size, max(d, u.y + u.ink.bottom()) + 0.05 * size))
             _paint_unit(cv, u, layer, st, size, lay.bounds, under=under)
             cv.restore()
     cv.restore()
