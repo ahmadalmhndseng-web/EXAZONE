@@ -12,6 +12,7 @@ LOOKS = {  # contrast, saturation, warmth, lift (matte blacks), shadows tint, hi
     "film": dict(contrast=.06, sat=.86, warmth=.02, lift=.045, vignette=.18, grain=.03),
     "neon": dict(contrast=.24, sat=1.2, shadow=(.02, -.02, .06), high=(.02, -.01, .03), vignette=.30),
     "mono": dict(contrast=.25, sat=0.0, vignette=.22, grain=.03),
+    "editorial": dict(contrast=.20, sat=.94, warmth=.012, shadow=(-.022, .012, -.004), high=(.012, .004, -.012), vignette=.24),
     "none": dict(),
 }
 

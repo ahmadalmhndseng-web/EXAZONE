@@ -55,13 +55,6 @@ def test_from_footage_to_approved_export(tmp_path):
     assert review.require_approval(p, T.Document(p).load())  # the approved version is approved again when restored
 
 
-def _rgba(path, f, w, h):
-    import subprocess
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"select=eq(n\\,{f}),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgba",
-                        "-frames:v", "1", "-f", "rawvideo", "-"], capture_output=True, check=True)
-    return np.frombuffer(r.stdout, np.uint8).reshape(h, w, 4).astype(np.float32) / 255
-
-
 def _psnr(a, b):
     return 10 * np.log10(1 / np.mean((a - b) ** 2))
 
@@ -76,7 +69,7 @@ def _check_final_matches_and_layers_restack(p, facts):
         stacked = None
         for label, file, a, b in facts["package"]["layers"]:
             if a <= f < b:
-                x = _rgba(p.path("package", file), f - a, 1080, 1920)
+                x = e2e.rgba(p.path("package", file), f - a, 1080, 1920)
                 stacked = x[..., :3] if label == "plate" else stacked * (1 - x[..., 3:]) + x[..., :3] * x[..., 3:]
         print(f"\nframe {f}: final {_psnr(direct, final):.1f} dB, re-stacked layers {_psnr(direct, stacked):.1f} dB")
         assert _psnr(direct, final) > 36 and _psnr(direct, stacked) > 34

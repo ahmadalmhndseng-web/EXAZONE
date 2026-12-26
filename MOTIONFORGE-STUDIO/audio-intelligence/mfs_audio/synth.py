@@ -98,7 +98,20 @@ def glitch(d=0.32, seed=8):
     return _norm(_stereo(_band(x, 400, 9000) * gate * np.exp(-t * 5), 0.6), 0.6)
 
 
-SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch)}
+def tick(d=0.045, seed=9):
+    t = _t(d)
+    x = np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 260) + 0.5 * _band(_rng(seed).normal(size=len(t)), 2500, 11000) * np.exp(-t * 420)
+    return _norm(_stereo(x), 0.5)
+
+
+def sub(d=1.6):
+    """A deep hit that is felt more than heard."""
+    t = _t(d)
+    x = np.sin(2 * np.pi * np.cumsum(41 + 34 * np.exp(-t * 14)) / SR) * np.exp(-t * 2.6) * np.clip(t / 0.004, 0, 1)
+    return _norm(_stereo(np.tanh(1.5 * x)))
+
+
+SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub)}
 # Where in the sound the ear hears the event, in seconds. The mixer puts this point on the visual event.
 PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38}
 
@@ -109,11 +122,29 @@ MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "luxury": (92, (0, 5, 8, 7), True, 0.45, 0.5),
     "chill": (88, (0, 9, 5, 7), False, 0.5, 0.6),
     "tech": (128, (0, 0, 8, 10), True, 1.0, 1.0),
+    "house": (122, (0, 3, 8, 10), True, 1.0, 0.7),
 }
 
 
-def music(mood, duration, bpm=None, seed=11):
-    """A loop-free bed. Returns (stereo float32, beat times)."""
+def music(mood, duration, bpm=None, seed=11, drop=None, gaps=()):
+    """A loop-free bed. Returns (stereo float32, beat times).
+
+    drop: second at which kick and bass come in, always at the start of a bar; before it only chords and melody play.
+    gaps: moments at which the drums and bass leave out one beat.
+    """
+    if drop:
+        bar = 240 / (bpm or MOODS[mood][0])
+        early = -drop % bar
+        x, b = _music(mood, duration + early, bpm, seed, drop + early, [g + early for g in gaps])
+        i = int(early * SR)
+        x = x[i:i + int(duration * SR)].copy()
+        k = min(len(x), int(0.02 * SR))
+        x[:k] *= np.linspace(0, 1, k, dtype=np.float32)[:, None]
+        return x, b[b >= early] - early
+    return _music(mood, duration, bpm, seed, 0.0, gaps)
+
+
+def _music(mood, duration, bpm, seed, drop, gaps):
     base, roots, minor, drums, bright = MOODS[mood]
     bpm = bpm or base
     beat = 60 / bpm
@@ -121,7 +152,9 @@ def music(mood, duration, bpm=None, seed=11):
     out = np.zeros((n + 2 * SR, 2))
     r = _rng(seed)
 
-    def add(at, x, g):
+    def add(at, x, g, rhythm=False):
+        if rhythm and (at < drop - 0.01 or any(a - 0.01 <= at < a + beat - 0.01 for a in quiet)):
+            return
         i = int(at * SR)
         if i < n:
             x = x if x.ndim == 2 else np.stack([x, x], 1)
@@ -135,6 +168,7 @@ def music(mood, duration, bpm=None, seed=11):
     clap = _band(r.normal(size=len(t)), 900, 5000) * np.exp(-t * 24)
     beats = np.arange(0, duration, beat)
     bar = 4 * beat
+    quiet = [round(g / beat) * beat for g in gaps]
     third = 3 if minor else 4
     tp = _t(bar + 0.6)
     for b in range(int(np.ceil(duration / bar))):
@@ -150,17 +184,17 @@ def music(mood, duration, bpm=None, seed=11):
         add(b * bar, pad * env[:, None], 0.045)
         for k in range(8):
             d = _t(beat * 0.48)
-            add(b * bar + k * beat / 2, np.sin(2 * np.pi * root / 2 * d) * np.exp(-d * 5) * np.clip(d / 0.004, 0, 1), 0.20)
+            add(b * bar + k * beat / 2, np.sin(2 * np.pi * root / 2 * d) * np.exp(-d * 5) * np.clip(d / 0.004, 0, 1), 0.20, True)
         arp = (0, 7, 12, 12 + third, 19, 12, 7, 12)
         for k in range(8):
             d = _t(beat * 0.9)
             add(b * bar + k * beat / 2, np.sin(2 * np.pi * root * 2 * 2 ** (arp[k] / 12) * d) * np.exp(-d * 7) * np.clip(d / 0.003, 0, 1), 0.07 * bright)
     for i, bt in enumerate(beats):
         if drums >= 0.6 or i % 2 == 0:
-            add(bt, kick, 0.55 * max(drums, 0.4))
+            add(bt, kick, 0.55 * max(drums, 0.4), True)
         if i % 2 and drums >= 0.45:
-            add(bt, clap, 0.22 * drums)
-        add(bt + beat / 2, hat, 0.12 * drums)
+            add(bt, clap, 0.22 * drums, True)
+        add(bt + beat / 2, hat, 0.12 * drums, True)
     out = out[:n]
     fade = np.clip(np.arange(n) / (0.02 * SR), 0, 1)
     return _norm(np.tanh(1.2 * out * fade[:, None]), 0.8), beats

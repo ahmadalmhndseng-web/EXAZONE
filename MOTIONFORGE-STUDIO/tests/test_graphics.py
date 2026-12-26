@@ -22,6 +22,13 @@ LAYERS = {
     "frame": {"color": "#ffffff"},
     "light_leak": {"colors": ["#ff8040", "#ff2060"]},
     "transition": {"kind": "flash"},
+    "cards": {"x": 270, "y": 480, "w": 150, "rx": 180, "ry": 160, "turns": [0.9], "items": [{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}, {"asset": "logo"}, {"body": "#2c3447", "screen": ["#1c1f4a", "#d58be8"]}]},
+    "steps": {"x": 270, "y": 480, "font": F, "size": 120, "color": "#ffffff", "done": "#80e07b", "label": "ذاكرة",
+              "items": [{"t": 0.0, "n": 256, "unit": "GB"}, {"t": 0.5, "n": 512, "unit": "GB"}, {"t": 0.95, "n": 1, "unit": "TB"}]},
+    "pill": {"x": 270, "y": 480, "text": "16GB", "font": F, "size": 60, "open": 0.5},
+    "call_bar": {"x": 270, "y": 200, "w": 460, "title": "زبون يتصل", "subtitle": "M-ONE", "font": F},
+    "trend": {"x": 270, "y": 480, "w": 400, "h": 300, "colors": ["#fdf04a", "#eb7a1e"], "points": [[0, 0.1], [0.5, 0.4], [1, 0.95]]},
+    "neon": {"x": 270, "y": 480, "text": "M-ONE", "font": F, "size": 120, "colors": ["#fdf04a", "#eb7a1e"]},
 }
 
 
@@ -63,6 +70,49 @@ def test_shapes(kind):
 @pytest.mark.parametrize("kind", ["dust", "sparks"])
 def test_particles(kind):
     assert frame({"type": "particles", "kind": kind, "colors": ["#ffffff"]}, 0.2)[..., 3].any()
+
+
+def _ink(px, rgb, near=40):
+    return (np.abs(px[..., :3].astype(int) - rgb).max(-1) < near) & (px[..., 3] > 200)
+
+
+def test_pill_waits_as_a_ring_and_opens_on_its_word():
+    wide = lambda t: np.ptp(np.flatnonzero((frame({"type": "pill", **LAYERS["pill"]}, t)[..., 3] > 200).any(0)))
+    assert wide(0.4) < 70 and wide(0.8) > 150
+    assert wide(0.45) == wide(0.40)
+
+
+def test_amounts_run_from_one_to_the_next_and_the_last_lands_in_its_colour():
+    from mfs_motion import graphics
+    said, real = [], graphics._outline
+    graphics._outline = lambda text, font, size: said.append(text) or real(text, font, size)
+    try:
+        for t in (0.4, 0.6, 0.9, 1.0, 1.4):
+            px = frame({"type": "steps", **{**LAYERS["steps"], "label": None}}, t)
+    finally:
+        graphics._outline = real
+    assert said[0] == "256GB" and said[2] == "512GB" and said[-1] == "1TB"
+    assert 256 < int(said[1][:-2]) < 512 and 512 < int(said[3][:-2]) <= 999 and said[3].endswith("GB")
+    assert _ink(px, (128, 224, 123)).sum() > 1000
+
+
+def test_shorter_amounts_stay_on_the_side_they_are_told():
+    L = {"type": "steps", **LAYERS["steps"], "label": None}
+    mid = lambda align: np.flatnonzero((frame({**L, "align": align}, 1.4)[..., 3] > 200).any(0)).mean()
+    assert mid("left") < mid("center") - 20 < mid("right") - 40
+
+
+def test_products_leave_from_one_point_and_the_ring_turns():
+    L = {"type": "cards", **LAYERS["cards"]}
+    wide = lambda t: np.ptp(np.flatnonzero((frame(L, t)[..., 3] > 250).any(0)))
+    assert wide(0.06) < 0.5 * wide(0.8)
+    assert not np.array_equal(frame({**L, "turns": []}, 1.4), frame(L, 1.4))
+
+
+def test_neon_is_dark_then_lit():
+    L = {"type": "neon", **LAYERS["neon"]}
+    lit = lambda t: (frame(L, t)[..., 0].astype(int) - frame(L, t)[..., 2] > 120).sum()
+    assert lit(0.1) == 0 and lit(1.0) > 3000
 
 
 def test_progress_bar_measures_time():

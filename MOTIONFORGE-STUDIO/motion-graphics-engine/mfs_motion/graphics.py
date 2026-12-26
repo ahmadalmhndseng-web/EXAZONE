@@ -233,8 +233,14 @@ def end_card(cv, L, t, n, ctx):
         image(cv, {"asset": L["logo"], "w": w * 0.28}, t - 0.15, 99, ctx)
         cv.restore()
     size = min(fit_size(L["headline"], L["font"], w * 0.82, h * 0.24), min(w, h) * 0.19)
-    type_draw.draw_text(cv, {"text": L["headline"], "font": L["font"], "size": size, "width": w * 0.84, "x": w / 2, "y": cy,
-                             "color": L["color"], "anim_in": L.get("anim_in", "rise"), "anim_out": "none", "stagger": 0.08}, t - 0.25, 99)
+    if L.get("neon"):
+        cv.save()
+        cv.translate(w / 2, cy)
+        neon(cv, {"text": L["headline"], "font": L["font"], "size": size, "colors": L["neon"], "on": 0.25}, max(0, t - 0.2), 99, ctx)
+        cv.restore()
+    else:
+        type_draw.draw_text(cv, {"text": L["headline"], "font": L["font"], "size": size, "width": w * 0.84, "x": w / 2, "y": cy,
+                                 "color": L["color"], "anim_in": L.get("anim_in", "rise"), "anim_out": "none", "stagger": 0.08}, t - 0.25, 99)
     if L.get("button"):
         cv.save()
         cv.translate(w / 2, h * 0.62)
@@ -243,7 +249,7 @@ def end_card(cv, L, t, n, ctx):
         badge(cv, {"text": L["button"], "font": L["font"], "size": min(w, h) * 0.066, "fill": L["accent"], "color": L.get("button_text", "#ffffff")}, t - 0.55, 99, ctx)
         cv.restore()
     if L.get("handle"):
-        _label(cv, L["handle"], L.get("font2", L["font"]), min(w, h) * 0.045, w / 2, h * 0.72, L["color"], 0.85 * progress(t, 0.8, 0.4))
+        _label(cv, L["handle"], L.get("font2", L["font"]), min(w, h) * L.get("handle_size", 0.045), w / 2, h * 0.72, L["color"], 0.85 * progress(t, 0.8, 0.4))
 
 
 def waveform(cv, L, t, n, ctx):
@@ -318,20 +324,279 @@ def transition(cv, L, t, n, ctx):
         raise ValueError(f"Unknown transition '{k}'")
 
 
+def _outline(text, font, size):
+    """Static text as one path around the origin, vertically centred on its ink, with its bounds."""
+    lay, path = cached(text, font, round(size, 2), None, "center"), skia.Path()
+    for u in lay.units:
+        path.addPath(u.path, u.x, u.y)
+    a, b, c, d = lay.bounds
+    path.offset(0, -(b + d) / 2)
+    return path, (a, (b - d) / 2, c, (d - b) / 2)
+
+
+def _blend(a, b, k):
+    a, b = a.lstrip("#"), b.lstrip("#")
+    return "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - k) + int(b[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
+
+
+def laptop(cv, w, body, screen, a=1.0):
+    """A plain open laptop seen from the front and a little above, w wide, around the origin. body: metal colour; screen: wallpaper colours."""
+    def poly(*pts):
+        return skia.Path.Polygon([skia.Point(x * w, y * w) for x, y in pts], True)
+
+    def metal(y0, y1, light=0.35, dark=0.12):
+        return skia.Paint(AntiAlias=True, Alphaf=a, Shader=skia.GradientShader.MakeLinear([skia.Point(-w * 0.3, y0 * w), skia.Point(w * 0.3, y1 * w)], [color(_blend(body, "#ffffff", light)), color(_blend(body, "#000000", dark))]))
+    top, sh, sw = -0.42, 0.50, 0.80
+    lid = skia.Rect.MakeXYWH(-sw / 2 * w, top * w, sw * w, sh * w)
+    cv.drawRoundRect(lid, w * 0.034, w * 0.034, metal(top, top + sh))
+    cv.drawRoundRect(lid.makeInset(w * 0.012, w * 0.012), w * 0.024, w * 0.024, _paint("#08090c", a))
+    face = lid.makeInset(w * 0.028, w * 0.028)
+    cv.save()
+    cv.clipRRect(skia.RRect.MakeRectXY(face, w * 0.012, w * 0.012), True)
+    cv.drawRect(face, skia.Paint(Alphaf=a, Shader=skia.GradientShader.MakeLinear([skia.Point(face.left(), face.top()), skia.Point(face.right(), face.bottom())], [color(c) for c in screen])))
+    for i, c in enumerate(screen[::-1]):  # soft waves
+        cv.drawOval(skia.Rect.MakeXYWH(face.left() + w * (0.42 * i - 0.25), face.centerY() + w * (0.02 + 0.05 * i), w * 0.75, w * 0.5), _paint(c, 0.55 * a, blur=w * 0.03))
+    cv.restore()
+    y0, y1 = top + sh + 0.008, 0.36
+    cv.drawPath(poly((-0.395, y0), (0.395, y0), (0.5, y1), (-0.5, y1)), metal(y0, y1, 0.22, 0.04))
+    cv.drawPath(poly((-0.34, y0 + 0.028), (0.34, y0 + 0.028), (0.385, y0 + 0.150), (-0.385, y0 + 0.150)), _paint("#17181c", 0.92 * a))
+    for r in range(1, 4):
+        y = y0 + 0.028 + 0.122 * r / 4
+        x = 0.34 + 0.045 * r / 4
+        cv.drawLine(-x * w, y * w, x * w, y * w, _paint(body, 0.35 * a, w * 0.004))
+    cv.drawPath(poly((-0.125, y0 + 0.168), (0.125, y0 + 0.168), (0.138, y0 + 0.248), (-0.138, y0 + 0.248)), _paint(_blend(body, "#000000", 0.14), a))
+    cv.drawRoundRect(skia.Rect.MakeXYWH(-0.5 * w, y1 * w, w, 0.024 * w), w * 0.012, w * 0.012, _paint(_blend(body, "#000000", 0.32), a))
+
+
+def cards(cv, L, t, n, ctx):
+    """Cards that come out from one point and stand in a ring around it; put the layer behind the person.
+
+    items: [{"asset"} or {"body", "screen"} (a drawn laptop)]. rx, ry: ring size. turns: moments when the ring steps on by one.
+    """
+    items, w, h = L["items"], L["w"], L.get("h", L["w"] * 0.8)
+    k = len(items)
+    turn = sum(progress(t, s, 0.32, "in_out_cubic") for s in L.get("turns", []))
+    order = sorted(range(k), key=lambda i: (round(abs(math.sin(-math.pi / 2 + 2 * math.pi * i / k) - 0.0), 2), i))  # the sides first, the top last
+    order.sort(key=lambda i: i == 0)
+    poses = []
+    for i, it in enumerate(items):
+        p = progress(t, 0.1 * order.index(i), 0.42, "out_back") * (1 - progress(t, n - 0.28 + 0.03 * order.index(i), 0.25, "in_cubic"))
+        if p <= 0.01:
+            continue
+        g = -math.pi / 2 + 2 * math.pi * (i - turn) / k
+        front = (math.sin(g) + 1) / 2
+        poses.append((front, i, it, p, math.cos(g) * L["rx"] * p, math.sin(g) * L["ry"] * p, (0.82 + 0.18 * front) * (0.35 + 0.65 * p), math.cos(g) * 7 * p))
+    for front, i, it, p, x, y, s, tilt in sorted(poses, key=lambda q: q[:2]):
+        cv.save()
+        cv.translate(x, y + math.sin(t * 1.6 + i) * w * 0.012)
+        cv.rotate(tilt)
+        cv.scale(s, s)
+        rect, r = skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), w * 0.1
+        cv.drawRoundRect(rect.makeOffset(0, w * 0.04), r, r, _paint("#000000", 0.42, blur=w * 0.06))
+        if it.get("asset"):
+            img = ctx["asset"](it["asset"])
+            z = max(w / img.width(), h / img.height())
+            cv.clipRRect(skia.RRect.MakeRectXY(rect, r, r), True)
+            cv.scale(z, z)
+            cv.drawImage(img, -img.width() / 2, -img.height() / 2, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+        else:
+            c = L.get("card", ["#f7f8fb", "#cfd6e4"])
+            cv.drawRoundRect(rect, r, r, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([skia.Point(0, -h / 2), skia.Point(0, h / 2)], [color(q) for q in c])))
+            cv.drawRoundRect(rect, r, r, _paint("#ffffff", 0.8, w * 0.008))
+            cv.translate(0, w * 0.012)
+            laptop(cv, w * 0.80, it["body"], it["screen"])
+        cv.restore()
+
+
+def steps(cv, L, t, n, ctx):
+    """A number that runs from one amount to the next. items: [{"t", "n", "unit"}]; the last one lands in colour `done`."""
+    items, s = L["items"], L["size"]
+    i = max((j for j, it in enumerate(items) if it["t"] <= t), default=None)
+    if i is None:
+        return
+    it, last = items[i], i == len(items) - 1
+    run = L.get("run", 0.36)
+    p = progress(t, it["t"], run, "out_cubic")
+    before = items[i - 1] if i else {"n": 0, "unit": it["unit"]}
+    if before["unit"] == it["unit"]:
+        v, unit = before["n"] + (it["n"] - before["n"]) * p, it["unit"]
+    else:  # 512GB runs up to 999GB, then turns into 1TB
+        v, unit = (before["n"] + (999 - before["n"]) * p * 1.12, before["unit"]) if p < 0.89 else (it["n"], it["unit"])
+    small = it["n"] < 10 and p < 1 and before["unit"] == it["unit"]
+    text = f"{v:.1f}{unit}" if small else f"{int(round(v))}{unit}"
+    since = t - it["t"] - run
+    hit = math.exp(-max(0, since) * 9) if since >= 0 else 0
+    k = 1 + 0.10 * hit
+    a = _out(t, n, 0.2) * progress(t, items[0]["t"], 0.12)
+    c = L["color"]
+    if last and since >= 0:
+        c = L.get("done", c)
+    path, b = _outline(text, L["font"], s)
+    if L.get("align", "center") != "center":  # shorter amounts keep to one side of the widest
+        half = max((_outline(f"{q['n']}{q['unit']}", L["font"], s)[1][2] for q in items))
+        cv.translate(half - b[2] if L["align"] == "right" else -half - b[0], 0)
+    cv.save()
+    cv.scale(k, k)
+    if last and since >= 0 and L.get("done"):
+        cv.drawPath(path, _paint(L["done"], (0.45 + 0.5 * hit) * a, blur=s * 0.11))
+    cv.drawPath(path, _paint("#000000", 0.35 * a, blur=s * 0.05))
+    cv.drawPath(path, _paint(c, a))
+    cv.restore()
+    if L.get("label"):
+        ls = s * 0.46
+        lp, lb = _outline(L["label"], L.get("font2", L["font"]), ls)
+        e = progress(t, items[0]["t"], 0.3, "out_cubic")
+        cv.translate(b[2] - lb[2] if L.get("side", "right") == "right" else b[0] - lb[0], b[1] - lb[3] - s * 0.03 - (1 - e) * ls * 0.4)
+        cv.drawPath(lp, _paint("#000000", 0.7 * a * e, blur=ls * 0.09))
+        cv.drawPath(lp, _paint(L.get("color2", "#ffffff"), a * e))
+
+
+def pill(cv, L, t, n, ctx):
+    """A small glowing ring that waits, then stretches into a dark pill with text at `open` seconds."""
+    s, at = L["size"], L.get("open", 0.4)
+    path, b = _outline(L["text"], L["font"], s)
+    r = s * 0.42
+    grow = progress(t, at, 0.2, "out_back") * (1 - progress(t, n - 0.22, 0.14, "in_cubic"))
+    a = _out(t, n, 0.08)
+    birth = progress(t, 0, 0.18, "out_back")
+    w = max(0.0, (b[2] - b[0]) + s * 0.95 - s * 1.72) * max(0.0, grow)
+    h = r + (s * 0.86 - r) * ease.clamp(grow)
+    cv.scale(max(birth, 1e-3), max(birth, 1e-3))
+    rect = skia.Rect(-w / 2 - r - (h - r), -h, w / 2 + r + (h - r), h)
+    c = L.get("color", "#f6c315")
+    pulse = 0.75 + 0.25 * math.sin(t * 9)
+    cv.drawRoundRect(rect, h, h, _paint(L.get("glow", "#eb7a1e"), 0.85 * a * pulse, s * 0.16, blur=s * 0.22))
+    cv.drawRoundRect(rect, h, h, _paint(L.get("fill", "#0c0c10"), (0.35 + 0.6 * ease.clamp(grow)) * a))
+    cv.drawRoundRect(rect, h, h, _paint(c, a, s * 0.055))
+    if grow > 0.15:
+        cv.save()
+        cv.clipRRect(skia.RRect.MakeRectXY(rect.makeInset(s * 0.05, s * 0.05), h, h), True)
+        cv.drawPath(path, _paint(L.get("ink", "#ffffff"), a * ease.clamp(grow * 1.3 - 0.3)))
+        cv.restore()
+
+
+def _handset(cv, r, turned):
+    cv.save()
+    cv.rotate(0 if turned else -135)
+    p = _paint("#ffffff", 1, r * 0.24, cap=False)
+    arc = skia.Path()
+    arc.addArc(skia.Rect.MakeXYWH(-r * 0.62, -r * 0.30, r * 1.24, r * 1.10), 205, 130)
+    cv.drawPath(arc, p)
+    for side in (-1, 1):
+        cv.save()
+        cv.translate(side * r * 0.50, r * 0.06)
+        cv.rotate(side * 14)
+        cv.drawRoundRect(skia.Rect.MakeXYWH(-r * 0.17, -r * 0.16, r * 0.34, r * 0.32), r * 0.09, r * 0.09, _paint("#ffffff"))
+        cv.restore()
+    cv.restore()
+
+
+def call_bar(cv, L, t, n, ctx):
+    """An incoming call at the top of a phone. title, subtitle; side: where the name stands."""
+    w = L["w"]
+    h = w * 0.21
+    g = progress(t, 0, 0.3, "out_back") * (1 - progress(t, n - 0.22, 0.2, "in_cubic"))
+    if g <= 0.01:
+        return
+    rtl = L.get("side", "right") == "right"
+    d = 1 if rtl else -1
+    cw, ch = w * (0.24 + 0.76 * g), h * (0.42 + 0.58 * ease.clamp(g))
+    cv.rotate(1.1 * math.sin(t * 46) * math.exp(-((t - 0.75) / 0.22) ** 2))  # one buzz
+    rect = skia.Rect.MakeXYWH(-cw / 2, -ch / 2, cw, ch)
+    a = ease.clamp(g * 3)
+    cv.drawRoundRect(rect.makeOffset(0, h * 0.10), ch / 2, ch / 2, _paint("#000000", 0.45 * a, blur=h * 0.16))
+    cv.drawRoundRect(rect, ch / 2, ch / 2, _paint(L.get("fill", "#101116f2"), a))
+    cv.drawRoundRect(rect, ch / 2, ch / 2, _paint("#ffffff", 0.16 * a, w * 0.003))
+    cv.clipRRect(skia.RRect.MakeRectXY(rect, ch / 2, ch / 2), True)
+    inside = progress(t, 0.16, 0.22) * (1 - progress(t, n - 0.24, 0.12))
+    r = h * 0.33
+    x = d * (w / 2 - h * 0.5)
+    cv.drawCircle(x, 0, r, _paint("#8d93a3", inside))
+    cv.save()
+    cv.clipPath(skia.Path().addCircle(x, 0, r), True)
+    cv.drawCircle(x, -r * 0.22, r * 0.36, _paint("#ffffff", inside))
+    cv.drawOval(skia.Rect.MakeXYWH(x - r * 0.68, r * 0.24, r * 1.36, r * 1.2), _paint("#ffffff", inside))
+    cv.restore()
+    tx, al = x - d * r * 1.35, "right" if rtl else "left"
+    for text, font, size, y, c, late in ((L.get("subtitle", ""), L.get("font2", L["font"]), h * 0.19, -h * 0.17, "#a9afbf", 0), (L["title"], L["font"], h * 0.30, h * 0.13, "#ffffff", 0.05)):
+        if text:
+            b = cached(text, font, round(size, 2), None, al).bounds
+            _label(cv, text, font, size, tx, y - (b[1] + b[3]) / 2, c, progress(t, 0.18 + late, 0.2) * inside, al)
+    for i, (c, turned) in enumerate((("#ff453a", True), ("#30d158", False))):
+        k = progress(t, 0.26 + 0.09 * i, 0.26, "out_back") * inside
+        if k > 0.02:
+            cv.save()
+            cv.translate(-d * (w / 2 - h * 0.5 - (1 - i) * r * 2.35), 0)
+            k *= 1 + 0.06 * i * math.sin(max(0, t - 0.7) * 11)
+            cv.scale(k, k)
+            cv.drawCircle(0, 0, r, _paint(c))
+            _handset(cv, r, turned)
+            cv.restore()
+
+
+def trend(cv, L, t, n, ctx):
+    """A glowing line that draws itself and carries a dot. points: [[x, y]] from 0 to 1, y upwards."""
+    w, h, pts = L["w"], L["h"], [skia.Point((x - 0.5) * L["w"], (0.5 - y) * L["h"]) for x, y in L["points"]]
+    path = skia.Path()
+    path.moveTo(pts[0])
+    for a, b in zip(pts, pts[1:]):
+        m = (a.x() + b.x()) / 2
+        path.cubicTo(m, a.y(), m, b.y(), b.x(), b.y())
+    measure = skia.PathMeasure(path, False)
+    p, a = progress(t, 0, L.get("draw_time", 1.2), "in_out_cubic"), _out(t, n)
+    part = skia.Path()
+    measure.getSegment(0, measure.getLength() * p, part, True)
+    s, cols = L.get("stroke", 14), L["colors"]
+    grad = skia.GradientShader.MakeLinear([skia.Point(-w / 2, 0), skia.Point(w / 2, 0)], [color(c) for c in cols])
+    for width, blur, k in ((s * 2.2, s * 1.4, 0.7), (s, 0, 1.0)):
+        q = _paint(cols[0], 1, width, blur=blur)
+        q.setShader(grad)
+        q.setAlphaf(a * k)
+        cv.drawPath(part, q)
+    end, _ = measure.getPosTan(measure.getLength() * p)
+    cv.drawCircle(end, s * 2.0, _paint(cols[-1], 0.8 * a, blur=s))
+    cv.drawCircle(end, s * 1.05, _paint("#ffffff", a))
+
+
+def neon(cv, L, t, n, ctx):
+    """Type like an unlit sign that lights up from below, then goes dark in reading direction."""
+    s = L["size"]
+    path, b = _outline(L["text"], L["font"], s)
+    on = L.get("on", 0.16)
+    lit = progress(t, on, 0.2, "out_cubic")
+    glow = 0.45 if on + 0.24 < t < on + 0.30 else 1.0  # one flicker
+    off = progress(t, n - 0.34, 0.3, "linear")
+    a = progress(t, 0, 0.14) * _out(t, n, 0.08)
+    cv.drawPath(path, _paint("#ffffff", 0.20 * a))
+    cv.drawPath(path, _paint("#ffffff", 0.45 * a, s * 0.008))
+    if lit <= 0 or off >= 1:
+        return
+    pad, cols = s, L["colors"]
+    left, right = b[0] - pad, b[2] + pad
+    cut = (right - left) * off
+    cv.save()
+    cv.clipRect(skia.Rect(left + (0 if L.get("side") == "right" else cut), b[3] + pad - (b[3] - b[1] + 2 * pad) * lit, right - (cut if L.get("side") == "right" else 0), b[3] + pad))
+    for blur, k in ((s * 0.22, 0.75), (s * 0.07, 0.8)):
+        cv.drawPath(path, _paint(cols[-1], k * a * glow, blur=blur))
+    cv.drawPath(path, skia.Paint(AntiAlias=True, Alphaf=a * (0.5 + 0.5 * glow), Shader=skia.GradientShader.MakeLinear([skia.Point(0, b[1]), skia.Point(0, b[3])], [color(c) for c in cols])))
+    cv.restore()
+
+
 # type -> (function, placed): placed graphics are drawn around their x, y; the others own the whole frame.
 GRAPHICS = {"shape": (shape, True), "lower_third": (lower_third, True), "progress_bar": (progress_bar, True), "counter": (counter, True),
             "bars": (bars, True), "badge": (badge, True), "burst": (burst, True), "image": (image, True), "waveform": (waveform, True),
+            "cards": (cards, True), "steps": (steps, True), "pill": (pill, True), "call_bar": (call_bar, True), "trend": (trend, True), "neon": (neon, True),
             "particles": (particles, False), "end_card": (end_card, False), "frame": (frame, False), "light_leak": (light_leak, False),
             "transition": (transition, False)}
 
 
-def draw_layer(cv, L, t, length, ctx):
-    """Draw any drawable layer (text, captions or graphic) at layer time t."""
+def draw_layer(cv, L, t, length, ctx, ink=None):
+    """Draw any drawable layer (text, captions or graphic) at layer time t. ink: shader for adaptive type."""
     kind = L["type"]
     cv.save()
     try:
         if kind == "text":
-            type_draw.draw_text(cv, L, t, length)
+            type_draw.draw_text(cv, L, t, length, ink)
         elif kind == "captions":
             type_draw.draw_captions(cv, L, t, length)
         else:

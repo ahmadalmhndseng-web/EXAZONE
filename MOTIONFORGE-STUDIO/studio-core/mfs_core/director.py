@@ -6,6 +6,9 @@ brief (every field optional):
   name, role   name bar                        cta {"headline", "button", "handle"}   end card
   badge     offer text such as "خصم 50%"       max_duration  seconds
   behind    "overlap" (the person covers part of the type) | "clear" (on the layer behind, but never touched by the person)
+  products  what is for sale, for the styles that show it: [{"asset": "photo1"}, ..] or [{"body": "#c0c4cc", "screen": ["#..", "#.."]}, ..]
+  call      text of the incoming call: {"title", "subtitle"}
+  In the "scene" style, headline and keywords may be written "thin words|HEAVY WORDS".
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re
@@ -380,6 +383,9 @@ def direct(project, analyses, say=lambda m: None):
         beat_times = [i * beat for i in range(2000)]
         notes.append(f"Synthesised {m['mood']} music bed")
 
+    if st.get("directing") == "scene":
+        from . import scene_director
+        return scene_director.direct(project, analyses, st, name, size, m, notes, say)
     tl = T.new(*size, fps, name)
     tl["segments"] = segs = cut(analyses, st, brief, size, fps, beat)
     cta = brief.get("cta")

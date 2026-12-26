@@ -1,7 +1,9 @@
 """Shared set-up for the end-to-end tests: one short, analysed project that tests copy."""
 import shutil
+import subprocess
 
 import media as M
+import numpy as np
 from mfs_core import pipeline
 from mfs_core.media import ffmpeg
 from mfs_project.project import Project
@@ -41,3 +43,10 @@ def keep_mattes(p):
             tmp = dst / f".{p.root.parent.name}-{f.name}"
             shutil.copyfile(f, tmp)
             tmp.replace(dst / f.name)
+
+
+def rgba(path, f, w, h):
+    """Frame f of an exported layer as float RGBA."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"select=eq(n\\,{f}),scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgba",
+                        "-frames:v", "1", "-f", "rawvideo", "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.uint8).reshape(h, w, 4).astype(np.float32) / 255

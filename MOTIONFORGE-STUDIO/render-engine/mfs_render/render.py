@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 import skia
 
-from mfs_comp import grade, stack
+from mfs_comp import effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
@@ -39,6 +39,7 @@ class Renderer:
         on = lambda xs: [x for x in xs if x.get("enabled", True) and x["type"] not in ("video", "subject")]
         self.back = on(tl["layers"][1:i]) if self.subject else []
         self.front = on(tl["layers"][i:]) if self.subject else on(tl["layers"][1:])
+        self.effects = [x for x in self.front if x["type"] == "fx"]
         self.grader = grade.Grader(self.video.get("look", "clean"), self.w, self.h)
         self.canvas_back, self.canvas_front = (stack.Canvas(self.w, self.h, c["w"]) for _ in range(2))
         self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset}
@@ -72,6 +73,26 @@ class Renderer:
             if everything or self.needs_matte(s):
                 new += self.store.ensure(s["source"], self.p.path("work", f"{s['source']}.mp4"), self.info(s["source"]), s["in"], s["out"], say)
         return new
+
+    # --- camera ---
+    def camera(self, f):
+        """(source, source->frame matrix) at timeline frame f, in final-frame pixels."""
+        f = min(max(int(f), 0), self.tl["duration_frames"] - 1)
+        s = next(s for s in self.tl["segments"] if s["start"] <= f < s["start"] + T.length(s))
+        i, c = self.info(s["source"]), self.tl["canvas"]
+        return s["source"], stack.crop_matrix(s, min(f - s["start"], s["out"] - s["in"] - 1), i["width"], i["height"], c["w"], c["h"])[0]
+
+    def view(self, f, plate=None):
+        fx = stack.fx_at(self.video.get("background_fx"), f / self.fps) or {}
+        return stack.View(self.camera(f), lambda t: self.camera(round(t * self.fps)), plate, fx.get("darken", 0))
+
+    def apply_effects(self, pic, t, above=None):
+        """Effects that work on `pic`: all of them, or those stacked above one layer."""
+        ids = [x["id"] for x in self.front]
+        for e in self.effects:
+            if above is None or above not in ids or ids.index(e["id"]) > ids.index(above):
+                pic = effects.apply(pic, e, t, self.fps)
+        return pic
 
     # --- frames ---
     def _segment(self, seg, a, b, matte):
@@ -115,9 +136,24 @@ class Renderer:
         """Finished frames [a, b) as uint8 RGB."""
         for f, plate, alpha in self.plates(a, b):
             t = (f + 1e-4) / self.fps
-            back = self.canvas_back.draw(self.back, t, self.ctx)
-            front = self.canvas_front.draw(self.front, t, self.ctx)
-            yield np.rint(stack.compose(plate, alpha, back, front, self.video, self.subject, self.scale) * 255).astype(np.uint8)
+            view, video = self.view(f, plate), {"background_fx": stack.fx_at(self.video.get("background_fx"), t)}
+            back = self.canvas_back.draw(self.back, t, self.ctx, view)
+            live = [e for e in self.effects if e["start"] <= t < e["end"]]
+            if not live:
+                front = self.canvas_front.draw([x for x in self.front if x["type"] != "fx"], t, self.ctx, view)
+                yield np.rint(stack.compose(plate, alpha, back, front, video, self.subject, self.scale) * 255).astype(np.uint8)
+                continue
+            pic, todo = stack.compose(plate, alpha, back, None, video, self.subject, self.scale), []
+            for x in [*self.front, None]:  # an effect changes everything stacked below it
+                if x is not None and x["type"] != "fx":
+                    todo.append(x)
+                    continue
+                if (px := self.canvas_front.draw(todo, t, self.ctx, view)) is not None:
+                    pic = stack.over(pic, px)
+                todo = []
+                if x is not None:
+                    pic = effects.apply(pic, x, t, self.fps)
+            yield np.rint(np.clip(pic, 0, 1) * 255).astype(np.uint8)
 
     def still(self, frame):
         return next(iter(self.frames(frame, frame + 1)))
@@ -134,31 +170,44 @@ def _chunk(root, tl, a, b, width, out, crf, preset):
             wr.write(f)
 
 
+def _moved(r, px, t, above=None):
+    """A straight-alpha layer with the picture effects that apply to it."""
+    if not any(e["start"] <= t < e["end"] for e in r.effects):
+        return px
+    f = px.astype(np.float32) / 255
+    f = np.clip(r.apply_effects(np.ascontiguousarray(np.dstack([f[..., :3] * f[..., 3:], f[..., 3:]])), t, above), 0, 1)
+    f[..., :3] /= np.maximum(f[..., 3:], 1e-4)
+    return np.rint(np.clip(f, 0, 1) * 255).astype(np.uint8)
+
+
 def _layer(root, tl, ident, out):
     """One layer to a ProRes file. Returns its (start, end) frames."""
     r = Renderer(Project(root), tl)
     n = tl["duration_frames"]
     if ident == "plate":
         with FrameWriter(out, r.w, r.h, r.fps, "prores422") as wr:
-            for _, plate, alpha in r.plates(0, n):
-                wr.write(np.rint(stack.compose(plate, alpha, None, None, r.video, None, r.scale) * 255).astype(np.uint8))
+            for f, plate, alpha in r.plates(0, n):
+                t = (f + 1e-4) / r.fps
+                pic = stack.compose(plate, alpha, None, None, {"background_fx": stack.fx_at(r.video.get("background_fx"), t)}, None, r.scale)
+                wr.write(np.rint(np.clip(r.apply_effects(pic, t), 0, 1) * 255).astype(np.uint8))
         return 0, n
     if ident == "subject":
         with FrameWriter(out, r.w, r.h, r.fps, "prores4444") as wr:
-            for _, plate, alpha in r.plates(0, n, force_matte=True):
-                wr.write(stack.subject_rgba(plate, alpha, r.scale, r.subject.get("outline")))
+            for f, plate, alpha in r.plates(0, n, force_matte=True):
+                px = stack.subject_rgba(plate, alpha, r.scale, r.subject.get("outline"))
+                wr.write(_moved(r, px, (f + 1e-4) / r.fps))
         return 0, n
     x = T.layer(tl, ident)
     a, b = int(np.ceil(x["start"] * r.fps - 1e-3)), min(n, int(np.ceil(x["end"] * r.fps - 1e-3)))
     with FrameWriter(out, r.w, r.h, r.fps, "prores4444") as wr:
-        for f in range(a, b):
-            px = r.canvas_front.draw([x], (f + 1e-4) / r.fps, r.ctx)
+        for f, plate in ((f, p) for f, p, _ in r.plates(a, b)) if x.get("adaptive") else ((f, None) for f in range(a, b)):
+            px = r.canvas_front.draw([x], (f + 1e-4) / r.fps, r.ctx, r.view(f, plate))
             if px is None:
                 wr.write(np.zeros((r.h, r.w, 4), np.uint8))
                 continue
             al = px[..., 3:].astype(np.float32)
             rgb = np.where(al > 0, px[..., :3] * 255.0 / np.maximum(al, 1), 0)
-            wr.write(np.dstack([np.minimum(np.rint(rgb), 255).astype(np.uint8), px[..., 3]]))
+            wr.write(_moved(r, np.dstack([np.minimum(np.rint(rgb), 255).astype(np.uint8), px[..., 3]]), (f + 1e-4) / r.fps, ident))
     return a, b
 
 
@@ -228,7 +277,7 @@ def export_package(project, tl, say=lambda m: None):
         r.prepare(everything=True, say=say)
     order = [("plate", "plate")]
     for x in tl["layers"][1:]:
-        if x.get("enabled", True):
+        if x.get("enabled", True) and x["type"] != "fx":  # effects are already in the layers they change
             order.append(("subject", "subject") if x["type"] == "subject" else (x["id"], x["id"]))
     pool, _ = _pool(project.config)
     say(f"writing {len(order)} layers")

@@ -16,16 +16,19 @@ def color(c, alpha=1.0):
     return skia.Color(int(c[:2], 16), int(c[2:4], 16), int(c[4:6], 16), int(round(a * ease.clamp(alpha))))
 
 
-def fill_paint(style, alpha, bounds, override=None):
+def fill_paint(style, alpha, bounds, override=None, ink=None):
     p = skia.Paint(AntiAlias=True, Color=color(override or style.get("color", "#ffffff"), alpha))
     if style.get("gradient") and not override:
         cols = [color(c, 1) for c in style["gradient"]]
         p.setShader(skia.GradientShader.MakeLinear([skia.Point(0, bounds[1]), skia.Point(0, bounds[3])], cols))
         p.setAlphaf(ease.clamp(alpha))
+    if ink and not override:
+        p.setShader(ink)
+        p.setAlphaf(ease.clamp(alpha))
     return p
 
 
-def _paint_unit(cv, u, style, st, size, bounds, override=None, under=False):
+def _paint_unit(cv, u, style, st, size, bounds, override=None, under=False, ink=None):
     """under=True draws only shadow and glow, so no unit's shadow falls on its neighbour's face."""
     alpha = st["alpha"]
     blur = skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, st["blur"] / 2) if st["blur"] > 0.6 else None
@@ -57,7 +60,10 @@ def _paint_unit(cv, u, style, st, size, bounds, override=None, under=False):
             p.setMaskFilter(blur)
         cv.drawPath(u.path, p)
     if not style.get("outline_only"):
-        p = fill_paint(style, alpha, local, override)
+        if ink:  # the ink picture lies still on the screen while the type moves over it
+            back = skia.Matrix()
+            ink = ink.makeWithLocalMatrix(back) if cv.getTotalMatrix().invert(back) else None
+        p = fill_paint(style, alpha, local, override, ink)
         if blur:
             p.setMaskFilter(blur)
         cv.drawPath(u.path, p)
@@ -77,7 +83,7 @@ def text_layout(layer, size=None):
                   layer.get("line_height", 1.12), layer.get("tracking", 0.0), letters, layer.get("dir"), layer.get("word_space", 0.26))
 
 
-def draw_text(cv, layer, t, length):
+def draw_text(cv, layer, t, length, ink=None):
     size = layer["size"]
     lay = text_layout(layer)
     op = ease.value(layer, "opacity", t, 1.0)
@@ -99,12 +105,20 @@ def draw_text(cv, layer, t, length):
             if st["clip"]:
                 a, b, c, d = lay.lines[u.line]
                 if layer.get("clear"):  # the word may not show outside its resting place, so clip to the line's ink
-                    ink = [(v.y + v.ink.top(), v.y + v.ink.bottom()) for v in lay.units if v.line == u.line and not v.ink.isEmpty()]
+                    rows = [(v.y + v.ink.top(), v.y + v.ink.bottom()) for v in lay.units if v.line == u.line and not v.ink.isEmpty()]
                     edge = (layer.get("stroke") or {}).get("width", 0) / 2 * size + 0.02 * size
-                    cv.clipRect(skia.Rect(a - size, min(q[0] for q in ink) - edge, c + size, max(q[1] for q in ink) + edge))
+                    cv.clipRect(skia.Rect(a - size, min(q[0] for q in rows) - edge, c + size, max(q[1] for q in rows) + edge))
                 else:
                     cv.clipRect(skia.Rect(a - size, min(b, u.y + u.ink.top()) - 0.05 * size, c + size, max(d, u.y + u.ink.bottom()) + 0.05 * size))
-            _paint_unit(cv, u, layer, st, size, lay.bounds, under=under)
+            if st["wipe"] < 1:
+                gone = (u.ink.width() + 0.3 * size) * (1 - st["wipe"])
+                a, b = u.x + u.ink.left() - 0.15 * size, u.x + u.ink.right() + 0.15 * size
+                cv.clipRect(skia.Rect(a + gone * lay.rtl, u.y + u.ink.top() - size, b - gone * (not lay.rtl), u.y + u.ink.bottom() + size), True)
+            if st["smear"] > 0.5:
+                cv.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(st["smear"], 0.01)))
+            _paint_unit(cv, u, layer, st, size, lay.bounds, under=under, ink=ink)
+            if st["smear"] > 0.5:
+                cv.restore()
             cv.restore()
     cv.restore()
 
@@ -120,7 +134,7 @@ def draw_captions(cv, layer, t, length):
     hl = layer.get("highlight") or {}
     mode = hl.get("mode", "color") if hl else None
     cv.save()
-    cv.translate(layer["x"], g.get("y", layer["y"]))
+    cv.translate(g.get("x", layer["x"]), g.get("y", layer["y"]))
     age = t - g["s"]
     if layer.get("box"):
         _box(cv, lay, layer["box"], size, ease.clamp(age / 0.08))

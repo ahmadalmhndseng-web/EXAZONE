@@ -51,6 +51,18 @@ def _place(x, text=None, y=None):
     return [x["x"] + b[0], (y or x["y"]) + b[1], x["x"] + b[2], (y or x["y"]) + b[3]]
 
 
+def _seen(r, x, a, b, box):
+    """Boxes of a text while it is up: where it stands, and for type that moves with the scene, where the camera takes it."""
+    if x.get("attach") is None:
+        return [box]
+    out, rest = [], min(0.25, (b - a) / 3)
+    for t in np.linspace(a + rest, b - rest, 5):
+        m = r.view(int(t * r.fps)).matrix(x["attach"])
+        s, dx, dy = m.getScaleX(), m.getTranslateX(), m.getTranslateY()
+        out.append([box[0] * s + dx, box[1] * s + dy, box[2] * s + dx, box[3] * s + dy])
+    return out
+
+
 def layout(project, tl):
     """Text inside the frame and safe area, readable speed, contrast, visible behind the person, clear of the face."""
     out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
@@ -69,8 +81,8 @@ def layout(project, tl):
             if x.get("scale", 1) == 1 and not x.get("keyframes"):
                 boxes.append((x, a, b, box, words))
     for x, a, b, box, words in boxes:
-        name = f"'{words}'"
-        if box[0] < 0 or box[1] < 0 or box[2] > W or box[3] > H:
+        name, seen = f"'{words}'", _seen(r, x, a, b, box)
+        if any(q[0] < 0 or q[1] < 0 or q[2] > W or q[3] > H for q in seen):
             out.append(item("text in frame", "fail", f"{name} runs out of the picture"))
         elif box[0] < 0.03 * W or box[2] > 0.97 * W or (H > W and (box[1] < 0.05 * H or box[3] > 0.86 * H)):
             out.append(item("safe area", "warn", f"{name} is close to the edge, where apps draw their buttons"))
@@ -88,7 +100,7 @@ def layout(project, tl):
     seen_faces = 0
     sample = [q for q in boxes if q[0]["type"] == "text"] + [q for q in boxes if q[0]["type"] == "captions"][::3]
     for x, a, b, box, words in sample:
-        f = min(n - 1, int((a + b) / 2 * fps))
+        f = min(n - 1, int((x["attach"] if x.get("attach") is not None else (a + b) / 2) * fps))
         _, plate, alpha = next(iter(r.plates(f, f + 1, force_matte=x["id"] in behind)))
         x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
         zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]

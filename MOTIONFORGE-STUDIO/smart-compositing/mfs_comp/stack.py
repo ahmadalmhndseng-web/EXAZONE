@@ -8,9 +8,31 @@ from mfs_motion.graphics import draw_layer
 from mfs_roto.refine import clean_background, cut_out
 
 
+def _camera(keys, frame):
+    """Zoom and point of view at a local frame. keys: [{"f", "z", "x", "y", "curve"}], centre in source pixels."""
+    if frame <= keys[0]["f"]:
+        a = keys[0]
+        return a["z"], a["x"], a["y"]
+    for a, b in zip(keys, keys[1:]):
+        if frame < b["f"]:
+            k = ease.CURVES[b.get("curve", "in_out_cubic")]((frame - a["f"]) / (b["f"] - a["f"]))
+            z = a["z"] * (b["z"] / a["z"]) ** k
+            if abs(a["z"] - b["z"]) > 1e-3:  # moving the centre with the window size keeps the zoom aimed at one point
+                k = (1 / z - 1 / a["z"]) / (1 / b["z"] - 1 / a["z"])
+            return z, a["x"] + (b["x"] - a["x"]) * k, a["y"] + (b["y"] - a["y"]) * k
+    a = keys[-1]
+    return a["z"], a["x"], a["y"]
+
+
 def crop_matrix(seg, frame, src_w, src_h, out_w, out_h):
-    """2x3 source->output transform for one source frame of a segment (framing keys, zoom, punch)."""
+    """2x3 source->output transform for one source frame of a segment (framing keys, zoom, punch, or camera moves)."""
     keys, (cw, ch) = seg["frame_keys"], seg["crop"]
+    if seg.get("camera"):
+        z, cx, cy = _camera(seg["camera"], frame)
+        w, h = cw / max(z, 1.0), ch / max(z, 1.0)
+        cx, cy = min(max(cx, w / 2), src_w - w / 2), min(max(cy, h / 2), src_h - h / 2)
+        s = out_w / w
+        return np.array([[s, 0, out_w / 2 - cx * s], [0, s, out_h / 2 - cy * s]], np.float32), s
     f = seg["in"] + frame
     if f <= keys[0][0]:
         cx, cy = keys[0][1:]
@@ -68,8 +90,11 @@ class Canvas:
         self.surface = skia.Surface.MakeRasterDirect(info, self.px, w * 4)
         self.k = w / full_w
 
-    def draw(self, layers, t, ctx):
-        """Returns the RGBA array, or None when nothing is visible at time t. The array is reused."""
+    def draw(self, layers, t, ctx, view=None):
+        """Returns the RGBA array, or None when nothing is visible at time t. The array is reused.
+
+        view: where the camera is and what is behind the type, for layers that need to know (see View).
+        """
         live = [x for x in layers if x["start"] <= t < x["end"]]
         if not live:
             return None
@@ -78,10 +103,55 @@ class Canvas:
         cv.save()
         cv.scale(self.k, self.k)
         for x in live:
-            draw_layer(cv, x, t - x["start"], x["end"] - x["start"], ctx)
+            cv.save()
+            if view and x.get("attach") is not None:
+                cv.concat(view.matrix(x["attach"]))
+            draw_layer(cv, x, t - x["start"], x["end"] - x["start"], ctx, view.ink(x["adaptive"], t) if view and x.get("adaptive") else None)
+            cv.restore()
         cv.restore()
         self.surface.flushAndSubmit()
         return self.px
+
+
+def _rgb(c):
+    c = c.lstrip("#")
+    return np.array([int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
+
+
+def ink_picture(luma, light, dark, t, glass=0.22, shift=0.0):
+    """Colour for adaptive type: `light` over dark areas, `dark` over light ones, with slow glassy streaks inside."""
+    k = np.clip((luma - 0.42) / 0.2, 0, 1)
+    k = (k * k * (3 - 2 * k))[..., None]
+    y, x = np.mgrid[0:luma.shape[0], 0:luma.shape[1]].astype(np.float32) / luma.shape[1]
+    u = x * 0.86 + y * 0.5
+    streak = np.sin(u * 23 - t * 1.7) * 0.5 + np.sin(u * 9.5 + y * 7 + t * 1.1) * 0.35 + np.sin(x * 31 - y * 17 + t * 0.7) * 0.15
+    col = _rgb(light) * (1 - k) + _rgb(dark) * k
+    streak = (glass * streak)[..., None]
+    return np.clip(np.where(streak > 0, col + (1 - col) * streak, col * (1 + 0.7 * streak)), 0, 1)
+
+
+class View:
+    """The camera at one moment, and the picture under the type."""
+
+    def __init__(self, here, at, plate, dim=0.0):
+        self.here, self.at, self.plate, self.dim, self._luma = here, at, plate, dim, None
+
+    def matrix(self, t):
+        """Moves a layer with the scene. The layer's x, y and size are what is seen at time t."""
+        (src, m), (src0, m0) = self.here, self.at(t)
+        if src != src0:
+            return skia.Matrix()
+        s = m[0, 0] / m0[0, 0]
+        return skia.Matrix.MakeAll(s, 0, m[0, 2] - s * m0[0, 2], 0, s, m[1, 2] - s * m0[1, 2], 0, 0, 1)
+
+    def ink(self, colours, t):
+        if self._luma is None:
+            small = cv2.resize(self.plate, (135, round(135 * self.plate.shape[0] / self.plate.shape[1])), interpolation=cv2.INTER_AREA)
+            self._luma = cv2.GaussianBlur(small @ np.array([0.2126, 0.7152, 0.0722], np.float32), (0, 0), 4) * (1 - self.dim)
+        pic = ink_picture(self._luma, colours["light"], colours["dark"], t, colours.get("glass", 0.22))
+        img = skia.Image.fromarray(np.dstack([np.rint(pic * 255).astype(np.uint8), np.full(pic.shape[:2], 255, np.uint8)]), colorType=skia.kRGBA_8888_ColorType)
+        k = self.plate.shape[1] / 135
+        return img.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, skia.SamplingOptions(skia.FilterMode.kLinear), skia.Matrix.Scale(k, k))
 
 
 def _box(cov):
@@ -96,6 +166,14 @@ def over(rgb, px):
         p = px[b].astype(np.float32) * (1 / 255)
         rgb[b] = rgb[b] * (1 - p[..., 3:]) + p[..., :3]
     return rgb
+
+
+def fx_at(fx, t):
+    """Background treatment at time t. Any of its numbers can have keyframes: {"darken": 0, "keyframes": {"darken": [[1, 0], [1.3, 0.4]]}}"""
+    if not fx or not fx.get("keyframes"):
+        return fx
+    out = {k: ease.value(fx, k, t) for k in {*fx, *fx["keyframes"]} - {"keyframes"}}
+    return out if any(v for k, v in out.items() if k != "sat") or out.get("sat", 1) != 1 else None
 
 
 def background_fx(bg, fx, scale):
@@ -118,8 +196,7 @@ def _ring(alpha, outline, scale):
     """The outline drawn behind the person: its coverage and colour."""
     r = max(1, round(outline["width"] * scale))
     ring = cv2.dilate(alpha, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2))
-    c = outline["color"].lstrip("#")
-    return cv2.GaussianBlur(ring, (0, 0), max(0.6, r * 0.12))[..., None], np.array([int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)], np.float32)
+    return cv2.GaussianBlur(ring, (0, 0), max(0.6, r * 0.12))[..., None], _rgb(outline["color"])
 
 
 def compose(plate, alpha, back, front, video=None, subject=None, scale=1.0):

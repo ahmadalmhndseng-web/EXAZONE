@@ -1,8 +1,8 @@
 # Testing
 
 ```bash
-.venv/bin/pytest -m "not slow"     # 150 tests, about 15 s, no downloads
-.venv/bin/pytest -m slow           # 26 tests with real models and footage, about 7 min on 4 cores
+.venv/bin/pytest -m "not slow"     # 195 tests, about 20 s, no downloads
+.venv/bin/pytest -m slow           # 31 tests with real models and footage, about 9 min on 4 cores
 ```
 
 Slow tests fetch sample footage of real people (Intel `sample-videos`, CC BY 4.0) and make a synthetic voice with known
@@ -20,7 +20,8 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Voice over music | stems, while speaking | voice 19.9 dB above |
 | Final MP4 | against the direct render | 41 dB PSNR |
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
-| 11 styles, 4 shapes | full edit, render and checks on real footage | all pass |
+| `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |
+| 12 styles, 4 shapes | full edit, render and checks on real footage | all pass |
 | Speed | 13.1 s vertical video, 1080x1920 | analysis and edit 30 s, preview 15 s, final 33 s, layers 194 s |
 
 Each word-timing figure comes from one short clip, and the start offset was calibrated on those same clips, so expect
@@ -29,6 +30,6 @@ somewhat larger errors on real recordings with noise or music.
 ## Not tested
 
 * Opening `timeline.xml` in Premiere Pro or DaVinci Resolve. Neither runs here; the file is checked for structure only.
-* A real recorded Arabic speaker, footage longer than 15 seconds, or several speakers.
+* Several speakers.
 * HDR phone footage beyond a synthetic HLG clip. Tone mapping runs, but its look on real phone video was not judged.
 * Windows and macOS.

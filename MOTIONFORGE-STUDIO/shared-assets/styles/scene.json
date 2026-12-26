@@ -1,0 +1,42 @@
+{
+  "id": "scene",
+  "directing": "scene",
+  "label_ar": "نص داخل المشهد",
+  "description": "Type that lives in the scene: thin and heavy words behind the head and on the chest, fast in-shot zooms, products that step out from behind the person",
+  "fonts": {
+    "display": "ibm-plex-sans-arabic:700",
+    "thin": "ibm-plex-sans-arabic:200",
+    "body": "ibm-plex-sans-arabic:500"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#f6c315",
+    "accent2": "#eb8a1e",
+    "bg": "#141a22"
+  },
+  "tints": [
+    {"light": "#c9c4e6", "dark": "#3a5264"},
+    {"light": "#e2aae6", "dark": "#704f70"},
+    {"light": "#86dbe3", "dark": "#1e4c50"},
+    {"light": "#dcb1e1", "dark": "#4b315c"}
+  ],
+  "neon": ["#fdf04a", "#f6c315", "#eb7a1e"],
+  "success": "#80e07b",
+  "look": "editorial",
+  "background_fx": {"darken": 0.06, "blur": 0},
+  "pace": {"max_pause": 0.28, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 1.97, "change": 2.1},
+  "camera": {"close": 1.5, "drift": 0.045, "move": 0.42},
+  "hero": {"anim_in": "wipe", "anim_out": "whip", "stagger": 0.05, "count": 4, "style": {}},
+  "captions": {
+    "size": 0.062,
+    "max_words": 1,
+    "anim_in": "none",
+    "reveal": "group",
+    "highlight": null,
+    "style": {"shadow": {"blur": 0.22, "dy": 0.03, "color": "#000000b0"}}
+  },
+  "graphics": [],
+  "transition": {"kinds": ["burn", "blur_zoom", "whip", "push"]},
+  "sfx": {"hero": "swish", "cut": "whoosh", "caption": null},
+  "music": {"mood": "house", "gain_db": -10, "duck_db": -7}
+}

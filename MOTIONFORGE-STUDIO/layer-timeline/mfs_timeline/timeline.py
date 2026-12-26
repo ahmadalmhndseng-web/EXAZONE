@@ -16,7 +16,9 @@ TEXT_REQ = {"text": ("text", "font", "size", "x", "y"), "captions": ("groups", "
             "badge": ("text", "font", "size", "x", "y", "fill", "color"), "burst": ("color", "x", "y"), "image": ("asset", "w", "x", "y"),
             "waveform": ("levels", "rate", "w", "h", "x", "y", "color"), "shape": ("color", "x", "y"), "particles": ("colors",),
             "end_card": ("headline", "font", "bg", "color", "accent"), "frame": ("color",), "light_leak": ("colors",),
-            "transition": (), "video": (), "subject": ()}
+            "cards": ("items", "w", "rx", "ry", "x", "y"), "steps": ("items", "font", "size", "x", "y", "color"), "pill": ("text", "font", "size", "x", "y"),
+            "call_bar": ("title", "font", "w", "x", "y"), "trend": ("points", "colors", "w", "h", "x", "y"), "neon": ("text", "font", "size", "x", "y", "colors"),
+            "fx": ("kind",), "transition": (), "video": (), "subject": ()}
 
 
 def new(width, height, fps, style):
@@ -84,6 +86,8 @@ def validate(tl, sources=None, assets=None):
         bad.append("layer ids must be present and unique")
     if kinds.count("video") != 1 or kinds.count("subject") > 1 or kinds[:1] != ["video"]:
         bad.append("the first layer must be the only 'video' layer, with at most one 'subject' layer above it")
+    if "subject" in kinds and "fx" in kinds[:kinds.index("subject")]:
+        bad.append("an 'fx' layer works on the whole picture, so it belongs above the 'subject' layer")
     end = at / c["fps"]
     for x in tl["layers"]:
         k = x.get("type")
@@ -94,8 +98,10 @@ def validate(tl, sources=None, assets=None):
             bad.append(f"layer {x['id']}: missing {', '.join(miss)}")
         if k not in ("video", "subject") and not (0 <= x.get("start", -1) < x.get("end", -1) <= end + 1e-6):
             bad.append(f"layer {x['id']}: time {x.get('start')}-{x.get('end')} is outside 0-{end:.2f}")
-        if k == "image" and assets is not None and x["asset"] not in assets:
-            bad.append(f"layer {x['id']}: unknown asset '{x['asset']}'")
+        used = [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", []) if "asset" in i] if k == "cards" else []
+        for name in used if assets is not None else []:
+            if name not in assets:
+                bad.append(f"layer {x['id']}: unknown asset '{name}'")
     for e in tl["audio"].get("sfx", []):
         if not 0 <= e["t"] <= end:
             bad.append(f"sound {e['name']} at {e['t']}s is outside the video")

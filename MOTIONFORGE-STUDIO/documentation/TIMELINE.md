@@ -4,28 +4,32 @@
 
 * `canvas`: `w`, `h`, `fps`. Positions and sizes are pixels of this frame, whatever size is being rendered.
 * `segments`: the cuts, in **frames**: `source`, `in`, `out`, `start`, `crop`, `frame_keys` (`[source frame, centre x, centre y]`),
-  `zoom` (`[from, to]`), `punch`, `hold` (extra frames that repeat the last picture).
+  `zoom` (`[from, to]`), `punch`, `camera` (moves inside the shot, instead of `zoom`: `[{"f": frame, "z": zoom, "x", "y": centre in source pixels, "curve"}]`), `hold` (extra frames that repeat the last picture).
 * `layers`: bottom to top, times in **seconds**. The first is always `video`. Layers between `video` and `subject` are
   behind the person; layers after `subject` are in front.
-* `audio`: `voice.gain_db`; `music` (`mood` or `asset`, `gain_db`, `duck_db`, `offset`, `fade_out`); `sfx` (`t`, `name`, `gain_db`).
+* `audio`: `voice.gain_db`; `music` (`mood` or `asset`, `gain_db`, `duck_db`, `offset`, `fade_out`, and for a built-in `mood` also `drop` and `gaps`); `sfx` (`t`, `name`, `gain_db`).
 
 ## Layer types
 
 | Type | Main settings |
 |---|---|
-| `video` | `look`: clean cinematic vivid warm luxury cool film neon mono none. `background_fx`: `darken`, `blur`, `sat` |
+| `video` | `look`: clean cinematic vivid warm luxury cool film neon mono editorial none. `background_fx`: `darken`, `blur`, `sat`, each with optional `keyframes` |
 | `subject` | `matte`: `smooth` `choke` `feather` `stabilize` `black` `white`. `shapes`, `outline` (`width`, `color`), `shadow` |
 | `text` | `text font size x y width color gradient stroke shadow glow box unit(word, letter) anim_in anim_out stagger` |
 | `captions` | `groups[].words[].{w,s,e}`, `highlight` (`mode`: color pop box fill), `reveal`: group or word |
-| graphics | `shape lower_third progress_bar counter bars badge burst image waveform particles end_card frame light_leak transition` |
+| graphics | `shape lower_third progress_bar counter bars badge burst image waveform particles end_card frame light_leak transition cards steps pill call_bar trend neon` |
+| `fx` | transition made from the picture, applied to everything stacked below it: `kind` (burn blur_zoom whip push), `at` (the cut), `power`. Above the person only |
 
-Animations: `none fade rise drop pop slam slide_right slide_left mask_up mask_down type_on blur_in stretch flip swing`.
+Animations: `none fade rise drop pop slam slide_right slide_left mask_up mask_down type_on blur_in stretch flip swing wipe whip`.
 Arabic always animates by whole word, so letters stay joined.
 
 Fonts: `"arabic-family:weight / latin-family:weight"`, from the folders in `shared-assets/fonts/`.
 
 `x`, `y`, `scale`, `rotation` and `opacity` of any layer, except those that fill the frame, accept keyframes:
 `"keyframes": {"x": [[0, 200], [1.5, 800, "out_expo"]]}` (seconds from the start of the layer).
+
+`"attach": 3.2` ties a layer to the scene: its `x`, `y` and `size` are what is seen at second 3.2, and it moves and scales with the
+camera before and after. `"adaptive": {"light", "dark", "glass"}` on `text` colours it by what is behind it, with a slow glassy texture.
 
 ## Roto shapes
 
@@ -39,5 +43,6 @@ mfs set P person shapes '[{"mode":"add","feather":2,"keys":[[0,[[0.4,0.6],[0.6,0
 
 ## Differences between the package and the render
 
-The soft shadow the person casts on type behind them is not in the layer files. Everything else re-stacks to the same
+The soft shadow the person casts on type behind them is not in the layer files. An `fx` transition is already in every layer it
+changes, so the package has no layer of its own for it. Everything else re-stacks to the same
 picture. Text in the `.mov` layers is an image; to change words, edit `timeline.json` and export again.

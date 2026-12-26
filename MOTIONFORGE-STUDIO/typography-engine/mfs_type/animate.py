@@ -5,7 +5,7 @@ from mfs_motion import ease
 
 
 def _s(**kw):
-    return {"dx": 0.0, "dy": 0.0, "sx": 1.0, "sy": 1.0, "rot": 0.0, "alpha": 1.0, "blur": 0.0, "clip": False, **kw}
+    return {"dx": 0.0, "dy": 0.0, "sx": 1.0, "sy": 1.0, "rot": 0.0, "alpha": 1.0, "blur": 0.0, "clip": False, "wipe": 1.0, "smear": 0.0, **kw}
 
 
 # Each takes linear progress p (0..1), the type size and the unit's index. p=1 is always the resting pose.
@@ -32,18 +32,24 @@ def blur_in(p, z, i):
 def stretch(p, z, i): return _s(sy=0.05 + 0.95 * ease.out_elastic(p) if p < 1 else 1.0, alpha=ease.clamp(p * 6))
 def flip(p, z, i): return _s(sx=math.cos((1 - ease.out_cubic(p)) * math.pi / 2), alpha=ease.clamp(p * 4))
 def swing(p, z, i): return _s(rot=(1 - ease.out_elastic(p)) * (14 if i % 2 else -14) if p < 1 else 0.0, dy=(1 - ease.out_cubic(p)) * 0.4 * z, alpha=ease.clamp(p * 4))
+def wipe(p, z, i):  # drops a little while it is uncovered in reading direction and comes into focus
+    e = ease.out_cubic(p)
+    return _s(dy=-(1 - e) * 0.24 * z, blur=(1 - e) * 0.16 * z, wipe=e, alpha=ease.clamp(p * 4))
+def whip(p, z, i):  # thrown sideways with motion blur
+    e = ease.out_cubic(p)
+    return _s(dx=(1 - e) * 2.4 * z, smear=(1 - e) * 0.5 * z, alpha=ease.clamp(p * 2.2))
 def none(p, z, i): return _s(alpha=1.0 if p > 0 else 0.0)
 
 
 ANIMATIONS = {f.__name__: f for f in (none, fade, rise, drop, pop, slam, grow, slide_right, slide_left, mask_up, mask_down,
-                                      type_on, blur_in, stretch, flip, swing)}
+                                      type_on, blur_in, stretch, flip, swing, wipe, whip)}
 DURATION = {"none": 0.001, "type_on": 0.001, "slam": 0.28, "grow": 0.3, "pop": 0.36, "stretch": 0.7, "swing": 0.8, "mask_up": 0.55,
-            "mask_down": 0.55, "blur_in": 0.6, "fade": 0.4}
+            "mask_down": 0.55, "blur_in": 0.6, "fade": 0.4, "wipe": 0.27, "whip": 0.22}
 
 
 # What to use instead when a word may not leave its resting place, not even while it arrives.
 CONTAINED = {"slam": "grow", "pop": "grow", "drop": "mask_down", "rise": "mask_up", "slide_right": "mask_up", "slide_left": "mask_up",
-             "blur_in": "fade", "stretch": "grow", "swing": "grow"}
+             "blur_in": "fade", "stretch": "grow", "swing": "grow", "wipe": "mask_down", "whip": "fade"}
 
 
 def state(layer, i, count, t, length, size):

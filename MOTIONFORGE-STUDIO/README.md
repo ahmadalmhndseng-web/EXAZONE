@@ -39,8 +39,16 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
+
+`scene` puts type and products inside the scene, and the words decide what happens:
+
+* `--headline "thin|HEAVY\nthin|HEAVY"`: first line behind the head, second on the chest. Keywords take `thin|HEAVY` too.
+* A spoken list of amounts (256GB 512GB 1TB) becomes a running number; a second list becomes pills that open on each word.
+* In a `--brief` file, `products` come out from behind the person when models or colours are mentioned: `[{"asset": "photo1"}]` for
+  your photos (`mfs add P a.png --as photo1`), or `[{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}]` for a drawn laptop.
+  `call`: `{"title", "subtitle"}` shows an incoming call when contacting is mentioned.
 
 ## What you get
 
