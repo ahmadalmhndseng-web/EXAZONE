@@ -14,6 +14,7 @@ import numpy as np
 from mfs_audio import beats, synth
 from mfs_comp import placement
 from mfs_footage import editing
+from mfs_footage.speech import is_arabic
 from mfs_render.render import Renderer
 from mfs_timeline import timeline as T
 from mfs_type.layout import direction, fit_size
@@ -173,7 +174,9 @@ def captions(words, st, segs, analyses, fps, size, end):
     heads = _face_boxes(segs, analyses, fps, size)
     low = float(np.percentile([b[3] for b in heads], 90)) / h if heads else 0.0
     y = min(max(0.70, low + 0.02 + 1.1 * fs / h), 1 - placement.SAFE["bottom"] - 1.1 * fs / h)
-    return {"id": "captions", "type": "captions", "start": 0.0, "end": end, "groups": groups, "font": st["fonts"]["body"], "size": round(fs, 1),
+    # One direction for the whole video: a group of only "16GB 24GB" still follows the Arabic around it.
+    base = "rtl" if sum(is_arabic(w["w"]) for w in words) * 2 >= len(words) else "ltr"
+    return {"id": "captions", "type": "captions", "start": 0.0, "end": end, "groups": groups, "dir": base, "font": st["fonts"]["body"], "size": round(fs, 1),
             "x": w / 2, "y": round(y * h, 1), "width": round(w * 0.84), "color": st["palette"]["text"], "line_height": 1.25,
             "word_space": 0.26 + 0.9 * c["style"].get("stroke", {}).get("width", 0), "anim_in": c["anim_in"], "reveal": c["reveal"], "highlight": c["highlight"], **c["style"]}
 

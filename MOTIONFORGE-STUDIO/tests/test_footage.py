@@ -67,6 +67,41 @@ def test_faces_are_found_on_real_footage(tmp_path):
 
 
 @pytest.mark.slow
+def test_a_small_face_in_a_tall_frame_is_found(tmp_path):
+    ffmpeg("-ss", 10, "-i", M.footage("head-pose-face-detection-female.mp4"), "-t", 2, "-an", "-vf",
+           "scale=576:-2,pad=576:1072:0:600:gray", tmp_path / "f.mp4")
+    conform(tmp_path / "f.mp4", tmp_path / "w.mp4", tmp_path / "w.wav", 30, 2160, 48000)
+    faces = visual.track_faces(tmp_path / "w.mp4", 576, 1072, 30)
+    assert len(faces) >= 9  # of 10 samples
+    assert 620 < np.median([f["box"][1] + f["box"][3] / 2 for f in faces]) < 900
+
+
+def test_corrected_transcript_shows_one_text_and_times_another():
+    toks = speech.tokens("بذاكرة 256GB{ميتين وستة وخمسين جيجابايت} وحتى - 2TB{اثنين}")
+    assert [speech.shown(t) for t in toks] == ["بذاكرة", "256GB", "وحتى", "2TB"]
+    assert speech.spoken(toks[1]) == "ميتينوستةوخمسينجيجابايت" and speech.spoken(toks[0]) == "بذاكرة"
+
+
+@pytest.mark.slow
+def test_corrected_transcript_is_timed_and_used_by_the_analysis(tmp_path):
+    from mfs_core import jsonio
+    from mfs_footage import analyze
+    from mfs_project.project import Project
+    wav, truth = M.voice("ar", M.AR, "ar-IQ-BasselNeural")
+    p = Project.create(tmp_path / "p")
+    p.data["sources"] = [{"id": "s1"}]
+    audio = read_audio(wav, speech.SR, mono=True)
+    ffmpeg("-i", wav, p.path("work", "s1.wav"))
+    jsonio.save(p.path("analysis", "s1.json"), {"id": "s1", "speech": {"vad": [[0.1, len(audio) / speech.SR]], "words": []}})
+    assert analyze.correct(p, f"s1 0.1-{len(audio) / speech.SR:.2f} | " + " ".join(t[0] for t in truth)) == len(truth)
+    got = jsonio.load(p.path("analysis", "s1.json"))["speech"]["words"]
+    assert max(abs(g["s"] - t[1]) for g, t in zip(got, truth, strict=True)) < 0.12
+    assert " ".join(t[0] for t in truth) in analyze.transcript(p)
+    with pytest.raises(Exception, match="Line 1"):
+        analyze.correct(p, "no such format")
+
+
+@pytest.mark.slow
 @pytest.mark.parametrize("key,text,name", [("ar", M.AR, "ar-IQ-BasselNeural"), ("en", M.EN, "en-US-AriaNeural")], ids=["arabic", "english"])
 def test_word_times_match_the_true_word_boundaries(key, text, name):
     wav, truth = M.voice(key, text, name)

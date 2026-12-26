@@ -74,7 +74,7 @@ def _box(cv, lay, box, size, alpha):
 def text_layout(layer, size=None):
     letters = layer.get("unit", "word") == "letter"
     return cached(layer["text"], layer["font"], round(size or layer["size"], 2), layer.get("width"), layer.get("align", "center"),
-                  layer.get("line_height", 1.12), layer.get("tracking", 0.0), letters, None, layer.get("word_space", 0.26))
+                  layer.get("line_height", 1.12), layer.get("tracking", 0.0), letters, layer.get("dir"), layer.get("word_space", 0.26))
 
 
 def draw_text(cv, layer, t, length):

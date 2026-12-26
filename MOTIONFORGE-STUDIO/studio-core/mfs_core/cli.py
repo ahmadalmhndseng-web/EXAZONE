@@ -65,6 +65,9 @@ def main(argv=None):
             c.add_argument(f"--{o}")
         c.add_argument("--max-duration", type=float)
         c.add_argument("--brief", help="JSON file with any of these")
+    c = cmd("transcript", "Print the words, or load them corrected: mfs transcript P --load words.txt")
+    c.add_argument("project")
+    c.add_argument("--load", help="corrected text in the printed format; 256GB{the words as spoken} shows 256GB")
     c = cmd("set", "Change one setting: mfs set P hero-1 text 'new words'   mfs set P audio music.gain_db -12")
     for a in ("project", "target", "path", "value"):
         c.add_argument(a)
@@ -137,6 +140,12 @@ def _run(a):
             i = r["info"]
             print(f"{r['id']}: {i['width']}x{i['height']}, {i['duration']:.1f}s, {len(r['scan']['cuts'])} shots, face seen {len(r['faces'])} times, {len(r['speech']['words'])} words")
             print(" ".join(w["w"] for w in r["speech"]["words"]))
+    elif a.cmd == "transcript":
+        from mfs_footage import analyze as A
+        if a.load:
+            with open(a.load, encoding="utf-8") as f:
+                print(f"{A.correct(p, f.read())} words timed. Run mfs edit to use them.")
+        print(A.transcript(p), end="")
     elif a.cmd == "edit":
         _brief(p, a)
         _, notes = P.edit(p, say)

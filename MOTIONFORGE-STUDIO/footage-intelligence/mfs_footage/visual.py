@@ -93,10 +93,13 @@ def track_faces(path, width, height, fps, step=None):
     frames = _small(path, w, h, f"select='not(mod(n\\,{step}))',")
     for i, f in enumerate(frames):
         boxes = det.detect(f)
-        if not boxes and w > h:
-            # The model expects close faces; look again in three overlapping squares of a wide frame.
-            for x0 in (0, (w - h) // 2, w - h):
-                boxes += [[b[0] + x0, *b[1:]] for b in det.detect(f[:, x0:x0 + h])]
+        if not boxes and w != h:
+            # The model expects close faces; look again in overlapping squares along the longer side.
+            side, room = min(w, h), abs(w - h)
+            n = 1 + int(np.ceil(room / (side * 0.4)))
+            for o in np.linspace(0, room, n).astype(int):
+                x0, y0 = (int(o), 0) if w > h else (0, int(o))
+                boxes += [[b[0] + x0, b[1] + y0, *b[2:]] for b in det.detect(f[y0:y0 + side, x0:x0 + side])]
         if boxes:
             def rank(b):
                 near = 0 if prev is None else np.hypot(b[0] - prev[0], b[1] - prev[1]) / w

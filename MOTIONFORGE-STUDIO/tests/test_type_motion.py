@@ -55,6 +55,21 @@ def test_word_order_right_to_left_with_latin_inside():
     assert x[0] < x[2] < x[1] < x[3]
 
 
+def test_a_spoken_list_of_amounts_flows_with_the_arabic():
+    lay = layout("بذاكرة 256GB 512GB 1TB", SPEC, 60)
+    x = {u.word: u.x for u in lay.units}
+    assert x[0] > x[1] > x[2] > x[3]
+    x = {u.word: u.x for u in layout("16GB 24GB و36GB", SPEC, 60, base="rtl").units}
+    assert x[0] > x[1] > x[2]
+    x = {u.word: u.x for u in layout("سعة 16GB RAM", SPEC, 60).units}
+    assert x[0] > x[2] > x[1]  # an amount and its unit name stay one phrase
+
+
+def test_written_line_breaks_are_kept_when_fitting():
+    text = "ماك بوك\nبأنسب سعر"
+    assert len(layout(text, SPEC, fit_size(text, SPEC, 950, 800), 950).lines) == 2
+
+
 def test_numbers_and_percent_read_correctly_in_arabic():
     lay = layout("خصم 50% اليوم", SPEC, 60)
     x = {u.word: u.x for u in lay.units}

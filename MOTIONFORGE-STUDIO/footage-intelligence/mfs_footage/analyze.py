@@ -1,4 +1,7 @@
+import re
+
 from mfs_core import jsonio
+from mfs_core.errors import StudioError
 from mfs_core.media import read_audio
 
 from . import speech, visual
@@ -26,3 +29,37 @@ def analyze(project, ident, say=lambda m: None):
     result = {"id": ident, "info": info, "scan": scan, "faces": faces, "speech": sp}
     jsonio.save(project.path("analysis", f"{ident}.json"), result)
     return result
+
+
+def transcript(project):
+    """The words as editable text, one line per stretch of speech."""
+    out = []
+    for src in project.data["sources"]:
+        sp = jsonio.load(project.path("analysis", f"{src['id']}.json"))["speech"]
+        for i, (a, b) in enumerate(sp["vad"]):
+            stop = sp["vad"][i + 1][0] if i + 1 < len(sp["vad"]) else float("inf")
+            start = a if i else 0
+            out.append(f"{src['id']} {a:.2f}-{b:.2f} | " + " ".join(w["w"] for w in sp["words"] if start <= (w["s"] + w["e"]) / 2 < stop))
+    return "\n".join(out) + "\n"
+
+
+def correct(project, text):
+    """Take a corrected transcript and time its words again. Every later edit uses the corrected words."""
+    lines = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        m = re.fullmatch(r"\s*(\S+)\s+([\d.]+)-([\d.]+)\s*\|(.*)", line)
+        if not m or m[1] not in {s["id"] for s in project.data["sources"]} or float(m[2]) >= float(m[3]):
+            raise StudioError(f"Line {n} of the transcript should look like 's1 0.50-4.30 | words'")
+        lines.setdefault(m[1], []).append((float(m[2]), float(m[3]), m[4]))
+    count = 0
+    for ident, rows in lines.items():
+        f = project.path("analysis", f"{ident}.json")
+        data = jsonio.load(f)
+        audio = read_audio(project.path("work", f"{ident}.wav"), speech.SR, mono=True)
+        words = speech.retime(audio, sorted(rows), project.config["speech"]["aligner"])
+        data["speech"].update(words=words, language=speech.guess_language(words), corrected=True)
+        jsonio.save(f, data)
+        count += len(words)
+    return count

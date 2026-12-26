@@ -74,7 +74,7 @@ class Aligner:
                 seq.append(self.space)
                 owner.append(None)
             # Tashkeel is not spoken separately; digits are spoken as words the model spells out.
-            text = "".join(c for c in unicodedata.normalize("NFC", word.lower()) if not unicodedata.combining(c))
+            text = "".join(c for c in unicodedata.normalize("NFC", spoken(word).lower()) if not unicodedata.combining(c))
             chars = [self.ids[c] for c in text if c.isalpha() and c in self.ids]
             if not chars or re.search(r"\d", text):
                 chars = [STAR]
@@ -133,6 +133,44 @@ class Aligner:
         return out
 
 
+def tokens(text):
+    """Words of a corrected transcript. "256GB{two hundred fifty six gigabytes}" shows the first part and is timed by the second."""
+    return [t for t in re.findall(r"[^\s{}]+(?:\{[^{}]*\})?", text) if re.search(r"\w", t)]
+
+
+def shown(token):
+    return token.split("{")[0]
+
+
+def spoken(token):
+    return re.sub(r"\s+", "", token[token.index("{") + 1:-1]) if token.endswith("}") else token
+
+
+def _tidy(words, length):
+    """Bias-corrected starts, ends that do not run into the next word."""
+    for i, w in enumerate(words):
+        nxt = words[i + 1]["s"] if i + 1 < len(words) else length
+        w["e"] = max(w["s"] + 0.06, min(w["e"] + 0.04, nxt))
+        w["s"], w["e"] = round(w["s"], 3), round(w["e"], 3)
+    return words
+
+
+def _place(aligner, audio, a, b, toks):
+    """Time words inside [a, b] seconds, with a little room on both sides."""
+    a, b = max(0, a - 0.2), min(len(audio) / SR, b + 0.2)
+    return [{"w": shown(t), "s": a + max(0, s - START_BIAS), "e": a + e, "p": round(c, 3)}
+            for t, (s, e, c) in zip(toks, aligner.align(audio[int(a * SR):int(b * SR)], toks))]
+
+
+def retime(audio, lines, aligner="omnilingual-ctc"):
+    """Words with times from a corrected transcript: [(start, end, text)]."""
+    ali, words = Aligner(aligner), []
+    for a, b, text in lines:
+        if toks := tokens(text):
+            words += _place(ali, audio, a, b, toks)
+    return _tidy(words, len(audio) / SR)
+
+
 def _recognizer(name, language):
     import sherpa_onnx
     d, m = models.get(name), name.split("-")[1]
@@ -147,19 +185,16 @@ def transcribe(audio, model="whisper-small", aligner="omnilingual-ctc", language
     if vad:
         rec, ali = _recognizer(model, language), Aligner(aligner)
         for a, b in _chunks(vad):
-            a, b = max(0, a - 0.2), min(len(audio) / SR, b + 0.2)
-            clip = audio[int(a * SR):int(b * SR)]
+            clip = audio[int(max(0, a - 0.2) * SR):int((b + 0.2) * SR)]
             st = rec.create_stream()
+            # The default of 6 tokens per second cuts off fast Arabic, which needs more tokens per word than English.
+            st.set_option("max_tokens_per_second", "14")
             st.accept_waveform(SR, clip)
             rec.decode_stream(st)
             text = re.sub(r"[\[(][^\])]*[\])]|♪", " ", st.result.text)
             toks = [w for w in text.split() if re.search(r"\w", w)]
-            for w, (s, e, c) in zip(toks, ali.align(clip, toks)):
-                words.append({"w": w, "s": a + max(0, s - START_BIAS), "e": a + e, "p": round(c, 3)})
-    for i, w in enumerate(words):
-        nxt = words[i + 1]["s"] if i + 1 < len(words) else len(audio) / SR
-        w["e"] = max(w["s"] + 0.06, min(w["e"] + 0.04, nxt))
-        w["s"], w["e"] = round(w["s"], 3), round(w["e"], 3)
+            words += _place(ali, audio, a, b, toks)
+    _tidy(words, len(audio) / SR)
     return {"language": guess_language(words), "vad": vad, "words": words}
 
 

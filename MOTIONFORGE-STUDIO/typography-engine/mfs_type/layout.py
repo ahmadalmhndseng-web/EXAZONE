@@ -108,9 +108,11 @@ def _visual_order(words, base):
             left = next((x for x in reversed(kinds[:i]) if x), base)
             right = next((x for x in kinds[i + 1:] if x), base)
             kinds[i] = other if left == right == other else base
+    # "256GB 512GB" inside Arabic is a spoken list, so its items flow with the Arabic; "MacBook Pro" stays one phrase.
+    amount = [w[:1].isdigit() and any(c.isalpha() for c in w) for w in words]
     groups = []
     for i, k in enumerate(kinds):
-        if groups and groups[-1][0] == k == other:
+        if groups and groups[-1][0] == k == other and not (amount[i] and amount[i - 1]):
             groups[-1][1].append(i)
         else:
             groups.append((k, [i]))
@@ -194,12 +196,14 @@ def cached(*args, **kw):
 
 
 def fit_size(text, spec, width, height, line_height=1.12, tracking=0.0, wrap=True, limit=2000):
-    """Largest size, to one decimal, whose ink fits the box."""
+    """Largest size, to one decimal, whose ink fits the box. Line breaks written in the text are kept as the only ones."""
+    own = sum(bool(p.strip()) for p in text.split("\n")) if "\n" in text else None
     lo, hi = 4.0, float(limit)
     for _ in range(18):
         mid = (lo + hi) / 2
-        b = layout(text, spec, mid, width if wrap else None, line_height=line_height, tracking=tracking).bounds
-        if b[2] - b[0] <= width and b[3] - b[1] <= height:
+        lay = layout(text, spec, mid, width if wrap else None, line_height=line_height, tracking=tracking)
+        b = lay.bounds
+        if b[2] - b[0] <= width and b[3] - b[1] <= height and own in (None, len(lay.lines)):
             lo = mid
         else:
             hi = mid

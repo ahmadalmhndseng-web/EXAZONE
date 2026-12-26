@@ -56,7 +56,9 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
 ## Good to know
 
 * **Read the captions before approving.** Speech recognition makes mistakes, more so in dialect. Fix a word with
-  `mfs set P captions groups.0.words.1.w "الناس"`. Running `mfs edit` again rebuilds the captions, so fix words last.
+  `mfs transcript P > words.txt`, edit the file, then `mfs transcript P --load words.txt` and `mfs edit P`. The words are timed again
+  and every later edit uses them. `256GB{two hundred fifty six gigabytes}` shows the short form, timed by the spoken one.
+  `mfs set P captions groups.0.words.1.w "الناس"` changes a word in the current timeline only.
 * Cutting out works on **people**. For a product, draw a roto shape (see `documentation/TIMELINE.md`).
 * On a tight close-up there may be no room for type behind the person. The studio then leaves its own keywords out and
   says so; a wider shot gives it space.
