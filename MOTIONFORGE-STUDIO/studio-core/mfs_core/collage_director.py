@@ -205,7 +205,7 @@ def beats(words, brief, st):
     out = []
     for g in joined:
         text = lambda q: " ".join(w["w"].strip(D.PUNCT) or w["w"] for w in q)
-        if len(g) == 1:
+        if len(g) == 1 or len(g) == 2 and (_bare(g[0]["w"]), _bare(g[1]["w"])) in tied:
             parts = [g]
         else:
             cost = lambda k: 20 * ((_bare(g[k - 1]["w"]), _bare(g[k]["w"])) in tied) + abs(sum(len(w["w"]) for w in g[:k]) - 0.8 * sum(len(w["w"]) for w in g[k:]))

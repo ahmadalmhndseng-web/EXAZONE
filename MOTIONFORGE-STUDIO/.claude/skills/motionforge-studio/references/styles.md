@@ -107,6 +107,7 @@ card that types the name.
   drawings, not the client's things: say so, and offer to leave them out with `"things": "no"`. The building beside `place` is not the client's building.
 * `headline` only if the opening should say something that the speaker does not. If the speaker opens with it, it is shown as it is said.
 * `handle` takes up to three lines, divided by `|`. Never fill in a number or an account that the person did not give.
+* `"pictures": [{"asset": "shop", "say": "فرعنا"}]` brings a picture on in the scene where that word is said.
 * Words that belong together ("تفاصيل|أكثر") go into `keywords`, so that no cut falls between them.
 * Words are part of their scene, as in style 13: `mfs set P scene-3 words.0.text "..."`. What stands in a scene: `mfs set P scene-3 figure '{"prop": "keys"}'`,
   `'{"asset": "photo1"}'` or `'"person"'`; the last one only where the person was shown before.

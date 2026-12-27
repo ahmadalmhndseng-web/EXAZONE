@@ -14,6 +14,29 @@ def quiet(_):
     pass
 
 
+def from_voice(p, voice, clips, say=quiet):
+    """Start a project from a recorded voice, with clips to lie under it or without any footage."""
+    from mfs_footage import speech, voice_over
+
+    from .director import ASPECT
+    from .media import read_audio
+    aspect = p.data["brief"].get("aspect", "9:16")
+    if aspect not in ASPECT:
+        raise StudioError(f"Unknown aspect '{aspect}'. Available: {', '.join(ASPECT)}")
+
+    def plate(files, sound, out):
+        words = []
+        if files:
+            say("listening for the pauses, so that the clips change between words")
+            c = p.config["speech"]
+            words = speech.transcribe(read_audio(sound, speech.SR, mono=True), c["model"], c["aligner"], p.data["brief"].get("language", c["language"]))["words"]
+        return voice_over.plate(files, sound, out, words, ASPECT[aspect], p.fps)
+    p.add_voice(voice, clips, plate)
+    if clips:
+        p.data["brief"].setdefault("pauses", "keep")  # a cut in the voice would be a jump in the clip under it
+        p.save()
+
+
 def analyze(p, say=quiet):
     if not p.data["sources"]:
         raise StudioError("Add footage first: mfs add <project> <video>")
@@ -33,6 +56,8 @@ def _analyses(p, say):
 def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
+    if p.blank:
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion): mfs edit")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)

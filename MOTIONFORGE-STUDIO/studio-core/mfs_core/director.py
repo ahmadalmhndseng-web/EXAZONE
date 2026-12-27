@@ -89,7 +89,7 @@ def cut(analyses, st, brief, size, fps, beat):
     for a in analyses:
         info, sp = a["info"], a["speech"]
         if spoken:
-            keep = editing.keep_ranges(sp, info["duration"], pace["max_pause"])
+            keep = [(0, info["duration"])] if brief.get("pauses") == "keep" else editing.keep_ranges(sp, info["duration"], pace["max_pause"])
             if not keep:
                 continue
             keep = [r for s, e in keep for r in _split(s, e, sp["words"], pace["max_shot"])]
@@ -361,9 +361,11 @@ def direct(project, analyses, say=lambda m: None):
     """Returns (timeline, notes explaining the choices)."""
     brief, notes = project.data["brief"], []
     known = styles()
-    name = brief.get("style") or choose_style(analyses, brief)
+    name = brief.get("style") or ("brand_motion" if project.blank else choose_style(analyses, brief))
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
+    if project.blank and known[name].get("directing") != "brand_motion":
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion)")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:

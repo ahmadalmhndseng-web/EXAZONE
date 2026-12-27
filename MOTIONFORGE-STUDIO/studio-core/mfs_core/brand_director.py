@@ -4,6 +4,8 @@ Every word on screen was spoken or stands in the brief. What is said picks the s
 become a wall of posters, and words such as money, home or idea bring one of the studio's own 3D pictures. The person is always a
 layer of their own; type stands beside or behind them, never across them. No way out of a shot is used twice in a row.
 """
+import itertools
+
 import numpy as np
 
 from mfs_audio import synth
@@ -149,28 +151,49 @@ def topic(words, used=()):
     return None
 
 
+def pictured(words, pictures, used):
+    """The client's picture that the brief ties to a word said here: {"asset": name, "say": word}."""
+    said = [D.norm(w["w"]) for w in words]
+    for q in pictures:
+        if q["asset"] not in used and all(any(D.norm(k) in w for w in said) for k in q["say"].replace("|", " ").split()):
+            return {k: v for k, v in q.items() if k != "say"}
+    return None
+
+
 def feels(words): return any(k in D.norm(w["w"]) for k in FEEL.split() for w in words)
 
 
-def choose(rows, words, brief, tall):
-    """Give every scene its shot: r["shot"], and what stands in it: r["figure"]."""
+def choose(rows, words, brief, tall, blank=False):
+    """Give every scene its shot: r["shot"], and what stands in it: r["figure"]. blank: there is no footage to show."""
     used, things = set(), str(brief.get("things", "yes")).lower() not in ("no", "none", "false")
-    turn = plain = 0
-    products = brief.get("products") or []
+    turn = plain = shown = 0
+    products, pictures = brief.get("products") or [], brief.get("pictures") or []
     order = ["flat", "arch", "card", "jump", *(["ring"] if tall else [])]
     for n, r in enumerate(rows):
         mine, long, last = words[r["i"]:r["j"]], r["b"] - r["a"], rows[n - 1]["shot"] if n else None
         r["figure"] = None
-        name = topic(mine, used) if things else None
+        mine_ = pictured(mine, pictures, used)
+        name = topic(mine, used) if things and not mine_ else None
         if r["kind"] == "list":
             r["shot"] = "dots"
         elif r["kind"] == "products":
             r["shot"], r["figure"] = ("wall", None) if len(products) > 1 else ("arch" if last != "arch" else "jump", products[0])
         elif r["kind"] == "place":
             r["shot"], r["figure"] = ("ring" if tall and last != "ring" else "arch" if last != "arch" else "jump", {"prop": "flats"}) if things else ("word", None)
-        elif n == 0:
+        elif mine_ and (n or blank) or blank and not name and products and (n == 0 or not rows[n - 1]["figure"] and last != "wall"):
+            r["figure"] = mine_ or products[shown % len(products)]
+            if mine_:
+                used.add(mine_["asset"])
+            else:
+                shown += 1
+            for _ in range(4):
+                r["shot"] = ("arch", "jump", "turn", "ring" if tall else "arch")[turn % 4]
+                turn += 1
+                if r["shot"] != last and (long >= 1.5 or r["shot"] == "jump"):
+                    break
+        elif n == 0 and not blank:
             r["shot"] = "reveal"
-        elif r["kind"] == "photo":  # nobody in the picture: the footage itself, or type
+        elif r["kind"] == "photo" and not blank:  # nobody in the picture: the footage itself, or type
             r["shot"] = "card" if last != "card" else "word"
         elif r["kind"] == "speaker":
             if last == "arch":
@@ -268,7 +291,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
         r["a"], r["b"] = snap(r["a"]), snap(r["b"])
     headline = C._rows(brief.get("headline"))
     opening = bool(headline) and (not words or not C.spoken_early(headline, words))
-    choose(rows, words, brief, tall)
+    choose(rows, words, brief, tall, project.blank)
 
     signs = {"logo": "logo"} if "logo" in project.data["assets"] else {"brand": brief["brand"].replace("|", " ")} if brief.get("brand") else {}
     if brief.get("footer"):
@@ -276,6 +299,15 @@ def direct(project, analyses, st, name, size, music, notes, say):
     wall_sign = (brief.get("brand") or (cta or {}).get("headline") or "").replace("|", " ").strip()
     layers, sfx, left = [], [], {"badge": brief.get("badge"), "name": brief.get("name")}
     ding = lambda t, what, g: sfx.append({"t": round(min(max(t, 0), end), 3), "name": what, "gain_db": g})
+
+    dark = itertools.cycle(("main", "hot"))
+
+    def ground(L):
+        """Without footage many scenes of type follow each other: white and a brand colour take turns. Returns the tone of the type."""
+        before = layers[-1] if layers else {"kind": "arch"}
+        white = before.get("ground", "main" if before["kind"] in ("flat", "arch", "wall") else "light") != "light"
+        L["ground"] = "light" if white else next(dark)
+        return "main" if white else "white"
 
     for n, r in enumerate(rows):
         a, b, shot = r["a"], r["b"], r["shot"]
@@ -355,10 +387,10 @@ def direct(project, analyses, st, name, size, music, notes, say):
             flat = [(k, q) for k, x in enumerate(bs) for q in x["rows"]]
             k = max(range(len(flat)), key=lambda i: (flat[i][1].get("main", False), flat[i][0])) if flat else None
             big = flat[k][1] if flat else None
-            ok = big and not at["wide"] and b - (big["times"][0] - 0.1) >= 0.9 and len(big["text"].split()) <= 2 and sum(len(q["times"]) for _, q in flat) - len(big["times"]) <= 6
+            ok = big and k == len(flat) - 1 and not at["wide"] and b - (big["times"][0] - 0.1) >= 0.9 and len(big["text"].split()) <= 2 and sum(len(q["times"]) for _, q in flat) - len(big["times"]) <= 6
             if not ok:
                 L["kind"] = shot = r["shot"] = "turn" if r["figure"] else "word"
-                L["words"] += _lines(bs, a, area if r["figure"] else at["centre"], F, "main")
+                L["words"] += _lines(bs, a, area if r["figure"] else at["centre"], F, ground(L) if project.blank and shot == "word" else "main")
             else:
                 small = [q for i, (_, q) in enumerate(flat) if i != k]
                 x, y, w, h = area if r["figure"] else (0, at["centre"][1] - 0.10 * hh, area[2], area[3])
@@ -371,7 +403,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 s = min(s, 100 * (y + 0.50 * h - foot) / _ink(big["text"], F["display"], 100)[1])
                 if _ink(big["text"], F["display"], s)[0] < 1.9 * hw:  # it would simply stand there: set it as an ordinary line
                     L["kind"] = shot = r["shot"] = "turn" if r["figure"] else "word"
-                    L["words"] = _lines(bs, a, area if r["figure"] else at["centre"], F, "main")
+                    L["words"] = _lines(bs, a, area if r["figure"] else at["centre"], F, ground(L) if project.blank and shot == "word" else "main")
                 else:
                     L["words"].append({"text": big["text"], "font": F["display"], "size": round(s, 1), "x": 0, "y": round(foot + _ink(big["text"], F["display"], s)[1] / 2, 1), "t": round(max(0, big["times"][0] - a - 0.12), 3), "move": "wide", "tone": "main", "main": True})
         elif shot == "dots":
@@ -394,6 +426,8 @@ def direct(project, analyses, st, name, size, music, notes, say):
             if shot == "word":
                 L["faces"] = feels(mine)
                 area = at["centre"]
+                if project.blank and not L["faces"]:
+                    tone = ground(L)
             elif shot == "ring" and tall:
                 area = (-10, -425, 800, 400)
             elif shot == "jump" and not at["wide"]:
@@ -448,7 +482,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
     if music:
         tl["audio"]["music"] = music
     tl["audio"]["sfx"] = sorted((e for e in sfx if 0 <= e["t"] <= end), key=lambda e: e["t"])
-    notes.append(f"{sum(a['info']['duration'] for a in analyses):.1f}s of footage became {end:.1f}s in {len(layers)} scenes")
+    notes.append(f"{sum(a['info']['duration'] for a in analyses):.1f}s of {'voice' if project.blank else 'footage'} became {end:.1f}s in {len(layers)} scenes")
     notes += [f"{x['start']:5.1f}s {x['kind']}: " + " / ".join(q["text"] for q in x["words"]) for x in layers]
     for key, gone in (("place", not any(r["kind"] == "place" for r in rows)), ("badge", left["badge"]), ("name", left["name"]), ("chat", True)):
         if brief.get(key) and gone:
@@ -471,10 +505,10 @@ def _transitions(layers, ding):
         if kind in ("turn", "ring", "wall", "dots") and spare > S.LAST["zoom"]:
             how = "zoom"
         if kind == "word" and spare > 0.45 and any(w.get("main") and "end" not in w for w in p["words"]):
-            how = "dive"
+            how = "dive" if last != "dive" or "ground" not in p else "whip"
         if kind == "card" and spare > S.LAST["shrink"]:
             how = "shrink"
-        if q is not None and how == "dive":
+        if q is not None and how == "dive" and p.get("ground", "light") == "light":
             q["enter"] = "iris"
         if q is not None and kind == "arch" and spare > 0.25 and q["kind"] in ("turn", "word", "jump", "scroll", "ring", "dots") and q["end"] - q["start"] > 1.2:
             how, q["enter"] = "spin", "spin"

@@ -297,6 +297,19 @@ def sound(project, tl, out_dir):
     return mix.build(tl, load, lambda n: project.path(project.data["assets"][n]["file"]), project.config["audio"], out_dir)
 
 
+def encode_sound(wav, out, limit):
+    """AAC without clicks. FFmpeg's encoder now and then turns a clean mix into a spike of several dB; other settings avoid it."""
+    from mfs_audio.mix import measure
+    tries = []
+    for n, how in enumerate((("256k", "twoloop"), ("256k", "fast"), ("320k", "twoloop"), ("192k", "fast"))):
+        f = out.with_name(f"{out.stem}-{n}.m4a")
+        ffmpeg("-i", wav, "-c:a", "aac", "-b:a", how[0], "-aac_coder", how[1], "-ar", 48000, f)
+        tries.append((measure(f)["peak_db"], n, f))
+        if tries[-1][0] <= limit:
+            break
+    min(tries)[2].replace(out)
+
+
 def render(project, tl, out, final=False, say=lambda m: None):
     """Render to an MP4. Returns facts about the file."""
     cfg = project.config
@@ -321,8 +334,8 @@ def render(project, tl, out, final=False, say=lambda m: None):
                 j.result()
         (d / "list.txt").write_text("".join(f"file '{i:04d}.mp4'\n" for i in range(k)))
         tmp = out.with_name("." + out.name)
-        ffmpeg("-f", "concat", "-safe", 0, "-i", d / "list.txt", "-i", d / "audio" / "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-               "-c:a", "aac", "-b:a", "256k" if final else "160k", "-ar", 48000, "-movflags", "+faststart", tmp)
+        encode_sound(d / "audio" / "mix.wav", d / "mix.m4a", max(audio["peak_db"], cfg["audio"]["true_peak_db"]) + 0.5)
+        ffmpeg("-f", "concat", "-safe", 0, "-i", d / "list.txt", "-i", d / "mix.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", tmp)
         tmp.replace(out)
         if final:
             stems = project.path("package", "audio")

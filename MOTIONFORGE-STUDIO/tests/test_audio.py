@@ -91,3 +91,14 @@ def test_music_under_a_real_voice(tmp_path):
     diff = 20 * np.log10(np.sqrt((voice[on] ** 2).mean()) / np.sqrt((music[on] ** 2).mean()))
     print(f"\nvoice is {diff:.1f} dB above music while speaking; {got}")
     assert diff > 12
+
+
+def test_a_spike_from_the_encoder_is_not_kept(tmp_path, monkeypatch):
+    from mfs_audio import mix as X
+    from mfs_render import render as R
+    wav = tmp_path / "m.wav"
+    sf.write(wav, 0.3 * np.sin(np.arange(48000) * 0.05), 48000)
+    peaks = iter([6.2, 3.0, -1.4, -9])
+    monkeypatch.setattr(X, "measure", lambda f: {"peak_db": next(peaks)})
+    R.encode_sound(wav, tmp_path / "out.m4a", -0.5)
+    assert next(peaks) == -9 and (tmp_path / "out.m4a").stat().st_size > 1000  # the third try was clean, no fourth

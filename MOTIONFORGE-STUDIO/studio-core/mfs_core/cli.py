@@ -53,7 +53,8 @@ def main(argv=None):
     c.add_argument("--language", default="auto")
     c = cmd("new", "Create a project from one or more videos")
     c.add_argument("project")
-    c.add_argument("videos", nargs="+")
+    c.add_argument("videos", nargs="*")
+    c.add_argument("--voice", help="a recorded voice as the base: the videos lie under it, without their own sound; with no video the film is made of type, pictures and drawings")
     briefed = [c]
     c = cmd("add", "Add a video, or an asset such as music or a logo")
     c.add_argument("project")
@@ -78,6 +79,7 @@ def main(argv=None):
     c = cmd("transcript", "Print the words, or load them corrected: mfs transcript P --load words.txt")
     c.add_argument("project")
     c.add_argument("--load", help="corrected text in the printed format; 256GB{the words as spoken} shows 256GB")
+    c.add_argument("--script", help="text file with exactly what was read: used in place of what was recognised")
     c = cmd("set", "Change one setting: mfs set P hero-1 text 'new words'   mfs set P audio music.gain_db -12")
     for a in ("project", "target", "path", "value"):
         c.add_argument(a)
@@ -138,10 +140,16 @@ def _run(a):
 
     from . import pipeline as P
     if a.cmd == "new":
+        if not a.videos and not a.voice:
+            raise StudioError("Give at least one video, or a recorded voice with --voice")
         p = Project.create(a.project)
+        _brief(p, a)
+        if a.voice:
+            P.from_voice(p, a.voice, a.videos, say)
+            print(f"Created {p.root} from a voice" + (f" with {len(a.videos)} clip(s) under it." if a.videos else ", without footage.") + " Your originals were copied, not changed.")
+            return 0
         for v in a.videos:
             p.add_source(v)
-        _brief(p, a)
         print(f"Created {p.root} with {len(a.videos)} source file(s). Your originals were copied, not changed.")
         return 0
     p = Project(a.project)
@@ -159,6 +167,9 @@ def _run(a):
             print(" ".join(w["w"] for w in r["speech"]["words"]))
     elif a.cmd == "transcript":
         from mfs_footage import analyze as A
+        if a.script:
+            with open(a.script, encoding="utf-8") as f:
+                print(f"{A.script(p, f.read())} words of the script timed. Run mfs edit to use them.")
         if a.load:
             with open(a.load, encoding="utf-8") as f:
                 print(f"{A.correct(p, f.read())} words timed. Run mfs edit to use them.")

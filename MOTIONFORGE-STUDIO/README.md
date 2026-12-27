@@ -33,6 +33,14 @@ mfs approve projects/client1 --reviewer "Name" --said "approved"
 mfs export projects/client1      # refused unless exactly this version was approved
 ```
 
+From a recorded voice instead of a talking video:
+
+```bash
+mfs new projects/ad shot1.mp4 shot2.mp4 --voice voice.mp3   # the shots lie under the voice; leave them out for a film of type and pictures (style 14)
+mfs analyze projects/ad
+mfs transcript projects/ad --script script.txt              # the words that were read, timed on the recording
+```
+
 Options for `new` and `edit`: `--style --aspect (9:16 4:5 1:1 16:9) --headline --keywords "a,b" --name --role --badge
 --cta --cta-button --cta-handle --max-duration --language --music none --brief file.json`.
 Add your own music or logo with `mfs add P song.mp3 --as music` and `mfs add P logo.png --as logo`; cuts and entrances

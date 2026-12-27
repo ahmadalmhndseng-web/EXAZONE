@@ -25,6 +25,7 @@ KINDS = ("reveal", "card", "flat", "arch", "turn", "word", "scroll", "dots", "wa
 FOOTAGE = ("reveal", "card")  # they show the footage itself, with the person as a layer in front of the type
 GREY = ("flat", "turn", "scroll")  # they show the cut-out in black and white
 ENTER, LEAVE = ("cut", "spin", "doors", "peel", "iris"), ("cut", "whip", "dive", "spin", "zoom", "shrink")
+GROUND = ("light", "main", "hot")  # what a word scene stands on; the last two take white type
 COLOURS = ("main", "hot", "deep", "night", "light", "ink")
 LAST = {"whip": 0.12, "dive": 0.68, "spin": 0.40, "zoom": 0.10, "shrink": 0.27}  # how long each way out takes
 # name: (where it stands, width of the frame it takes, shown in black and white)
@@ -510,9 +511,13 @@ class Shot:
         self.lines()
 
     def word(self):
-        """Type alone on white between soft balls that grow and spread; it ends inside a letter."""
+        """Type alone on white, or on a brand colour ("ground"), between soft balls that grow and spread; it can end inside a letter."""
         c, S, f = self.c, self.S, self.f
-        self.fill(self.pal["light"])
+        ground = self.L.get("ground", "light")
+        self.fill(self.pal[ground])
+        near, far = {"main": ("hot", "main"), "hot": ("main", "hot")}.get(ground, ("hot", "main"))
+        tints = (self.pal[near], self.pal[far], self.pal[far], _mix(self.pal[near], "#ffffff", 0.35)) if ground == "light" else (
+            self.pal[near], "#f4f5f7", _mix(self.pal[far], "#ffffff", 0.45), self.pal[near])
         faces = self.L.get("faces")
         z = k(f, {0: 0.94, 28: 1.0, 80: 1.03})
         main = next((q for q in self.L["words"][::-1] if q.get("main")), None)
@@ -535,7 +540,7 @@ class Shot:
             if S["hh"] < 700 and i in (1, 3):
                 continue
             r *= s
-            im = thing(FACES[i % 3]) if faces else bead((self.pal["hot"], self.pal["main"], self.pal["main"], _mix(self.pal["hot"], "#ffffff", 0.35))[i])
+            im = thing(FACES[i % 3]) if faces else bead(tints[i])
             m = r / 0.7 if not faces else r
             put(c, im, skia.Rect.MakeXYWH(x * S["hw"] * spread - m, y * room - m, 2 * m, 2 * m), soft=True)
         with at(c, ax, ay, z * out, 0, px, py):
@@ -995,6 +1000,8 @@ def problems(L):
     for a, known in (("enter", ENTER), ("leave", LEAVE)):
         if L.get(a, "cut") not in known:
             out.append(f"unknown {a} '{L[a]}' (use {', '.join(known)})")
+    if L.get("ground", "light") not in GROUND:
+        out.append(f"unknown ground '{L['ground']}' (use {', '.join(GROUND)})")
     fig = L.get("figure")
     if fig is not None and fig != "person" and not (isinstance(fig, dict) and ("asset" in fig or "body" in fig or fig.get("prop") in THINGS)):
         out.append(f"figure is \"person\", {{\"asset\": name}} or {{\"prop\": one of {', '.join(THINGS)}}}")

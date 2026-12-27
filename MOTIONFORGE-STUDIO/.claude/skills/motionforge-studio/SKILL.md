@@ -1,12 +1,19 @@
 ---
 name: motionforge-studio
-description: Edits a client's footage into a finished reel or ad with MotionForge Studio - shows 14 numbered styles on the client's own video first, waits for a choice, then cuts pauses, puts type behind the speaker as a separate layer or turns the video into collage or brand motion graphics, adds Arabic or English captions, graphics, music and effects, checks itself, and exports MP4 plus an editable layered project after approval. Use it whenever someone uploads a talking video or silent clips and wants them edited, asks which styles are available, wants text behind the person, a reel, a shop or product ad, changes to such an edit, or a reference video taken apart frame by frame, even if they never name the studio. Arabic requests such as "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "سوي اعلان من هذا الفيديو", "الكلام خلف المتحدث", "كولاج", "موشن براند", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو" belong here too.
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. For a new ad it goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds ready for ElevenLabs or Gemini, search words for references - then builds the film from the voice. For footage it shows 14 numbered styles on it first, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, checks itself, and exports MP4 plus a layered project after approval. Use it whenever someone wants an ad, a reel or motion graphics for a product, shop or company, uploads clips to edit, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too: "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
 ---
 
 # MotionForge Studio
 
 The person who asks usually edits videos for their own clients. They want to choose the look themselves, see a preview,
 ask for changes in plain words, and get a file they can hand over. Answer in their language; for Arabic, plain and short.
+
+## 0. Which way in
+
+* **They want an ad and have not sent a video** ("اريد اعمل اعلان", an ad for a product, a company, anything): follow `references/new-ad.md`. Four steps, one per message:
+  raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
+* **They sent footage to edit**: go on below.
+* **They sent an example to follow**: `references/reference-video.md`.
 
 ## 1. Get the studio ready
 

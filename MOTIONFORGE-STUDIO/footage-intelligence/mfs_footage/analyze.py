@@ -43,6 +43,20 @@ def transcript(project):
     return "\n".join(out) + "\n"
 
 
+def script(project, text):
+    """The words of the script that was read, timed on the recording: no recognition, so no wrong names or numbers."""
+    if len(project.data["sources"]) != 1:
+        raise StudioError("A script belongs to one recording. With several, correct each line: mfs transcript P --load words.txt")
+    ident = project.data["sources"][0]["id"]
+    f = project.path("analysis", f"{ident}.json")
+    if not f.exists():
+        raise StudioError("Run mfs analyze first")
+    vad = jsonio.load(f)["speech"]["vad"]
+    if not vad or not text.split():
+        raise StudioError("There is no speech in the recording, or the script is empty")
+    return correct(project, f"{ident} {max(0, vad[0][0] - 0.2):.2f}-{vad[-1][1] + 0.3:.2f} | {' '.join(text.split())}")
+
+
 def correct(project, text):
     """Take a corrected transcript and time its words again. Every later edit uses the corrected words."""
     lines = {}
