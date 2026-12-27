@@ -20,6 +20,7 @@ Needs Python 3.11+ and FFmpeg with x264, ProRes and zscale. On Linux also `libeg
 ```bash
 source .venv/bin/activate
 mfs new projects/client1 talk.mp4 --style viral --headline "سر التسويق" --cta "ابدأ اليوم" --cta-button "راسلنا" --cta-handle "@client"
+mfs menu projects/client1        # every style on this footage in one numbered picture; choose with --style 3
 mfs edit projects/client1        # analyses the footage and builds the timeline
 mfs preview projects/client1     # renders, checks, opens a review round
 
@@ -49,6 +50,11 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
 * In a `--brief` file, `products` come out from behind the person when models or colours are mentioned: `[{"asset": "photo1"}]` for
   your photos (`mfs add P a.png --as photo1`), or `[{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}]` for a drawn laptop.
   `call`: `{"title", "subtitle"}` shows an incoming call when contacting is mentioned.
+
+## Claude skill
+
+`.claude/skills/motionforge-studio` teaches Claude the whole workflow: styles first, then the edit, preview, approval and export.
+`.claude/skills/motionforge-studio/scripts/package.sh <folder>` packs it with the committed code into one installable `.skill` file.
 
 ## What you get
 

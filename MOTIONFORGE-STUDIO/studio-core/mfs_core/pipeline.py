@@ -23,13 +23,25 @@ def analyze(p, say=quiet):
     return out
 
 
-def edit(p, say=quiet):
-    """Run the auto-director. Replaces the timeline; the old one stays in the undo history."""
-    from .director import direct
+def _analyses(p, say):
     files = [p.path("analysis", f"{s['id']}.json") for s in p.data["sources"]]
     if not files or not all(f.exists() for f in files):
         analyze(p, say)
-    tl, notes = direct(p, [jsonio.load(f) for f in files], say)
+    return [jsonio.load(f) for f in files]
+
+
+def style_menu(p, which=None, say=quiet):
+    """All styles on this footage in one picture. The timeline and the brief stay as they are."""
+    from . import menu
+    _analyses(p, say)
+    out = p.path("renders", "styles.jpg")
+    return out, menu.make(p, out, which, say)
+
+
+def edit(p, say=quiet):
+    """Run the auto-director. Replaces the timeline; the old one stays in the undo history."""
+    from .director import direct
+    tl, notes = direct(p, _analyses(p, say), say)
     T.Document(p).save(tl, "automatic edit")
     p.advance("edited", tl["style"])
     return tl, notes
@@ -75,4 +87,4 @@ def export(p, package=True, say=quiet):
     return facts, report
 
 
-__all__ = ["Project", "analyze", "edit", "change", "preview", "export"]
+__all__ = ["Project", "analyze", "style_menu", "edit", "change", "preview", "export"]

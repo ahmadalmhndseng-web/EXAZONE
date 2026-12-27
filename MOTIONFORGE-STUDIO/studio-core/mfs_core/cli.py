@@ -23,12 +23,13 @@ def _show(report):
 
 
 def _brief(p, a):
+    from . import menu
     b = p.data["brief"]
     if a.brief:
         b.update(jsonio.load(a.brief))
     for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind"):
         if (v := getattr(a, k)) is not None:
-            b[k] = v
+            b[k] = menu.pick(v)[0][1] if k == "style" and v.isdigit() else v
     if a.keywords:
         b["keywords"] = [k.strip() for k in a.keywords.split(",") if k.strip()]
     if a.max_duration:
@@ -57,6 +58,10 @@ def main(argv=None):
     for n, h in (("analyze", "Study the footage again"), ("status", "Show where the project stands"), ("layers", "List the layers, front to back"),
                  ("preview", "Render a preview, check it and open a review round"), ("undo", "Undo the last timeline change")):
         cmd(n, h).add_argument("project")
+    c = cmd("menu", "Show every style on this footage in one numbered picture, before any editing")
+    c.add_argument("project")
+    c.add_argument("--only", help="some styles, by number or name: 1,4,viral")
+    briefed.append(c)
     c = cmd("edit", "Build the timeline automatically (keeps the old one in the undo history)")
     c.add_argument("project")
     briefed.append(c)
@@ -113,9 +118,9 @@ def _run(a):
     if a.cmd == "doctor":
         return _doctor()
     if a.cmd == "styles":
-        from .director import styles
-        for n, s in styles().items():
-            print(f"{n:12} {s['label_ar']}  {s['description']}")
+        from . import menu
+        for i, n, s in menu.numbered():
+            print(f"{i:2} {n:12} {s['label_ar']}  {s['description']}")
         return 0
     from mfs_project.project import Project
     from mfs_timeline import timeline as T
@@ -147,6 +152,10 @@ def _run(a):
             with open(a.load, encoding="utf-8") as f:
                 print(f"{A.correct(p, f.read())} words timed. Run mfs edit to use them.")
         print(A.transcript(p), end="")
+    elif a.cmd == "menu":
+        _brief(p, a)
+        out, rows = P.style_menu(p, a.only, say)
+        print("\n".join(f"{i}. {n}  {s['label_ar']}" for i, n, s in rows) + f"\nPicture: {out}")
     elif a.cmd == "edit":
         _brief(p, a)
         _, notes = P.edit(p, say)

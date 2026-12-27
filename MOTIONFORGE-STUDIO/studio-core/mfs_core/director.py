@@ -386,6 +386,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "scene":
         from . import scene_director
         return scene_director.direct(project, analyses, st, name, size, m, notes, say)
+    # "thin|HEAVY" is the scene style's way of writing; here it is one phrase
+    brief = {**brief, **{k: brief[k].replace("|", " ") for k in ("headline",) if brief.get(k)},
+             "keywords": [k.replace("|", " ") for k in brief.get("keywords") or []]}
     tl = T.new(*size, fps, name)
     tl["segments"] = segs = cut(analyses, st, brief, size, fps, beat)
     cta = brief.get("cta")

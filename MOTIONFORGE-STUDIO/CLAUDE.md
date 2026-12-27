@@ -4,6 +4,7 @@
 * Use the CLI (`.venv/bin/mfs`), and keep client projects in `projects/` (not committed).
 * Never run `mfs approve` on your own judgement. Run it only after the person has said, in this conversation, that they
   approve the version last previewed. Pass their name and their actual words. Any edit after that needs a new preview.
+* With new footage, run `mfs menu` and let the person choose a style before `mfs edit`.
 * After `mfs preview`, look at `review/round-NN/frames.jpg` yourself, read the captions for recognition errors, then show
   the person the preview and wait.
 * Never write to `sources/` or to the person's original files.

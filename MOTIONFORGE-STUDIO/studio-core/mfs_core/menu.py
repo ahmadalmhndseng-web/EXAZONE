@@ -1,0 +1,100 @@
+"""One picture that shows every editing style on the client's own footage, so a person can choose before the work starts."""
+import copy
+import math
+
+import cv2
+import numpy as np
+import skia
+
+from mfs_isolation.matting import MatteStore
+from mfs_project.project import Project
+from mfs_render.render import Renderer
+from mfs_type.draw import draw_text
+
+from . import jsonio
+from .director import direct, styles
+from .errors import StudioError
+
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro".split()
+SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
+SOURCE = 9  # seconds of a spoken recording that such an edit is made from
+GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
+
+
+def numbered():
+    """[(number, style name, style)]. New styles go last, so a number keeps its meaning."""
+    known = styles()
+    names = [n for n in ORDER if n in known] + sorted(set(known) - set(ORDER))
+    return [(i, n, known[n]) for i, n in enumerate(names, 1)]
+
+
+def pick(which):
+    """Turn '1,4,viral' into numbered styles."""
+    rows = numbered()
+    if not which:
+        return rows
+    out = []
+    for w in (w.strip() for w in which.split(",")):
+        hit = next((r for r in rows if w in (str(r[0]), r[1])), None)
+        if not hit:
+            raise StudioError(f"Unknown style '{w}'. Use a number from 1 to {len(rows)} or a name: {', '.join(r[1] for r in rows)}")
+        out.append(hit)
+    return out
+
+
+def best_moment(tl):
+    """The second at which most of the big type is on screen; the first of them if there are several."""
+    end = tl["duration_frames"] / tl["canvas"]["fps"]
+    big = [x for x in tl["layers"] if x["id"].startswith("hero")]
+    times = [max(x["start"], x["end"] - 0.4) for x in big]
+    if not times:
+        return end * 0.4
+    return max(times, key=lambda t: (sum(x["start"] + 0.35 <= t <= x["end"] - 0.3 for x in big), -t))
+
+
+def still(root, analyses, name, width):
+    p = Project(root)  # its own copy: the project on disk is never changed
+    brief = copy.deepcopy(p.data["brief"])
+    brief.pop("cta", None)
+    p.data["brief"] = {**brief, "style": name, "max_duration": min(brief.get("max_duration") or SECONDS, SECONDS)}
+    tl, _ = direct(p, analyses)
+    tl["layers"] = [x for x in tl["layers"] if x["type"] not in ("light_leak", "transition", "fx")]  # they pass; a still would catch one half-way
+    r = Renderer(p, tl, width)
+    f = min(int(best_moment(tl) * r.fps), tl["duration_frames"] - 1)
+    for s in tl["segments"]:
+        if s["start"] <= f < s["start"] + s["out"] - s["in"] and r.needs_matte(s):
+            r.store.ensure(s["source"], p.path("work", f"{s['source']}.mp4"), r.info(s["source"]), s["in"], s["out"])
+    return r.still(f).copy()
+
+
+def make(p, out, which=None, say=lambda m: None):
+    """Write the picture to `out`. Returns the numbered styles in it."""
+    rows = pick(which)
+    analyses = [jsonio.load(p.path("analysis", f"{s['id']}.json")) for s in p.data["sources"]]
+    wide = p.data["brief"].get("aspect", "9:16") == "16:9"
+    width, cols = (560, 3) if wide else (360, 4)
+    talk = next((a for a in analyses if a["speech"]["words"] and a["faces"]), None)
+    if talk:  # once for all styles, instead of again for each one's own cuts
+        i, video = talk["info"], p.path("work", f"{talk['id']}.mp4")
+        r = MatteStore(p.path("work", "mattes"), p.config["matting"])
+        face = float(np.median([f["box"][2] for f in talk["faces"]]))
+        r.ensure(talk["id"], video, {**i, "face": face}, 0, min(round(SOURCE * i["fps"]), int(i["duration"] * i["fps"])), say)
+    pics = []
+    for i, name, _ in rows:
+        say(f"{i}. {name}")
+        pics.append(still(p.root, analyses, name, width))
+    cols = min(cols, len(pics))
+    h, w = pics[0].shape[:2]
+    H, W = math.ceil(len(pics) / cols) * (h + BAND + GAP) + GAP, cols * (w + GAP) + GAP
+    px = np.zeros((H, W, 4), np.uint8)
+    px[...] = (*PAPER, 255)
+    spots = [(W - (k % cols + 1) * (w + GAP), GAP + k // cols * (h + BAND + GAP)) for k in range(len(pics))]  # right to left
+    for (x, y), pic in zip(spots, pics):
+        px[y:y + h, x:x + w, :3] = pic
+    surface = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), px, W * 4)
+    for (x, y), (i, _, st) in zip(spots, rows):
+        draw_text(surface.getCanvas(), {"text": f"{i}. {st['label_ar']}", "font": "ibm-plex-sans-arabic:700", "size": 38, "x": x + w / 2,
+                                        "y": y + h + BAND / 2, "color": INK, "anim_in": "none", "anim_out": "none", "dir": "rtl"}, 1, 9)
+    surface.flushAndSubmit()
+    cv2.imwrite(str(out), px[..., 2::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    return rows

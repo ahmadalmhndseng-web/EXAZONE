@@ -1,8 +1,8 @@
 # Testing
 
 ```bash
-.venv/bin/pytest -m "not slow"     # 195 tests, about 20 s, no downloads
-.venv/bin/pytest -m slow           # 31 tests with real models and footage, about 9 min on 4 cores
+.venv/bin/pytest -m "not slow"     # 198 tests, about 20 s, no downloads
+.venv/bin/pytest -m slow           # 32 tests with real models and footage, about 9 min on 4 cores
 ```
 
 Slow tests fetch sample footage of real people (Intel `sample-videos`, CC BY 4.0) and make a synthetic voice with known
