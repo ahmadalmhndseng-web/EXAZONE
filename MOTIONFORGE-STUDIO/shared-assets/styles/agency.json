@@ -1,0 +1,26 @@
+{
+  "id": "agency",
+  "directing": "agency",
+  "label_ar": "كلام يمشي بالغرفة",
+  "description": "An agency reel: what is said walks around the speaker in white and red, a selection box, a ring of words, torn paper, close-ups of the eyes, a card, a word that shatters, and an ending of ink and a bouncing ball",
+  "fonts": {"display": "changa:800 / montserrat:900", "body": "changa:800 / montserrat:700", "script": "aref-ruqaa:700", "shock": "changa:800 / anton:400"},
+  "palette": {"text": "#ffffff", "accent": "#c4120a", "accent2": "#7d0a06", "bg": "#050303"},
+  "colors": ["#c4120a"],
+  "look": "cinematic",
+  "background_fx": {"darken": 0, "blur": 0},
+  "pace": {"max_pause": 0.26, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.6, "change": 3.0},
+  "camera": {"close": 1.6, "face": 0.42, "drift": 0.05, "move": 0.6},
+  "hero": {"anim_in": "none", "anim_out": "none", "count": 6, "enter": ["box", "ring", "tear", "shock", "card", "stack"]},
+  "captions": {
+    "size": 0.05,
+    "max_words": 4,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": null,
+    "style": {"shadow": {"blur": 0.22, "dy": 0.03, "color": "#000000c8"}}
+  },
+  "graphics": [],
+  "transition": {"kinds": ["defocus", "silhouette"]},
+  "sfx": {"hero": "boom", "cut": "focus", "caption": null},
+  "music": {"mood": "agency", "gain_db": -14, "duck_db": -7}
+}

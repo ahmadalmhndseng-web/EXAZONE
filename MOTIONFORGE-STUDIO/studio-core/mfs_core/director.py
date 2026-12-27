@@ -15,6 +15,7 @@ brief (every field optional):
             footer (one line at the foot of every scene, such as the account), things "no" to leave out the studio's 3D pictures.
   In the "app_pop" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see pop_director).
   In the "space" style also: scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see space_director).
+  In the "agency" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see agency_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
             from a camera that stands still; pixels of the footage, edge = a line under it such as the front of a shelf
@@ -411,6 +412,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "space":
         from . import space_director
         return space_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "agency":
+        from . import agency_director
+        return agency_director.direct(project, analyses, st, name, size, m, notes, say)
     # "thin|HEAVY" is the scene style's way of writing; here it is one phrase
     brief = {**brief, **{k: brief[k].replace("|", " ") for k in ("headline",) if brief.get(k)},
              "keywords": [k.replace("|", " ") for k in brief.get("keywords") or []]}

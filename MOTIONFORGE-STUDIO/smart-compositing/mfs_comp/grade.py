@@ -40,6 +40,11 @@ class Grader:
             self.vig = (1 - g["vignette"] * np.clip((xx ** 2 + yy ** 2) / 2, 0, 1) ** 1.4).astype(np.float32)[..., None]
         self.grain = g.get("grain", 0) * min(1.0, min(w, h) / 1080)  # a preview averages grain away, as a small screen would
 
+    def tone(self, rgb8):
+        """The colours of the look alone, for a piece of the footage shown on its own. uint8 to uint8."""
+        x = cv2.LUT(rgb8, self.lut)
+        return np.rint(np.clip(x if self.mat is None else cv2.transform(x, self.mat), 0, 1) * 255).astype(np.uint8)
+
     def __call__(self, rgb8, frame=0):
         """uint8 RGB -> float32 RGB 0..1"""
         x = cv2.LUT(rgb8, self.lut)

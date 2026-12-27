@@ -53,7 +53,7 @@ def test_adaptive_type_is_dark_on_light_and_light_on_dark():
     assert np.allclose(left, (0xe0, 0xd0, 0xf0), atol=6) and np.allclose(right, (0x20, 0x30, 0x40), atol=6)
 
 
-@pytest.mark.parametrize("kind", effects.KINDS)
+@pytest.mark.parametrize("kind", [k for k in effects.KINDS if k not in ("silhouette", "card", "print", "swing")])  # test_agency_style.py has those
 def test_picture_transitions_touch_only_their_own_time(kind):
     rng = np.random.default_rng(1)
     pic = np.repeat(np.repeat(rng.random((32, 18, 3)), 15, 0), 15, 1).astype(np.float32)

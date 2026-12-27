@@ -7,12 +7,12 @@ import subprocess
 
 import numpy as np
 
-from mfs_comp import placement
+from mfs_comp import effects, placement
 from mfs_comp.stack import crop_matrix, fx_at, lit
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
-from mfs_motion import scenes, space
+from mfs_motion import agency, scenes, space
 from mfs_render.render import Renderer
 from mfs_roto.refine import matte_report
 from mfs_timeline import timeline as T
@@ -145,6 +145,19 @@ def _scenes(project, tl, r):
     return list({(i["check"], i["message"]): i for i in out}.values())
 
 
+def behind_box(r, tl, f, box, k, plate, alpha):
+    """The part of the picture behind a box, with the light and the print that lie on it."""
+    fps = tl["canvas"]["fps"]
+    fx = fx_at(r.video.get("background_fx"), f / fps) or {}
+    if "light_x" in fx:
+        plate = lit(plate, alpha, fx, r.scale)
+    for x in tl["layers"]:
+        if x.get("kind") == "print" and x["type"] == "fx" and x["start"] + 0.2 < f / fps < x["end"]:
+            plate = effects.apply(plate, x, f / fps, fps)
+    x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
+    return plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
+
+
 def layout(project, tl):
     """Text inside the frame and safe area, readable speed, contrast, visible behind the person, clear of the face."""
     out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
@@ -168,6 +181,10 @@ def layout(project, tl):
             for text, box, p, q, tint in space.words(x, (W, H)):
                 boxes.append(({**x, "text": text, "color": tint, "box": {"color": x["colors"][0]} if x["type"] in ("space_wall", "space_star") else {"color": "#000000"} if x["type"] == "space_sign" else None},
                               x["start"] + p, x["start"] + q, box, text))
+        if x["type"] in agency.LAYERS and x.get("enabled", True):
+            texts.append(x)
+            for text, box, p, q, tint, ground in agency.words(x, (W, H)):
+                boxes.append(({**x, "text": text, "color": tint, "box": {"color": ground} if ground else None}, x["start"] + p, x["start"] + q, box, text))
     out += _scenes(project, tl, r)
     for x, a, b, box, words in boxes:
         name, seen = f"'{words}'", _seen(r, x, a, b, box)
@@ -191,11 +208,8 @@ def layout(project, tl):
     for x, a, b, box, words in sample:
         f = min(n - 1, int((x["attach"] if x.get("attach") is not None else (a + b) / 2) * fps))
         _, plate, alpha = next(iter(r.plates(f, f + 1, force_matte=x["id"] in behind)))
-        x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
         fx = fx_at(r.video.get("background_fx"), f / fps) or {}
-        if "light_x" in fx:
-            plate = lit(plate, alpha, fx, r.scale)
-        zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
+        zone = behind_box(r, tl, f, box, k, plate, alpha)
         if x["id"] in behind and alpha is not None:
             vis, worst = placement.visibility(x, [alpha], W, H) if x["type"] in ("text", "space_big") else (1, 1)
             if x.get("clear"):  # every frame, entrance and exit included
@@ -209,7 +223,7 @@ def layout(project, tl):
                 out.append(item("text behind person", "pass", f"'{words}' is {vis:.0%} visible behind the person"))
         bg = _rgb(x["box"]["color"]) if x.get("box") else zone.reshape(-1, 3).mean(0) if zone.size else np.zeros(3)
         ink = _rgb((x.get("gradient") or [x.get("color", "#ffffff")])[0])
-        if x["id"] in behind and x["type"] in space.LAYERS:  # what is behind such type is darkened for it
+        if x["id"] in behind and (x["type"] in space.LAYERS or x["type"] in agency.LAYERS):  # what is behind such type is darkened for it
             bg = bg * (1 - (0 if "light_x" in fx else fx.get("darken", 0)))
         if x.get("shadow") and not x.get("box"):
             bg = bg * 0.72
@@ -220,7 +234,7 @@ def layout(project, tl):
             c *= 1.2
         if c < 2.0:
             out.append(item("contrast", "warn", f"'{words}' is hard to read on its background (contrast {c:.1f}:1)"))
-        if x["id"] not in behind and x["type"] != "space_sign":  # which covers the whole picture on purpose
+        if x["id"] not in behind and x["type"] != "space_sign" and x["type"] not in agency.FLAT:  # which covers the whole picture on purpose
             seg = next(s for s in tl["segments"] if s["start"] <= f < s["start"] + T.length(s))
             src = seg["in"] + min(f - seg["start"], seg["out"] - seg["in"] - 1)
             face = min((q for q in analyses[seg["source"]]["faces"] if abs(q["f"] - src) < fps), key=lambda q: abs(q["f"] - src), default=None)

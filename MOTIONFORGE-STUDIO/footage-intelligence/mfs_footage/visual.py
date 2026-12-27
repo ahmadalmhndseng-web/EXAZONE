@@ -83,6 +83,23 @@ class FaceDetector:
         return [[*map(float, boxes[i]), float(score[i])] for i in np.array(idx).flatten()]
 
 
+    def points(self, rgb, box):
+        """{"left eye", "right eye", "mouth"} as seen in the picture, in its pixels, for the face in `box` [x, y, w, h]. None if it is not found."""
+        x, y, w, h = box
+        side = int(2.4 * max(w, h))
+        x0, y0 = int(x + w / 2 - side / 2), int(y + h / 2 - side / 2)
+        near = cv2.copyMakeBorder(rgb, *(max(0, v) for v in (-y0, y0 + side - rgb.shape[0], -x0, x0 + side - rgb.shape[1])), cv2.BORDER_REPLICATE)
+        near = near[max(0, y0):max(0, y0) + side, max(0, x0):max(0, x0) + side]
+        self.net.set_tensor(self.inp, (cv2.resize(near, (128, 128), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1)[None])
+        self.net.invoke()
+        score = self.net.get_tensor(self.cls)[0, :, 0]
+        i = int(np.argmax(score))
+        if score[i] < 0:
+            return None
+        k = (self.net.get_tensor(self.reg)[0, i, 4:12].reshape(4, 2) / 128 + self.anchors[i]) * side + [x0, y0]
+        return {n: [float(v) for v in k[j]] for n, j in (("left eye", 0), ("right eye", 1), ("mouth", 3))}
+
+
 def track_faces(path, width, height, fps, step=None):
     """Main face every `step` frames. Missing detections are left out, not invented."""
     step = step or max(1, fps // 5)

@@ -12,11 +12,11 @@ import cv2
 import numpy as np
 import skia
 
-from mfs_comp import effects, grade, stack
+from mfs_comp import agency_fx, effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
-from mfs_motion import collage, collage_scenes, scenes
+from mfs_motion import agency, collage, collage_scenes, scenes
 from mfs_isolation.matting import MatteStore, matte_size
 from mfs_project.project import Project
 from mfs_roto import clean
@@ -49,7 +49,7 @@ class Renderer:
         self.effects = [x for x in self.front if x["type"] == "fx"]
         self.grader = grade.Grader(self.video.get("look", "clean"), self.w, self.h)
         self.canvas_back, self.canvas_front = (stack.Canvas(self.w, self.h, c["w"]) for _ in range(2))
-        self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset}
+        self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset, "footage": self._footage}
 
     @functools.lru_cache(maxsize=32)
     def info(self, source):
@@ -63,6 +63,11 @@ class Renderer:
         if img is None:
             raise StudioError(f"Cannot read image asset '{name}'")
         return img
+
+    def _footage(self):
+        """The footage of the frame being drawn, at its own size and in the colours of the film."""
+        rgb = self.source_px[1]
+        return None if rgb is None else self.grader.tone(rgb)
 
     # --- mattes ---
     @functools.lru_cache(maxsize=32)
@@ -109,6 +114,8 @@ class Renderer:
         if self.video.get("background_fx") or self.subject.get("outline"):
             return True
         a, b = seg["start"] / self.fps, (seg["start"] + T.length(seg)) / self.fps
+        if any(e.get("kind") in agency_fx.ALPHA and e["start"] < b and e["end"] > a for e in self.effects):
+            return True
         if any(scenes.of(x).needs_matte(x) and x["start"] < b and x["end"] > a for x in self.scenes):
             return True
         return any(x["start"] < b and x["end"] > a for x in self.back)
@@ -163,12 +170,12 @@ class Renderer:
         fx = stack.fx_at(self.video.get("background_fx"), f / self.fps) or {}
         return stack.View(self.camera(f), lambda t: self.camera(round(t * self.fps)), plate, 0 if "light_x" in fx else fx.get("darken", 0))
 
-    def apply_effects(self, pic, t, above=None):
+    def apply_effects(self, pic, t, above=None, alpha=None):
         """Effects that work on `pic`: all of them, or those stacked above one layer."""
         ids = [x["id"] for x in self.front]
         for e in self.effects:
             if above is None or above not in ids or ids.index(e["id"]) > ids.index(above):
-                pic = effects.apply(pic, e, t, self.fps)
+                pic = effects.apply(pic, e, t, self.fps, alpha)
         return pic
 
     # --- frames ---
@@ -243,7 +250,7 @@ class Renderer:
                     pic = stack.over(pic, px)
                 todo = []
                 if x is not None:
-                    pic = effects.apply(pic, x, t, self.fps)
+                    pic = effects.apply(pic, x, t, self.fps, alpha)
             yield np.rint(np.clip(pic, 0, 1) * 255).astype(np.uint8)
 
     def still(self, frame):
@@ -283,7 +290,7 @@ def _layer(root, tl, ident, out, words=None):
             for f, plate, alpha in r.plates(0, n):
                 t = (f + 1e-4) / r.fps
                 pic = stack.compose(plate, alpha, None, None, {"background_fx": stack.fx_at(r.video.get("background_fx"), t)}, None, r.scale)
-                wr.write(np.rint(np.clip(r.apply_effects(pic, t), 0, 1) * 255).astype(np.uint8))
+                wr.write(np.rint(np.clip(r.apply_effects(pic, t, alpha=alpha), 0, 1) * 255).astype(np.uint8))
         return 0, n
     if ident == "subject":
         with FrameWriter(out, r.w, r.h, r.fps, "prores4444") as wr:
@@ -302,7 +309,7 @@ def _layer(root, tl, ident, out, words=None):
                     wr2.write(collage.lift(np.rint(r.scene(x, f) * 255).astype(np.uint8), clean))
         return a, b
     with FrameWriter(out, r.w, r.h, r.fps, "prores4444") as wr:
-        for f, plate in ((f, p) for f, p, _ in r.plates(a, b)) if x.get("adaptive") else ((f, None) for f in range(a, b)):
+        for f, plate in ((f, p) for f, p, _ in r.plates(a, b)) if x.get("adaptive") or x["type"] in agency.LIVE else ((f, None) for f in range(a, b)):
             px = r.canvas_front.draw([x], (f + 1e-4) / r.fps, r.ctx, r.view(f, plate))
             if px is None:
                 wr.write(np.zeros((r.h, r.w, 4), np.uint8))

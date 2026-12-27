@@ -10,7 +10,7 @@ from mfs_core.errors import StudioError
 def test_every_style_has_its_own_lasting_number():
     rows = menu.numbered()
     assert [r[0] for r in rows] == list(range(1, len(styles()) + 1)) and {r[1] for r in rows} == set(styles())
-    assert (rows[0][1], rows[1][1], rows[11][1], rows[12][1], rows[13][1], rows[14][1], rows[15][1]) == ("scene", "viral", "retro", "collage", "brand_motion", "app_pop", "space")
+    assert (rows[0][1], rows[1][1], rows[11][1], rows[12][1], rows[13][1], rows[14][1], rows[15][1], rows[16][1]) == ("scene", "viral", "retro", "collage", "brand_motion", "app_pop", "space", "agency")
 
 
 def test_styles_are_picked_by_number_or_name():

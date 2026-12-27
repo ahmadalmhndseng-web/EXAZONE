@@ -53,7 +53,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -78,6 +78,9 @@ opens with (all options at the top of `studio-core/mfs_core/pop_director.py`); w
 
 `space` puts the type in the room with the speaker: words fly at the camera, a huge golden word stands behind the head, words run on a circle over it, a mouse
 opens cards, and a sign lights up at the end. See `.claude/skills/motionforge-studio/references/styles.md`, style 16.
+
+`agency` lets what is said walk through the room with the speaker: words across the chest, a tall word that shatters, a ring of words, paper that tears, live close-ups
+of the eyes, a card, sheets, and an ending in ink. Same file, style 17; all options at the top of `studio-core/mfs_core/agency_director.py`.
 
 ## Learn from a reference
 

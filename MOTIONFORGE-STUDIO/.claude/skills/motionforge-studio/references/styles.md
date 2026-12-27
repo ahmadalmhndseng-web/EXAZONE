@@ -1,4 +1,4 @@
-# The 16 styles
+# The 17 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -18,8 +18,9 @@
 | 14 | `brand_motion` | موشن براند | company and brand ads, property, services, agencies, launches; two brand colours | no brand to show, or the footage itself is the attraction |
 | 15 | `app_pop` | موشن تطبيقات | apps, delivery, food, shops with drawn characters or cut-out products; works from a voice alone | luxury, medical or formal messages, nothing to picture |
 | 16 | `space` | كلام مثبت بالمشهد | one speaker with free space over the head: reviews, stories, opinions, books, education | no speaker, a head that touches the top of the picture, several people |
+| 17 | `agency` | كلام يمشي بالغرفة | one speaker, medium or wide shot: agency ads, shops, services, offers read aloud, fast confident talk; one brand colour | no speaker, several people, a calm or tender message; flashes come often |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -186,3 +187,43 @@ Without `scenes` the studio picks the strongest words. For a film worth sending,
   `"clean": [{"source": "s1", "box": [88, 180, 500, 266], "edge": [[106, 262], [388, 240], [488, 246]]}]` in the brief, in pixels of the footage; `edge` is the line where the
   background changes under it, such as the front of a shelf. It is for the person's own titles, never for the mark of a platform or of another maker.
 * A card can carry a picture: `{"say": "..", "asset": "photo1"}`. `"badge"` and the name bar appear where nothing else stands under the face.
+
+# Style 17, `agency`, in full
+
+What is said walks through the room with the speaker, and nearly every phrase gets another idea: words that walk down across the chest, a tall word over the head that breaks into
+splinters, a ring of words, red paper that tears open, live close-ups of the eyes, the picture as a card. One accent colour, white, and black. Between scenes the lens goes out of focus,
+the camera moves, or the speaker is one flat shape of colour for three frames and then light. It opens on that shape and ends in ink, a bouncing ball and the name.
+
+Without `scenes` the studio picks the strongest words. For a film worth sending, name them; each opens on the word `say`:
+
+```json
+{
+  "style": "agency", "language": "ar", "brand": "اسم المحل", "colors": "#c4120a",
+  "scenes": [
+    {"say": "ماك بوك", "kind": "path", "text": "ماك بوك *برو وماك بوك *إير"},
+    {"say": "هسه بأنسب", "kind": "box", "lead": "هسه بأنسب", "word": "سعر"},
+    {"say": "تلقوها", "kind": "shock", "lead": "تلقوها", "word": "هنا"},
+    {"say": "بكل", "kind": "ring", "text": "بكل *الموديلات وكل *الألوان"},
+    {"say": "موجود", "kind": "tear", "top": ["موجود", "*بذاكرة"], "band": "256GB", "below": ["!512GB"]},
+    {"say": "1TB", "kind": "sides", "first": ["!1TB"], "second": ["وحتى", "!2TB"]},
+    {"say": "وبرام", "kind": "stack", "rows": ["وبرام", "*16GB", "24GB"], "print": true},
+    {"say": "هسه تقدرون", "kind": "card", "rows": ["هسه تقدرون"], "strip": "تتواصلون", "tall": "ويانا"},
+    {"say": "تستفسرون", "kind": "sheets", "text": "الأسعار", "rows": ["تستفسرون عن"]},
+    {"say": "شكد نعرف", "kind": "tiles", "rows": ["شكد نعرف", "*الناس"]},
+    {"say": "وهلا", "kind": "talk"}
+  ],
+  "cta": {"headline": "اسم المحل", "button": "تواصلوا ويانا", "handle": "العنوان"}
+}
+```
+
+* A mark in front of a word gives it its voice: `*key` in the accent colour, `~handwritten` for linking words, `!tall` for the one word of a scene that must hit. Plain words are white.
+  In `rows` the mark in front speaks for the whole row. One or two key words in a scene; if everything is red, nothing is.
+* Words in scenes are only what is said, in the order it is said, because each arrives on its own sound. Captions carry the rest. Correct the transcript first.
+* Do not use the same kind twice in a row, and put a `talk` or a quiet `stack` after two strong ones. `tear`, `card` and `sheets` cover the picture: at most one of each in half a minute.
+* `"cut"` chooses how a scene is reached: `focus`, `flash` or `move`; by itself they alternate. Flashes are bright: with `flash` on every scene the film hurts the eyes.
+* `"print": true` makes a scene black and white with the accent kept, and a brush stroke behind the head. Once or twice in a film.
+* `"shatter": false` on `shock` keeps the word whole. `"front": false` on `ring` leaves out the blurred half in front, always so when the speaker holds a product up.
+* `sheets` and `tear` take the client's own pictures: `"assets": ["photo1", "photo2"]`, `"asset": "photo1"`.
+* `tiles` enlarges the eyes and the mouth live from the footage. It needs a close shot; on a wide one the studio says that they are soft. Leave it out there.
+* A wide shot gives the most: big words above the head, and the camera has somewhere to go. In a close shot words stand under the face instead.
+* Where red cannot be read on what is behind it, the studio makes the word white with a red body. To change it: `mfs set P hero-2-box pale false`, or `rows.1.pale` in a layer with rows.

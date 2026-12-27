@@ -216,11 +216,74 @@ def shimmer(d=1.8):
     return _balance(y, (-40, -40, -15, -7, -13, -14, -12, -8, -3))
 
 
+# --- sounds of the agency style ("directing": "agency") ----------------------------------------------
+
+def boom(d=1.3):
+    """The floor drops out under a word: a short knock, then a long low note that sinks."""
+    t = _t(d)
+    x = np.sin(2 * np.pi * np.cumsum(36 + 70 * np.exp(-t * 22)) / SR) * np.exp(-t * 3.0) * np.clip(t / 0.002, 0, 1)
+    return _norm(_stereo(np.tanh(2.0 * x) + 0.18 * _band(_rng(31).normal(size=len(t)), 900, 4500) * np.exp(-t * 90)))
+
+
+def focus(d=0.34):
+    """The lens hunts: breath, and the small click of a ring that stops."""
+    y = _air(d, 0.13, 900, 420, 1700, 33, 0.8, 1.6, 2.2, (0.3, -0.3), 0.4, 0.6)
+    k = int(0.235 * SR)
+    c = click()
+    y[k:k + len(c)] += 0.5 * np.abs(y).max() * c[:len(y) - k]
+    return _balance(y, (-40, -30, -8, -5, -7, -9, -14, -18, -22))
+
+
+def paper(d=0.42, seed=35):
+    """Paper tears: many tiny fibres, faster and faster."""
+    t, r = _t(d), _rng(seed)
+    gate = np.repeat(r.random(int(d * 420) + 1) ** 2.2, SR // 420 + 1)[:len(t)]
+    x = _band(r.normal(size=len(t)), 700, 9000) * gate * _bell(t, d, 0.12, 0.7, 1.4) + 0.5 * _band(r.normal(size=len(t)), 180, 900) * _bell(t, d, 0.09, 1, 3)
+    return _balance(_stereo(x, 0.4, (-0.5, 0.5)), (-40, -34, -15, -9, -6, -5, -6, -10, -16))
+
+
+def glass(d=0.95, seed=37):
+    """Something brittle bursts and its pieces fall."""
+    t, r = _t(d), _rng(seed)
+    y = _stereo(_band(r.normal(size=len(t)), 1500, 12000) * np.exp(-t * 34), 0.6)
+    for i in range(26):
+        a, f = 0.012 + 0.55 * r.random() ** 1.8, r.uniform(1900, 7600)
+        q = np.clip(t - a, 0, None)
+        s = np.sin(2 * np.pi * f * q) * np.exp(-q * r.uniform(18, 46)) * (t > a) * 0.42 * (1 - a)
+        p = r.uniform(0.2, 0.8)
+        y += s[:, None] * np.array([p, 1 - p])
+    return _balance(y, (-40, -36, -18, -13, -9, -6, -5, -7, -12))
+
+
+def ink(d=0.62):
+    """A dark swell that is cut off when the picture is gone."""
+    t = _t(d)
+    x = _sweep(_rng(39).normal(size=len(t)), 160, 3400, 0.8) * (t / d) ** 2.2 + 0.8 * np.sin(2 * np.pi * np.cumsum(48 + 130 * (t / d) ** 2) / SR) * (t / d) ** 1.6
+    return _balance(_stereo(x * np.clip((d - t) / 0.02, 0, 1), 0.6), (-14, -9, -7, -7, -8, -10, -13, -18, -24))
+
+
+def ball(d=0.26):
+    """A rubber ball on a hard floor."""
+    t = _t(d)
+    x = np.sin(2 * np.pi * np.cumsum(250 + 420 * np.exp(-t * 60)) / SR) * np.exp(-t * 26) + 0.35 * _band(_rng(41).normal(size=len(t)), 1200, 6000) * np.exp(-t * 170)
+    return _norm(_stereo(x), 0.75)
+
+
+def tube(d=0.7):
+    """A neon tube starts."""
+    t = _t(d)
+    on = np.where((t < 0.05) | ((t > 0.11) & (t < 0.16)) | (t > 0.26), 1.0, 0.05)
+    hum = sum(np.sin(2 * np.pi * 100 * k * t + k) / k ** 0.7 for k in (1, 2, 3, 5, 7, 9))
+    x = hum * on * np.exp(-t * 2.4) + 1.2 * _band(_rng(43).normal(size=len(t)), 3000, 9000) * sum(np.exp(-((t - a) / 0.006) ** 2) for a in (0.004, 0.11, 0.26))
+    return _balance(_stereo(x * np.clip((d - t) / 0.1, 0, 1), 0.3), (-30, -12, -8, -8, -9, -10, -9, -12, -18))
+
+
+AGENCY = (boom, focus, paper, glass, ink, ball, tube)
 SPACE = (fly_through, swing_in, snap, tumble, soft_air, whip_in, draw_line, open_beam, chain, light_sweep, letters, white_flash, mouse, reverse, shimmer)
-SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE)}
+SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE, *AGENCY)}
 # Where in the sound the ear hears the event, in seconds. The mixer puts this point on the visual event.
 PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38, "fly_through": 0.23, "swing_in": 0.2, "soft_air": 0.2, "whip_in": 0.1, "draw_line": 0.1, "open_beam": 0.12,
-        "light_sweep": 0.1, "white_flash": 0.18, "reverse": 0.7, "shimmer": 0.1}
+        "light_sweep": 0.1, "white_flash": 0.18, "reverse": 0.7, "shimmer": 0.1, "focus": 0.13, "paper": 0.1, "ink": 0.6}
 
 MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "energetic": (124, (0, 8, 3, 10), True, 1.0, 1.0),
@@ -232,6 +295,7 @@ MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "house": (122, (0, 3, 8, 10), True, 1.0, 0.7),
     "bounce": (90, (0, 7, 9, 5), False, 0.95, 0.95),
     "drive": (128, (0, 9, 5, 7), False, 0.85, 0.9),
+    "agency": (91, (0, 8, 5, 7), True, 0.6, 0.4),
 }
 
 

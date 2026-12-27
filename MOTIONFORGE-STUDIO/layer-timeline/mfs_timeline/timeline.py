@@ -8,6 +8,7 @@ from copy import deepcopy
 
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
+from mfs_motion import agency
 from mfs_motion.space import NEEDS
 
 FORMAT = "motionforge-studio-timeline/1"
@@ -19,7 +20,7 @@ TEXT_REQ = {"text": ("text", "font", "size", "x", "y"), "captions": ("groups", "
             "end_card": ("headline", "font", "bg", "color", "accent"), "frame": ("color",), "light_leak": ("colors",),
             "cards": ("items", "w", "rx", "ry", "x", "y"), "steps": ("items", "font", "size", "x", "y", "color"), "pill": ("text", "font", "size", "x", "y"),
             "call_bar": ("title", "font", "w", "x", "y"), "trend": ("points", "colors", "w", "h", "x", "y"), "neon": ("text", "font", "size", "x", "y", "colors"),
-            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "motion": ("kind", "colors", "font", "small", "words"), "pop": ("kind", "colors", "font", "small", "words"), "transition": (), "video": (), "subject": (), **NEEDS}
+            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "motion": ("kind", "colors", "font", "small", "words"), "pop": ("kind", "colors", "font", "small", "words"), "transition": (), "video": (), "subject": (), **NEEDS, **agency.NEEDS}
 
 
 def new(width, height, fps, style):
@@ -104,7 +105,7 @@ def validate(tl, sources=None, assets=None):
             from mfs_motion import scenes
             S = scenes.of(x)
             bad += [f"layer {x['id']}: {m}" for m in S.problems(x)]
-        used = S.assets(x) if S else [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", x.get("cards", [])) if "asset" in i] if k in ("cards", "space_wall") else []
+        used = S.assets(x) if S else agency.assets(x) if k in agency.LAYERS else [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", x.get("cards", [])) if "asset" in i] if k in ("cards", "space_wall") else []
         for name in used if assets is not None else []:
             if name not in assets:
                 bad.append(f"layer {x['id']}: unknown asset '{name}'")

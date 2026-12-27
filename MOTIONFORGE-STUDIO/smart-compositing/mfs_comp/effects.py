@@ -1,11 +1,14 @@
 """Transitions made from the picture itself: everything stacked below an "fx" layer moves, blurs or burns with it.
 
 kind: burn (over-exposed into the cut), blur_zoom, whip (sideways), push (upwards), glitch (burns white while slices of it jump sideways). The cut sits at `at` (default: the middle).
+Those of the agency style (defocus, silhouette, print, card, swing) are in agency_fx.py.
 """
 import cv2
 import numpy as np
 
-KINDS = ("burn", "blur_zoom", "whip", "push", "glitch")
+from . import agency_fx
+
+KINDS = ("burn", "blur_zoom", "whip", "push", "glitch", *agency_fx.KINDS)
 
 
 def _blur(pic, s):
@@ -27,10 +30,12 @@ def _smear(pic, n, axis):
     return cv2.blur(cv2.blur(pic, size, borderType=cv2.BORDER_REFLECT), size, borderType=cv2.BORDER_REFLECT)
 
 
-def apply(pic, L, t, fps):
-    """pic: float RGB, or premultiplied RGBA for a single layer. t: seconds on the timeline."""
+def apply(pic, L, t, fps, alpha=None):
+    """pic: float RGB, or premultiplied RGBA for a single layer. t: seconds on the timeline. alpha: the person, for effects that need them."""
     if not L["start"] <= t < L["end"]:
         return pic
+    if L.get("kind") in agency_fx.KINDS:
+        return agency_fx.apply(pic, L, t, fps, alpha)
     h, w = pic.shape[:2]
     cut = L.get("at", (L["start"] + L["end"]) / 2)
     before = t < cut
