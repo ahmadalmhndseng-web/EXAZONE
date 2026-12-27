@@ -51,6 +51,11 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
   your photos (`mfs add P a.png --as photo1`), or `[{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}]` for a drawn laptop.
   `call`: `{"title", "subtitle"}` shows an incoming call when contacting is mentioned.
 
+## Learn from a reference
+
+`mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,
+words, beats and sounds. It is for understanding the rhythm; no footage or music is taken from it.
+
 ## Claude skill
 
 `.claude/skills/motionforge-studio` teaches Claude the whole workflow: styles first, then the edit, preview, approval and export.

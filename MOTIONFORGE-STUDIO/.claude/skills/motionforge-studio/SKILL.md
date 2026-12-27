@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Edits a client's footage into a finished reel or ad with MotionForge Studio - shows 12 numbered styles on the client's own video first, waits for a choice, then cuts pauses, puts type behind the speaker as a separate layer, adds Arabic or English captions, graphics, music and effects, checks itself, and exports MP4 plus an editable layered project after approval. Use it whenever someone uploads a talking video or silent clips and wants them edited, asks which styles are available, wants text behind the person, a reel, a shop or product ad, or changes to such an edit, even if they never name the studio. Arabic requests such as "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "سوي اعلان من هذا الفيديو", "الكلام خلف المتحدث", "صدر الفيديو" belong here too.
+description: Edits a client's footage into a finished reel or ad with MotionForge Studio - shows 12 numbered styles on the client's own video first, waits for a choice, then cuts pauses, puts type behind the speaker as a separate layer, adds Arabic or English captions, graphics, music and effects, checks itself, and exports MP4 plus an editable layered project after approval. Use it whenever someone uploads a talking video or silent clips and wants them edited, asks which styles are available, wants text behind the person, a reel, a shop or product ad, changes to such an edit, or a reference video taken apart frame by frame, even if they never name the studio. Arabic requests such as "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "سوي اعلان من هذا الفيديو", "الكلام خلف المتحدث", "حلل هذا المرجع", "صدر الفيديو" belong here too.
 ---
 
 # MotionForge Studio
@@ -84,6 +84,11 @@ $MFS export P          # MP4 + package; --no-package for the MP4 alone
 
 Send `renders/<client>-final.mp4`. The layered package is about 85 MB per second of video: say where it is, and that it
 opens in Premiere Pro or DaVinci Resolve through `timeline.xml` (its structure is checked, but it has not been opened in either program).
+
+## A reference video
+
+When the person sends a video as an example to follow ("مرجع", "حلله", "سوي مثله"), it is not footage to edit. Follow
+`references/reference-video.md`: `$MFS study` lays out and measures every frame, then you look at all of them and report every move.
 
 ## Keep in mind
 

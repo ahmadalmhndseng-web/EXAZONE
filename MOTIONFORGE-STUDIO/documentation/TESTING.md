@@ -1,7 +1,7 @@
 # Testing
 
 ```bash
-.venv/bin/pytest -m "not slow"     # 198 tests, about 20 s, no downloads
+.venv/bin/pytest -m "not slow"     # 202 tests, about 20 s, no downloads
 .venv/bin/pytest -m slow           # 32 tests with real models and footage, about 9 min on 4 cores
 ```
 
@@ -18,6 +18,7 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Beat detection | synthesised tracks with known beats, 6 moods | tempo within 2%, median beat error under 30 ms |
 | Loudness | EBU R128 meter on the result, quiet and loud input | -14.0 LUFS, peak -1.5 dBTP |
 | Voice over music | stems, while speaking | voice 19.9 dB above |
+| Reference study | a real 36.7 s edit whose 13 shot changes were marked by eye | 13 found, 1 fast zoom also reported |
 | Final MP4 | against the direct render | 41 dB PSNR |
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
 | `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |

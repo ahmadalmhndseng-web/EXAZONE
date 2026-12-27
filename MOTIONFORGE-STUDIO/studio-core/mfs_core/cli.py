@@ -47,6 +47,10 @@ def main(argv=None):
     cmd("setup", "Download and verify the models")
     cmd("doctor", "Check that everything the studio needs is present")
     cmd("styles", "List the editing styles")
+    c = cmd("study", "Take a reference video apart: every frame laid out, shots, transitions, camera, colours, words, sound")
+    c.add_argument("video")
+    c.add_argument("folder", help="where to write the result")
+    c.add_argument("--language", default="auto")
     c = cmd("new", "Create a project from one or more videos")
     c.add_argument("project")
     c.add_argument("videos", nargs="+")
@@ -121,6 +125,13 @@ def _run(a):
         from . import menu
         for i, n, s in menu.numbered():
             print(f"{i:2} {n:12} {s['label_ar']}  {s['description']}")
+        return 0
+    if a.cmd == "study":
+        from pathlib import Path
+
+        from .study import study
+        r = study(Path(a.video), Path(a.folder), a.language, say)
+        print(f"{r['frames']} frames, {len(r['shots'])} shots, {r['sheets']} sheets: {Path(a.folder) / 'study.md'}")
         return 0
     from mfs_project.project import Project
     from mfs_timeline import timeline as T
