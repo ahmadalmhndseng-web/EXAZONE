@@ -22,7 +22,8 @@ def test_imports_come_only_from_the_studio_its_dependencies_or_python():
             mods = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module] if isinstance(n, ast.ImportFrom) and not n.level else []
             for m in mods:
                 top = m.split(".")[0]
-                assert top in allowed or top.startswith("mfs_") or top in sys.stdlib_module_names, f"{p}: {m}"
+                beside = (p.parent / f"{top}.py").is_file()  # a script may use the file next to it, which is checked too
+                assert top in allowed or top.startswith("mfs_") or top in sys.stdlib_module_names or beside, f"{p}: {m}"
 
 
 def test_engines_do_not_import_the_pipeline():
