@@ -3,6 +3,7 @@
 Pictures are float RGBA arrays (0-1, straight alpha). A World places them by depth and photographs them; finish() adds the light.
 """
 import math
+from functools import lru_cache
 
 import cv2
 import numpy as np
@@ -39,21 +40,24 @@ def _smooth(x):
     return x * x * (3 - 2 * x)
 
 
-def _levels(l, a, contrast, gamma):
+def _levels(l, a, contrast, gamma, span=None):
     solid = l[a > 0.5]
-    lo, hi = (np.percentile(solid, (2, 98)) if solid.size else (0, 1))
+    lo, hi = span or (np.percentile(solid, (2, 98)) if solid.size else (0, 1))
     return np.clip(((l - lo) / max(hi - lo, 0.05) - 0.5) * contrast + 0.5, 0, 1) ** gamma
 
 
-def halftone(im, pitch=9, angle=45, ink="#070d1c", paper="#f2ecdc", contrast=1.15, gamma=1.0, tone=0.38):
-    """Printed dots. pitch is the dot spacing in pixels of this picture; tone is how much of the smooth picture stays under them."""
+def halftone(im, pitch=9, angle=45, ink="#070d1c", paper="#f2ecdc", contrast=1.15, gamma=1.0, tone=0.38, span=None):
+    """Printed dots. pitch is the dot spacing in pixels of this picture; tone is how much of the smooth picture stays under them.
+
+    span: darkest and lightest value of the subject; give it for moving pictures, or the exposure breathes.
+    """
     h, w = im.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     g, k = math.radians(angle), 2 * math.pi / pitch
     screen = 0.5 + 0.25 * (np.cos((x * math.cos(g) + y * math.sin(g)) * k) + np.cos((-x * math.sin(g) + y * math.cos(g)) * k))
-    l = _levels(cv2.GaussianBlur(lum(im), (0, 0), pitch * 0.22), im[..., 3], contrast, gamma)
+    l = _levels(cv2.GaussianBlur(lum(im), (0, 0), pitch * 0.22), im[..., 3], contrast, gamma, span)
     p = _smooth((l - (0.06 + 0.88 * screen)) * pitch * 0.5 + 0.5)[..., None]
-    p = p * (1 - tone) + tone * _levels(lum(im), im[..., 3], 1.25, gamma)[..., None]
+    p = p * (1 - tone) + tone * _levels(lum(im), im[..., 3], 1.25, gamma, span)[..., None]
     return np.dstack([rgb(ink) * (1 - p) + rgb(paper) * p, im[..., 3]])
 
 
@@ -298,42 +302,66 @@ def plate(v, y, paint, w=0.96, d=0.66, t=0.02, r=0.03, side="#8a909c"):
 
 # ---------- the space
 
+@lru_cache(8)
+def _grid(w, h):
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    return x / w, y / h
+
+
+@lru_cache(16)
+def _backdrop(w, h, deep, lit, centre, reach):
+    x, y = _grid(w, h)
+    r = np.hypot((x - centre[0]) * 0.86, (y - centre[1]) * h / w * 0.62) / reach
+    k = np.exp(-(r ** 2) * 1.5)[..., None]
+    return (rgb(deep) * (1 - k) + rgb(lit) * k).astype(np.float32)
+
+
 class World:
     """cam: (x, y, zoom). An element at depth z (0 = the plane of the type, + further, - nearer) moves less or more than the camera."""
 
     def __init__(self, w=1080, h=1920, cam=(0, 0, 1.0), deep="#040a18", lit="#12397e", centre=(0.5, 0.46), reach=0.62):
         self.w, self.h, self.cam = w, h, cam
-        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-        r = np.hypot((x / w - centre[0]) * 0.86, (y / h - centre[1]) * h / w * 0.62) / reach
-        k = np.exp(-(r ** 2) * 1.5)[..., None]
-        self.px = rgb(deep) * (1 - k) + rgb(lit) * k
-        self.light = np.zeros_like(self.px)
+        self.px = _backdrop(w, h, deep, lit, tuple(centre), reach).copy()
 
-    def add(self, im, x=0, y=0, z=0.0, scale=1.0, rot=0, alpha=1.0, blur=0.0, glow=0.0, tint=None, shadow=0.0, spread=26):
-        """Place a picture with its middle at x, y (pixels from the middle of the frame)."""
+    def add(self, im, x=0, y=0, z=0.0, scale=1.0, rot=0, alpha=1.0, blur=0.0, glow=0.0, tint=None, shadow=0.0, spread=26, smear=(0, 0)):
+        """Place a picture with its middle at x, y (pixels from the middle of the frame). smear: motion blur in pixels, across and down."""
         cx, cy, zoom = self.cam
         f = zoom / (1 + z)
         k, g = scale * f, math.radians(rot)
+        if k <= 1e-3 or alpha <= 0:
+            return self
         h, w = im.shape[:2]
         c, s = math.cos(g) * k, math.sin(g) * k
         px, py = self.w / 2 + (x - cx) * f, self.h / 2 + (y - cy) * f
-        m = np.array([[c, -s, px - c * w / 2 + s * h / 2], [s, c, py - s * w / 2 - c * h / 2]], np.float32)
-        pre = np.dstack([im[..., :3] * im[..., 3:], im[..., 3]])
+        # only the part of the frame that the picture, its shadow and its glow can reach
+        hw, hh = (abs(c) * w + abs(s) * h) / 2, (abs(s) * w + abs(c) * h) / 2
+        far = max(3 * blur + max(smear), 90 * f if shadow else 0, 10 * spread if glow else 0) + 4
+        x0, x1 = max(0, int(px - hw - far)), min(self.w, int(px + hw + far) + 1)
+        y0, y1 = max(0, int(py - hh - far)), min(self.h, int(py + hh + far) + 1)
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            return self
+        size, spot = (x1 - x0, y1 - y0), self.px[y0:y1, x0:x1]
+        m = np.array([[c, -s, px - x0 - c * w / 2 + s * h / 2], [s, c, py - y0 - s * w / 2 - c * h / 2]], np.float32)
+        pre = np.dstack([im[..., :3] * im[..., 3:], im[..., 3]]).astype(np.float32)
         if k < 0.6:  # keep fine print from shimmering when small
             pre = cv2.GaussianBlur(pre, (0, 0), 0.42 / k)
-        q = cv2.warpAffine(pre, m, (self.w, self.h), flags=cv2.INTER_LINEAR if k < 1 else cv2.INTER_CUBIC)
-        if blur:
+        q = cv2.warpAffine(pre, m, size, flags=cv2.INTER_LINEAR if k < 1 else cv2.INTER_CUBIC)
+        if blur > 0.3:
             q = cv2.GaussianBlur(q, (0, 0), blur)
-        q = np.clip(q, 0, 1) * alpha
+        if max(smear) > 2:
+            q = cv2.blur(q, (int(max(1, smear[0])), int(max(1, smear[1]))), borderType=cv2.BORDER_CONSTANT)
+        q = np.clip(q, 0, 1) * np.float32(alpha)
         if shadow:
-            d = cv2.GaussianBlur(cv2.warpAffine(q[..., 3], np.float32([[1, 0, 10 * f], [0, 1, 26 * f]]), (self.w, self.h)), (0, 0), 22 * f)
-            self.px = self.px * (1 - shadow * d[..., None])
+            d = cv2.GaussianBlur(cv2.warpAffine(q[..., 3], np.float32([[1, 0, 10 * f], [0, 1, 26 * f]]), size), (0, 0), 22 * f)
+            spot = spot * (1 - np.float32(shadow) * d[..., None])
         if glow:
             src = q[..., :3] if tint is None else q[..., 3:] * rgb(tint)
-            small = cv2.resize(src, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA)
-            wide = cv2.GaussianBlur(small, (0, 0), spread / 4) * 0.75 + cv2.GaussianBlur(small, (0, 0), spread) * 0.6
-            self.px = self.px + glow * cv2.resize(wide, (self.w, self.h)) * (1 - 0.6 * q[..., 3:])
-        self.px = self.px * (1 - q[..., 3:]) + q[..., :3]
+            shrink = lambda a: cv2.resize(a, (max(1, a.shape[1] // 4), max(1, a.shape[0] // 4)), interpolation=cv2.INTER_AREA)
+            small = shrink(src)
+            far_glow = cv2.resize(cv2.GaussianBlur(shrink(small), (0, 0), spread / 4), small.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+            wide = cv2.GaussianBlur(small, (0, 0), spread / 4) * 0.75 + far_glow * 0.6
+            spot = spot + np.float32(glow) * cv2.resize(wide, size, interpolation=cv2.INTER_CUBIC) * (1 - 0.6 * q[..., 3:])
+        self.px[y0:y1, x0:x1] = spot * (1 - q[..., 3:]) + q[..., :3]
         return self
 
     def beam(self, pts, c="#ffd21a", power=0.8, soft=14):
@@ -342,24 +370,50 @@ class World:
         q = [((x - cx) * f + self.w / 2, (y - cy) * f + self.h / 2) for x, y in pts]
         im = draw(self.w, self.h, lambda cv: cv.drawPath(skia.Path.Polygon([skia.Point(*p) for p in q], True), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(
             [skia.Point(q[0][0], q[0][1]), skia.Point(q[0][0], q[2][1])], [color(c, 0.95), color(c, 0.35)]))))
-        self.px = self.px + cv2.GaussianBlur(im[..., :3] * im[..., 3:], (0, 0), soft) * power
+        self.px = self.px + cv2.GaussianBlur(im[..., :3] * im[..., 3:], (0, 0), soft) * np.float32(power)
         return self
 
 
-def finish(world, light=1.0, vignette=0.80, grain=0.018, bloom=0.32, split=0.0, negative=False, seed=0):
-    """Bloom, colour split towards the edges, dark corners, grain. Returns an 8 bit BGR frame."""
-    p = np.clip(world.px * light, 0, 2)
+@lru_cache(8)
+def _grain(w, h, seed):
+    return np.random.default_rng(seed).normal(0, 1, (h, w, 1)).astype(np.float32)
+
+
+@lru_cache(4)
+def _corners(w, h, vignette):
+    x, y = _grid(w, h)
+    return (1 - vignette * _smooth((np.hypot((x - 0.5) * 1.05, (y - 0.5) * 1.12) - 0.28) / 0.52))[..., None].astype(np.float32)
+
+
+def rush(p, zoom=0.0, move=(0, 0)):
+    """Blur of a fast camera: zoom is the change of size during the exposure, move the pixels travelled across and down."""
+    h, w = p.shape[:2]
+    if zoom > 0.01:
+        s = cv2.resize(p, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+        n = min(16, 4 + int(zoom * 40))
+        acc = np.zeros_like(s)
+        for i in range(n):
+            k = 1 + zoom * (i / (n - 1) - 0.5)
+            acc += cv2.warpAffine(s, np.float32([[k, 0, w / 4 * (1 - k)], [0, k, h / 4 * (1 - k)]]), (w // 2, h // 2), borderMode=cv2.BORDER_REPLICATE)
+        mix = min(1, zoom * 12)
+        p = p * (1 - mix) + cv2.resize(acc / n, (w, h)) * mix
+    if max(move) > 2:
+        p = cv2.blur(p, (int(max(1, move[0])), int(max(1, move[1]))), borderType=cv2.BORDER_REPLICATE)
+    return p
+
+
+def finish(world, light=1.0, vignette=0.80, grain=0.018, bloom=0.32, split=0.0, negative=False, seed=0, zoom=0.0, move=(0, 0)):
+    """Camera blur, bloom, colour split towards the edges, dark corners, grain. Returns an 8 bit BGR frame."""
+    p = np.clip(rush(world.px, zoom, move) * np.float32(light), 0, 2)
     h, w = p.shape[:2]
     small = cv2.resize(np.clip(p - 0.62, 0, 1), (w // 4, h // 4), interpolation=cv2.INTER_AREA)
-    p = p + bloom * cv2.resize(cv2.GaussianBlur(small, (0, 0), 12) + cv2.GaussianBlur(small, (0, 0), 3) * 0.5, (w, h))
+    p = p + bloom * cv2.resize(cv2.GaussianBlur(small, (0, 0), 12) + cv2.GaussianBlur(small, (0, 0), 3) * 0.5, (w, h), interpolation=cv2.INTER_CUBIC)
     if split:
         for i, k in ((0, 1 + split), (2, 1 - split)):
             m = np.float32([[k, 0, w / 2 * (1 - k)], [0, k, h / 2 * (1 - k)]])
             p[..., i] = cv2.warpAffine(p[..., i], m, (w, h), borderMode=cv2.BORDER_REFLECT)
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    r = np.hypot((x / w - 0.5) * 1.05, (y / h - 0.5) * 1.12)
-    p = p * (1 - vignette * _smooth((r - 0.28) / 0.52))[..., None]
-    p = p + np.random.default_rng(seed).normal(0, grain, (h, w, 1)).astype(np.float32)
+    p = p * _corners(w, h, vignette)
+    p = p + np.float32(grain) * _grain(w, h, seed % 6)
     p = np.where(p > 0.8, 0.8 + 0.2 * np.tanh((p - 0.8) / 0.2), p)
     p = np.clip(p, 0, 1)
     if negative:

@@ -62,3 +62,30 @@ def test_finish_darkens_corners_and_negative_inverts():
     assert a.dtype == np.uint8 and a[160, 100].mean() > 3 * a[2, 2].mean()
     assert np.abs(a.astype(int) + b - 255).max() <= 1
     assert cv2.absdiff(C.sketch([(10, 10), (60, 40), (90, 90)], 100, 100, seed=1), C.sketch([(10, 10), (60, 40), (90, 90)], 100, 100, seed=2)).max() > 0.2
+
+
+def test_only_the_reached_part_of_the_frame_changes():
+    dot = np.ones((20, 20, 4), np.float32)
+    w = C.World(400, 600, deep="#102040", lit="#102040")
+    before = w.px.copy()
+    w.add(dot, x=-120, y=-200)
+    changed = np.argwhere(np.abs(w.px - before).max(2) > 0.01)
+    assert changed.min(0).tolist() == [90, 70] and changed.max(0).tolist() == [109, 89]
+    kept = w.px.copy()
+    assert np.array_equal(w.add(dot, x=5000).px, kept)  # out of sight
+
+
+def test_camera_blur_keeps_light_and_softens_edges():
+    p = np.zeros((320, 200, 3), np.float32)
+    p[100:220, 60:140] = 1
+    for k in (dict(zoom=0.4), dict(move=(0, 40))):
+        q = C.rush(p, **k)
+        assert abs(q.mean() - p.mean()) < 0.03 and np.abs(np.diff(q[:, 100, 0])).max() < 0.3
+    assert C.rush(p) is p
+
+
+def test_glow_survives_at_every_distance_past_the_edge():
+    dot = np.ones((60, 60, 4), np.float32)
+    for x in range(200, 520, 3):  # sliding out: at some point only a few columns are left to draw
+        w = C.World(400, 600).add(dot, x=x, glow=0.5, shadow=0.5)
+        assert w.px.shape == (600, 400, 3) and np.isfinite(w.px).all()
