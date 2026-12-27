@@ -210,7 +210,8 @@ Without `scenes` the studio picks the strongest words. For a film worth sending,
     {"say": "هسه تقدرون", "kind": "card", "rows": ["هسه تقدرون"], "strip": "تتواصلون", "tall": "ويانا"},
     {"say": "تستفسرون", "kind": "sheets", "text": "الأسعار", "rows": ["تستفسرون عن"]},
     {"say": "شكد نعرف", "kind": "tiles", "rows": ["شكد نعرف", "*الناس"]},
-    {"say": "وهلا", "kind": "talk"}
+    {"say": "وهلا", "kind": "talk"},
+    {"say": "عنواننا", "kind": "tunnel", "rows": ["عنواننا", "*بختياري", "*توين تاور"]}
   ],
   "cta": {"headline": "اسم المحل", "button": "تواصلوا ويانا", "handle": "العنوان"}
 }
@@ -226,4 +227,9 @@ Without `scenes` the studio picks the strongest words. For a film worth sending,
 * `sheets` and `tear` take the client's own pictures: `"assets": ["photo1", "photo2"]`, `"asset": "photo1"`.
 * `tiles` enlarges the eyes and the mouth live from the footage. It needs a close shot; on a wide one the studio says that they are soft. Leave it out there.
 * A wide shot gives the most: big words above the head, and the camera has somewhere to go. In a close shot words stand under the face instead.
+* At the end of `path`, `stack`, `shock` (when it does not shatter), `sides` and `sheets` the words fly past the camera: they grow, blur and leave the picture. `"leave": "still"` on a scene
+  lets them fade where they stand. It needs about half a second after the last word; where the next scene comes sooner, they stay.
+* `tunnel` hangs three to seven short rows round the speaker, nearer to the lens; the camera goes through them and they leave one after the other. Good for an address or a list. Once in a film.
+* `"colors": "#fdc50a,#0b3a7a"`: the first is the accent, for words; the second is for large areas (paper, card, flash, the end) and for type on white. A client with a light colour such as
+  yellow needs both, because yellow cannot be read on white. With one colour everything takes it.
 * Where red cannot be read on what is behind it, the studio makes the word white with a red body. To change it: `mfs set P hero-2-box pale false`, or `rows.1.pale` in a layer with rows.

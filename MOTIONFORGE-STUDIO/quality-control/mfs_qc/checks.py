@@ -213,6 +213,7 @@ def layout(project, tl):
         if x["id"] in behind and alpha is not None:
             vis, worst = placement.visibility(x, [alpha], W, H) if x["type"] in ("text", "space_big") else (1, 1)
             if x.get("clear"):  # every frame, entrance and exit included
+                b = x["end"] if any(q.get("fly") for q in x.get("rows", [])) else b  # out of the picture too
                 hit = [g for g, _, al in r.plates(int(np.ceil(a * fps)), min(n, int(b * fps)), force_matte=True)
                        if (px := r.canvas_back.draw([{**x, "shadow": None, "glow": None}], (g + 1e-4) / fps, r.ctx, r.view(g) if x.get("attach") is not None else None)) is not None and placement.touching(px[..., 3] / 255, al) > 0.002]
                 out.append(item("text apart from person", "fail" if hit else "pass",

@@ -126,6 +126,27 @@ def test_every_sound_has_its_event_inside_it():
         assert x.shape[1] == 2 and 0.6 < np.abs(x).max() <= 0.86 and synth.PEAK.get(f.__name__, 0) < len(x) / synth.SR
 
 
+def test_a_word_flies_past_the_camera_and_out_of_the_picture():
+    q = {**ROW, "y": 300, "drift": 0.05, "fly": [1.0, 1.5]}
+    L = {"type": "ag_lines", "rows": [q], "eye": [540, 700]}
+    size = [agency.flight(q, t) for t in (0.5, 1.0, 1.25, 1.45)]
+    assert all(a[0] < b[0] for a, b in zip(size, size[1:])) and size[0][1] == 0 < size[-1][1]
+    low = [np.nonzero(drawn(L, t)[..., 3] > 150)[0].mean() for t in (0.9, 1.25, 1.35)]
+    assert low[0] < low[1] < low[2]  # away from where the camera looks
+    assert drawn(L, 1.55)[..., 3].max() == 0
+    assert agency.words({**BASE, **L}, (W, H))[0][3] < 1.2  # it is checked while it is read
+
+
+def test_a_client_with_yellow_and_blue_gets_words_that_can_be_read():
+    L = {"colors": ["#fdc50a", "#0b3a7a"]}
+    assert agency.inks(L)[0] == agency.inks({**L, "dark": True})[0] == "#fdc50a"
+    assert agency.paper(L) == agency.print_(L) == "#0b3a7a" and agency.inks({**L, "paper": True})[0] == "#fdc50a"
+    assert agency.print_({"colors": ["#fdc50a"]}) != "#fdc50a"
+    assert agency.paper(BASE) == agency.print_(BASE) == "#c4120a"
+    tear = drawn({**LAYERS["tear"], **L}, 0.2)[20:60, 20:60, :3].reshape(-1, 3).mean(0)
+    assert tear[2] > 1.6 * tear[0]  # the paper is blue
+
+
 @pytest.mark.slow
 def test_type_behind_never_meets_the_person_and_every_scene_is_drawn(tmp_path):
     scenes = [{"say": "السر الأول", "kind": "stack", "rows": ["السر", "*المحتوى"], "print": True}, {"say": "السر الثاني", "kind": "card", "rows": ["السر الثاني"], "tall": "التصوير"}]

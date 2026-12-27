@@ -51,14 +51,47 @@ def bounds(L, q):
     return [min(p[0] for p in pts) + x, min(p[1] for p in pts) + y, max(p[0] for p in pts) + x, max(p[1] for p in pts) + y]
 
 
+def _luma(c):
+    r, g, b = (int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def light(c):
+    """A colour like yellow, on which white cannot be read and which cannot be read on white."""
+    return _luma(c) > 0.42
+
+
+def vivid(c):
+    """The same colour as bright as it gets."""
+    v = [int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    k = max(1.0, 238 / max(*v, 1))
+    return mix("#" + "".join(f"{min(255, round(x * k)):02x}" for x in v), "#ffffff", 0.06)
+
+
+def paper(L):
+    """The colour of large areas: the client's second colour, or the accent."""
+    return L["colors"][1] if len(L["colors"]) > 1 else L["colors"][0]
+
+
+def print_(L):
+    """The colour of type on white paper: the first of the client's colours that can be read there."""
+    return next((c for c in L["colors"] if not light(c)), "#1a1614")
+
+
 def inks(L):
     """(light, mid, deep) of the accent colour. On a dark place it is brighter, or it would sink into it."""
     c = L["colors"][0]
+    if light(c):  # it has one shade, and a dark one under it
+        return (print_(L), mix(print_(L), "#ffffff", 0.2), mix(c, "#000000", 0.05)) if L.get("pale") else (c, mix(c, "#000000", 0.10), mix(mix(c, "#000000", 0.55), "#201000", 0.4))
     if L.get("pale"):  # where neither red can be read: a white face, the accent stays in its body
         return "#ffffff", "#e8e0d8", mix(c, "#000000", 0.12)
-    if L.get("paper"):  # on paper of the accent colour the same word has to be light
+    if L.get("paper") and paper(L) == c:  # on paper of the accent colour the same word has to be light
         return "#ffffff", "#d9d2ca", "#3a0c08"
-    return (mix(c, "#ff3322", 0.62), mix(c, "#ff2a1c", 0.35), mix(c, "#000000", 0.30)) if L.get("dark") else (c, mix(c, "#000000", 0.14), mix(c, "#000000", 0.50))
+    return (vivid(c), mix(vivid(c), c, 0.5), mix(c, "#000000", 0.30)) if L.get("dark") else (c, mix(c, "#000000", 0.14), mix(c, "#000000", 0.50))
+
+
+def _rim(L):
+    return mix(print_(L), "#000000", 0.35) if light(L["colors"][0]) else "#ffffff"
 
 
 # --- one word, in its voice -----------------------------------------------------------------------
@@ -72,7 +105,7 @@ def _soft(cv, s, draw):
         draw()
 
 
-def _body(cv, path, s, a, cols, face, rim=0.0, k=1.0):
+def _body(cv, path, s, a, cols, face, rim=0.0, k=1.0, edge="#ffffff"):
     """A word with a body that goes down and to the side, then its face."""
     deep = max(3, round(0.060 * s))
     for j in range(deep, 0, -2):
@@ -81,7 +114,7 @@ def _body(cv, path, s, a, cols, face, rim=0.0, k=1.0):
         cv.drawPath(path, _paint(mix(cols[2], "#000000", 0.45 * j / deep), a))
         cv.restore()
     if rim:
-        cv.drawPath(path, _paint("#ffffff", a * rim, 0.050 * s))
+        cv.drawPath(path, _paint(edge, a * rim, 0.050 * s))
     cv.drawPath(path, _paint(face, a))
 
 
@@ -119,7 +152,7 @@ def _part(cv, path, ink, voice, s, q, a, L, way, under, k=1.0):
             cv.drawPath(path, _paint("#ffffff", 0.75 * a * z * math.exp(-max(0.0, q - 0.12) * 9), blur=0.10 * s))
             cv.drawPath(path, _paint("#000000", 0.6 * a * z, blur=0.09 * s))
         else:
-            _body(cv, path, s, a * z, cols, c, L.get("rim", 0.95), k)
+            _body(cv, path, s, a * z, cols, c, L.get("rim", 0.95), k, _rim(L))
 
 
 def _own(L, q):
@@ -150,10 +183,35 @@ def _row(cv, L, q, t, a, under):
     cv.restore()
 
 
+def flight(q, t):
+    """(scale, blur) of a row that hangs nearer to the camera than the person: it grows as it is passed and flies out of the picture.
+    drift: growth a second while it is read. fly: [from, to]: the seconds in which it goes past the camera."""
+    k = 1 + q.get("drift", 0) * max(0.0, t - q["times"][0])
+    if not q.get("fly"):
+        return k, 0.0
+    p = clamp((t - q["fly"][0]) / (q["fly"][1] - q["fly"][0]))
+    return k * (1 + 4.2 * p ** 2.4), 0.10 * max(0.0, p - 0.45)
+
+
 def _rows(cv, L, rows, t, a):
+    r, (x, y) = math.radians(L.get("rotation", 0)), L.get("eye") or (0, 0)
+    x, y = x - L.get("x", 0), y - L.get("y", 0)  # where the camera looks, in the layer's own directions
+    x, y = math.cos(r) * x + math.sin(r) * y, -math.sin(r) * x + math.cos(r) * y
+
+    def one(q, under):
+        k, blur = flight(q, t)
+        if k == 1:
+            _row(cv, L, q, t, a, under)
+        elif not (q.get("fly") and t >= q["fly"][1]):
+            cv.save()
+            cv.translate(x, y)
+            cv.scale(k, k)
+            cv.translate(-x, -y)
+            _soft(cv, blur * q["size"], lambda: _row(cv, L, q, t, a, under))
+            cv.restore()
     for under in (True, False):
         for q in rows:
-            _row(cv, L, q, t, a, under)
+            one(q, under)
 
 
 def lines(cv, L, t, n, ctx):
@@ -429,7 +487,7 @@ def tear(cv, L, t, n, ctx):
     """A sheet of paper in the accent colour fills the frame and tears open in two steps over a picture or a tall word.
     crack, open: the two steps. y: where it tears. gap: how wide it opens. rows: words on the upper half; below: on the lower one."""
     w, h = ctx["w"], ctx["h"]
-    c = L["colors"][0]
+    c, ink = paper(L), print_(L)
     red, deep = mix(c, "#000000", 0.18), mix(c, "#000000", 0.55)
     k = 1.16 - 0.12 * ease.out_cubic(clamp(t / 0.7)) - 0.04 * t / n
     one, two = ease.out_expo(clamp((t - L["crack"]) / 0.18)), ease.out_expo(clamp((t - L["open"]) / 0.22))
@@ -461,7 +519,7 @@ def tear(cv, L, t, n, ctx):
         for u in lay.units:
             cv.save()
             cv.translate(u.x, u.y)
-            _body(cv, u.path, q["size"], 1.0, (c, c, mix(c, "#000000", 0.5)), c if not L.get("asset") else "#ffffff", 0, tall)
+            _body(cv, u.path, q["size"], 1.0, (ink, ink, L["colors"][0] if light(L["colors"][0]) else mix(ink, "#000000", 0.5)), ink if not L.get("asset") else "#ffffff", 0, tall)
             cv.restore()
         cv.restore()
     for up in (True, False):
@@ -536,7 +594,7 @@ def strip(cv, L, t, n, ctx):
         for u in lay.units:
             cv.save()
             cv.translate(u.x, u.y)
-            cv.drawPath(u.path, _paint(L["colors"][0], a))
+            cv.drawPath(u.path, _paint(print_(L), a))
             cv.restore()
         cv.restore()
     if (q := L.get("tall")) and t > q["t"]:
@@ -568,7 +626,7 @@ def strip(cv, L, t, n, ctx):
                 elif step == "white":
                     cv.drawPath(u.path, _paint("#ffffff", a * clamp(p / 0.05)))
                 else:
-                    _body(cv, u.path, q["size"], a, cols, cols[0], 0.9, k)
+                    _body(cv, u.path, q["size"], a, cols, cols[0], 0.9, k, _rim(L))
                 cv.restore()
             cv.restore()
         cv.restore()
@@ -611,7 +669,7 @@ def sheets(cv, L, t, n, ctx):
         elif q.get("text"):
             row = {"text": q["text"], "voice": "shock", "size": q["size"]}
             lay, tall = shape(L, row)
-            for c, off in (("#15100f", 0.022 * sw), (L["colors"][0], 0.0)):  # printed twice, a little apart
+            for c, off in ((L["colors"][0] if light(L["colors"][0]) else "#15100f", 0.022 * sw), (print_(L), 0.0)):  # printed twice, a little apart
                 cv.save()
                 cv.translate(off, off)
                 cv.scale(1, tall)
@@ -696,8 +754,8 @@ def sign(cv, L, t, n, ctx):
                 cv.restore()
     if t >= INK:
         cv.drawRect(skia.Rect(0, 0, w, h), _paint("#050303"))
-        glow = 0.34 * ease.out_cubic(clamp((t - INK) / 0.25))  # a breath of the accent, so that the room is dark and not switched off
-        cv.drawRect(skia.Rect(0, 0, w, h), skia.Paint(AntiAlias=True, Dither=True, Shader=skia.GradientShader.MakeRadial(skia.Point(w / 2, L.get("y", 0.44 * h)), 0.62 * h, [color(L["colors"][0], glow), color(L["colors"][0], 0.30 * glow), color(L["colors"][0], 0.0)], [0.0, 0.5, 1.0])))
+        glow = (0.34 if paper(L) == L["colors"][0] else 0.62) * ease.out_cubic(clamp((t - INK) / 0.25))  # a breath of the accent, so that the room is dark and not switched off
+        cv.drawRect(skia.Rect(0, 0, w, h), skia.Paint(AntiAlias=True, Dither=True, Shader=skia.GradientShader.MakeRadial(skia.Point(w / 2, L.get("y", 0.44 * h)), 0.62 * h, [color(paper(L), glow), color(paper(L), 0.30 * glow), color(paper(L), 0.0)], [0.0, 0.5, 1.0])))
     y0, s = L.get("y", 0.44 * h), L["size"]
     lay = cached(L["text"], L["fonts"]["key"], round(s, 1), 0.86 * w, "center", 1.0)
     a, b, c, d = lay.bounds
@@ -768,11 +826,11 @@ def sign(cv, L, t, n, ctx):
             for u in sub.units:
                 cv.save()
                 cv.translate(u.x, u.y)
-                cv.drawPath(u.path, _paint(mix(L["colors"][0], "#ff5a48", 0.62) if i % 2 == 0 and len(L["lines"]) > 1 else "#ffffff"))
+                cv.drawPath(u.path, _paint(vivid(L["colors"][0]) if i % 2 == 0 and len(L["lines"]) > 1 else "#ffffff"))
                 cv.restore()
             cv.restore()
             if p < 1:
-                cv.drawCircle(edge, (b + d) / 2, 0.26 * s2, _paint(mix(L["colors"][0], "#ff2a1c", 0.45)))
+                cv.drawCircle(edge, (b + d) / 2, 0.26 * s2, _paint(vivid(L["colors"][0])))
             cv.restore()
         y += d - b + 0.62 * s2
 
@@ -785,7 +843,7 @@ def words(L, size):
     at = lambda q, dx=x, dy=y: [bounds(L, q)[0] + dx, bounds(L, q)[1] + dy, bounds(L, q)[2] + dx, bounds(L, q)[3] + dy]
     tint = lambda q: "#ffffff" if q.get("voice", "plain") in ("plain", "script") else inks(_own(L, q))[0]
     if kind == "ag_lines":  # away: seconds before the end at which the camera carries the words out of the picture. A tall word stands on its white rim
-        return [(q["text"], at(q), q["times"][0], max(n - L.get("away", 0), q["times"][0] + 0.1), tint(q), "#ffffff" if q.get("voice") == "shock" and tint(q) != "#ffffff" else None) for q in L["rows"]]
+        return [(q["text"], at(q), q["times"][0], max(min(n - L.get("away", 0), q["fly"][0] + 0.12 if q.get("fly") else n), q["times"][0] + 0.1), tint(q), _rim(L) if q.get("voice") == "shock" and tint(q) != "#ffffff" else None) for q in L["rows"]]
     if kind == "ag_box":
         a, b, c, d = at({"text": L["text"], "voice": "key", "size": L["size"]})
         p = 0.16 * L["size"]
@@ -796,15 +854,15 @@ def words(L, size):
             r.join(p.computeTightBounds())
         return [(L["text"], [x + r.left(), y + r.top(), x + r.right(), y + r.bottom()], L["times"][0], n, "#ffffff", None)]
     if kind == "ag_tear":
-        paper = mix(L["colors"][0], "#000000", 0.3)
-        out = [(q["text"], at(q, 0, 0), q["times"][0], n, "#ffffff", paper) for q in [*L.get("rows", []), *L.get("below", [])]]
+        sheet, on = mix(paper(L), "#000000", 0.3), inks({**L, "paper": True})[0]
+        out = [(q["text"], at(q, 0, 0), q["times"][0], n, "#ffffff" if q.get("voice", "plain") in ("plain", "script") else on, sheet) for q in [*L.get("rows", []), *L.get("below", [])]]
         if L.get("band"):
-            out.append((L["band"]["text"], at(L["band"], size[0] / 2, L["y"]), L["open"] + 0.1, n, L["colors"][0] if not L.get("asset") else "#ffffff", "#f3ece1" if not L.get("asset") else "#3a2a26"))
+            out.append((L["band"]["text"], at(L["band"], size[0] / 2, L["y"]), L["open"] + 0.1, n, print_(L) if not L.get("asset") else "#ffffff", "#f3ece1" if not L.get("asset") else "#3a2a26"))
         return out
     if kind == "ag_strip":
         out = [(q["text"], at(q, 0, 0), q["times"][0], n, "#ffffff", None) for q in L.get("rows", [])]
         if q := L.get("strip"):
-            out.append((q["text"], at({**q, "voice": "key"}, 0, 0), q["t"], n, L["colors"][0], "#ffffff"))
+            out.append((q["text"], at({**q, "voice": "key"}, 0, 0), q["t"], n, print_(L), "#ffffff"))
         if q := L.get("tall"):
             out.append((q["text"], at({**q, "voice": "shock"}, 0, 0), q["t"], n, "#ffffff", None))
         return out

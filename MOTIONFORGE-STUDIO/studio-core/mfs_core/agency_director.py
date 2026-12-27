@@ -15,7 +15,10 @@ For a film worth sending, the brief names its scenes in order:
     tiles   live close-ups of the eyes and the mouth, with rows under the face
     sides   first [rows] on one side, second [rows] on the other, one camera move between them at the word `turn`
     card    rows, strip (a word on a white strip), tall (a word that a circle paints), over (a handwritten word on top)
+    tunnel  rows of one or two words that hang round the person nearer to the camera; the camera goes through them and they fly out one after the other
     talk    nothing but the speaker and captions
+  At the end of a scene its words fly past the camera and out of the picture ("leave": "still" lets them fade where they stand).
+  colors in the brief: "accent, second": the accent is for words, the second for large areas, such as "#fdc50a,#0b3a7a".
   Any scene may add "print": true (black and white print, the accent stays, a brush stroke) and "cut": focus | flash | move.
   Inside every text a mark in front of a word gives it its voice:  *key  ~handwritten  !tall
 
@@ -42,11 +45,11 @@ from . import scene_director as SD
 from .errors import StudioError
 from .space_director import Room, _captions, find, times
 
-NEEDS = {"path": "text", "stack": "rows", "box": "word", "ring": "text", "shock": "word", "tear": "top", "sheets": "text", "tiles": "rows", "sides": "first", "card": "rows", "talk": None}
+NEEDS = {"path": "text", "stack": "rows", "box": "word", "ring": "text", "shock": "word", "tear": "top", "sheets": "text", "tiles": "rows", "sides": "first", "card": "rows", "tunnel": "rows", "talk": None}
 # how the camera stands in each scene: closeness at the start and at the end (0 wide .. 1 close), where the face is in the frame
 POSE = {"path": (0.10, 0.0, 0.5, 0.33), "stack": (0.0, 0.18, 0.5, 0.42), "box": (0.62, 0.78, 0.5, 0.38), "ring": (0.0, 0.42, 0.5, 0.42), "shock": (0.0, 0.16, 0.5, 0.45), "tear": (0.2, 0.2, 0.5, 0.4),
-        "sheets": (0.12, 0.0, 0.5, 0.42), "tiles": (0.18, 0.34, 0.5, 0.45), "sides": (0.72, 0.80, 0.30, 0.46), "card": (0.0, 0.10, 0.5, 0.44), "talk": (0.72, 0.86, 0.5, 0.40)}
-DARK = {"path": 0.42, "stack": 0.62, "box": 0.40, "ring": 0.62, "shock": 0.66, "sheets": 0.45, "tiles": 0.62, "sides": 0.60, "card": 0.45}
+        "sheets": (0.12, 0.0, 0.5, 0.42), "tiles": (0.18, 0.34, 0.5, 0.45), "sides": (0.72, 0.80, 0.30, 0.46), "card": (0.0, 0.10, 0.5, 0.44), "tunnel": (0.0, 0.46, 0.5, 0.42), "talk": (0.72, 0.86, 0.5, 0.40)}
+DARK = {"path": 0.42, "stack": 0.62, "box": 0.40, "ring": 0.62, "shock": 0.66, "sheets": 0.45, "tiles": 0.62, "sides": 0.60, "tunnel": 0.62, "card": 0.45}
 SIGN = 3.3  # seconds of the ending
 FACTOR = {"plain": 0.62, "key": 1.0, "script": 0.56, "shock": 0.92}
 
@@ -280,6 +283,17 @@ class Set(Room):
         zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
         return float((zone @ np.array([0.2126, 0.7152, 0.0722], np.float32)).mean()) if zone.size else 0.0
 
+    def field(self, at, a, b, eye, grow):
+        """[left, top, right, bottom]: what stays in the picture from a to b, for words pinned at `at` that grow by `grow` a second round the eye."""
+        out = [-1e9, -1e9, 1e9, 1e9]
+        for m in np.linspace(a, b, 7):
+            k, z = self.r.view(int(m * self.fps)).matrix(at), 1 + grow * (m - a)
+            s, x, y = k.getScaleX(), k.getTranslateX(), k.getTranslateY()
+            q = [(0.045 * self.w - x) / s, (0.055 * self.h - y) / s, (0.955 * self.w - x) / s, (0.85 * self.h - y) / s]
+            q = [eye[i % 2] + (v - eye[i % 2]) / z for i, v in enumerate(q)]
+            out = [max(out[0], q[0]), max(out[1], q[1]), min(out[2], q[2]), min(out[3], q[3])]
+        return out
+
     def keep(self, L, a, b, bottom=0.85):
         """Move and, if it must be, shrink a layer so that its words stay in the picture while the camera moves."""
         boxes = [q[1] for q in agency.words({**L, "x": 0, "y": 0}, (self.w, self.h))] if L["type"] != "ag_lines" else [_turned(L)]
@@ -307,7 +321,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
     brief, fps, (w, h) = project.data["brief"], project.fps, size
     F, u = st["fonts"], min(size)
     fonts = {"plain": F["body"], "key": F["display"], "script": F["script"], "shock": F["shock"]}
-    cols = [c.strip() for c in brief["colors"].split(",")][:1] if brief.get("colors") else list(st["colors"])
+    cols = [c.strip() for c in brief["colors"].split(",") if c.strip()][:2] if brief.get("colors") else list(st["colors"])
     tl = T.new(*size, fps, name)
     spoken = any(a["speech"]["words"] for a in analyses)
     tl["segments"] = segs = D.cut(analyses, st, brief, size, fps, None if spoken else 60 / synth.MOODS[st["music"]["mood"]][0])
@@ -396,6 +410,21 @@ def direct(project, analyses, st, name, size, music, notes, say):
             if q["voice"] == "shock":
                 drops.append(t0 + q["times"][0])
 
+    def leave(L, a, b, eye, m, together=False):
+        """The rows of a layer go past the camera as the scene ends, once they have been read: one after the other, or together where they would fly through each other."""
+        if m.get("leave") == "still" or not L.get("rows"):
+            return L
+        L["eye"], long, rows = [round(v, 1) for v in eye], b - a, sorted(L["rows"], key=lambda q: q["times"][-1])
+        for i, q in enumerate(rows):
+            q["drift"] = round(0.07 / long, 4)
+            t1 = long - (0 if together else 0.05 * (len(rows) - 1 - i))
+            t0 = max(t1 - 0.52, (rows[-1] if together else q)["times"][-1] + 0.30)
+            if t1 - t0 >= 0.18:
+                q["fly"] = [round(t0, 3), round(t1, 3)]
+        if any(q.get("fly") for q in rows):
+            hit(a + max(q["fly"][0] for q in rows if q.get("fly")) + 0.18, "fly_through", -17)
+        return L
+
     for n, m in enumerate(shots, 1):
         a, b, kind = m["a"], round(min(m["b"], body_end), 3), m["kind"]
         if kind == "talk" or b - a < 0.5:
@@ -405,6 +434,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
         f = room.sees(at)
         chin = min(max(f[3] + 0.026 * h, 0.40 * h), 0.72 * h)
         tilt, d = next(lean), DARK.get(kind, 0)
+        eye = ((f[0] + f[2]) / 2, f[3] - 0.25 * (f[3] - f[1]))
         if kind in DARK:
             dim.append((a, b, d))
             light.append((a, b, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2 + 0.35 * (f[3] - f[1]), 1.35 * (f[3] - f[1])))
@@ -412,6 +442,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
             rows = voiced(m["rows"])
             L = rows_behind(rows, a, b, at, n, tilt)
             (back if L else front).append(L := _timed(L or rows_front(rows, a, b, at, n, tilt, chin, 0.66 if m.get("free") else 0.82), [] if m.get("free") else words, a, b, 0.12))
+            leave(L, a, b, eye, m, L in front)
             if L in front:
                 ink(L, at, 0)
                 (under if m.get("free") else quiet).append((a, b))  # captions go on below a headline that nobody says
@@ -443,6 +474,48 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 rows.append({"text": t, "voice": v, "size": round(q, 1), "x": round(x - w / 2 - (c[0] + c[2]) / 2, 1), "y": round(y - chin - (c[1] + c[3]) / 2, 1), "rot": round(rot, 1), "times": [round(max(0.0, when - a - 0.05), 3)]})
                 at_run += wd + 0.24 * s
             L = room.keep({"id": f"hero-{n}-path", "type": "ag_lines", **base, "rows": rows, "start": a, "end": b, "attach": at, "x": w / 2, "y": round(chin, 1)}, at, b)
+            front.append(ink(leave(L, a, b, eye, m), at, 0))
+            quiet.append((a, b))
+            speak(L, a)
+        elif kind == "tunnel":
+            rows = voiced(m["rows"])
+            ts, i = times(bare(m["rows"]), words, a, b) if words else [a + 0.05 + 0.35 * i for i in range(60)], 0
+            cx, cy, way = eye[0], f[3] + 0.03 * h, 1 if rtl else -1
+            # clockwise for a script that runs to the left, so that every word is read in its own direction
+            spots = [(-97, 5), (-4, -58), (84, 4), (172, 60), (40, -30), (128, 26), (-60, -14)]
+            side = (0.97 * w - f[2] if way > 0 else f[0] - 0.03 * w)
+            spots = [z for z in spots if z[0] != -4 or side > 0.24 * w]  # no word is squeezed in between the face and the edge
+            L = {"id": f"hero-{n}-tunnel", "type": "ag_lines", **base, "rows": [], "start": a, "end": b, "attach": at, "x": round(cx, 1), "y": round(cy, 1), "eye": [round(cx, 1), round(cy, 1)]}
+            head = [f[0] - 0.02 * w, f[1] - 0.005 * h, f[2] + 0.02 * w, f[3] + 0.012 * h]
+            said = []
+            for text, _ in rows:
+                said.append([round(max(0.0, t - a - 0.05), 3) for t in ts[i:i + len(text.split())]])
+                i += len(said[-1])
+            flies = []
+            for j, q in enumerate(said):  # a word goes when the one after the next has come, or with the scene
+                t1 = min(max(said[j + 2][0] + 0.55, q[-1] + 1.05) if j + 2 < len(said) else 9e9, b - a - 0.04 * (len(said) - 1 - j))
+                flies.append((max(t1 - 0.62, q[-1] + 0.36), t1))
+            for j, (text, voice) in enumerate(rows):
+                see = room.field(at, a + said[j][0], a + max(min(flies[j]) + 0.12, said[j][-1] + 0.1), (cx, cy), 0.13)
+                ang, rot = spots[j % len(spots)]
+                ang, rot = math.radians(ang if way > 0 else 180 - ang), rot * way
+                for s in ({"key": 0.235, "shock": 0.27, "script": 0.12}.get(voice, 0.145) * u * 0.93 ** z for z in range(30)):
+                    q = {"text": text, "voice": voice, "size": round(s, 1), "rot": rot, "x": 0.0, "y": 0.0}
+                    c = agency.bounds(L, q)
+                    wide, tall = c[2] - c[0], c[3] - c[1]
+                    x = min(max(cx + 0.37 * w * math.cos(ang), see[0] + wide / 2), see[2] - wide / 2)
+                    y = min(max(cy + 0.255 * h * math.sin(ang), see[1] + tall / 2), see[3] - tall / 2)
+                    meets = min(x + wide / 2, head[2]) > max(x - wide / 2, head[0]) and min(y + tall / 2, head[3]) > max(y - tall / 2, head[1])
+                    if meets and head[1] - tall > see[1] and math.sin(ang) < -0.5:
+                        y, meets = head[1] - tall / 2, False
+                    if wide <= see[2] - see[0] and not meets:
+                        break
+                q.update(x=round(x - cx - (c[0] + c[2]) / 2, 1), y=round(y - cy - (c[1] + c[3]) / 2, 1), times=said[j], drift=0.13)
+                t0, t1 = flies[j]
+                if t1 - t0 >= 0.22:
+                    q["fly"] = [round(t0, 3), round(t1, 3)]
+                    hit(a + t0 + 0.25, "swish" if j % 2 else "fly_through", -19)
+                L["rows"].append(q)
             front.append(ink(L, at, 0))
             quiet.append((a, b))
             speak(L, a)
@@ -516,7 +589,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                              "x": round(L["x"] + math.cos(r) * word["x"] - math.sin(r) * word["y"], 1), "y": round(L["y"] + math.sin(r) * word["x"] + math.cos(r) * word["y"], 1)})
                 hit(stay, "glass", -9)
             if L["rows"]:
-                where.append(L)
+                where.append(leave(L, a, b, eye, m, where is front))
         elif kind == "sides":
             t = turns[id(m)]
             f2 = room.sees(min(t + 0.42, b))
@@ -542,6 +615,8 @@ def direct(project, analyses, st, name, size, music, notes, say):
                     L = _timed(rows_front(rows, p, q, when, f"{n}-{part}", -5, min(max(g[3] + 0.02 * h, 0.4 * h), 0.72 * h)), words, p, q)
                     front.append(ink(L, when, 0))
                     quiet.append((p, q))
+                if part == "b":
+                    leave(L, p, q, ((g[0] + g[2]) / 2, g[3]), m, L in front)
                 speak(L, p)
             fx.append({"id": f"swing-{n}", "type": "fx", "kind": "swing", "start": round(t - 0.36, 3), "end": round(t + 0.36, 3), "angle": -8.0 if rtl else 8.0, "travel": 0.30})
             hit(t - 0.05, "fly_through", -12)
@@ -600,7 +675,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 hit(a + t + 0.12, "soft_air", -20)
             if m.get("rows"):
                 T_ = _timed(rows_front(voiced(m["rows"]), a, round(b - 0.45, 3), at, n, tilt, min(chin + 0.02 * h, 0.64 * h), 0.80, 0.15, "lead"), words, a, b)
-                front.append(ink(T_, at, 0))
+                front.append(ink(leave(T_, a, round(b - 0.45, 3), eye, m), at, 0))
                 speak(T_, a)
                 L["sheets"][-1]["y"] = round(min(max(L["sheets"][-1]["y"], T_["y"] + _turned(T_)[3] + 0.17 * w), 0.88 * h))  # the sheet hangs below the words
                 L["shut"] = round(min(max(q["times"][-1] for q in T_["rows"]) + 0.15, max(0.15, n_ - 0.95)), 3)
@@ -628,7 +703,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
             else:
                 notes.append("No eyes were found for the close-ups")
             L = _timed(rows_front(voiced(m["rows"]), a, b, at, n, tilt, chin), words, a, b, 0.12)
-            front.append(ink(L, at, 0))
+            front.append(ink(leave(L, a, b, eye, m, True), at, 0))
             quiet.append((a, b))
             speak(L, a)
         elif kind == "card":
@@ -673,7 +748,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 L["mark"] = {"text": name_, "voice": "plain", "size": s, "x": w / 2, "y": round((mid + 0.5 * k - 0.045) * h - (c[1] + c[3]) / 2, 1)}
             flat.append(L)
             quiet.append((a, b))
-            fx.append({"id": f"card-{n}", "type": "fx", "kind": "card", "start": a, "end": b, "in": 0.5, "out": 0.0 if nxt and nxt["cut"] != "move" and nxt["a"] - b < 0.05 else 0.28, "size": k, "y": mid, "colors": [cols[0], "#17090a"]})
+            fx.append({"id": f"card-{n}", "type": "fx", "kind": "card", "start": a, "end": b, "in": 0.5, "out": 0.0 if nxt and nxt["cut"] != "move" and nxt["a"] - b < 0.05 else 0.28, "size": k, "y": mid, "colors": [agency.paper(base), agency.mix(agency.paper(base), "#000000", 0.86)]})
             hit(a + 0.10, "open_beam", -16)
         if m.get("print") and kind not in ("tear", "sheets"):
             fx.insert(0, {"id": f"print-{n}", "type": "fx", "kind": "print", "start": round(a + 0.02, 3), "end": b, "keep": cols[0],
@@ -702,7 +777,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
             continue
         t = round(round(t * fps) / fps, 4)
         if m["cut"] == "flash":
-            cutfx.append({"id": f"flash-{i + 1}", "type": "fx", "kind": "silhouette", "start": t, "end": round(t + 6 / fps, 4), "flat": 3, "soft": 0.008, "color": agency.mix(cols[0], "#ff1f3d", 0.45)})
+            cutfx.append({"id": f"flash-{i + 1}", "type": "fx", "kind": "silhouette", "start": t, "end": round(t + 6 / fps, 4), "flat": 3, "soft": 0.008, "color": agency.mix(agency.paper(base), agency.vivid(agency.paper(base)), 0.6)})
             hit(t, "boom", -14)
             hit(t + 0.1, "white_flash", -16)
         else:
