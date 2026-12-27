@@ -27,7 +27,7 @@ def _brief(p, a):
     b = p.data["brief"]
     if a.brief:
         b.update(jsonio.load(a.brief))
-    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind", "place", "colors"):
+    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind", "place", "colors", "brand", "footer"):
         if (v := getattr(a, k)) is not None:
             b[k] = menu.pick(v)[0][1] if k == "style" and v.isdigit() else v
     if a.keywords:
@@ -70,7 +70,7 @@ def main(argv=None):
     c.add_argument("project")
     briefed.append(c)
     for c in briefed:
-        for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music", "place", "colors"):
+        for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music", "place", "colors", "brand", "footer"):
             c.add_argument(f"--{o}")
         c.add_argument("--behind", choices=["overlap", "clear"], help="type behind the person: partly covered, or fully separate")
         c.add_argument("--max-duration", type=float)

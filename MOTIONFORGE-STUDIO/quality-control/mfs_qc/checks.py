@@ -12,7 +12,7 @@ from mfs_comp.stack import crop_matrix
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
-from mfs_motion import collage_scenes
+from mfs_motion import scenes
 from mfs_render.render import Renderer
 from mfs_roto.refine import matte_report
 from mfs_timeline import timeline as T
@@ -65,15 +65,17 @@ def _seen(r, x, a, b, box):
 
 
 def _scenes(project, tl, r):
-    """The same questions for the words of collage scenes, which the scene draws itself."""
+    """The same questions for the words of layers that are whole scenes, which draw their words themselves."""
     out, W, H, fps = [], tl["canvas"]["w"], tl["canvas"]["h"], tl["canvas"]["fps"]
     hit = lambda p, q: max(0, min(p[2], q[2]) - max(p[0], q[0])) * max(0, min(p[3], q[3]) - max(p[1], q[1]))
     count = heads = 0
     for x in r.scenes:
-        ws = []
+        ws, S = [], scenes.of(x)
         for q in x["words"]:
+            if S.moving(q):  # it runs through the frame on purpose
+                continue
             a, b = q["t"], min(q.get("end", 1e9), x["end"] - x["start"])
-            box = collage_scenes.to_frame(collage_scenes.word_box(q), (W, H))
+            box = S.to_frame(S.word_box(q), (W, H))
             ws.append((q, a, b, box))
             count += 1
             name = f"'{q['text']}' in {x['id']}"
@@ -99,9 +101,9 @@ def _scenes(project, tl, r):
             for q, a, b, _ in ws:
                 if not a + 0.35 <= t <= b - 0.02:
                     continue
-                z = r.w / W * collage_scenes.stage(W, H)["zoom"]
-                lift = collage_scenes.stage(W, H)["lift"]
-                u = collage_scenes.word_box(q)
+                z = r.w / W * S.stage(W, H)["zoom"]
+                lift = S.stage(W, H)["lift"]
+                u = S.word_at(x, q, t, (W, H))
                 x0, x1 = (int(np.clip(r.w / 2 + v * z, 0, r.w)) for v in (u[0], u[2]))
                 y0, y1 = (int(np.clip(r.h / 2 + (v - lift) * z, 0, r.h)) for v in (u[1], u[3]))
                 p, c = full[y0:y1, x0:x1].reshape(-1, 3), clean[y0:y1, x0:x1].reshape(-1, 3)
@@ -118,8 +120,7 @@ def _scenes(project, tl, r):
                     out.append(item("contrast", "warn", f"{lost:.0%} of '{q['text']}' in {x['id']} is on something as light as itself"))
                 if v < 2.5:
                     out.append(item("contrast", "warn", f"'{q['text']}' in {x['id']} is hard to read on its background (contrast {v:.1f}:1)"))
-        if x["kind"] == "speaker":
-            P = collage_scenes.person_box(x, (W, H))
+        if (P := S.person_box(x, (W, H))) and x.get("box"):
             for s in tl["segments"]:
                 a = jsonio.load(project.path("analysis", f"{s['source']}.json"))
                 if s["source"] not in x["box"] or not s["start"] < x["end"] * fps or not s["start"] + T.length(s) > x["start"] * fps:
@@ -130,10 +131,10 @@ def _scenes(project, tl, r):
                     t = (s["start"] + face["f"] - s["in"]) / fps - x["start"]
                     if s["in"] <= face["f"] < s["out"] and 0 <= t < dur:
                         fx, fy, fw, fh = face["box"]
-                        q0 = collage_scenes.to_frame([*at(fx, fy), *at(fx + fw, fy + fh)], (W, H))
+                        q0 = S.to_frame([*at(fx, fy), *at(fx + fw, fy + fh)], (W, H))
                         heads += 1
                         for q, wa, wb, box in ws:
-                            if wa <= t < wb and hit(box, q0) > 0.12 * (q0[2] - q0[0]) * (q0[3] - q0[1]):
+                            if not q.get("behind") and wa <= t < wb and hit(box, q0) > 0.12 * (q0[2] - q0[0]) * (q0[3] - q0[1]):
                                 out.append(item("face covered", "warn", f"'{q['text']}' covers the face in {x['id']}"))
     if count and not any(i["check"] == "contrast" for i in out):
         out.append(item("contrast", "pass", "the words of every scene stand out from it"))

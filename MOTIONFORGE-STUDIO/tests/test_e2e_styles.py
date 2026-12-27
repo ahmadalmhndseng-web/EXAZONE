@@ -60,8 +60,8 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     assert "face covered" not in warned
     ids = {x["id"] for x in tl["layers"]}
     assert {"end-card", "person", "footage"} <= ids
-    if styles()[name].get("directing") == "collage":  # its scenes carry the words
-        shown = " ".join(q["text"] for x in tl["layers"] if x["type"] == "collage" for q in x["words"]).split()
+    if styles()[name].get("directing") in ("collage", "brand_motion"):  # its scenes carry the words
+        shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion") for q in x["words"]).split()
         assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(shown)
     else:
         assert "captions" in ids

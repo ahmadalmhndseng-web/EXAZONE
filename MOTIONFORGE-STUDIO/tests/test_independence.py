@@ -16,8 +16,10 @@ def test_no_reference_to_motionforge_ai():
 
 def test_imports_come_only_from_the_studio_its_dependencies_or_python():
     allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "ai_edge_litert", "sherpa_onnx", "soundfile",
-               "pytest", "edge_tts", "media", "e2e", "test_type_motion"}
+               "pytest", "edge_tts", "media", "e2e", "test_type_motion", "test_collage_style"}
     for p in CODE:
+        if p.is_relative_to(paths.ROOT / "projects"):  # one-off scripts of a film, such as models built in Blender, are not the studio
+            continue
         for n in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             mods = [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module] if isinstance(n, ast.ImportFrom) and not n.level else []
             for m in mods:

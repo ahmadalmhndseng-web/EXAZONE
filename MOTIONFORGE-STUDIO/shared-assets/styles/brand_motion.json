@@ -1,0 +1,29 @@
+{
+  "id": "brand_motion",
+  "directing": "brand_motion",
+  "label_ar": "موشن براند",
+  "description": "Agency-style brand film: two flat brand colours and white, one large word on every shot, the speaker cut out on colour with the type as a separate layer, a camera that dives into letters, pictures that turn, open like doors or peel away, and an end card that types the name",
+  "fonts": {
+    "display": "ibm-plex-sans-arabic:700 / montserrat:900",
+    "body": "ibm-plex-sans-arabic:500 / montserrat:700"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#fe4b1b",
+    "bg": "#0e4a9e",
+    "main": "#0e4a9e",
+    "hot": "#fe4b1b",
+    "light": "#fdfdfd",
+    "ink": "#3b3b3b"
+  },
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.24, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 1.9},
+  "scenes": {"shortest": 1.4, "longest": 3.0},
+  "hero": {"anim_in": "rise", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "rise", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["whip", "dive", "spin", "zoom", "doors", "peel"]},
+  "sfx": {"hero": "pop", "cut": "whoosh", "caption": null},
+  "music": {"mood": "drive", "gain_db": -11, "duck_db": -8}
+}

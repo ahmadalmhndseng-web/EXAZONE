@@ -18,7 +18,7 @@ TEXT_REQ = {"text": ("text", "font", "size", "x", "y"), "captions": ("groups", "
             "end_card": ("headline", "font", "bg", "color", "accent"), "frame": ("color",), "light_leak": ("colors",),
             "cards": ("items", "w", "rx", "ry", "x", "y"), "steps": ("items", "font", "size", "x", "y", "color"), "pill": ("text", "font", "size", "x", "y"),
             "call_bar": ("title", "font", "w", "x", "y"), "trend": ("points", "colors", "w", "h", "x", "y"), "neon": ("text", "font", "size", "x", "y", "colors"),
-            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "transition": (), "video": (), "subject": ()}
+            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "motion": ("kind", "colors", "font", "small", "words"), "transition": (), "video": (), "subject": ()}
 
 
 def new(width, height, fps, style):
@@ -98,10 +98,12 @@ def validate(tl, sources=None, assets=None):
             bad.append(f"layer {x['id']}: missing {', '.join(miss)}")
         if k not in ("video", "subject") and not (0 <= x.get("start", -1) < x.get("end", -1) <= end + 1e-6):
             bad.append(f"layer {x['id']}: time {x.get('start')}-{x.get('end')} is outside 0-{end:.2f}")
-        if k == "collage" and not miss:
-            from mfs_motion import collage_scenes as S
+        S = None
+        if k in ("collage", "motion") and not miss:
+            from mfs_motion import scenes
+            S = scenes.of(x)
             bad += [f"layer {x['id']}: {m}" for m in S.problems(x)]
-        used = S.assets(x) if k == "collage" and not miss else [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", []) if "asset" in i] if k == "cards" else []
+        used = S.assets(x) if S else [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", []) if "asset" in i] if k == "cards" else []
         for name in used if assets is not None else []:
             if name not in assets:
                 bad.append(f"layer {x['id']}: unknown asset '{name}'")

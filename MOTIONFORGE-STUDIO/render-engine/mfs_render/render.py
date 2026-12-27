@@ -16,7 +16,7 @@ from mfs_comp import effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
-from mfs_motion import collage, collage_scenes
+from mfs_motion import collage, collage_scenes, scenes
 from mfs_isolation.matting import MatteStore, matte_size
 from mfs_project.project import Project
 from mfs_roto.refine import Refiner, apply_shapes
@@ -41,8 +41,8 @@ class Renderer:
         on = lambda xs: [x for x in xs if x.get("enabled", True) and x["type"] not in ("video", "subject")]
         self.back = on(tl["layers"][1:i]) if self.subject else []
         self.front = on(tl["layers"][i:]) if self.subject else on(tl["layers"][1:])
-        self.scenes = [x for x in [*self.back, *self.front] if x["type"] == "collage"]  # each fills the frame
-        self.back, self.front = ([x for x in xs if x["type"] != "collage"] for xs in (self.back, self.front))
+        self.scenes = [x for x in [*self.back, *self.front] if scenes.of(x)]  # each fills the frame
+        self.back, self.front = ([x for x in xs if not scenes.of(x)] for xs in (self.back, self.front))
         self.order = [x["id"] for x in tl["layers"]]
         self.source_px = (None, None, None)
         self.effects = [x for x in self.front if x["type"] == "fx"]
@@ -69,37 +69,37 @@ class Renderer:
         px = self._asset(name).toarray(colorType=skia.kRGBA_8888_ColorType)
         return collage_scenes.photo_print(px.astype(np.float32) / 255, colours, dots=dots)
 
-    # --- scenes of the collage style ---
+    @functools.lru_cache(maxsize=32)
+    def _picture(self, name):
+        return self._asset(name).withDefaultMipmaps()
+
+    # --- layers that are whole scenes ---
+    def _draws(self, x):
+        """(the module that draws scene x, how it gets a client's picture, size of the final frame)."""
+        S = scenes.of(x)
+        return S, self._print if S is collage_scenes else self._picture, (self.tl["canvas"]["w"], self.tl["canvas"]["h"])
+
     def scene_at(self, t):
         return next((x for x in reversed(self.scenes) if x["start"] <= t < x["end"]), None)
 
-    def _person(self, x, px):
-        """The cut-out a scene shows, from (source, picture, matte) as they are in the footage."""
-        source, rgb, alpha = px
-        if x["kind"] not in ("speaker", "photo") or rgb is None or source not in x["box"]:
-            return None
-        pal = collage_scenes.Pal(x["colors"])
-        if x["kind"] == "speaker" and alpha is not None:
-            return collage_scenes.cut_out(rgb, alpha, x["box"][source], x["tone"], pal, self.scale)
-        return collage_scenes.footage_print(rgb, x["box"][source], pal, self.scale)
-
     @functools.lru_cache(maxsize=2)
     def _last(self, ident, words):
-        """The last picture of the scene before one that tears it open."""
+        """The last picture of the scene before one that opens it or pushes it away."""
         x = next(x for x in self.scenes if x["id"] == ident)
         old = max((y for y in self.scenes if y["end"] <= x["start"] + 1e-3 and y is not x), key=lambda y: y["end"], default=None)
         if old is None:
             return None
         f, keep = max(0, int(round(old["end"] * self.fps)) - 1), self.source_px
         next(iter(self.plates(f, f + 1, skip=True)))
-        who, self.source_px = self._person(old, self.source_px), keep
-        return collage_scenes.last_picture(old, (self.tl["canvas"]["w"], self.tl["canvas"]["h"]), self.scale, who, self._print, words)
+        S, image, size = self._draws(old)
+        who, self.source_px = S.person(old, self.source_px, self.scale, size), keep
+        return S.last_picture(old, size, self.scale, who, image, words)
 
     def scene(self, x, f, words=True):
         """Scene x at timeline frame f, as float RGB. The footage of that frame must have been read last."""
-        t, size = f / self.fps - x["start"], (self.tl["canvas"]["w"], self.tl["canvas"]["h"])
-        before = self._last(x["id"], words) if x.get("enter") == "tear" and t < 0.5 else None
-        px = collage_scenes.frame(x, max(t, 0.0), size, self.scale, self._person(x, self.source_px), self._print, words, before, seed=f)
+        t, (S, image, size) = max(f / self.fps - x["start"], 0.0), self._draws(x)
+        before = self._last(x["id"], words) if S.needs_before(x, t) else None
+        px = S.frame(x, t, size, self.scale, S.person(x, self.source_px, self.scale, size), image, words, before, seed=f)
         return px[:self.h, :self.w].astype(np.float32) / 255
 
     def needs_matte(self, seg):
@@ -108,7 +108,7 @@ class Renderer:
         if self.video.get("background_fx") or self.subject.get("outline"):
             return True
         a, b = seg["start"] / self.fps, (seg["start"] + T.length(seg)) / self.fps
-        if any(x["kind"] == "speaker" and x["start"] < b and x["end"] > a for x in self.scenes):
+        if any(scenes.of(x).needs_matte(x) and x["start"] < b and x["end"] > a for x in self.scenes):
             return True
         return any(x["start"] < b and x["end"] > a for x in self.back)
 
@@ -241,7 +241,7 @@ def _moved(r, px, t, above=None):
 def _layer(root, tl, ident, out, words=None):
     """One layer to a ProRes file. Returns its (start, end) frames.
 
-    words: for a collage scene, a second file for its words, so that both can be drawn in one go.
+    words: for a scene, a second file for its words, so that both can be drawn in one go.
     """
     r = Renderer(Project(root), tl)
     n = tl["duration_frames"]
@@ -260,7 +260,7 @@ def _layer(root, tl, ident, out, words=None):
         return 0, n
     x = T.layer(tl, ident)
     a, b = int(np.ceil(x["start"] * r.fps - 1e-3)), min(n, int(np.ceil(x["end"] * r.fps - 1e-3)))
-    if x["type"] == "collage":
+    if scenes.of(x):
         with FrameWriter(out, r.w, r.h, r.fps, "prores422") as wr, FrameWriter(words, r.w, r.h, r.fps, "prores4444s") if words else contextlib.nullcontext() as wr2:
             for f, _, _ in r.plates(a, b, skip=True):
                 clean = np.rint(r.scene(x, f, words=False) * 255).astype(np.uint8)
@@ -347,7 +347,7 @@ def export_package(project, tl, say=lambda m: None):
     order = [("plate", "plate")]
     for x in tl["layers"][1:]:
         if x.get("enabled", True) and x["type"] != "fx":  # effects are already in the layers they change
-            if x["type"] == "collage":  # its words are a layer of their own
+            if scenes.of(x):  # its words are a layer of their own
                 order += [(x["id"], x["id"]), *([(f"{x['id']} words", None)] if x["words"] else [])]
             else:
                 order.append(("subject", "subject") if x["type"] == "subject" else (x["id"], x["id"]))

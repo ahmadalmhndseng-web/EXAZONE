@@ -11,6 +11,8 @@ brief (every field optional):
   In the "scene" style, headline and keywords may be written "thin words|HEAVY WORDS".
   In the "collage" style also: place "area|building" shown when it is said, colors "#type,#background" of the brand,
             chat ["..", ".."] lines on the phone when the speaker asks people to get in touch.
+  In the "brand_motion" style also: colors "#main,#second" of the brand, place, brand (the name shown when there is no logo asset),
+            footer (one line at the foot of every scene, such as the account), things "no" to leave out the studio's 3D pictures.
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re
@@ -391,6 +393,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "collage":
         from . import collage_director
         return collage_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "brand_motion":
+        from . import brand_director
+        return brand_director.direct(project, analyses, st, name, size, m, notes, say)
     # "thin|HEAVY" is the scene style's way of writing; here it is one phrase
     brief = {**brief, **{k: brief[k].replace("|", " ") for k in ("headline",) if brief.get(k)},
              "keywords": [k.replace("|", " ") for k in brief.get("keywords") or []]}

@@ -297,6 +297,23 @@ def footage_print(rgb, box, pal, unit=1.0):
     return np.pad(im, ((3, 3), (3, 3), (0, 0))), 1 / r
 
 
+def person(L, px, unit, size):
+    """The cut-out a scene shows, from (source, picture, matte) as they are in the footage."""
+    source, rgb, alpha = px
+    if L["kind"] not in ("speaker", "photo") or rgb is None or source not in L["box"]:
+        return None
+    pal = Pal(L["colors"])
+    if L["kind"] == "speaker" and alpha is not None:
+        return cut_out(rgb, alpha, L["box"][source], L["tone"], pal, unit)
+    return footage_print(rgb, L["box"][source], pal, unit)
+
+
+def needs_before(L, t): return L.get("enter") == "tear" and t < 0.5
+def needs_matte(L): return L["kind"] == "speaker"
+def moving(q): return False
+def word_at(L, q, t, size): return word_box(q)
+
+
 # --- moves ----------------------------------------------------------------------------------------------
 
 def pop(w, im, x, y, t, t0, scale=1.0, rot=0, spin=25, dur=0.34, **k):
@@ -643,7 +660,9 @@ def lines(rows, area, big=330, small=190):
 
 
 def person_box(L, size):
-    """Where the cut-out of a speaker stands, in scene units: [left, top, right, bottom]. Its picture is 1000 units tall before scaling."""
+    """Where the cut-out of a speaker stands, in scene units: [left, top, right, bottom]; nothing if none shows. Its picture is 1000 units tall before scaling."""
+    if L["kind"] != "speaker":
+        return None
     ax, ay, s = stage(*size)["art"]
     k, hw = 0.90 * s * L.get("scale", 1.0), 500 * L.get("ratio", 0.9)
     x, y = ax + L.get("x", 0) * s, ay + 70 * s

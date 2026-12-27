@@ -40,7 +40,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -54,6 +54,10 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
 `collage` turns the video into cut-paper motion graphics: the speaker as a talking paper print, every phrase as big type on its own word, and a
 scene for products, amounts and the address. `--colors "#type,#background"` takes the client's colours, `--place "area|building"` the address that is
 said; `products`, `chat` and `badge` come from the brief. `mfs set P scene-3 words.0.text "..."` changes a word.
+
+`brand_motion` turns it into an agency-style brand film: two flat brand colours and white, one large word on every shot, the speaker cut out in front of
+it, 3D pictures of the studio's own for money, keys, ideas and buildings, a new way out of every scene (whip, dive into a letter, spin, doors, peel) and an
+end card that types the name. `--colors "#main,#second"`, `--brand` and `--footer` make it the client's.
 
 ## Learn from a reference
 

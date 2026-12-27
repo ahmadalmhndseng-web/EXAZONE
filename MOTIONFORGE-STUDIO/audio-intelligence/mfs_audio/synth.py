@@ -123,6 +123,7 @@ MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "chill": (88, (0, 9, 5, 7), False, 0.5, 0.6),
     "tech": (128, (0, 0, 8, 10), True, 1.0, 1.0),
     "house": (122, (0, 3, 8, 10), True, 1.0, 0.7),
+    "drive": (128, (0, 9, 5, 7), False, 0.85, 0.9),
 }
 
 

@@ -212,7 +212,7 @@ def beats(words, brief, st):
             parts = min(([g[:k], g[k:]] for k in range(1, len(g))), key=lambda p: cost(len(p[0])))
         v = [max(weight(w) for w in p) + 1.5 * k for k, p in enumerate(parts)]
         main = max(range(len(parts)), key=lambda k: (v[k], k))
-        out.append({"s": g[0]["s"], "e": g[-1]["e"], "rows": [{"text": text(p), "s": p[0]["s"], "main": k == main, "key": any(_bare(w["w"]) in asked for w in p)} for k, p in enumerate(parts)]})
+        out.append({"s": g[0]["s"], "e": g[-1]["e"], "rows": [{"text": text(p), "s": p[0]["s"], "times": [w["s"] for w in p], "v": v[k], "main": k == main, "key": any(_bare(w["w"]) in asked for w in p)} for k, p in enumerate(parts)]})
     return out
 
 

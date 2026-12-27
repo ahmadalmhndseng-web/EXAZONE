@@ -19,6 +19,7 @@
 | `captions` | `groups[].words[].{w,s,e}`, `highlight` (`mode`: color pop box fill), `reveal`: group or word |
 | graphics | `shape lower_third progress_bar counter bars badge burst image waveform particles end_card frame light_leak transition cards steps pill call_bar trend neon` |
 | `collage` | one scene that fills the frame. `kind`: speaker word products list place photo card. `words[].{text,t,end,size,x,y,width,move,tone}` (times from the start of the scene; positions in scene units from the middle), `colors`, `items`, `enter` and `leave` (open tear zoom whip side), `phone`, `tag` |
+| `motion` | one scene of the brand motion style. `kind`: reveal card flat arch turn word scroll dots wall ring jump end. `words[]` as in `collage`, with `times` (one for each word), `move` (rise fly wide still sign type), `tone` (main hot white grey), `behind` (between the background and the person); `figure`: `"person"`, `{"asset": name}` or `{"prop": keys cash megaphone astronaut tower flats}`; `enter` (cut spin doors peel iris) and `leave` (cut whip dive spin zoom shrink); `logo` or `brand`, `footer`, `badge`, `items` |
 | `fx` | transition made from the picture, applied to everything stacked below it: `kind` (burn blur_zoom whip push), `at` (the cut), `power`. Above the person only |
 
 Animations: `none fade rise drop pop slam slide_right slide_left mask_up mask_down type_on blur_in stretch flip swing wipe whip`.

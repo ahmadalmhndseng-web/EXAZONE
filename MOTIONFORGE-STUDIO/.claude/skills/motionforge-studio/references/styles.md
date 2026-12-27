@@ -1,4 +1,4 @@
-# The 13 styles
+# The 14 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -15,8 +15,9 @@
 | 11 | `documentary` | وثائقي | reports, true stories | sales |
 | 12 | `retro` | ريترو | cafes, food, fun content | medical, legal |
 | 13 | `collage` | كولاج موشن | shop and product ads that should look designed, weak or plain footage, brand colours | the place or the clothes must be seen as they are |
+| 14 | `brand_motion` | موشن براند | company and brand ads, property, services, agencies, launches; two brand colours | no brand to show, or the footage itself is the attraction |
 
-Recommend from what is said and seen: an offer with a price → 3, several models or sizes listed aloud → 1 or 13, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -75,3 +76,38 @@ as big type on its own word, and the camera flies from scene to scene (torn pape
 * Rendering is slow: on four cores about 2 minutes for a preview of 30 seconds, and 20 to 30 minutes for the export with its layers. Say so before starting,
   and run them in the background.
 * In the package each scene is two layers, the picture and its words.
+
+# Style 14, `brand_motion`, in full
+
+An agency-style brand film: flat colours of the brand and white, one large word on every shot, the speaker cut out in front of it, and a new way out of
+every scene (whip, a dive into a letter, a spin, doors, a peel). It opens on the footage, with the first words flying in behind the speaker, and ends on a
+card that types the name.
+
+`mfs edit P --style 14 --brief brief.json`
+
+```json
+{
+  "brand": "اسم الشركة",
+  "footer": "@account",
+  "colors": "#0e4a9e,#fe4b1b",
+  "keywords": ["تفاصيل|أكثر", "أنسب|سعر"],
+  "products": [{"asset": "photo1"}, {"asset": "photo2"}],
+  "place": "المنطقة|اسم البناية|علامة قريبة",
+  "badge": "خصم 20%",
+  "cta": {"headline": "العرض لغاية الخميس", "button": "احجز الآن", "handle": "الرقم|الحساب|العنوان"}
+}
+```
+
+* Ask for the logo first: `mfs add P logo.png --as logo` (transparent background). It stands at the top left of every scene, white on dark ones, and
+  turns into place on the end card. Without it, `brand` is written there instead.
+* `colors`: the main colour, then the warm second one. Both are darkened until white type can be read on them. With one colour, the second is a lighter step of it.
+* What is said picks the shot. Amounts said aloud (256GB, 512GB or 10%, 20%) fly in on balls and collect at the foot; `products` become a wall of posters
+  (one alone stands by itself); `place` gets a scene only if it is said in the footage.
+* Words about money, homes, offers, ideas or buildings bring a 3D picture of the studio's own: money, keys, megaphone, astronaut, tower. They are
+  drawings, not the client's things: say so, and offer to leave them out with `"things": "no"`. The building beside `place` is not the client's building.
+* `headline` only if the opening should say something that the speaker does not. If the speaker opens with it, it is shown as it is said.
+* `handle` takes up to three lines, divided by `|`. Never fill in a number or an account that the person did not give.
+* Words that belong together ("تفاصيل|أكثر") go into `keywords`, so that no cut falls between them.
+* Words are part of their scene, as in style 13: `mfs set P scene-3 words.0.text "..."`. What stands in a scene: `mfs set P scene-3 figure '{"prop": "keys"}'`,
+  `'{"asset": "photo1"}'` or `'"person"'`; the last one only where the person was shown before.
+* A 30 second preview takes about one minute on four cores. In the package each scene is two layers, the picture and its words.
