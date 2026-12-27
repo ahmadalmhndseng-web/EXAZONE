@@ -1,5 +1,6 @@
 """Text -> positioned vector outlines, with correct Arabic joining and right-to-left order."""
 import functools
+import unicodedata
 from dataclasses import dataclass, field
 
 import skia
@@ -68,9 +69,22 @@ def _runs(word, faces, base):
     return out
 
 
+ENDS = set("اأإآٱدذرزوؤىةء")  # Arabic letters that never join the next one: a joined part of a word ends after them
+
+
+def _part(text):
+    """For every character, the number of the joined part of the word it is in."""
+    out, n = [], 0
+    for i, c in enumerate(text):
+        if i and unicodedata.combining(c) == 0 and next((q for q in reversed(text[:i]) if not unicodedata.combining(q)), "") in ENDS:
+            n += 1
+        out.append(n)
+    return out
+
+
 @functools.lru_cache(maxsize=4096)
-def shape_word(word, spec, base):
-    """[(path, x, advance)] per letter, plus total advance, in 1000-unit em. Arabic runs stay whole."""
+def shape_word(word, spec, base, parts=False):
+    """[(path, x, advance)] per letter, plus total advance, in 1000-unit em. Arabic runs stay whole, or with `parts` are split where letters do not join."""
     faces = fonts.stack(spec)
     runs = _runs(word, faces, base)
     if base == "rtl":
@@ -83,9 +97,9 @@ def shape_word(word, spec, base):
         buf.guess_segment_properties()
         buf.direction = d
         hb.shape(face.hb, buf, {"kern": True, "liga": True})
-        groups = {}
+        groups, part = {}, _part(text)
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
-            key = 0 if d == "rtl" else info.cluster
+            key = (part[info.cluster] if parts else 0) if d == "rtl" else info.cluster
             p, x0, _ = groups.setdefault(key, [skia.Path(), x, 0.0])
             g = face.glyph(info.codepoint)
             if g is not None:
@@ -138,7 +152,7 @@ def layout(text, spec, size, width=None, align="center", line_height=1.12, track
     for para in paras:
         cur, cur_w = [], 0.0
         for w in para:
-            pieces, adv = shape_word(w, spec, base)
+            pieces, adv = shape_word(w, spec, base, letters == "parts")
             if tracking and len(pieces) > 1:
                 pieces = [(p, x + i * tracking * EM, a) for i, (p, x, a) in enumerate(pieces)]
                 adv += tracking * EM * (len(pieces) - 1)
@@ -168,9 +182,9 @@ def layout(text, spec, size, width=None, align="center", line_height=1.12, track
         for i in _visual_order([shaped[j][0] for j in ids], base):
             j = ids[i]
             word, pieces, adv = shaped[j]
-            if letters and not any(is_arabic_char(c) for c in word):
+            if letters and (letters == "parts" or not any(is_arabic_char(c) for c in word)):
                 for p, px, pa in pieces:
-                    out.units.append(Unit(_path_scaled(p, k), x + px * k, base_y, pa * k, j, ln, False))
+                    out.units.append(Unit(_path_scaled(p, k), x + px * k, base_y, pa * k, j, ln, any(is_arabic_char(c) for c in word)))
             else:
                 whole = skia.Path()
                 for p, px, _ in pieces:
@@ -178,7 +192,7 @@ def layout(text, spec, size, width=None, align="center", line_height=1.12, track
                 out.units.append(Unit(_path_scaled(whole, k), x, base_y, adv * k, j, ln, base == "rtl"))
             x += (adv + space) * k
     # Reading order drives the stagger, whatever the direction.
-    out.units.sort(key=lambda u: (u.line, u.word, u.x))
+    out.units.sort(key=lambda u: (u.line, u.word, -u.x if u.rtl and letters else u.x))
     boxes = []
     for u in out.units:
         u.ink = u.path.computeTightBounds()

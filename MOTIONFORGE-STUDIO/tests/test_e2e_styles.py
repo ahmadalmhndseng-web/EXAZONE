@@ -63,6 +63,11 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop"):  # its scenes carry the words
         shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop") for q in x["words"]).split()
         assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(shown)
+    elif styles()[name].get("directing") == "space":  # its words and its captions share what is said
+        from mfs_motion import space
+        shown = " ".join([q[0] for x in tl["layers"] if x["type"] in space.LAYERS for q in space.words(x, (1080, 1920))]
+                         + [w["w"] for x in tl["layers"] if x["type"] == "captions" for g in x["groups"] for w in g["words"]]).split()
+        assert set("السر الأول المحتوى الثاني التصوير".split()) <= set(shown)
     else:
         assert "captions" in ids
 

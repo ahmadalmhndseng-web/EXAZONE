@@ -43,6 +43,22 @@ def speech_ranges(audio, min_silence=0.25):
     return [[round(a, 3), round(b, 3)] for a, b in out]
 
 
+def _split(audio, ranges, limit=26.0):
+    """Cut ranges longer than the recogniser can take (it drops everything after 30 s) at their quietest moments."""
+    out = []
+    for a, b in ranges:
+        while b - a > limit:
+            i = int((a + limit * 0.6) * SR)
+            x = audio[i:int((a + limit) * SR)] ** 2
+            win = int(0.12 * SR)
+            level = np.convolve(x, np.ones(win) / win, "valid")
+            cut = round((i + int(level.argmin()) + win / 2) / SR, 3)
+            out.append([a, cut])
+            a = cut
+        out.append([a, b])
+    return out
+
+
 def _chunks(ranges, limit=26.0, gap=1.5):
     out = []
     for a, b in ranges:
@@ -184,7 +200,7 @@ def transcribe(audio, model="whisper-small", aligner="omnilingual-ctc", language
     words = []
     if vad:
         rec, ali = _recognizer(model, language), Aligner(aligner)
-        for a, b in _chunks(vad):
+        for a, b in _chunks(_split(audio, vad)):
             clip = audio[int(max(0, a - 0.2) * SR):int((b + 0.2) * SR)]
             st = rec.create_stream()
             # The default of 6 tokens per second cuts off fast Arabic, which needs more tokens per word than English.

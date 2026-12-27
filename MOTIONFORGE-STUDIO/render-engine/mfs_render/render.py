@@ -19,13 +19,15 @@ from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
 from mfs_motion import collage, collage_scenes, scenes
 from mfs_isolation.matting import MatteStore, matte_size
 from mfs_project.project import Project
-from mfs_roto.refine import Refiner, apply_shapes
+from mfs_roto.refine import Refiner, apply_shapes, still_background, clean_rim
 from mfs_timeline import timeline as T
 
 SETTLE = 8  # frames the matte stabiliser runs before the first one used, so chunks join without a jump
 
 
 class Renderer:
+    rim = True  # clean the colour of the person's rim where the timeline asks for it; not needed for measuring
+
     def __init__(self, project, tl, width=None):
         self.p, self.tl = project, tl
         c = tl["canvas"]
@@ -120,6 +122,28 @@ class Renderer:
                 new += self.store.ensure(s["source"], self.p.path("work", f"{s['source']}.mp4"), self.info(s["source"]), s["in"], s["out"], say)
         return new
 
+    @functools.lru_cache(maxsize=8)
+    def _still(self, source):
+        """The background of a source from a fixed camera, learned from the used parts of it. Cached on disk."""
+        used, info = [s for s in self.tl["segments"] if s["source"] == source], self.info(source)
+        name = jsonio.digest([[s["in"], s["out"]] for s in used] + [self.p.config["matting"]])[:12]
+        path = self.p.path("work", f"still_{source}_{name}.npz")
+        if not path.exists():
+            pairs, step = [], max(1, sum(s["out"] - s["in"] for s in used) // 60)
+            for s in used:
+                if not self.store.find(source, s["in"], s["out"]):
+                    return None  # not all of it is cut out yet; learned later from everything
+                frames = FrameReader(self.p.path("work", f"{source}.mp4"), s["in"], s["out"], self.fps, info["width"], info["height"])
+                for i, (rgb, al) in enumerate(zip(frames, self.store.read(source, s["in"], s["out"], info))):
+                    if i % step == 0:
+                        pairs.append((cv2.resize(rgb, al.shape[1::-1], interpolation=cv2.INTER_AREA), al.astype(np.float32) / 255))
+            got = still_background(pairs)
+            tmp = path.with_name(f".{os.getpid()}_{path.name}")
+            np.savez_compressed(tmp, pic=got[0] if got else np.zeros(0), known=got[1] if got else np.zeros(0))
+            tmp.replace(path)
+        d = np.load(path)
+        return (d["pic"], d["known"]) if d["pic"].size else None
+
     # --- camera ---
     def camera(self, f):
         """(source, source->frame matrix) at timeline frame f, in final-frame pixels."""
@@ -153,6 +177,7 @@ class Renderer:
             alphas = iter(self.store.read(seg["source"], seg["in"] + warm, seg["in"] + b_src, info))
             refine = Refiner(**(self.subject or {}).get("matte", {}))
             shapes = [x for x in (self.subject or {}).get("shapes", []) if x.get("source", seg["source"]) == seg["source"]]
+            still = self._still(seg["source"]) if self.rim and (self.subject or {}).get("still") else None
             mk = matte_size(info)[0] / w
             for _ in range(a_src - warm):
                 refine(next(alphas))
@@ -161,7 +186,16 @@ class Renderer:
             if i < n or rgb is None:
                 rgb = next(frames)
                 if matte:
-                    al = apply_shapes(refine(next(alphas)), shapes, seg["in"] + min(i, n - 1))
+                    al = refine(next(alphas))
+                    if still:
+                        side = al.shape[1::-1]
+                        if side == (w, h):
+                            rgb = clean_rim(rgb, al, still)
+                        else:  # work small and bring back only the difference
+                            small = cv2.resize(rgb, side, interpolation=cv2.INTER_AREA)
+                            add = clean_rim(small, al, still).astype(np.float32) - small
+                            rgb = np.clip(rgb + cv2.resize(add, (w, h), interpolation=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
+                    al = apply_shapes(al, shapes, seg["in"] + min(i, n - 1))
             if skip and self.scene_at((seg["start"] + i + 1e-4) / self.fps):  # a scene hides the plate; it only needs the footage
                 self.source_px = (seg["source"], rgb, al)
                 yield seg["start"] + i, None, None

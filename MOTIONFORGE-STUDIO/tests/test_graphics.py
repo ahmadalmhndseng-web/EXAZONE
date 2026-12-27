@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 import skia
 
+from mfs_motion import space
 from mfs_motion.graphics import GRAPHICS, draw_layer
 from test_type_motion import render
 
@@ -43,10 +44,10 @@ def frame(L, t, n=2.0):
 
 
 def test_every_graphic_type_has_a_test_layer():
-    assert set(LAYERS) == set(GRAPHICS)
+    assert set(LAYERS) | set(space.LAYERS) == set(GRAPHICS)  # those of space.py have their own test, test_space_style.py
 
 
-@pytest.mark.parametrize("kind", sorted(GRAPHICS))
+@pytest.mark.parametrize("kind", sorted(set(GRAPHICS) - set(space.LAYERS)))
 def test_graphic_draws_and_is_deterministic(kind):
     L = {"type": kind, **LAYERS[kind]}
     t = 0.12 if kind == "burst" else 1.0

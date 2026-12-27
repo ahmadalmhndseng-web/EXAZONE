@@ -150,13 +150,13 @@ LEVEL = {"headline": 0.5, "neon": 0.8, "products": 0.12, "steps": 0.7, "title": 
 
 
 def zoom_limit(analyses, st, size):
-    """How close the camera may go: not past what the footage holds, nor past a face a third of the frame wide."""
+    """How close the camera may go: not past what the footage holds, nor past a face a third of the frame wide (or what the style allows)."""
     z = st["camera"]["close"]
     for a in analyses:
         info = a["info"]
         crop = min(info["width"], info["height"] * size[0] / size[1])
         if a["faces"]:
-            z = min(z, 0.36 * crop / float(np.median([f["box"][2] for f in a["faces"]])))
+            z = min(z, st["camera"].get("face", 0.36) * crop / float(np.median([f["box"][2] for f in a["faces"]])))
         z = min(z, 1.6 * max(1.0, crop * 1.8 / size[0]))
     return max(z, 1.12)
 

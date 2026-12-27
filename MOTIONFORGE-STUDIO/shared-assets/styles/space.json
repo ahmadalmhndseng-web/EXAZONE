@@ -1,0 +1,26 @@
+{
+  "id": "space",
+  "directing": "space",
+  "label_ar": "كلام مثبت بالمشهد",
+  "description": "Type that stands in the room with the speaker: a huge golden word with depth behind the head, words on circles, cards opened by a mouse, a beam, a flight through the letters",
+  "fonts": {"display": "cairo:900", "body": "cairo:700"},
+  "palette": {"text": "#ffffff", "accent": "#ffc31f", "accent2": "#f28a12", "bg": "#0b0705"},
+  "colors": ["#ffc31f", "#f28a12"],
+  "look": "editorial",
+  "background_fx": {"darken": 0.34, "blur": 4},
+  "pace": {"max_pause": 0.28, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 1.97, "change": 2.6},
+  "camera": {"close": 1.4, "face": 0.48, "drift": 0.035, "move": 0.44},
+  "hero": {"anim_in": "none", "anim_out": "none", "count": 6, "enter": ["box", "turn", "chain", "letters", "slide"]},
+  "captions": {
+    "size": 0.052,
+    "max_words": 4,
+    "anim_in": "fade",
+    "reveal": "group",
+    "highlight": null,
+    "style": {"shadow": {"blur": 0.22, "dy": 0.03, "color": "#000000c8"}}
+  },
+  "graphics": [],
+  "transition": {"kinds": ["glitch"]},
+  "sfx": {"hero": "snap", "cut": "white_flash", "caption": null},
+  "music": {"mood": "cinematic", "gain_db": -13, "duck_db": -7}
+}

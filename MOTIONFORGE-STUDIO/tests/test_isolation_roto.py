@@ -93,3 +93,28 @@ def test_matte_cache_is_reused_and_frame_accurate(person, tmp_path):
     rep = refine.matte_report([r(a) for a in whole])
     print("\n", rep)
     assert rep["flicker"] < 0.01
+
+
+def test_a_book_beside_the_hair_takes_the_colour_of_the_hair_and_the_outline_stays():
+    import cv2
+    from mfs_roto.refine import clean_rim, still_background
+    r = np.random.default_rng(3)
+    room = np.full((400, 300, 3), (190, 180, 160), np.uint8)
+    room[100:180, 60:240] = (200, 30, 30)  # a red book behind the head
+    pairs = []
+    for i in range(24):
+        x, a = (90 if i % 2 else 210), np.zeros((400, 300), np.float32)
+        cv2.ellipse(a, (x, 260), (60, 130), 0, 0, 360, 1.0, -1)
+        pic = np.where(a[..., None] > 0.5, np.array([60, 40, 30]), room) + r.integers(-3, 4, room.shape)
+        pairs.append((np.clip(pic, 0, 255).astype(np.uint8), a))
+    still = still_background(pairs)
+    assert still is not None and np.abs(still[0][140, 235].astype(int) - (200, 30, 30)).max() < 8
+    pic, a = pairs[0]
+    wide = cv2.dilate(a, np.ones((9, 9), np.uint8))  # a matte that took a rim of the book for hair
+    rim = (wide > 0.5) & (a < 0.5) & (np.arange(400)[:, None] < 170) & (np.arange(300) < 236)  # where the book is
+    out = clean_rim(pic, wide, still)
+    red = lambda x: float((x[rim][:, 0].astype(int) - x[rim][:, 1]).mean())
+    assert red(pic) > 150 and red(out) < 0.4 * red(pic)
+    assert np.array_equal(out[wide < 0.03], pic[wide < 0.03]) and np.abs(out[260, 210].astype(int) - pic[260, 210]).max() < 3
+    moved = [(np.roll(p, 9 * i, 1), np.roll(m, 9 * i, 1)) for i, (p, m) in enumerate(pairs)]
+    assert still_background(moved) is None  # a camera that moves teaches nothing

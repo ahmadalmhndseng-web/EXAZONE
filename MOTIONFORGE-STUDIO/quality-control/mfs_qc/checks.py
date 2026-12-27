@@ -8,11 +8,11 @@ import subprocess
 import numpy as np
 
 from mfs_comp import placement
-from mfs_comp.stack import crop_matrix
+from mfs_comp.stack import crop_matrix, fx_at
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
-from mfs_motion import scenes
+from mfs_motion import scenes, space
 from mfs_render.render import Renderer
 from mfs_roto.refine import matte_report
 from mfs_timeline import timeline as T
@@ -150,6 +150,7 @@ def layout(project, tl):
     out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
     fps, n = tl["canvas"]["fps"], tl["duration_frames"]
     r = Renderer(project, tl, 270 if W < H else 480)
+    r.rim = False
     r.prepare()
     behind, k = set(T.behind(tl)), r.w / W
     texts = [x for x in tl["layers"] if x["type"] in ("text", "captions") and x.get("enabled", True)]
@@ -162,6 +163,12 @@ def layout(project, tl):
         for a, b, box, words in moments:
             if x.get("scale", 1) == 1 and not x.get("keyframes"):
                 boxes.append((x, a, b, box, words))
+    for x in tl["layers"]:  # type that draws itself, each piece as a layer of its own
+        if x["type"] in space.LAYERS and x.get("enabled", True):
+            texts.append(x)
+            for text, box, p, q, tint in space.words(x, (W, H)):
+                boxes.append(({**x, "text": text, "color": tint, "box": {"color": x["colors"][0]} if x["type"] in ("space_wall", "space_star") else {"color": "#000000"} if x["type"] == "space_sign" else None},
+                              x["start"] + p, x["start"] + q, box, text))
     out += _scenes(project, tl, r)
     for x, a, b, box, words in boxes:
         name, seen = f"'{words}'", _seen(r, x, a, b, box)
@@ -181,17 +188,17 @@ def layout(project, tl):
     # contrast and visibility, from real frames
     analyses = {s["id"]: jsonio.load(project.path("analysis", f"{s['id']}.json")) for s in project.data["sources"]}
     seen_faces = 0
-    sample = [q for q in boxes if q[0]["type"] == "text"] + [q for q in boxes if q[0]["type"] == "captions"][::3]
+    sample = [q for q in boxes if q[0]["type"] != "captions"] + [q for q in boxes if q[0]["type"] == "captions"][::3]
     for x, a, b, box, words in sample:
         f = min(n - 1, int((x["attach"] if x.get("attach") is not None else (a + b) / 2) * fps))
         _, plate, alpha = next(iter(r.plates(f, f + 1, force_matte=x["id"] in behind)))
         x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
         zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
         if x["id"] in behind and alpha is not None:
-            vis, worst = placement.visibility(x, [alpha], W, H)
+            vis, worst = placement.visibility(x, [alpha], W, H) if x["type"] in ("text", "space_big") else (1, 1)
             if x.get("clear"):  # every frame, entrance and exit included
                 hit = [g for g, _, al in r.plates(int(np.ceil(a * fps)), min(n, int(b * fps)), force_matte=True)
-                       if (px := r.canvas_back.draw([{**x, "shadow": None, "glow": None}], (g + 1e-4) / fps, r.ctx)) is not None and placement.touching(px[..., 3] / 255, al) > 0.002]
+                       if (px := r.canvas_back.draw([{**x, "shadow": None, "glow": None}], (g + 1e-4) / fps, r.ctx, r.view(g) if x.get("attach") is not None else None)) is not None and placement.touching(px[..., 3] / 255, al) > 0.002]
                 out.append(item("text apart from person", "fail" if hit else "pass",
                                 f"'{words}' touches the person at {hit[0] / fps:.1f}s" if hit else f"'{words}' is behind and never touches the person ({int(b * fps) - int(np.ceil(a * fps))} frames checked)"))
             elif vis < 0.45 or worst < 0.25:
@@ -200,6 +207,8 @@ def layout(project, tl):
                 out.append(item("text behind person", "pass", f"'{words}' is {vis:.0%} visible behind the person"))
         bg = _rgb(x["box"]["color"]) if x.get("box") else zone.reshape(-1, 3).mean(0) if zone.size else np.zeros(3)
         ink = _rgb((x.get("gradient") or [x.get("color", "#ffffff")])[0])
+        if x["id"] in behind and x["type"] in space.LAYERS:  # what is behind such type is darkened for it
+            bg = bg * (1 - (fx_at(r.video.get("background_fx"), f / fps) or {}).get("darken", 0))
         if x.get("shadow") and not x.get("box"):
             bg = bg * 0.72
         c = contrast(ink, bg)
@@ -209,7 +218,7 @@ def layout(project, tl):
             c *= 1.2
         if c < 2.0:
             out.append(item("contrast", "warn", f"'{words}' is hard to read on its background (contrast {c:.1f}:1)"))
-        if x["id"] not in behind:
+        if x["id"] not in behind and x["type"] != "space_sign":  # which covers the whole picture on purpose
             seg = next(s for s in tl["segments"] if s["start"] <= f < s["start"] + T.length(s))
             src = seg["in"] + min(f - seg["start"], seg["out"] - seg["in"] - 1)
             face = min((q for q in analyses[seg["source"]]["faces"] if abs(q["f"] - src) < fps), key=lambda q: abs(q["f"] - src), default=None)

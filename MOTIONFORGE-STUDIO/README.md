@@ -50,7 +50,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -72,6 +72,9 @@ end card that types the name. `--colors "#main,#second"`, `--brand` and `--foote
 `app_pop` makes the ad of an app, a delivery or a food shop: the brand's colour and white in turns, a ring of pictures, capsules, a phone with the app's
 screen, a number that fills the frame, the delivery and its map, and an icon that opens into its name. The brief's `scenes` names each scene and the word it
 opens with (all options at the top of `studio-core/mfs_core/pop_director.py`); without them the words pick.
+
+`space` puts the type in the room with the speaker: words fly at the camera, a huge golden word stands behind the head, words run on a circle over it, a mouse
+opens cards, and a sign lights up at the end. See `.claude/skills/motionforge-studio/references/styles.md`, style 16.
 
 ## Learn from a reference
 

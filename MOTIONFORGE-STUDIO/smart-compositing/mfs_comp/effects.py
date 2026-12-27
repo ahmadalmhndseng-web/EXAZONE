@@ -1,11 +1,11 @@
 """Transitions made from the picture itself: everything stacked below an "fx" layer moves, blurs or burns with it.
 
-kind: burn (over-exposed into the cut), blur_zoom, whip (sideways), push (upwards). The cut sits at `at` (default: the middle).
+kind: burn (over-exposed into the cut), blur_zoom, whip (sideways), push (upwards), glitch (burns white while slices of it jump sideways). The cut sits at `at` (default: the middle).
 """
 import cv2
 import numpy as np
 
-KINDS = ("burn", "blur_zoom", "whip", "push")
+KINDS = ("burn", "blur_zoom", "whip", "push", "glitch")
 
 
 def _blur(pic, s):
@@ -56,4 +56,20 @@ def apply(pic, L, t, fps):
         speed = 0.85 * size * 3 * e ** 2 * power / (half * fps)
         m = np.array([[1, 0, d if axis == 0 else 0], [0, 1, d if axis == 1 else 0]], np.float32)
         return _smear(cv2.warpAffine(pic, m, (w, h), borderMode=cv2.BORDER_REFLECT), speed * 0.6, axis)
+    if kind == "glitch":
+        f = int(round(t * fps))
+        r, out, y = np.random.default_rng(f), pic.copy(), 0
+        while y < h and e > 0.15:
+            band = int(h * r.uniform(0.02, 0.13))
+            if r.random() < 0.35 + 0.5 * e:
+                d = int(r.normal() * 0.11 * w * e * power)
+                out[y:y + band] = np.roll(out[y:y + band], d, 1)
+                split = int(0.012 * w * e)  # the colours come apart a little
+                out[y:y + band, :, 0] = np.roll(out[y:y + band, :, 0], split, 1)
+                out[y:y + band, :, 2] = np.roll(out[y:y + band, :, 2], -split, 1)
+            y += band
+        out[..., :3] = out[..., :3] * (1 + 3.0 * power * e ** 2) + 0.8 * power * e ** 2.2 * (out[..., 3:] if pic.shape[2] == 4 else 1)
+        if pic.shape[2] == 4:
+            return np.dstack([np.minimum(out[..., :3], out[..., 3:]), out[..., 3:]])
+        return np.clip(out, 0, 1)
     raise ValueError(f"Unknown fx '{kind}'. Available: {', '.join(KINDS)}")

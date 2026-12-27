@@ -1,4 +1,4 @@
-# The 15 styles
+# The 16 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -17,8 +17,9 @@
 | 13 | `collage` | كولاج موشن | shop and product ads that should look designed, weak or plain footage, brand colours | the place or the clothes must be seen as they are |
 | 14 | `brand_motion` | موشن براند | company and brand ads, property, services, agencies, launches; two brand colours | no brand to show, or the footage itself is the attraction |
 | 15 | `app_pop` | موشن تطبيقات | apps, delivery, food, shops with drawn characters or cut-out products; works from a voice alone | luxury, medical or formal messages, nothing to picture |
+| 16 | `space` | كلام مثبت بالمشهد | one speaker with free space over the head: reviews, stories, opinions, books, education | no speaker, a head that touches the top of the picture, several people |
 
-Recommend from what is said and seen: an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -148,3 +149,37 @@ Without `scenes` the studio picks them from the words. For an ad worth sending, 
 * `zero` puts a doughnut in place of the nought: for food. Leave it out for anything else.
 * The brand's colour stays exactly as given if large white type can be read on it.
 * Pictures under 400 px look soft at the size of `thing`: ask for larger ones.
+
+# Style 16, `space`, in full
+
+The type stands in the room with the speaker and moves with the camera: the first words fly at the viewer, one huge golden word with depth stands behind the
+head, small words run on a circle, a mouse opens cards as each is said, a beam opens, a square turns into a star, a white cut, and a sign that lights up at the end.
+The room goes darker and softer while words stand in it. Fifteen sounds made for these moves sit on them.
+
+Without `scenes` the studio picks the strongest words. For a film worth sending, name them; each opens on the word `say`:
+
+```json
+{
+  "style": "space", "behind": "clear", "language": "ar", "parts": [[0, 25.7], [75.3, 89.3]],
+  "scenes": [
+    {"say": "بعد كل", "kind": "pile", "rows": ["بعد كل", "الأحداث", "*والحرب"], "until": "هواية"},
+    {"say": "صارت نظرته", "kind": "big", "lead": "صارت نظرته", "word": "لإيران", "enter": "box", "follow": "مرتبطة بالسياسة", "until": "بس"},
+    {"say": "اللي شنو", "kind": "wall", "cards": [{"say": "بحياتهم", "text": "شنو يصير\nبحياتهم"}, {"say": "يحسون", "text": "شنو\nيحسون"}], "until": "هذا"},
+    {"say": "هذا اللي", "kind": "talk"},
+    {"say": "لمرجان", "kind": "line", "text": "مرجان كمالي", "until": "عرفتني"},
+    {"say": "عرفتني", "kind": "beam", "text": "تاريخ إيران وتحولاتها السياسية"},
+    {"say": "اقرأ", "kind": "star", "text": "اقرأ", "roll": "قصص"},
+    {"say": "بكتب", "kind": "arc", "text": "منو وصل للحكم؟", "tint": [2]}
+  ],
+  "cta": {"headline": "اسم الكتاب", "button": "رواية", "handle": "اسم الكاتب"}
+}
+```
+
+* Words in scenes are only what is said. Captions carry the rest, so nothing is written twice. Correct the transcript first: a wrong letter this large is seen by everyone.
+* `big` arrives by `enter`: `box` (a dashed frame), `turn`, `chain`, `letters`, `slide`. Use another one each time, and leave a `talk` scene in between, so that the large words keep their weight.
+* `parts` takes only these seconds of the footage, for a short film from a long one. Listen that the joins make sense, and never join sentences so that the speaker says something else.
+* `behind` is `clear` as a rule: the word is made as large as fits without the person touching it. A short word becomes larger. `overlap` lets the head cover a little of it.
+* Little room over the head gives small words: ask for the shot a little wider, with the eyes near the middle of the picture.
+* With a camera that stands still, the studio learns the room behind the speaker and takes its colours out of the edge of the hair. Red or white things right behind the head still make
+  the cut-out harder: a plain wall is best.
+* A card can carry a picture: `{"say": "..", "asset": "photo1"}`. `"badge"` and the name bar appear where nothing else stands under the face.

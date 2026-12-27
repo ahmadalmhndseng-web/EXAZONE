@@ -14,6 +14,8 @@ brief (every field optional):
   In the "brand_motion" style also: colors "#main,#second" of the brand, place, brand (the name shown when there is no logo asset),
             footer (one line at the foot of every scene, such as the account), things "no" to leave out the studio's 3D pictures.
   In the "app_pop" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see pop_director).
+  In the "space" style also: scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see space_director).
+  parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re
@@ -93,6 +95,8 @@ def cut(analyses, st, brief, size, fps, beat):
             keep = [(0, info["duration"])] if brief.get("pauses") == "keep" else editing.keep_ranges(sp, info["duration"], pace["max_pause"])
             if not keep:
                 continue
+            if parts := brief.get("parts"):  # only these seconds of the footage
+                keep = [(max(s, p), min(e, q)) for p, q in parts for s, e in keep if min(e, q) - max(s, p) > 0.15]
             keep = [r for s, e in keep for r in _split(s, e, sp["words"], pace["max_shot"])]
         else:
             shot = pace["shot"]
@@ -402,6 +406,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "app_pop":
         from . import pop_director
         return pop_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "space":
+        from . import space_director
+        return space_director.direct(project, analyses, st, name, size, m, notes, say)
     # "thin|HEAVY" is the scene style's way of writing; here it is one phrase
     brief = {**brief, **{k: brief[k].replace("|", " ") for k in ("headline",) if brief.get(k)},
              "keywords": [k.replace("|", " ") for k in brief.get("keywords") or []]}

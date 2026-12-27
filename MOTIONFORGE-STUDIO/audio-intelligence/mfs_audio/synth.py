@@ -111,9 +111,116 @@ def sub(d=1.6):
     return _norm(_stereo(np.tanh(1.5 * x)))
 
 
-SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub)}
+# --- sounds for type that stands in the room ("directing": "space") ---------------------------------
+# Each is noise or a tone shaped here and then set to a balance of low and high: nine octave bands from 50 Hz up, in dB.
+
+OCTAVES = 50.0 * 2 ** np.arange(9)
+
+
+def _balance(y, levels):
+    """Set the energy of the nine octave bands of a stereo sound, relative to its total."""
+    want, pad = np.array(levels, float), np.pad(y, ((SR // 4, SR // 4), (0, 0)))
+    fr = np.fft.rfftfreq(len(pad), 1 / SR)
+    for _ in range(3):
+        F = np.fft.rfft(pad, axis=0)
+        e = np.sum(np.abs(F) ** 2, 1)
+        have = np.array([e[(fr >= c / 2 ** 0.5) & (fr < c * 2 ** 0.5)].sum() for c in OCTAVES])
+        gain = np.clip(want - 10 * np.log10(have / have.sum() + 1e-7), -16, 16)
+        pad = np.fft.irfft(F * 10 ** (np.interp(np.log(fr + 20), np.log(OCTAVES), gain) / 20)[:, None], len(pad), axis=0)
+    y, k, m = pad[SR // 4:SR // 4 + len(y)], int(0.002 * SR), int(0.02 * SR)
+    y[:k] *= np.linspace(0, 1, k)[:, None]
+    y[-m:] *= np.linspace(1, 0, m)[:, None]
+    return _norm(y, 0.75)
+
+
+def _bell(t, d, peak, up=2.0, down=2.0):
+    return np.where(t < peak, np.clip(t / peak, 0, 1) ** up, np.clip((d - t) / (d - peak), 0, 1) ** down)
+
+
+def _air(d, peak, f0, f1, f2, seed, q=1.0, up=2.0, down=2.0, pan=(-0.6, 0.6), wide=0.5, low=0.4):
+    """Air that rushes past: louder and brighter until it is here, then away."""
+    t, k = _t(d), int(peak * SR)
+    n = _rng(seed).normal(size=len(t))
+    x = np.concatenate([g / np.sqrt((g ** 2).mean() + 1e-9) for g in (_sweep(n[:k], f0, f1, q, 16), _sweep(n[k:], f1, f2, q, 16))])
+    x = x + 2 * low * _band(_rng(seed + 90).normal(size=len(t)), 120, 320)
+    return _stereo(x * _bell(t, d, peak, up, down), wide, pan)
+
+
+def _grains(d, times, seed, gains=None):
+    """Small dry knocks."""
+    x, r, t = np.zeros(int(d * SR)), _rng(seed), _t(0.06)
+    for i, a in enumerate(times):
+        s = _band(r.normal(size=len(t)), 700, 4000) * np.exp(-t * 120) + 0.35 * np.sin(2 * np.pi * r.uniform(900, 2400) * t) * np.exp(-t * 168)
+        j = int(a * SR)
+        m = min(len(t), len(x) - j)
+        x[j:j + m] += s[:m] * (1 if gains is None else gains[i])
+    return x
+
+
+def _rattle(d, n, peak, seed, air, step=None):
+    at = np.arange(n) * (step or d * 0.8 / n) + 0.03
+    y, z = _stereo(_grains(d, at, seed, 0.45 + 0.55 * np.exp(-((at - peak) / 0.16) ** 2)), 0.6, (-0.5, 0.5)), _air(d, peak, 300, 1900, 700, seed + 3, 0.9, low=0)
+    return y / np.abs(y).max() + air * z / np.abs(z).max()
+
+
+def _zap(d, f0, f1, fall, decay, seed):
+    t = _t(d)
+    x = np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t * fall)) / SR) * np.exp(-t * decay) * np.clip(t / 0.001, 0, 1)
+    return _stereo(x + 0.45 * _band(_rng(seed).normal(size=len(t)), 2000, 12000) * np.exp(-t * 160), 0.1)
+
+
+def fly_through(): return _balance(_air(0.52, 0.23, 260, 2600, 600, 1, 1.1, wide=0.9, low=0.5), (-40, -40, -10, -4, -7, -8, -9, -13, -22))
+def swing_in(): return _balance(_air(0.38, 0.2, 300, 1900, 700, 2, pan=(-0.8, 0.8)), (-40, -40, -9, -5, -6, -7, -11, -21, -24))
+def snap(): return _balance(_zap(0.15, 3200, 190, 95, 26, 3), (-40, -40, -12, -6, -5, -7, -10, -15, -18))
+def tumble(): return _balance(_zap(0.2, 4200, 120, 38, 14, 4), (-40, -34, -10, -3, -6, -8, -20, -22, -15))
+def soft_air(): return _balance(_air(0.4, 0.2, 250, 1500, 500, 5), (-40, -39, -13, -5, -5, -8, -11, -17, -26))
+def whip_in(): return _balance(_air(0.26, 0.1, 500, 3000, 900, 6, 1, 2, 2.4, (0.8, -0.6), 0.3, 0.3), (-40, -40, -8, -6, -7, -7, -8, -11, -19))
+def draw_line(): return _balance(_air(0.35, 0.21, 700, 3200, 1600, 8, 0.7, 1.4, 2, (-0.9, 0.9)), (-40, -40, -13, -5, -5, -7, -14, -11, -15))
+def open_beam(): return _balance(_air(0.5, 0.24, 220, 2300, 900, 9, 1.3, 2.6, 1.5, (-0.2, 0.8), 1, 0.5), (-40, -40, -10, -4, -6, -8, -11, -15, -19))
+def chain(): return _balance(_rattle(0.42, 9, 0.14, 10, 1.2), (-40, -40, -11, -4, -7, -13, -10, -10, -17))
+def light_sweep(): return _balance(_air(0.22, 0.1, 1500, 5200, 3000, 11, 0.6, 1.6, 2, low=0.3), (-40, -40, -22, -11, -4, -5, -12, -10, -14))
+def letters(): return _balance(_rattle(0.56, 8, 0.38, 12, 0.55, 0.0667), (-40, -40, -13, -5, -6, -7, -10, -14, -18))
+
+
+def white_flash(d=0.5, seed=1):
+    t, r = _t(d), _rng(seed)
+    x = _band(r.normal(size=len(t)), 600, 12000) * _bell(t, d, 0.17, 1.6, 2.2)
+    gate = np.repeat(r.random(24) > 0.3, len(t) // 24 + 1)[:len(t)] * 0.75 + 0.25
+    dirt = _band(np.repeat(r.normal(size=len(t) // 18 + 1), 18)[:len(t)], 900, 9000)
+    y = (x + 0.5 * dirt * _bell(t, d, 0.17, 2, 3)) * gate + 0.5 * _band(r.normal(size=len(t)), 120, 500) * np.exp(-((t - 0.17) / 0.07) ** 2)
+    return _balance(_stereo(y, 0.8), (-40, -36, -12, -7, -6, -8, -11, -8, -9))
+
+
+def mouse():
+    x = np.zeros(int(0.17 * SR))
+    for a, g, f in ((0, 1, 3900), (0.078, 0.75, 4700)):  # down, up
+        t = _t(0.03)
+        j = int(a * SR)
+        x[j:j + len(t)] += g * (0.5 * np.sin(2 * np.pi * f * t) * np.exp(-t * 420) + _band(_rng(f).normal(size=len(t)), 1500, 14000) * np.exp(-t * 520) + 0.5 * np.sin(2 * np.pi * 620 * t) * np.exp(-t * 260))
+    return _balance(_stereo(x), (-34, -27, -15, -8, -8, -11, -14, -3, -14))
+
+
+def reverse(d=0.72):
+    t = _t(d)
+    x = _band(_rng(5).normal(size=len(t)), 900, None) * (t / d) ** 3.2 + 0.05 * sum(np.sin(2 * np.pi * f * t + f) for f in (2093, 3136, 4186, 5274, 6272)) * (t / d) ** 2.4
+    return _balance(_stereo(x * np.clip((d - t) / 0.018, 0, 1), 0.7), (-40, -38, -14, -5, -11, -14, -9, -7, -7))
+
+
+def shimmer(d=1.8):
+    t, r = _t(d), _rng(21)
+    y = _stereo(0.9 * _band(r.normal(size=len(t)), 2500, 15000) * _bell(t, d, 0.2, 2, 5), 0.8) + _stereo(0.5 * _band(r.normal(size=len(t)), 150, 600) * _bell(t, d, 0.12, 2, 8))
+    for i, f in enumerate((2093, 2637, 3136, 3951, 4186, 5274, 6272, 7902)):
+        a = 0.10 + 0.05 * i
+        s = np.sin(2 * np.pi * f * (t + 0.0006 * np.sin(2 * np.pi * (4 + i * 0.6) * t))) * np.exp(-np.clip(t - a, 0, None) * (2.6 + 0.35 * i)) * np.clip((t - a) / 0.02, 0, 1)
+        y += (0.42 * s / (1 + 0.25 * i))[:, None] * np.array([1 + (-1) ** i * 0.5, 1 - (-1) ** i * 0.5])
+    return _balance(y, (-40, -40, -15, -7, -13, -14, -12, -8, -3))
+
+
+SPACE = (fly_through, swing_in, snap, tumble, soft_air, whip_in, draw_line, open_beam, chain, light_sweep, letters, white_flash, mouse, reverse, shimmer)
+SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE)}
 # Where in the sound the ear hears the event, in seconds. The mixer puts this point on the visual event.
-PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38}
+PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38, "fly_through": 0.23, "swing_in": 0.2, "soft_air": 0.2, "whip_in": 0.1, "draw_line": 0.1, "open_beam": 0.12,
+        "light_sweep": 0.1, "white_flash": 0.18, "reverse": 0.7, "shimmer": 0.1}
 
 MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "energetic": (124, (0, 8, 3, 10), True, 1.0, 1.0),
