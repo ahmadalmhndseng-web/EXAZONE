@@ -122,6 +122,12 @@ def main(argv=None):
     c = cmd("export", "Render the approved version: final MP4 and editable package")
     c.add_argument("project")
     c.add_argument("--no-package", action="store_true")
+    c = cmd("save", "Put the whole project into one small file, to go on with it later")
+    c.add_argument("project")
+    c.add_argument("--to", help="where to write it (default: renders/<project>.mfs)")
+    c = cmd("open", "Open a project file written by mfs save in a new folder")
+    c.add_argument("file")
+    c.add_argument("project")
     a = ap.parse_args(argv)
     try:
         return _run(a)
@@ -181,6 +187,10 @@ def _run(a):
         for v in a.videos:
             p.add_source(v)
         print(f"Created {p.root} with {len(a.videos)} source file(s). Your originals were copied, not changed.")
+        return 0
+    if a.cmd == "open":
+        p = P.open_saved(a.file, a.project, say)
+        print(f"Opened {p.root}: {p.state}. Go on with mfs layers, set, preview.")
         return 0
     p = Project(a.project)
     doc = T.Document(p)
@@ -250,6 +260,9 @@ def _run(a):
         print(f"Final: {facts['file']}")
         if "package" in facts:
             print(f"Editable package: {p.path('package')} ({len(facts['package']['layers'])} layers)")
+    elif a.cmd == "save":
+        out = P.save(p, a.to)
+        print(f"Saved {out} ({out.stat().st_size / 1e6:.0f} MB). Open it anywhere with: mfs open <file> <new folder>")
     return 0
 
 

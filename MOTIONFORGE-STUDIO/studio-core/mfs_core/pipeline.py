@@ -1,5 +1,7 @@
 """The stages, in order. Each can be run again; none skips the human decision."""
 from mfs_footage.analyze import analyze as analyze_source
+from mfs_footage.analyze import working_copy
+from mfs_project import bundle
 from mfs_project.project import Project
 from mfs_qc import checks
 from mfs_render import render as R
@@ -136,4 +138,14 @@ def export(p, package=True, say=quiet):
     return facts, report
 
 
-__all__ = ["Project", "analyze", "style_menu", "edit", "change", "preview", "export"]
+def save(p, out=None):
+    """The whole project in one small file, to go on with it later: see open_saved."""
+    return bundle.pack(p, out or p.path("renders", f"{p.root.name}.mfs"))
+
+
+def open_saved(file, root, say=quiet):
+    """Open a file written by save. The footage is made ready again; edits, cut-outs and approvals are as they were."""
+    return bundle.unpack(file, root, lambda p, ident: working_copy(p, ident, say))
+
+
+__all__ = ["Project", "analyze", "style_menu", "edit", "change", "preview", "export", "save", "open_saved"]

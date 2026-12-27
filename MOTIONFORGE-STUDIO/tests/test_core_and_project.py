@@ -85,3 +85,49 @@ def test_corrupt_model_download_is_rejected(tmp_path, monkeypatch):
         models.get("blazeface")
     assert not models.is_installed("blazeface")
     shutil.rmtree(tmp_path / "models")
+
+
+def test_a_saved_project_opens_as_it_was(tmp_path):
+    from mfs_core import pipeline
+    from mfs_footage.analyze import working_copy
+    p = Project.create(tmp_path / "p")
+    p.add_source(M.synthetic_clip(tmp_path / "a.mp4"))
+    working_copy(p, "s1")
+    jsonio.save(p.path("analysis", "s1.json"), {"words": ["مرحبا"]})
+    jsonio.save(p.path("timeline.json"), {"x": 1})
+    p.path("renders", "big.mp4").write_bytes(b"0" * 1000)
+    file = pipeline.save(p)
+    with pytest.raises(StudioError, match="already exists"):
+        pipeline.save(p)
+    q = pipeline.open_saved(file, tmp_path / "q")
+    assert q.data == p.data and not q.path("renders", "big.mp4").exists()
+    for f in ("timeline.json", "analysis/s1.json", "work/s1.mp4", "work/s1.wav", q.data["sources"][0]["file"]):
+        assert q.path(f).read_bytes() == p.path(f).read_bytes(), f
+    assert not os.stat(q.path(q.data["sources"][0]["file"])).st_mode & 0o222
+    with pytest.raises(StudioError, match="not empty"):
+        pipeline.open_saved(file, tmp_path / "q")
+
+
+def test_a_damaged_or_foreign_file_is_not_opened(tmp_path):
+    import zipfile
+
+    from mfs_core import pipeline
+    p = Project.create(tmp_path / "p")
+    p.add_source(M.synthetic_clip(tmp_path / "a.mp4"))
+    good = pipeline.save(p)
+    bad = tmp_path / "bad.mfs"
+    with zipfile.ZipFile(good) as a, zipfile.ZipFile(bad, "w") as b:
+        for n in a.namelist():
+            b.writestr(n, a.read(n)[:-9] if n.startswith("sources/") else a.read(n))
+    with pytest.raises(StudioError, match="damaged"):
+        pipeline.open_saved(bad, tmp_path / "q")
+    for name in ("sources/../../out.txt", "/out.txt", "run.sh"):
+        with zipfile.ZipFile(bad, "w") as b:
+            b.writestr("project.json", "{}")
+            b.writestr(name, "x")
+        with pytest.raises(StudioError, match="not a saved project"):
+            pipeline.open_saved(bad, tmp_path / "q")
+    (tmp_path / "text.mfs").write_text("hello")
+    with pytest.raises(StudioError, match="not a saved project"):
+        pipeline.open_saved(tmp_path / "text.mfs", tmp_path / "q")
+    assert not (tmp_path / "q").exists() and not (tmp_path / "out.txt").exists()

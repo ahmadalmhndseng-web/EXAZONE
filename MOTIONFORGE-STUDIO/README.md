@@ -31,6 +31,9 @@ mfs undo projects/client1
 
 mfs approve projects/client1 --reviewer "Name" --said "approved"
 mfs export projects/client1      # refused unless exactly this version was approved
+
+mfs save projects/client1 --to client1.mfs     # the whole project in one small file: footage, edits, cut-outs, approvals
+mfs open client1.mfs projects/client1          # go on with it in another session or on another machine
 ```
 
 From a recorded voice instead of a talking video:

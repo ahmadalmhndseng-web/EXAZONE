@@ -8,13 +8,19 @@ from . import speech, visual
 from .conform import conform
 
 
+def working_copy(project, ident, say=lambda m: None):
+    """The source at the project's frame rate, as work/<id>.mp4 and .wav."""
+    cfg = project.config
+    say(f"{ident}: making a working copy")
+    return conform(project.path(project.source(ident)["file"]), project.path("work", f"{ident}.mp4"), project.path("work", f"{ident}.wav"),
+                   cfg["project"]["fps"], cfg["project"]["max_source_height"], cfg["audio"]["sample_rate"])
+
+
 def analyze(project, ident, say=lambda m: None):
     """Conform and analyse one source. Writes analysis/<id>.json."""
     cfg = project.config
-    src = project.path(project.source(ident)["file"])
+    info = working_copy(project, ident, say)
     video, audio = project.path("work", f"{ident}.mp4"), project.path("work", f"{ident}.wav")
-    say(f"{ident}: making a working copy")
-    info = conform(src, video, audio, cfg["project"]["fps"], cfg["project"]["max_source_height"], cfg["audio"]["sample_rate"])
     for old in project.path("work").glob(f"mattes/{ident}_*.mkv"):
         old.unlink()  # made from the previous working copy
     say(f"{ident}: scanning shots and faces")

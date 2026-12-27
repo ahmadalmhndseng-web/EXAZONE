@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. For a new ad it goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds ready for ElevenLabs or Gemini, search words for reference videos with two choices - and only then builds the film. For footage it shows 16 numbered styles on it first, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a layered project after approval. Use it whenever someone wants an ad, a reel or motion graphics for a product, shop or company, uploads clips to edit, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it shows 16 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens again later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -14,6 +14,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
   raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
 * **They sent footage to edit**: go on below.
 * **They sent an example to follow**: `references/reference-video.md`.
+* **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
 (`references/before-render.md`). The person asked for this explicitly. A script they approved or a voice they uploaded is not the answer to it.
@@ -91,11 +92,17 @@ version, so any later change needs a new preview and a new yes.
 
 ```bash
 $MFS approve P --reviewer "<name>" --said "<their words>"
-$MFS export P          # MP4 + package; --no-package for the MP4 alone
+$MFS export P --no-package                   # the final MP4
+$MFS save P --to <folder for files you send>/<client>.mfs     # the whole project in one small file
 ```
 
-Send `renders/<client>-final.mp4`. The layered package is about 85 MB per second of video: say where it is, and that it
-opens in Premiere Pro or DaVinci Resolve through `timeline.xml` (its structure is checked, but it has not been opened in either program).
+Send `renders/<client>-final.mp4` and the `.mfs` file. The machine is temporary, and the `.mfs` file is what lets the work go on:
+in any later conversation the person uploads it with the change they want ("غير الكلمة", "بدل اللون", "سوي نسخة 15 ثانية"), and
+`$MFS open <file> P` brings back the footage, every edit, the cut-outs and the approvals. Then change, preview and export as usual.
+
+Do all editing here. Offer no layers and no steps for other editing programs. Only if the person asks for them, `$MFS export P`
+without `--no-package` also writes ProRes layers with `timeline.xml` for Premiere Pro or DaVinci Resolve: about 85 MB per second of
+video, slow to write, and not tried in either program.
 
 ## A reference video
 
@@ -105,6 +112,6 @@ When the person sends a video as an example to follow ("مرجع", "حلله", "
 ## Keep in mind
 
 * The person's files are copied and checksummed; never write to `sources/` or to the originals.
-* The project folder is not committed to git, and the machine may be temporary. Send finished files to the person.
+* The project folder is not committed to git, and the machine may be temporary. Send finished files and the `.mfs` file to the person.
 * Do not alter a real person's face or body, and do not reuse a reference video's footage or music: follow its rhythm and moves instead.
 * The cut-out works on people. For a product in the foreground draw a roto shape (`documentation/TIMELINE.md` in the studio).
