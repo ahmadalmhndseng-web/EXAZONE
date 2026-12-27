@@ -154,7 +154,7 @@ Without `scenes` the studio picks them from the words. For an ad worth sending, 
 
 The type stands in the room with the speaker and moves with the camera: the first words fly at the viewer, one huge golden word with depth stands behind the
 head, small words run on a circle, a mouse opens cards as each is said, a beam opens, a square turns into a star, a white cut, and a sign that lights up at the end.
-The room goes darker and softer while words stand in it. Fifteen sounds made for these moves sit on them.
+The room goes darker and softer towards the words while they stand in it. Fifteen sounds made for these moves sit on them.
 
 Without `scenes` the studio picks the strongest words. For a film worth sending, name them; each opens on the word `say`:
 
@@ -180,6 +180,9 @@ Without `scenes` the studio picks the strongest words. For a film worth sending,
 * `parts` takes only these seconds of the footage, for a short film from a long one. Listen that the joins make sense, and never join sentences so that the speaker says something else.
 * `behind` is `clear` as a rule: the word is made as large as fits without the person touching it. A short word becomes larger. `overlap` lets the head cover a little of it.
 * Little room over the head gives small words: ask for the shot a little wider, with the eyes near the middle of the picture.
-* With a camera that stands still, the studio learns the room behind the speaker and takes its colours out of the edge of the hair. Red or white things right behind the head still make
-  the cut-out harder: a plain wall is best.
+* The speaker is not cut out: hair, hands and what they hold stay the filmed pixels, and the room only gets darker and softer towards the words, like a lamp turned down.
+  Keep it so. A cut-out over a darkened room looks pasted on, above all around hair and a book. Compare a close-up of the hair with the footage before showing a preview.
+* A title burned into the footage fights with the type. With a camera that stands still it can be taken off:
+  `"clean": [{"source": "s1", "box": [88, 180, 500, 266], "edge": [[106, 262], [388, 240], [488, 246]]}]` in the brief, in pixels of the footage; `edge` is the line where the
+  background changes under it, such as the front of a shelf. It is for the person's own titles, never for the mark of a platform or of another maker.
 * A card can carry a picture: `{"say": "..", "asset": "photo1"}`. `"badge"` and the name bar appear where nothing else stands under the face.

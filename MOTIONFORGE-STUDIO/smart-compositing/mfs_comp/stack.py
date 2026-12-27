@@ -192,6 +192,34 @@ def background_fx(bg, fx, scale):
     return np.clip(out, 0, 1)
 
 
+def lit(plate, alpha, fx, scale=1.0):
+    """The room gets darker and softer away from a pool of light on the speaker, like a lamp turned down behind them.
+
+    Nothing is cut out: hair, hands and what they hold stay the filmed pixels, and no edge can show.
+    fx: light_x, light_y, light_r in final pixels, with darken and blur.
+    """
+    h, w = plate.shape[:2]
+    if not fx.get("darken") and not fx.get("blur"):
+        return plate
+    r = fx["light_r"] * scale
+    x = (np.arange(w, dtype=np.float32) - fx["light_x"] * scale) / (0.94 * r)
+    y = (np.arange(h, dtype=np.float32) - fx["light_y"] * scale) / (1.12 * r)
+    y = np.where(y > 0, y * 0.42, y)  # the light falls down on them: hands and jacket stay lit
+    d = np.sqrt(x[None] ** 2 + y[:, None] ** 2)
+    ramp = lambda a, b: (lambda q: q * q * (3 - 2 * q))(np.clip((d - a) / (b - a), 0, 1))
+    out = plate
+    if fx.get("blur"):
+        k = 2 * ramp(0.80, 1.22)
+        if alpha is not None:  # far from the hair, wherever the head goes
+            near = cv2.dilate(cv2.resize(alpha, None, fx=0.125, fy=0.125, interpolation=cv2.INTER_AREA), np.ones((3, 3), np.uint8))
+            near = cv2.resize(cv2.GaussianBlur(near, (0, 0), max(0.6, 3.0 * scale)), (w, h), interpolation=cv2.INTER_LINEAR)
+            k = k * np.clip(1 - 2.5 * near, 0, 1)
+        half, full = background_fx(plate, {"blur": 0.45 * fx["blur"]}, scale), background_fx(plate, {"blur": fx["blur"]}, scale)
+        a, b = np.clip(k, 0, 1)[..., None], np.clip(k - 1, 0, 1)[..., None]
+        out = (plate * (1 - a) + half * a) * (1 - b) + full * b
+    return out * (1 - fx.get("darken", 0) * ramp(0.60, 1.12))[..., None]
+
+
 def _ring(alpha, outline, scale):
     """The outline drawn behind the person: its coverage and colour."""
     r = max(1, round(outline["width"] * scale))
@@ -207,6 +235,8 @@ def compose(plate, alpha, back, front, video=None, subject=None, scale=1.0):
     """
     video, subject = video or {}, subject or {}
     fx, outline = video.get("background_fx"), subject.get("outline")
+    if fx and "light_x" in fx:
+        plate, fx = lit(plate, alpha, fx, scale), None
     if alpha is not None and (back is not None or fx or outline):
         old = clean_background(plate, alpha, 14 * scale)
         new = background_fx(old, fx, scale).copy()

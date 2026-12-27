@@ -73,6 +73,7 @@ Prices, phone numbers, offers and addresses come from the footage or the person.
 Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 16: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;
+* hair, hands and what they hold look as filmed: put a close-up beside the same moment of the footage; a cut-out look is a reason to send nothing yet;
 * each big word can still be read, including the dots: an Arabic word with a dot hidden or added is a different word;
 * nothing covers the face, captions match the voice, spelling is right;
 * every line of the printed report says `ok`; explain any `WARN`.

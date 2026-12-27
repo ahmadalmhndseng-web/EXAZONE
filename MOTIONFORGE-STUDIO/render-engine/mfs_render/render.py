@@ -19,15 +19,14 @@ from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
 from mfs_motion import collage, collage_scenes, scenes
 from mfs_isolation.matting import MatteStore, matte_size
 from mfs_project.project import Project
-from mfs_roto.refine import Refiner, apply_shapes, still_background, clean_rim
+from mfs_roto import clean
+from mfs_roto.refine import Refiner, apply_shapes
 from mfs_timeline import timeline as T
 
 SETTLE = 8  # frames the matte stabiliser runs before the first one used, so chunks join without a jump
 
 
 class Renderer:
-    rim = True  # clean the colour of the person's rim where the timeline asks for it; not needed for measuring
-
     def __init__(self, project, tl, width=None):
         self.p, self.tl = project, tl
         c = tl["canvas"]
@@ -120,29 +119,37 @@ class Renderer:
         for s in self.tl["segments"]:
             if everything or self.needs_matte(s):
                 new += self.store.ensure(s["source"], self.p.path("work", f"{s['source']}.mp4"), self.info(s["source"]), s["in"], s["out"], say)
+            self._clean(s["source"])
         return new
 
     @functools.lru_cache(maxsize=8)
-    def _still(self, source):
-        """The background of a source from a fixed camera, learned from the used parts of it. Cached on disk."""
-        used, info = [s for s in self.tl["segments"] if s["source"] == source], self.info(source)
-        name = jsonio.digest([[s["in"], s["out"]] for s in used] + [self.p.config["matting"]])[:12]
-        path = self.p.path("work", f"still_{source}_{name}.npz")
-        if not path.exists():
-            pairs, step = [], max(1, sum(s["out"] - s["in"] for s in used) // 60)
-            for s in used:
-                if not self.store.find(source, s["in"], s["out"]):
-                    return None  # not all of it is cut out yet; learned later from everything
-                frames = FrameReader(self.p.path("work", f"{source}.mp4"), s["in"], s["out"], self.fps, info["width"], info["height"])
-                for i, (rgb, al) in enumerate(zip(frames, self.store.read(source, s["in"], s["out"], info))):
-                    if i % step == 0:
-                        pairs.append((cv2.resize(rgb, al.shape[1::-1], interpolation=cv2.INTER_AREA), al.astype(np.float32) / 255))
-            got = still_background(pairs)
-            tmp = path.with_name(f".{os.getpid()}_{path.name}")
-            np.savez_compressed(tmp, pic=got[0] if got else np.zeros(0), known=got[1] if got else np.zeros(0))
-            tmp.replace(path)
-        d = np.load(path)
-        return (d["pic"], d["known"]) if d["pic"].size else None
+    def _clean(self, source):
+        """[(box, restored piece)]: burned-in titles to take off this source. Made once, from the whole recording, and kept in work/."""
+        out = []
+        for q in self.video.get("clean", []):
+            if q["source"] != source:
+                continue
+            path = self.p.path("work", f"clean_{source}_{jsonio.digest(q)[:12]}.npz")
+            if not path.exists():
+                cap = cv2.VideoCapture(str(self.p.path("work", f"{source}.mp4")))
+                spans = [(s["in"], s["out"]) for s in self.tl["segments"] if s["source"] == source]
+                frames = []
+                for i in np.unique(np.linspace(0, sum(b - a for a, b in spans) - 1, 45).astype(int)):
+                    for a, b in spans:
+                        if i < b - a:
+                            break
+                        i -= b - a
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, int(a + i))
+                    ok, f = cap.read()
+                    if ok:
+                        frames.append(f[..., ::-1])
+                pic, cover = clean.restore(frames, q["box"], q.get("edge"))
+                tmp = path.with_name(f".{os.getpid()}_{path.name}")
+                np.savez_compressed(tmp, pic=pic, cover=cover)
+                tmp.replace(path)
+            d = np.load(path)
+            out.append((q["box"], (d["pic"], d["cover"])))
+        return out
 
     # --- camera ---
     def camera(self, f):
@@ -154,7 +161,7 @@ class Renderer:
 
     def view(self, f, plate=None):
         fx = stack.fx_at(self.video.get("background_fx"), f / self.fps) or {}
-        return stack.View(self.camera(f), lambda t: self.camera(round(t * self.fps)), plate, fx.get("darken", 0))
+        return stack.View(self.camera(f), lambda t: self.camera(round(t * self.fps)), plate, 0 if "light_x" in fx else fx.get("darken", 0))
 
     def apply_effects(self, pic, t, above=None):
         """Effects that work on `pic`: all of them, or those stacked above one layer."""
@@ -177,7 +184,6 @@ class Renderer:
             alphas = iter(self.store.read(seg["source"], seg["in"] + warm, seg["in"] + b_src, info))
             refine = Refiner(**(self.subject or {}).get("matte", {}))
             shapes = [x for x in (self.subject or {}).get("shapes", []) if x.get("source", seg["source"]) == seg["source"]]
-            still = self._still(seg["source"]) if self.rim and (self.subject or {}).get("still") else None
             mk = matte_size(info)[0] / w
             for _ in range(a_src - warm):
                 refine(next(alphas))
@@ -186,16 +192,9 @@ class Renderer:
             if i < n or rgb is None:
                 rgb = next(frames)
                 if matte:
-                    al = refine(next(alphas))
-                    if still:
-                        side = al.shape[1::-1]
-                        if side == (w, h):
-                            rgb = clean_rim(rgb, al, still)
-                        else:  # work small and bring back only the difference
-                            small = cv2.resize(rgb, side, interpolation=cv2.INTER_AREA)
-                            add = clean_rim(small, al, still).astype(np.float32) - small
-                            rgb = np.clip(rgb + cv2.resize(add, (w, h), interpolation=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
-                    al = apply_shapes(al, shapes, seg["in"] + min(i, n - 1))
+                    al = apply_shapes(refine(next(alphas)), shapes, seg["in"] + min(i, n - 1))
+                for box, patch in self._clean(seg["source"]):
+                    rgb = clean.put(rgb, patch, box, al)
             if skip and self.scene_at((seg["start"] + i + 1e-4) / self.fps):  # a scene hides the plate; it only needs the footage
                 self.source_px = (seg["source"], rgb, al)
                 yield seg["start"] + i, None, None

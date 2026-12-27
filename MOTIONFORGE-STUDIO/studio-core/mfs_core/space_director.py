@@ -35,7 +35,7 @@ from .errors import StudioError
 
 KINDS = ("pile", "big", "arc", "wall", "beam", "line", "star", "talk")
 CLOSE = {"pile": 0.55, "big": 0.0, "arc": 0.0, "wall": 0.3, "beam": 0.0, "line": 0.35, "star": 0.15, "talk": 0.8}
-DARK = {"pile": 0.62, "big": 0.64, "arc": 0.62, "wall": 0.6, "beam": 0.6, "line": 0.55, "star": 0.55}
+DARK = {"pile": 0.45, "big": 0.70, "arc": 0.70, "wall": 0.5, "beam": 0.66, "line": 0.55, "star": 0.55}
 BEHIND = ("big", "arc", "beam")
 SIGN = 3.0  # seconds of the closing sign
 
@@ -141,10 +141,6 @@ def choose(words, brief, st, end):
 
 class Room(SD.Stage):
     """The person's outline as the camera sees it at the moment a layer is composed for."""
-
-    def __init__(self, *args):
-        super().__init__(*args)
-        self.r.rim = False
 
     def outline(self, a, b, at):
         """Everywhere the person is between a and b, in the picture of moment `at`. Boolean, at the stage's own size."""
@@ -260,10 +256,10 @@ def direct(project, analyses, st, name, size, music, notes, say):
 
     base = st["background_fx"]
     video = {"id": "footage", "type": "video", "look": st["look"], "background_fx": None}
-    person = {"id": "person", "type": "subject", "matte": {**CLEAN_EDGE, "black": 0.55, "white": 0.95}, "shapes": [], "shadow": 0.15, "still": True}
+    person = {"id": "person", "type": "subject", "matte": dict(CLEAN_EDGE), "shapes": [], "shadow": 0.15}
     tl["layers"] = [video, person]
     room = Room(project, tl, analyses, st, say)
-    back, front, sfx, dim, soft, quiet, covered = [], [], [], [], [], [], []
+    back, front, sfx, dim, soft, quiet, covered, light = [], [], [], [], [], [], [], []
     chin = 0.64 * h  # of the last scene, for what stands under the face
     hit = lambda t, n, g: sfx.append({"t": round(max(0.0, t), 3), "name": n, "gain_db": g})
     common = {"font": F["display"], "colors": cols, "rtl": rtl}
@@ -302,7 +298,8 @@ def direct(project, analyses, st, name, size, music, notes, say):
         f = room.face(at) or [w * 0.3, h * 0.34, w * 0.7, h * 0.6]
         chin = min(max(f[3] + 0.02 * h, 0.58 * h), 0.70 * h)
         dim.append((a, b, DARK[kind]))
-        soft.append((a, b, 13.0 if kind == "pile" else 10.0))
+        light.append((a, b, (f[0] + f[2]) / 2, (f[1] + f[3]) / 2 + 0.35 * (f[3] - f[1]), 1.28 * (f[3] - f[1])))
+        soft.append((a, b, 5.0 if kind in ("pile", "wall") else 8.0))
         if kind == "pile":
             rows = [(q.lstrip("*"), q.startswith("*")) for q in m["rows"]]
             tall, y0, grow = 0.83 * h - chin, 0.0, [0.55 + 0.45 * i / max(1, len(rows) - 1) for i in range(len(rows))]
@@ -351,7 +348,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 L = {"size": s, "x": w / 2, "y": round(chin + (0.075 if m.get("lead") else 0.02) * h - c[1], 1)}
                 quiet.append((on, b))
                 notes.append(f"'{word}' is in front, under the face: no readable place behind the person")
-            L = {"id": f"hero-{n}", "type": "space_big", **common, "text": word, "start": on, "end": b, "attach": at, "enter": how, "above": bool(L.get("clear")), "rtl": direction(word) == "rtl", **L}
+            L = {"id": f"hero-{n}", "type": "space_big", **common, "text": word, "start": on, "end": b, "attach": at, "enter": how, "above": bool(L.get("clear")), "rtl": direction(word) == "rtl", "shadow": 0.62, **L}
             lay = [q for q in space.big_layout(L).units if not q.ink.isEmpty()]
             land = {"box": 0.2, "slide": 0.33}.get(how, min(space.STEP, 0.45 * (b - on) / len(lay)) * (len(lay) - 1) + (0.42 if how == "chain" else 0.24))
             L["sweeps"] = [round(land + 0.12, 3)] if b - on > land + 0.6 else []
@@ -460,6 +457,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
 
     dark, blur = SD._steps(dim, base.get("darken", 0), end), SD._steps(soft, base.get("blur", 0), end)
     video["background_fx"] = {"darken": base.get("darken", 0), "blur": base.get("blur", 0), "keyframes": {"darken": dark, "blur": blur}}
+    for i, k in enumerate(("light_x", "light_y", "light_r"), 2):
+        video["background_fx"][k] = round(light[0][i]) if light else 0
+        video["background_fx"]["keyframes"][k] = [q for z in light for q in ([round(z[0] + 0.2, 3), round(z[i])], [round(max(z[1], z[0] + 0.21), 3), round(z[i])])] or [[0, 0]]
 
     cap = _captions(words, st, segs, analyses, fps, size, body_end, quiet, covered) if words else None
     bars = [x for x in D.graphics({**st, "graphics": []}, brief, {**tl, "layers": []}, end, body_end, None, rtl)[1] if x["type"] != "particles"]

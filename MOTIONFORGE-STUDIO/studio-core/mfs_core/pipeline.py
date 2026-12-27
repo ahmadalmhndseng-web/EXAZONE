@@ -89,6 +89,8 @@ def edit(p, say=quiet):
     """Run the auto-director. Replaces the timeline; the old one stays in the undo history."""
     from .director import direct
     tl, notes = direct(p, _analyses(p, say), say)
+    if titles := (p.data["brief"] or {}).get("clean"):  # titles burned into the footage, to be taken off
+        tl["layers"][0]["clean"] = titles
     T.Document(p).save(tl, "automatic edit")
     p.advance("edited", tl["style"])
     return tl, notes

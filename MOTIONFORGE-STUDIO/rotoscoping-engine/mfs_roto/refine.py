@@ -67,63 +67,6 @@ class Refiner:
         return a
 
 
-def still_background(pairs, least=4):
-    """What is behind the person in a shot from a fixed camera, seen at the moments when they do not cover it.
-
-    pairs: [(rgb uint8, matte float)] over the whole shot, both at the footage's size. Returns (picture uint8, known bool), or None if the camera moved.
-    """
-    pics = np.stack([p for p, _ in pairs])
-    free = np.stack([cv2.dilate((a > 0.04).astype(np.uint8), np.ones((9, 9), np.uint8)) == 0 for _, a in pairs])
-    known = free.sum(0) >= least
-    if known.mean() < 0.05:
-        return None
-    out = np.zeros(pics.shape[1:], np.uint8)
-    for y in range(0, len(out), 64):  # in strips, to keep the memory small
-        rows = np.ma.masked_array(pics[:, y:y + 64], np.repeat(~free[:, y:y + 64, :, None], 3, 3))
-        out[y:y + 64] = np.ma.median(rows, 0).filled(0)
-    off = [np.abs(p.astype(np.int16) - out).max(-1)[f & known].mean() for p, f in zip(pics, free) if (f & known).any()]
-    return (out, known) if np.median(off) < 7 else None
-
-
-def clean_rim(rgb, alpha, still, reach=0.045, limit=(26, 64)):
-    """Give the rim of the person the colour of what lies next to it further in, where the rim still shows the known background.
-
-    A red book beside the hair is easily cut out with the hair. Cutting it away would leave bites in the outline, so
-    the outline stays and only the foreign colour goes. rgb uint8 and alpha of the same size -> rgb uint8.
-    """
-    pic, known = still
-    see = (alpha < 0.02) & known
-    if see.sum() < 500:
-        return rgb
-    h, w = alpha.shape
-    solid = (alpha > 0.03).astype(np.uint8)
-    inside = cv2.distanceTransform(solid, cv2.DIST_L2, 3)
-    soft, then = cv2.GaussianBlur(rgb, (0, 0), 1.2), cv2.GaussianBlur(pic, (0, 0), 1.2)
-    gain = np.array(cv2.mean(soft, see.astype(np.uint8))[:3]) / np.maximum(cv2.mean(then, see.astype(np.uint8))[:3], 1)
-    then = np.clip(then * gain.astype(np.float32), 0, 255).astype(np.uint8)  # a phone changes its exposure while it films
-    # the best fit within a pixel, because a compressed picture never sits still exactly
-    d = np.full((h, w), 255, np.uint8)
-    for s in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)):
-        c = cv2.absdiff(soft, np.roll(then, s, (0, 1)))
-        d = cv2.min(d, cv2.max(cv2.max(c[..., 0], c[..., 1]), c[..., 2]))
-    like = np.clip((limit[1] - d.astype(np.float32)) / (limit[1] - limit[0]), 0, 1) * known * solid * np.clip((reach * w - inside) / (0.3 * reach * w), 0, 1)
-    like = cv2.GaussianBlur(like.astype(np.float32), (0, 0), 1.5) * solid
-    # colour from deeper inside, spread outwards; it is smooth, so it is made small
-    q, small = 0.25, (max(1, w // 4), max(1, h // 4))
-    core = cv2.resize(((inside > reach * w) & (inside < 3.5 * reach * w)).astype(np.float32), small, interpolation=cv2.INTER_AREA)
-    tiny = cv2.resize(rgb, small, interpolation=cv2.INTER_AREA).astype(np.float32)
-    n = cv2.GaussianBlur(core, (0, 0), 0.6 * reach * w * q)
-    near = cv2.GaussianBlur(tiny * core[..., None], (0, 0), 0.6 * reach * w * q) / np.maximum(n, 1e-4)[..., None]
-    near, n = cv2.resize(near, (w, h)), cv2.resize(n, (w, h))
-    k = like * np.clip(n / 0.02, 0, 1)
-    at = k > 0.004
-    luma, now, near = np.array([0.299, 0.587, 0.114], np.float32), rgb[at].astype(np.float32), near[at]
-    a, b, k, out = now @ luma, near @ luma, k[at][:, None], rgb.copy()
-    fill = near * ((0.45 * b + 0.55 * np.minimum(a, 1.6 * b)) / np.maximum(b, 1))[:, None]
-    out[at] = np.clip(now * (1 - k) + fill * k, 0, 255)
-    return out
-
-
 def _at(keys, f):
     """Interpolate keyframed point lists [[frame, [[x, y], ...]], ...]"""
     if f <= keys[0][0]:

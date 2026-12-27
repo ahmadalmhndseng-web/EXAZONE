@@ -116,6 +116,8 @@ def big(cv, L, t, n, ctx):
         whole = clamp(t / 0.08)
     parts = [u for u in lay.units if not u.ink.isEmpty()]
     step = min(L.get("step", STEP), 0.45 * n / max(1, len(parts)))
+    if L.get("shadow"):  # a soft shade on what is behind, so that the word stands off a busy place
+        cv.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.DropShadow(0, 0.03 * s, 0.075 * s, 0.075 * s, skia.ColorSetARGB(round(255 * L["shadow"]), 0, 0, 0))))
     for i, u in enumerate(parts):
         q = t - i * step
         alpha, soft = whole * out, 0.0
@@ -163,6 +165,8 @@ def big(cv, L, t, n, ctx):
         _solid(cv, u.path, u.ink, {**L, "span": (b - u.y, d - u.y)}, alpha, _sweep(L, t, lay.bounds, u.x))
         if soft > 0.6:
             cv.restore()
+        cv.restore()
+    if L.get("shadow"):
         cv.restore()
 
 

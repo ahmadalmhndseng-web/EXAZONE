@@ -16,6 +16,8 @@ brief (every field optional):
   In the "app_pop" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see pop_director).
   In the "space" style also: scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see space_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
+  clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
+            from a camera that stands still; pixels of the footage, edge = a line under it such as the front of a shelf
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re

@@ -147,3 +147,39 @@ def test_every_kind_of_layer_is_tested_and_the_same_every_time():
     assert {L["type"] for L in LAYERS.values()} == set(space.LAYERS)
     for L in LAYERS.values():
         assert np.array_equal(drawn(L, 1.0), drawn(L, 1.0))
+
+
+def test_the_light_leaves_the_speaker_as_filmed_and_makes_no_edge():
+    from mfs_comp.stack import compose, lit
+    r = np.random.default_rng(1)
+    plate = r.random((480, 270, 3)).astype(np.float32)
+    alpha = np.zeros((480, 270), np.float32)
+    alpha[180:, 80:190] = 1
+    fx = {"darken": 0.7, "blur": 8, "light_x": 540, "light_y": 1050, "light_r": 600}
+    out = compose(plate, alpha, None, None, {"background_fx": fx}, {}, 0.25)
+    assert np.allclose(out[230:300, 110:160], plate[230:300, 110:160], atol=1e-3)  # the face
+    assert out[:40].mean() < 0.4 * plate[:40].mean()
+    even = lit(np.ones((480, 270, 3), np.float32), alpha, fx, 0.25)[..., 0]
+    assert max(np.abs(np.diff(even, axis=0)).max(), np.abs(np.diff(even, axis=1)).max()) < 0.03  # nothing shows where the person ends
+    assert lit(plate, alpha, {**fx, "darken": 0, "blur": 0}, 0.25) is plate
+
+
+def test_a_burned_in_title_comes_off_and_the_shelf_is_back():
+    import cv2
+    from mfs_roto import clean
+    room = np.zeros((300, 400, 3), np.uint8)
+    for x in range(0, 400, 20):  # books standing on a shelf
+        room[:150, x:x + 20] = np.random.default_rng(x).integers(70, 200, 3)
+    room[150:] = (190, 150, 90)
+    film = room.copy()
+    ink = cv2.putText(np.zeros((300, 400), np.uint8), "TITLE", (90, 146), cv2.FONT_HERSHEY_SIMPLEX, 1.6, 255, 2)
+    film[cv2.dilate(ink, np.ones((7, 7), np.uint8)) > 100] = 0  # white with a black outline, as the apps write it
+    film[ink > 100] = 255
+    box = [70, 90, 330, 170]
+    patch = clean.restore([film] * 5, box, [[70, 150], [330, 150]])
+    out = clean.put((film * 0.9).astype(np.uint8), patch, box)
+    miss = np.abs(out.astype(int) - room * 0.9).max(-1)
+    assert np.abs(film.astype(int) - room).max(-1).max() > 120 and np.percentile(miss[90:170, 70:330], 97) < 45 and miss[:, :60].max() < 2
+    person = np.zeros((300, 400), np.float32)
+    person[:, 200:] = 1
+    assert np.array_equal(clean.put(film, patch, box, person)[:, 205:], film[:, 205:])

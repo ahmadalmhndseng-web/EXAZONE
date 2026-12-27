@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 
 from mfs_comp import placement
-from mfs_comp.stack import crop_matrix, fx_at
+from mfs_comp.stack import crop_matrix, fx_at, lit
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
@@ -150,7 +150,6 @@ def layout(project, tl):
     out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
     fps, n = tl["canvas"]["fps"], tl["duration_frames"]
     r = Renderer(project, tl, 270 if W < H else 480)
-    r.rim = False
     r.prepare()
     behind, k = set(T.behind(tl)), r.w / W
     texts = [x for x in tl["layers"] if x["type"] in ("text", "captions") and x.get("enabled", True)]
@@ -193,6 +192,9 @@ def layout(project, tl):
         f = min(n - 1, int((x["attach"] if x.get("attach") is not None else (a + b) / 2) * fps))
         _, plate, alpha = next(iter(r.plates(f, f + 1, force_matte=x["id"] in behind)))
         x0, y0, x1, y1 = (int(max(0, v * k)) for v in box)
+        fx = fx_at(r.video.get("background_fx"), f / fps) or {}
+        if "light_x" in fx:
+            plate = lit(plate, alpha, fx, r.scale)
         zone = plate[y0:max(y1, y0 + 1), x0:max(x1, x0 + 1)]
         if x["id"] in behind and alpha is not None:
             vis, worst = placement.visibility(x, [alpha], W, H) if x["type"] in ("text", "space_big") else (1, 1)
@@ -208,7 +210,7 @@ def layout(project, tl):
         bg = _rgb(x["box"]["color"]) if x.get("box") else zone.reshape(-1, 3).mean(0) if zone.size else np.zeros(3)
         ink = _rgb((x.get("gradient") or [x.get("color", "#ffffff")])[0])
         if x["id"] in behind and x["type"] in space.LAYERS:  # what is behind such type is darkened for it
-            bg = bg * (1 - (fx_at(r.video.get("background_fx"), f / fps) or {}).get("darken", 0))
+            bg = bg * (1 - (0 if "light_x" in fx else fx.get("darken", 0)))
         if x.get("shadow") and not x.get("box"):
             bg = bg * 0.72
         c = contrast(ink, bg)
