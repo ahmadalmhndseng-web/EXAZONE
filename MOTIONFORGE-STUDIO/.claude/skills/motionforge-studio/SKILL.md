@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Edits a client's footage into a finished reel or ad with MotionForge Studio - shows 12 numbered styles on the client's own video first, waits for a choice, then cuts pauses, puts type behind the speaker as a separate layer, adds Arabic or English captions, graphics, music and effects, checks itself, and exports MP4 plus an editable layered project after approval. Use it whenever someone uploads a talking video or silent clips and wants them edited, asks which styles are available, wants text behind the person, a reel, a shop or product ad, changes to such an edit, or a reference video taken apart frame by frame, even if they never name the studio. Arabic requests such as "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "سوي اعلان من هذا الفيديو", "الكلام خلف المتحدث", "حلل هذا المرجع", "صدر الفيديو" belong here too.
+description: Edits a client's footage into a finished reel or ad with MotionForge Studio - shows 13 numbered styles on the client's own video first, waits for a choice, then cuts pauses, puts type behind the speaker as a separate layer or turns the video into cut-paper collage motion graphics, adds Arabic or English captions, graphics, music and effects, checks itself, and exports MP4 plus an editable layered project after approval. Use it whenever someone uploads a talking video or silent clips and wants them edited, asks which styles are available, wants text behind the person, a reel, a shop or product ad, changes to such an edit, or a reference video taken apart frame by frame, even if they never name the studio. Arabic requests such as "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "سوي اعلان من هذا الفيديو", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو" belong here too.
 ---
 
 # MotionForge Studio
@@ -38,7 +38,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 12 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 13 styles on their own footage in
 about a minute and a half. Send the picture, recommend two or three with the reason (see `references/styles.md`), and ask in the same message for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
 
@@ -53,13 +53,13 @@ $MFS preview P
 ```
 
 `--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
-For style 1 (`scene`) read its section in `references/styles.md`: it needs a brief file to be at its best.
+For styles 1 (`scene`) and 13 (`collage`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Prices, phone numbers, offers and addresses come from the footage or the person. If one is missing, leave it out and say so.
 
 ## 5. Check it yourself, then send it
 
-Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person. Check:
+Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in style 13: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;
 * each big word can still be read, including the dots: an Arabic word with a dot hidden or added is a different word;

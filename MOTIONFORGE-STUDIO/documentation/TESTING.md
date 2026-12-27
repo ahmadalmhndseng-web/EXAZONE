@@ -22,7 +22,7 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Final MP4 | against the direct render | 41 dB PSNR |
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
 | `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |
-| 12 styles, 4 shapes | full edit, render and checks on real footage | all pass |
+| 13 styles, 4 shapes | full edit, render and checks on real footage | all pass |
 | Speed | 13.1 s vertical video, 1080x1920 | analysis and edit 30 s, preview 15 s, final 33 s, layers 194 s |
 
 Each word-timing figure comes from one short clip, and the start offset was calibrated on those same clips, so expect

@@ -7,6 +7,7 @@
 | Change the words | `mfs set P hero-1 text "كلمات جديدة"` |
 | Another colour | `mfs set P hero-1 color "#ffcc00"` |
 | Bigger, higher | `mfs set P hero-1 size 180`, `mfs set P hero-1 y 420` (pixels of a 1080x1920 frame) |
+| Change a word in style 13 | `mfs set P scene-3 words.0.text "كلمة"` |
 | In front of / behind the speaker | `mfs move P hero-1 front`, `mfs move P hero-1 behind-subject` |
 | The type must not touch the speaker at all | `mfs edit P --behind clear` |
 | Type stays longer | `mfs set P hero-1 end 4.2` (seconds) |

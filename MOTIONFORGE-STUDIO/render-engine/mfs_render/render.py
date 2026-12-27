@@ -1,4 +1,5 @@
 """Render a timeline: stills, previews, finals and the layered package."""
+import contextlib
 import functools
 import multiprocessing as mp
 import os
@@ -15,6 +16,7 @@ from mfs_comp import effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
+from mfs_motion import collage, collage_scenes
 from mfs_isolation.matting import MatteStore, matte_size
 from mfs_project.project import Project
 from mfs_roto.refine import Refiner, apply_shapes
@@ -39,6 +41,10 @@ class Renderer:
         on = lambda xs: [x for x in xs if x.get("enabled", True) and x["type"] not in ("video", "subject")]
         self.back = on(tl["layers"][1:i]) if self.subject else []
         self.front = on(tl["layers"][i:]) if self.subject else on(tl["layers"][1:])
+        self.scenes = [x for x in [*self.back, *self.front] if x["type"] == "collage"]  # each fills the frame
+        self.back, self.front = ([x for x in xs if x["type"] != "collage"] for xs in (self.back, self.front))
+        self.order = [x["id"] for x in tl["layers"]]
+        self.source_px = (None, None, None)
         self.effects = [x for x in self.front if x["type"] == "fx"]
         self.grader = grade.Grader(self.video.get("look", "clean"), self.w, self.h)
         self.canvas_back, self.canvas_front = (stack.Canvas(self.w, self.h, c["w"]) for _ in range(2))
@@ -58,12 +64,52 @@ class Renderer:
         return img
 
     # --- mattes ---
+    @functools.lru_cache(maxsize=32)
+    def _print(self, name, colours, dots):
+        px = self._asset(name).toarray(colorType=skia.kRGBA_8888_ColorType)
+        return collage_scenes.photo_print(px.astype(np.float32) / 255, colours, dots=dots)
+
+    # --- scenes of the collage style ---
+    def scene_at(self, t):
+        return next((x for x in reversed(self.scenes) if x["start"] <= t < x["end"]), None)
+
+    def _person(self, x, px):
+        """The cut-out a scene shows, from (source, picture, matte) as they are in the footage."""
+        source, rgb, alpha = px
+        if x["kind"] not in ("speaker", "photo") or rgb is None or source not in x["box"]:
+            return None
+        pal = collage_scenes.Pal(x["colors"])
+        if x["kind"] == "speaker" and alpha is not None:
+            return collage_scenes.cut_out(rgb, alpha, x["box"][source], x["tone"], pal, self.scale)
+        return collage_scenes.footage_print(rgb, x["box"][source], pal, self.scale)
+
+    @functools.lru_cache(maxsize=2)
+    def _last(self, ident, words):
+        """The last picture of the scene before one that tears it open."""
+        x = next(x for x in self.scenes if x["id"] == ident)
+        old = max((y for y in self.scenes if y["end"] <= x["start"] + 1e-3 and y is not x), key=lambda y: y["end"], default=None)
+        if old is None:
+            return None
+        f, keep = max(0, int(round(old["end"] * self.fps)) - 1), self.source_px
+        next(iter(self.plates(f, f + 1, skip=True)))
+        who, self.source_px = self._person(old, self.source_px), keep
+        return collage_scenes.last_picture(old, (self.tl["canvas"]["w"], self.tl["canvas"]["h"]), self.scale, who, self._print, words)
+
+    def scene(self, x, f, words=True):
+        """Scene x at timeline frame f, as float RGB. The footage of that frame must have been read last."""
+        t, size = f / self.fps - x["start"], (self.tl["canvas"]["w"], self.tl["canvas"]["h"])
+        before = self._last(x["id"], words) if x.get("enter") == "tear" and t < 0.5 else None
+        px = collage_scenes.frame(x, max(t, 0.0), size, self.scale, self._person(x, self.source_px), self._print, words, before, seed=f)
+        return px[:self.h, :self.w].astype(np.float32) / 255
+
     def needs_matte(self, seg):
         if not self.subject:
             return False
         if self.video.get("background_fx") or self.subject.get("outline"):
             return True
         a, b = seg["start"] / self.fps, (seg["start"] + T.length(seg)) / self.fps
+        if any(x["kind"] == "speaker" and x["start"] < b and x["end"] > a for x in self.scenes):
+            return True
         return any(x["start"] < b and x["end"] > a for x in self.back)
 
     def prepare(self, everything=False, say=lambda m: None):
@@ -95,7 +141,7 @@ class Renderer:
         return pic
 
     # --- frames ---
-    def _segment(self, seg, a, b, matte):
+    def _segment(self, seg, a, b, matte, skip=False):
         """Yield (timeline frame, graded plate, alpha or None) for local frames [a, b) of a segment."""
         n, info = seg["out"] - seg["in"], self.info(seg["source"])
         w, h = info["width"], info["height"]
@@ -116,9 +162,13 @@ class Renderer:
                 rgb = next(frames)
                 if matte:
                     al = apply_shapes(refine(next(alphas)), shapes, seg["in"] + min(i, n - 1))
+            if skip and self.scene_at((seg["start"] + i + 1e-4) / self.fps):  # a scene hides the plate; it only needs the footage
+                self.source_px = (seg["source"], rgb, al)
+                yield seg["start"] + i, None, None
+                continue
             m, s = stack.crop_matrix(seg, min(i, n - 1), w, h, self.w, self.h)
             pic = stack.sharpen(stack.warp(rgb, m, s, self.w, self.h), s)
-            alpha = None
+            alpha, self.source_px = None, (seg["source"], rgb, al)
             if matte:
                 mm = m.copy()
                 mm[0, 0] /= mk
@@ -126,25 +176,33 @@ class Renderer:
                 alpha = np.clip(stack.warp(al, mm, s / mk, self.w, self.h), 0, 1)
             yield seg["start"] + i, self.grader(pic, seg["start"] + i), alpha
 
-    def plates(self, a, b, force_matte=False):
+    def plates(self, a, b, force_matte=False, skip=False):
         for seg in self.tl["segments"]:
             s, e = max(a, seg["start"]), min(b, seg["start"] + T.length(seg))
             if s < e:
-                yield from self._segment(seg, s - seg["start"], e - seg["start"], force_matte or self.needs_matte(seg))
+                yield from self._segment(seg, s - seg["start"], e - seg["start"], force_matte or self.needs_matte(seg), skip)
 
     def frames(self, a, b):
         """Finished frames [a, b) as uint8 RGB."""
-        for f, plate, alpha in self.plates(a, b):
+        for f, plate, alpha in self.plates(a, b, skip=True):
             t = (f + 1e-4) / self.fps
+            on = self.scene_at(t)
+            above = [x for x in self.front if on is None or self.order.index(x["id"]) > self.order.index(on["id"])]
             view, video = self.view(f, plate), {"background_fx": stack.fx_at(self.video.get("background_fx"), t)}
+            live = [e for e in self.effects if e["start"] <= t < e["end"] and e in above]
+            if on and not live:
+                pic = self.scene(on, f)
+                if (px := self.canvas_front.draw([x for x in above if x["type"] != "fx"], t, self.ctx, view)) is not None:
+                    pic = stack.over(pic, px)
+                yield np.rint(np.clip(pic, 0, 1) * 255).astype(np.uint8)
+                continue
             back = self.canvas_back.draw(self.back, t, self.ctx, view)
-            live = [e for e in self.effects if e["start"] <= t < e["end"]]
             if not live:
                 front = self.canvas_front.draw([x for x in self.front if x["type"] != "fx"], t, self.ctx, view)
                 yield np.rint(stack.compose(plate, alpha, back, front, video, self.subject, self.scale) * 255).astype(np.uint8)
                 continue
-            pic, todo = stack.compose(plate, alpha, back, None, video, self.subject, self.scale), []
-            for x in [*self.front, None]:  # an effect changes everything stacked below it
+            pic, todo = self.scene(on, f) if on else stack.compose(plate, alpha, back, None, video, self.subject, self.scale), []
+            for x in [*above, None]:  # an effect changes everything stacked below it
                 if x is not None and x["type"] != "fx":
                     todo.append(x)
                     continue
@@ -180,8 +238,11 @@ def _moved(r, px, t, above=None):
     return np.rint(np.clip(f, 0, 1) * 255).astype(np.uint8)
 
 
-def _layer(root, tl, ident, out):
-    """One layer to a ProRes file. Returns its (start, end) frames."""
+def _layer(root, tl, ident, out, words=None):
+    """One layer to a ProRes file. Returns its (start, end) frames.
+
+    words: for a collage scene, a second file for its words, so that both can be drawn in one go.
+    """
     r = Renderer(Project(root), tl)
     n = tl["duration_frames"]
     if ident == "plate":
@@ -199,6 +260,14 @@ def _layer(root, tl, ident, out):
         return 0, n
     x = T.layer(tl, ident)
     a, b = int(np.ceil(x["start"] * r.fps - 1e-3)), min(n, int(np.ceil(x["end"] * r.fps - 1e-3)))
+    if x["type"] == "collage":
+        with FrameWriter(out, r.w, r.h, r.fps, "prores422") as wr, FrameWriter(words, r.w, r.h, r.fps, "prores4444s") if words else contextlib.nullcontext() as wr2:
+            for f, _, _ in r.plates(a, b, skip=True):
+                clean = np.rint(r.scene(x, f, words=False) * 255).astype(np.uint8)
+                wr.write(clean)
+                if words:
+                    wr2.write(collage.lift(np.rint(r.scene(x, f) * 255).astype(np.uint8), clean))
+        return a, b
     with FrameWriter(out, r.w, r.h, r.fps, "prores4444") as wr:
         for f, plate in ((f, p) for f, p, _ in r.plates(a, b)) if x.get("adaptive") else ((f, None) for f in range(a, b)):
             px = r.canvas_front.draw([x], (f + 1e-4) / r.fps, r.ctx, r.view(f, plate))
@@ -278,15 +347,22 @@ def export_package(project, tl, say=lambda m: None):
     order = [("plate", "plate")]
     for x in tl["layers"][1:]:
         if x.get("enabled", True) and x["type"] != "fx":  # effects are already in the layers they change
-            order.append(("subject", "subject") if x["type"] == "subject" else (x["id"], x["id"]))
+            if x["type"] == "collage":  # its words are a layer of their own
+                order += [(x["id"], x["id"]), *([(f"{x['id']} words", None)] if x["words"] else [])]
+            else:
+                order.append(("subject", "subject") if x["type"] == "subject" else (x["id"], x["id"]))
     pool, _ = _pool(project.config)
     say(f"writing {len(order)} layers")
     clips = []
     with pool:
         jobs = []
-        for i, (label, ident) in enumerate(order):
-            f = folder / f"{i:02d}_{''.join(ch if ch.isalnum() else '_' for ch in label)}.mov"
-            jobs.append((label, f, pool.submit(_layer, project.root, tl, ident, f)))
+        files = [folder / f"{i:02d}_{''.join(ch if ch.isalnum() else '_' for ch in label)}.mov" for i, (label, _) in enumerate(order)]
+        for i, ((label, ident), f) in enumerate(zip(order, files)):
+            if ident is None:  # written together with the scene below it
+                jobs.append((label, f, jobs[-1][2]))
+                continue
+            words = files[i + 1] if i + 1 < len(order) and order[i + 1][1] is None else None
+            jobs.append((label, f, pool.submit(_layer, project.root, tl, ident, f, words)))
         for label, f, j in jobs:
             a, b = j.result()
             clips.append((label, f"layers/{f.name}", a, b))

@@ -1,0 +1,29 @@
+{
+  "id": "collage",
+  "directing": "collage",
+  "label_ar": "كولاج موشن",
+  "description": "Cut-paper motion graphics: the speaker as a talking black and white paper print, every phrase as big type on its own word, product cut-outs, orbiting chips for amounts, torn paper, and a camera that flies between scenes",
+  "fonts": {
+    "display": "rakkas:400 / montserrat:900",
+    "body": "ibm-plex-sans-arabic:700"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#ffe11a",
+    "accent2": "#f4b90b",
+    "bg": "#1a4fa6",
+    "deep": "#040a18",
+    "ink": "#070d1c",
+    "paper": "#f2ecdc"
+  },
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.28, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.2},
+  "scenes": {"shortest": 1.9, "longest": 3.6},
+  "hero": {"anim_in": "slam", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "mask_up", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["tear", "zoom", "whip", "zoom", "side", "whip"]},
+  "sfx": {"hero": "pop", "cut": "whoosh", "caption": null},
+  "music": {"mood": "cinematic", "gain_db": -11, "duck_db": -8}
+}

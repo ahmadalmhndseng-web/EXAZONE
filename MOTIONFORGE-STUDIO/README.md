@@ -40,7 +40,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -50,6 +50,10 @@ Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. 
 * In a `--brief` file, `products` come out from behind the person when models or colours are mentioned: `[{"asset": "photo1"}]` for
   your photos (`mfs add P a.png --as photo1`), or `[{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}]` for a drawn laptop.
   `call`: `{"title", "subtitle"}` shows an incoming call when contacting is mentioned.
+
+`collage` turns the video into cut-paper motion graphics: the speaker as a talking paper print, every phrase as big type on its own word, and a
+scene for products, amounts and the address. `--colors "#type,#background"` takes the client's colours, `--place "area|building"` the address that is
+said; `products`, `chat` and `badge` come from the brief. `mfs set P scene-3 words.0.text "..."` changes a word.
 
 ## Learn from a reference
 

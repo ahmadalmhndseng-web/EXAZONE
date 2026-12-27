@@ -12,6 +12,7 @@ from mfs_comp.stack import crop_matrix
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
+from mfs_motion import collage_scenes
 from mfs_render.render import Renderer
 from mfs_roto.refine import matte_report
 from mfs_timeline import timeline as T
@@ -63,6 +64,86 @@ def _seen(r, x, a, b, box):
     return out
 
 
+def _scenes(project, tl, r):
+    """The same questions for the words of collage scenes, which the scene draws itself."""
+    out, W, H, fps = [], tl["canvas"]["w"], tl["canvas"]["h"], tl["canvas"]["fps"]
+    hit = lambda p, q: max(0, min(p[2], q[2]) - max(p[0], q[0])) * max(0, min(p[3], q[3]) - max(p[1], q[1]))
+    count = heads = 0
+    for x in r.scenes:
+        ws = []
+        for q in x["words"]:
+            a, b = q["t"], min(q.get("end", 1e9), x["end"] - x["start"])
+            box = collage_scenes.to_frame(collage_scenes.word_box(q), (W, H))
+            ws.append((q, a, b, box))
+            count += 1
+            name = f"'{q['text']}' in {x['id']}"
+            if box[0] < 0 or box[1] < 0 or box[2] > W or box[3] > H:
+                out.append(item("text in frame", "fail", f"{name} runs out of the picture"))
+            elif box[0] < 0.02 * W or box[2] > 0.98 * W or (H > 1.5 * W and (box[1] < 0.04 * H or box[3] > 0.87 * H)) or box[1] < 0.02 * H or box[3] > 0.98 * H:
+                out.append(item("safe area", "warn", f"{name} is close to the edge, where apps draw their buttons"))
+            if b - a < 0.25 or (len(q["text"]) / (b - a) > 27 and b - a < 1.5):
+                out.append(item("reading speed", "warn", f"{name} is on screen for only {max(b - a, 0):.2f}s"))
+        for i, (q, a, b, box) in enumerate(ws):
+            for q2, a2, b2, box2 in ws[i + 1:]:
+                small = min((k[2] - k[0]) * (k[3] - k[1]) for k in (box, box2))
+                if max(a, a2) + 0.05 < min(b, b2) and hit(box, box2) > 0.15 * small:
+                    out.append(item("overlap", "warn", f"'{q['text']}' and '{q2['text']}' overlap in {x['id']}"))
+        # what the words do to the picture, on the picture itself
+        dur = x["end"] - x["start"]
+        for t in sorted({round(min(b - 0.1, max(a + 0.4, (a + b) / 2), dur - 0.32), 2) for _, a, b, _ in ws if b - a > 0.45}):
+            f = int(round((x["start"] + t) * fps))
+            if f >= tl["duration_frames"] or t <= 0:
+                continue
+            next(iter(r.plates(f, f + 1)))
+            full, clean = r.scene(x, f), r.scene(x, f, words=False)
+            for q, a, b, _ in ws:
+                if not a + 0.35 <= t <= b - 0.02:
+                    continue
+                z = r.w / W * collage_scenes.stage(W, H)["zoom"]
+                lift = collage_scenes.stage(W, H)["lift"]
+                u = collage_scenes.word_box(q)
+                x0, x1 = (int(np.clip(r.w / 2 + v * z, 0, r.w)) for v in (u[0], u[2]))
+                y0, y1 = (int(np.clip(r.h / 2 + (v - lift) * z, 0, r.h)) for v in (u[1], u[3]))
+                p, c = full[y0:y1, x0:x1].reshape(-1, 3), clean[y0:y1, x0:x1].reshape(-1, 3)
+                d = np.abs(p - c).max(1) if len(p) else np.zeros(1)
+                ink = d > max(0.2, 0.6 * float(np.percentile(d, 98)))
+                if ink.mean() < 0.03:
+                    out.append(item("contrast", "warn", f"'{q['text']}' in {x['id']} can hardly be seen"))
+                    continue
+                v = contrast(np.median(p[ink], 0), np.median(c[ink], 0))
+                lum = lambda z: np.where(z <= 0.04045, z / 12.92, ((z + 0.055) / 1.055) ** 2.4) @ [0.2126, 0.7152, 0.0722] + 0.05
+                e, g = lum(p[ink]), lum(c[ink])
+                lost = float((np.maximum(e, g) / np.minimum(e, g) < 1.8).mean())  # part of the letters that melts into what is behind
+                if v >= 2.5 and lost > 0.2:
+                    out.append(item("contrast", "warn", f"{lost:.0%} of '{q['text']}' in {x['id']} is on something as light as itself"))
+                if v < 2.5:
+                    out.append(item("contrast", "warn", f"'{q['text']}' in {x['id']} is hard to read on its background (contrast {v:.1f}:1)"))
+        if x["kind"] == "speaker":
+            P = collage_scenes.person_box(x, (W, H))
+            for s in tl["segments"]:
+                a = jsonio.load(project.path("analysis", f"{s['source']}.json"))
+                if s["source"] not in x["box"] or not s["start"] < x["end"] * fps or not s["start"] + T.length(s) > x["start"] * fps:
+                    continue
+                bx, i = x["box"][s["source"]], a["info"]
+                at = lambda u, v: (P[0] + (u / i["width"] - bx[0]) / (bx[2] - bx[0]) * (P[2] - P[0]), P[1] + (v / i["height"] - bx[1]) / (bx[3] - bx[1]) * (P[3] - P[1]))
+                for face in a["faces"]:
+                    t = (s["start"] + face["f"] - s["in"]) / fps - x["start"]
+                    if s["in"] <= face["f"] < s["out"] and 0 <= t < dur:
+                        fx, fy, fw, fh = face["box"]
+                        q0 = collage_scenes.to_frame([*at(fx, fy), *at(fx + fw, fy + fh)], (W, H))
+                        heads += 1
+                        for q, wa, wb, box in ws:
+                            if wa <= t < wb and hit(box, q0) > 0.12 * (q0[2] - q0[0]) * (q0[3] - q0[1]):
+                                out.append(item("face covered", "warn", f"'{q['text']}' covers the face in {x['id']}"))
+    if count and not any(i["check"] == "contrast" for i in out):
+        out.append(item("contrast", "pass", "the words of every scene stand out from it"))
+    if heads and not any(i["check"] == "face covered" for i in out):
+        out.append(item("face covered", "pass", "no text covers the face"))
+    if count and not any(i["check"] == "text in frame" for i in out):
+        out.append(item("text in frame", "pass", f"{count} lines of type in {len(r.scenes)} scenes are inside the picture"))
+    return list({(i["check"], i["message"]): i for i in out}.values())
+
+
 def layout(project, tl):
     """Text inside the frame and safe area, readable speed, contrast, visible behind the person, clear of the face."""
     out, W, H = [], tl["canvas"]["w"], tl["canvas"]["h"]
@@ -80,6 +161,7 @@ def layout(project, tl):
         for a, b, box, words in moments:
             if x.get("scale", 1) == 1 and not x.get("keyframes"):
                 boxes.append((x, a, b, box, words))
+    out += _scenes(project, tl, r)
     for x, a, b, box, words in boxes:
         name, seen = f"'{words}'", _seen(r, x, a, b, box)
         if any(q[0] < 0 or q[1] < 0 or q[2] > W or q[3] > H for q in seen):
@@ -88,7 +170,7 @@ def layout(project, tl):
             out.append(item("safe area", "warn", f"{name} is close to the edge, where apps draw their buttons"))
         if len(words) / max(b - a, 0.01) > 27 and b - a < 1.5:
             out.append(item("reading speed", "warn", f"{name} is on screen for only {b - a:.2f}s"))
-    if not any(i["check"] == "text in frame" for i in out):
+    if boxes and not any(i["check"] == "text in frame" and i["level"] == "fail" for i in out):
         out.append(item("text in frame", "pass", f"{len(boxes)} text moments are inside the picture"))
     for x, a, b, box, words in boxes:  # overlaps between different layers in front
         for x2, a2, b2, box2, words2 in boxes:
@@ -180,7 +262,7 @@ def file(project, tl, path, final=False):
     black = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", log)
     out.append(item("black frames", "fail" if black else "pass", "black at " + ", ".join(f"{a}-{b}s" for a, b in black) if black else "none"))
     froze = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", log)]
-    card = min((x["start"] for x in tl["layers"] if x["type"] == "end_card" and x.get("enabled", True)), default=dur)
+    card = min((x["start"] for x in tl["layers"] if x["id"] == "end-card" and x.get("enabled", True)), default=dur)
     froze = [x for x in froze if x < card]  # an end card is meant to hold still
     if froze:
         out.append(item("frozen picture", "warn", "picture stands still from " + ", ".join(f"{x:.1f}s" for x in froze)))

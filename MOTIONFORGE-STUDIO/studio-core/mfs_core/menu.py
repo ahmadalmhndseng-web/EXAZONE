@@ -15,7 +15,7 @@ from . import jsonio
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -45,6 +45,10 @@ def pick(which):
 def best_moment(tl):
     """The second at which most of the big type is on screen; the first of them if there are several."""
     end = tl["duration_frames"] / tl["canvas"]["fps"]
+    paper = [x for x in tl["layers"] if x.get("type") == "collage"]
+    if paper:  # the scene with the most words up at once, once they have landed
+        up = lambda x, t: sum(q["t"] + 0.45 <= t <= q.get("end", 99) for q in x["words"]) + 0.5 * (x["kind"] == "speaker")
+        return max((x["start"] + t for x in paper for t in np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
     big = [x for x in tl["layers"] if x["id"].startswith("hero")]
     times = [max(x["start"], x["end"] - 0.4) for x in big]
     if not times:

@@ -27,7 +27,7 @@ def _brief(p, a):
     b = p.data["brief"]
     if a.brief:
         b.update(jsonio.load(a.brief))
-    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind"):
+    for k in ("style", "aspect", "headline", "language", "name", "role", "badge", "music", "behind", "place", "colors"):
         if (v := getattr(a, k)) is not None:
             b[k] = menu.pick(v)[0][1] if k == "style" and v.isdigit() else v
     if a.keywords:
@@ -70,7 +70,7 @@ def main(argv=None):
     c.add_argument("project")
     briefed.append(c)
     for c in briefed:
-        for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music"):
+        for o in ("style", "aspect", "headline", "keywords", "language", "name", "role", "badge", "cta", "cta-button", "cta-handle", "music", "place", "colors"):
             c.add_argument(f"--{o}")
         c.add_argument("--behind", choices=["overlap", "clear"], help="type behind the person: partly covered, or fully separate")
         c.add_argument("--max-duration", type=float)
@@ -185,7 +185,7 @@ def _run(a):
         tl = doc.load()
         behind = set(T.behind(tl))
         for x in reversed(tl["layers"]):
-            what = x.get("text") or x.get("headline") or x.get("title") or ""
+            what = x.get("text") or x.get("headline") or x.get("title") or " / ".join(f"[{i}] {q['text']}" for i, q in enumerate(x.get("words", []))) or ""
             when = f"{x['start']:6.2f}-{x['end']:6.2f}" if "start" in x else " " * 13
             print(f"{x['id']:22} {x['type']:12} {when} {'behind person ' if x['id'] in behind else ''}{'(off) ' if not x.get('enabled', True) else ''}{what}")
     elif a.cmd == "undo":

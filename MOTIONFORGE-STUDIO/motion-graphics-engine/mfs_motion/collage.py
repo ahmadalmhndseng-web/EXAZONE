@@ -3,6 +3,8 @@
 Pictures are float RGBA arrays (0-1, straight alpha). A World places them by depth and photographs them; finish() adds the light.
 """
 import math
+import weakref
+from collections import OrderedDict
 from functools import lru_cache
 
 import cv2
@@ -316,16 +318,44 @@ def _backdrop(w, h, deep, lit, centre, reach):
     return (rgb(deep) * (1 - k) + rgb(lit) * k).astype(np.float32)
 
 
-class World:
-    """cam: (x, y, zoom). An element at depth z (0 = the plane of the type, + further, - nearer) moves less or more than the camera."""
+_COPIES = OrderedDict()  # (picture, level) -> its premultiplied copy, for pictures that are drawn frame after frame
 
-    def __init__(self, w=1080, h=1920, cam=(0, 0, 1.0), deep="#040a18", lit="#12397e", centre=(0.5, 0.46), reach=0.62):
-        self.w, self.h, self.cam = w, h, cam
+
+def _smaller(im, level):
+    """The picture with premultiplied alpha, halved `level` times."""
+    key = (id(im), level)
+    if key in _COPIES:
+        _COPIES.move_to_end(key)
+        return _COPIES[key][1]
+    if level:
+        a = _smaller(im, level - 1)
+        out = cv2.resize(a, (max(1, a.shape[1] // 2), max(1, a.shape[0] // 2)), interpolation=cv2.INTER_AREA)
+    else:
+        out = np.empty(im.shape, np.float32)
+        np.multiply(im[..., :3], im[..., 3:], out=out[..., :3], casting="unsafe")
+        out[..., 3] = im[..., 3]
+    _COPIES[key] = (weakref.ref(im, lambda _, k=key: _COPIES.pop(k, None)), out)  # a picture that is gone takes its copies with it
+    while len(_COPIES) > 90:
+        _COPIES.popitem(last=False)
+    return out
+
+
+class World:
+    """cam: (x, y, zoom). An element at depth z (0 = the plane of the type, + further, - nearer) moves less or more than the camera.
+
+    unit: pixels of this picture per unit of the scene. The same scene is drawn smaller for a preview by lowering it.
+    """
+
+    def __init__(self, w=1080, h=1920, cam=(0, 0, 1.0), deep="#040a18", lit="#12397e", centre=(0.5, 0.46), reach=0.62, unit=1.0, cover=False):
+        self.w, self.h, self.unit = w, h, unit
+        self.cam = (cam[0], cam[1], cam[2] * unit)
+        self.cover = np.zeros((h, w), np.float32) if cover else None  # where anything has been placed
         self.px = _backdrop(w, h, deep, lit, tuple(centre), reach).copy()
 
     def add(self, im, x=0, y=0, z=0.0, scale=1.0, rot=0, alpha=1.0, blur=0.0, glow=0.0, tint=None, shadow=0.0, spread=26, smear=(0, 0)):
         """Place a picture with its middle at x, y (pixels from the middle of the frame). smear: motion blur in pixels, across and down."""
         cx, cy, zoom = self.cam
+        blur, spread, smear = blur * self.unit, spread * self.unit, (smear[0] * self.unit, smear[1] * self.unit)
         f = zoom / (1 + z)
         k, g = scale * f, math.radians(rot)
         if k <= 1e-3 or alpha <= 0:
@@ -341,10 +371,11 @@ class World:
         if x1 - x0 < 8 or y1 - y0 < 8:
             return self
         size, spot = (x1 - x0, y1 - y0), self.px[y0:y1, x0:x1]
-        m = np.array([[c, -s, px - x0 - c * w / 2 + s * h / 2], [s, c, py - y0 - s * w / 2 - c * h / 2]], np.float32)
-        pre = np.dstack([im[..., :3] * im[..., 3:], im[..., 3]]).astype(np.float32)
-        if k < 0.6:  # keep fine print from shimmering when small
-            pre = cv2.GaussianBlur(pre, (0, 0), 0.42 / k)
+        pre = _smaller(im, max(0, math.ceil(math.log2(0.7 / k))))  # keeps fine print from shimmering when small
+        u, v = w / pre.shape[1], h / pre.shape[0]
+        # pixel middles stay where they are, whatever the size of the copy
+        m = np.array([[c * u, -s * v, px - x0 - c * w / 2 + s * h / 2 + c * (u - 1) / 2 - s * (v - 1) / 2],
+                      [s * u, c * v, py - y0 - s * w / 2 - c * h / 2 + s * (u - 1) / 2 + c * (v - 1) / 2]], np.float32)
         q = cv2.warpAffine(pre, m, size, flags=cv2.INTER_LINEAR if k < 1 else cv2.INTER_CUBIC)
         if blur > 0.3:
             q = cv2.GaussianBlur(q, (0, 0), blur)
@@ -362,6 +393,8 @@ class World:
             wide = cv2.GaussianBlur(small, (0, 0), spread / 4) * 0.75 + far_glow * 0.6
             spot = spot + np.float32(glow) * cv2.resize(wide, size, interpolation=cv2.INTER_CUBIC) * (1 - 0.6 * q[..., 3:])
         self.px[y0:y1, x0:x1] = spot * (1 - q[..., 3:]) + q[..., :3]
+        if self.cover is not None:
+            self.cover[y0:y1, x0:x1] = np.maximum(self.cover[y0:y1, x0:x1], q[..., 3])
         return self
 
     def beam(self, pts, c="#ffd21a", power=0.8, soft=14):
@@ -370,7 +403,7 @@ class World:
         q = [((x - cx) * f + self.w / 2, (y - cy) * f + self.h / 2) for x, y in pts]
         im = draw(self.w, self.h, lambda cv: cv.drawPath(skia.Path.Polygon([skia.Point(*p) for p in q], True), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(
             [skia.Point(q[0][0], q[0][1]), skia.Point(q[0][0], q[2][1])], [color(c, 0.95), color(c, 0.35)]))))
-        self.px = self.px + cv2.GaussianBlur(im[..., :3] * im[..., 3:], (0, 0), soft) * np.float32(power)
+        self.px = self.px + cv2.GaussianBlur(im[..., :3] * im[..., 3:], (0, 0), soft * self.unit) * np.float32(power)
         return self
 
 
@@ -404,10 +437,11 @@ def rush(p, zoom=0.0, move=(0, 0)):
 
 def finish(world, light=1.0, vignette=0.80, grain=0.018, bloom=0.32, split=0.0, negative=False, seed=0, zoom=0.0, move=(0, 0)):
     """Camera blur, bloom, colour split towards the edges, dark corners, grain. Returns an 8 bit BGR frame."""
-    p = np.clip(rush(world.px, zoom, move) * np.float32(light), 0, 2)
+    u = world.unit
+    p = np.clip(rush(world.px, zoom, (move[0] * u, move[1] * u)) * np.float32(light), 0, 2)
     h, w = p.shape[:2]
     small = cv2.resize(np.clip(p - 0.62, 0, 1), (w // 4, h // 4), interpolation=cv2.INTER_AREA)
-    p = p + bloom * cv2.resize(cv2.GaussianBlur(small, (0, 0), 12) + cv2.GaussianBlur(small, (0, 0), 3) * 0.5, (w, h), interpolation=cv2.INTER_CUBIC)
+    p = p + bloom * cv2.resize(cv2.GaussianBlur(small, (0, 0), 12 * u) + cv2.GaussianBlur(small, (0, 0), 3 * u) * 0.5, (w, h), interpolation=cv2.INTER_CUBIC)
     if split:
         for i, k in ((0, 1 + split), (2, 1 - split)):
             m = np.float32([[k, 0, w / 2 * (1 - k)], [0, k, h / 2 * (1 - k)]])
@@ -419,3 +453,19 @@ def finish(world, light=1.0, vignette=0.80, grain=0.018, bloom=0.32, split=0.0, 
     if negative:
         p = 1 - p
     return (p[..., ::-1] * 255 + 0.5).astype(np.uint8)
+
+
+def lift(full, clean):
+    """The layer that turns `clean` into `full` with a normal blend: straight RGBA with the least alpha that still holds a legal colour."""
+    a, b = (np.asarray(x, np.float32) / 255 for x in (full, clean))
+    d = a - b
+    # inside soft light the difference is grain: smooth it there, and keep the edges of letters as they are
+    soft = cv2.GaussianBlur(d, (0, 0), 5)
+    k = np.clip((cv2.GaussianBlur(np.abs(d - soft).max(2), (0, 0), 3) - 0.012) / 0.02, 0, 1)[..., None]
+    d = soft + (d - soft) * k
+    base = cv2.GaussianBlur(b, (0, 0), 5)
+    base = base + (b - base) * k
+    al = np.where(d > 0, d / np.maximum(1 - base, 1e-3), -d / np.maximum(base, 1e-3)).max(2)
+    al = np.ceil(np.clip(np.where(al < 0.018, 0, al * 1.02), 0, 1) * 255) / 255
+    c = np.clip(base + d / np.maximum(al, 1 / 255)[..., None], 0, 1) * (al > 0)[..., None]
+    return np.rint(np.dstack([c, al]) * 255).astype(np.uint8)

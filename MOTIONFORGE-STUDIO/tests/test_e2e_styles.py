@@ -58,7 +58,13 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     warned = {i["check"] for i in report["items"] if i["level"] == "warn"}
     print(f"\n{name}: {len(tl['layers'])} layers, warnings: {sorted(warned)}")
     assert "face covered" not in warned
-    assert {"captions", "end-card", "person", "footage"} <= {x["id"] for x in tl["layers"]}
+    ids = {x["id"] for x in tl["layers"]}
+    assert {"end-card", "person", "footage"} <= ids
+    if styles()[name].get("directing") == "collage":  # its scenes carry the words
+        shown = " ".join(q["text"] for x in tl["layers"] if x["type"] == "collage" for q in x["words"]).split()
+        assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(shown)
+    else:
+        assert "captions" in ids
 
 
 @pytest.mark.slow

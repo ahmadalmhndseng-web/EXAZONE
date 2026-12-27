@@ -10,7 +10,7 @@ from mfs_core.errors import StudioError
 def test_every_style_has_its_own_lasting_number():
     rows = menu.numbered()
     assert [r[0] for r in rows] == list(range(1, len(styles()) + 1)) and {r[1] for r in rows} == set(styles())
-    assert (rows[0][1], rows[1][1], rows[11][1]) == ("scene", "viral", "retro")
+    assert (rows[0][1], rows[1][1], rows[11][1], rows[12][1]) == ("scene", "viral", "retro", "collage")
 
 
 def test_styles_are_picked_by_number_or_name():
@@ -33,7 +33,7 @@ def test_menu_shows_the_footage_in_each_style_and_changes_nothing(tmp_path, caps
     p = e2e.fresh(tmp_path, headline="سر|التسويق", style="minimal")
     pipeline.edit(p)
     before = {f: p.path(f).read_bytes() for f in ("project.json", "timeline.json")}
-    assert cli.main(["menu", str(p.root), "--only", "1,2,5"]) == 0
+    assert cli.main(["menu", str(p.root), "--only", "1,2,13"]) == 0
     e2e.keep_mattes(p)
     assert "2. viral" in capsys.readouterr().out
     assert before == {f: p.path(f).read_bytes() for f in before}
