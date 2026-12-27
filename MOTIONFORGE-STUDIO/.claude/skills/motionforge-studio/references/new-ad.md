@@ -63,7 +63,7 @@ The product or a mascot telling the story itself is the strongest idea for a fil
 |---|---|
 | someone talks in it | the normal way: `SKILL.md`, section 2 |
 | shots without talking | `$MFS new P shot1.mp4 shot2.mp4 --voice voice.mp3`: the shots lie under the voice in the order given, without their own sound, and change between words. Then menu, choice, edit as usual |
-| no footage | `$MFS new P --voice voice.mp3`: type, 3D pictures and the client's pictures only. Always style 14, so there is no menu: say so |
+| no footage | `$MFS new P --voice voice.mp3`: type, 3D pictures and the client's pictures only. Style 14, or 15 for an app, delivery or food ad with cut-out characters and pictures. There is no menu without footage: name the two and recommend one |
 
 ```bash
 $MFS new P --voice voice.mp3 --language ar --brief brief.json
@@ -75,7 +75,7 @@ $MFS edit P && $MFS preview P
 
 If they changed the text while recording, compare with what `analyze` printed first and correct `script.txt`.
 
-`brief.json` as for style 14 in `styles.md`, and for a film without footage above all:
+`brief.json` as for style 14 or 15 in `styles.md`, and for a film without footage above all:
 
 ```json
 {"products": [{"asset": "cup"}],
@@ -89,5 +89,5 @@ If they changed the text while recording, compare with what `analyze` printed fi
 * A picture item can name its scene, `"shot": "flat"` (also `arch`, `jump`), and a movement, `"act": "float"` for things, `"hop"` for happy characters. Pale pictures need `flat` or `arch`: on white they vanish.
 * Other shape than vertical: `--aspect 1:1` already with `new`, since the picture under the voice is made there.
 * No voice yet? Do not wait: a draft voice shows the rhythm, if a text-to-speech tool is at hand. Call it a draft, and swap it for theirs before export (a new project with the same brief).
-* The studio has no stock footage. What it has: 14 styles, a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces), and what the person sends. Say this
+* The studio has no stock footage. What it has: 15 styles, a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces), and what the person sends. Say this
   if they expect a library, and offer search words for free stock shots (Pexels, Pixabay) that they download and send.

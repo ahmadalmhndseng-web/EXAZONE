@@ -1,0 +1,28 @@
+{
+  "id": "app_pop",
+  "directing": "app_pop",
+  "label_ar": "موشن تطبيقات",
+  "description": "App ad in one brand colour and white that take turns: a ring of pictures bursts open, capsules turn into place, a phone swings through space, a number fills the frame, the delivery races past, a map with a pin, and the icon that opens into its name. Every scene is born from the last, on the word that is said",
+  "fonts": {
+    "display": "tajawal:900 / montserrat:900",
+    "body": "tajawal:700 / montserrat:700"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#7a3ff2",
+    "bg": "#7a3ff2",
+    "main": "#7a3ff2",
+    "light": "#fdfdfd",
+    "ink": "#2b2b33"
+  },
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.24, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 1.7},
+  "scenes": {"shortest": 1.3, "longest": 2.6},
+  "hero": {"anim_in": "pop", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "pop", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["gather", "drop", "close", "hole", "shrink"]},
+  "sfx": {"hero": "pop", "cut": "whoosh", "caption": null},
+  "music": {"mood": "bounce", "gain_db": -8, "duck_db": -5}
+}

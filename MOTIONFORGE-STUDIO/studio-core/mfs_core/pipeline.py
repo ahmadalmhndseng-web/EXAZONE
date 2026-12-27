@@ -79,7 +79,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion): mfs edit")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion) or 15 (app_pop): mfs edit")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)

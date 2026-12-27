@@ -36,7 +36,7 @@ mfs export projects/client1      # refused unless exactly this version was appro
 From a recorded voice instead of a talking video:
 
 ```bash
-mfs new projects/ad shot1.mp4 shot2.mp4 --voice voice.mp3   # the shots lie under the voice; leave them out for a film of type and pictures (style 14)
+mfs new projects/ad shot1.mp4 shot2.mp4 --voice voice.mp3   # the shots lie under the voice; leave them out for a film of type and pictures (style 14, or 15 for an app)
 mfs cutout tooth.jpg tooth.png                           # cut a drawing out of a green ground
 mfs character projects/ad tooth tooth.png --mouth 476,548,72 --eyes 312,438,54:640,438,54   # it speaks with the voice and blinks
 mfs analyze projects/ad
@@ -50,7 +50,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -68,6 +68,10 @@ said; `products`, `chat` and `badge` come from the brief. `mfs set P scene-3 wor
 `brand_motion` turns it into an agency-style brand film: two flat brand colours and white, one large word on every shot, the speaker cut out in front of
 it, 3D pictures of the studio's own for money, keys, ideas and buildings, a new way out of every scene (whip, dive into a letter, spin, doors, peel) and an
 end card that types the name. `--colors "#main,#second"`, `--brand` and `--footer` make it the client's.
+
+`app_pop` makes the ad of an app, a delivery or a food shop: the brand's colour and white in turns, a ring of pictures, capsules, a phone with the app's
+screen, a number that fills the frame, the delivery and its map, and an icon that opens into its name. The brief's `scenes` names each scene and the word it
+opens with (all options at the top of `studio-core/mfs_core/pop_director.py`); without them the words pick.
 
 ## Learn from a reference
 

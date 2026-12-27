@@ -123,6 +123,7 @@ MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "chill": (88, (0, 9, 5, 7), False, 0.5, 0.6),
     "tech": (128, (0, 0, 8, 10), True, 1.0, 1.0),
     "house": (122, (0, 3, 8, 10), True, 1.0, 0.7),
+    "bounce": (90, (0, 7, 9, 5), False, 0.95, 0.95),
     "drive": (128, (0, 9, 5, 7), False, 0.85, 0.9),
 }
 
@@ -186,16 +187,22 @@ def _music(mood, duration, bpm, seed, drop, gaps):
         for k in range(8):
             d = _t(beat * 0.48)
             add(b * bar + k * beat / 2, np.sin(2 * np.pi * root / 2 * d) * np.exp(-d * 5) * np.clip(d / 0.004, 0, 1), 0.20, True)
+        for k, long in ((0, 1.4), (1.5, 0.9), (2.5, 1.4)) if mood == "bounce" else ():  # a round, long bass that bounces off the beat
+            d = _t(beat * long)
+            f = root / 2 * (1 + 0.5 * np.exp(-d * 30))
+            add(b * bar + k * beat, np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.clip(d / 0.006, 0, 1) * np.clip((beat * long - d) / 0.08, 0, 1), 0.34, True)
         arp = (0, 7, 12, 12 + third, 19, 12, 7, 12)
         for k in range(8):
             d = _t(beat * 0.9)
-            add(b * bar + k * beat / 2, np.sin(2 * np.pi * root * 2 * 2 ** (arp[k] / 12) * d) * np.exp(-d * 7) * np.clip(d / 0.003, 0, 1), 0.07 * bright)
+            add(b * bar + k * beat / 2, np.sin(2 * np.pi * root * 2 * 2 ** (arp[k] / 12) * d) * np.exp(-d * 7) * np.clip(d / 0.003, 0, 1), (0.24 if mood == "bounce" and b * bar + k * beat / 2 < drop - 0.01 else 0.07) * bright)
     for i, bt in enumerate(beats):
         if drums >= 0.6 or i % 2 == 0:
             add(bt, kick, 0.55 * max(drums, 0.4), True)
         if i % 2 and drums >= 0.45:
             add(bt, clap, 0.22 * drums, True)
         add(bt + beat / 2, hat, 0.12 * drums, True)
+        if mood == "bounce" and bt < drop - 0.01 and i % 2:
+            add(bt, clap, 0.14)  # fingers snap while the drums wait
     out = out[:n]
     fade = np.clip(np.arange(n) / (0.02 * SR), 0, 1)
     return _norm(np.tanh(1.2 * out * fade[:, None]), 0.8), beats

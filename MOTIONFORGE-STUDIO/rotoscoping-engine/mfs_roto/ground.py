@@ -48,8 +48,9 @@ def cutout(im, several=False):
         f = np.dstack([k / bg * 170 + 40, cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) * 255, (r - b) * 400 + 100]).clip(0, 255).astype(np.uint8)
         cv2.grabCut(f, tri, None, np.zeros((1, 65)), np.zeros((1, 65)), 3, cv2.GC_INIT_WITH_MASK)
         m = _biggest(((tri == 1) | (tri == 3)).astype(np.uint8)).astype(np.float32)
-        s = 3.6 * scale
+        s = max(3.6 * scale, 1.9)  # less would leave the inside of a small picture see-through
         a = np.clip((cv2.GaussianBlur(m, (0, 0), s) - 0.5) * s * 1.56 - 0.45, 0, 1)  # an edge of a pixel or two, just inside
+        a *= 1 - np.clip((cv2.GaussianBlur(k, (0, 0), 0.7 * up) / bg - 0.62) / 0.2, 0, 1)  # ground between fingers and spokes
         a = cv2.GaussianBlur(a, (0, 0), 0.5 * up)
     away = (1 - m).astype(np.float32)
     ground = cv2.GaussianBlur(x * away[..., None], (0, 0), 25) / np.maximum(cv2.GaussianBlur(away, (0, 0), 25), 1e-3)[..., None]

@@ -1,4 +1,4 @@
-# The 14 styles
+# The 15 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -16,8 +16,9 @@
 | 12 | `retro` | ريترو | cafes, food, fun content | medical, legal |
 | 13 | `collage` | كولاج موشن | shop and product ads that should look designed, weak or plain footage, brand colours | the place or the clothes must be seen as they are |
 | 14 | `brand_motion` | موشن براند | company and brand ads, property, services, agencies, launches; two brand colours | no brand to show, or the footage itself is the attraction |
+| 15 | `app_pop` | موشن تطبيقات | apps, delivery, food, shops with drawn characters or cut-out products; works from a voice alone | luxury, medical or formal messages, nothing to picture |
 
-Recommend from what is said and seen: an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -112,3 +113,38 @@ card that types the name.
 * Words are part of their scene, as in style 13: `mfs set P scene-3 words.0.text "..."`. What stands in a scene: `mfs set P scene-3 figure '{"prop": "keys"}'`,
   `'{"asset": "photo1"}'` or `'"person"'`; the last one only where the person was shown before.
 * A 30 second preview takes about one minute on four cores. In the package each scene is two layers, the picture and its words.
+
+# Style 15, `app_pop`, in full
+
+The brand's colour and white take turns, and every scene is born from the one before: a ring of pictures bursts and gathers, a capsule turns into place, a
+doughnut opens and the next scene is inside it, a phone swings in with the app's own screen, a number fills the frame, the delivery races past, its circle
+rolls onto a map as a pin, and the icon opens into its name. The beat (90 to the minute) comes in with the first scene in the brand's colour.
+
+Without `scenes` the studio picks them from the words. For an ad worth sending, name them; each opens on the word `say`:
+
+```json
+{
+  "style": "app_pop", "pauses": "keep", "length": 15, "brand": "اسم التطبيق", "colors": "#e93946",
+  "scenes": [
+    {"say": "بابا", "kind": "ring", "figure": "father", "items": ["burger", "donut"], "thing": "burger", "thing_say": "برگر", "thing_at": [0, -178, 410], "lines": ["بابا يريد", "*برگر"]},
+    {"say": "ماما", "kind": "capsule", "figure": "mother", "figure_x": -165, "thing": "dish", "thing_say": "مندي", "thing_at": [215, 50, 560], "lines": ["ماما تريد", "*مندي"]},
+    {"say": "والصغير", "kind": "halo", "figure": "boy", "big": "doughnut", "lines": ["والصغير يريد", "*دونات!"]},
+    {"say": "افتح", "kind": "phone", "lines": ["افتح", "*التطبيق"], "note": {"title": "اسم التطبيق", "text": "جوعان؟ اطلب هسه"}},
+    {"say": "كلشي", "kind": "pills", "lines": ["كلشي", "*بتطبيق واحد"], "items": [["مطاعم", "tile1"], ["ماركت", "tile2"]]},
+    {"say": "وخصم", "kind": "offer", "lead": "خصم لحد", "amount": "50%", "amount_say": "خمسين", "zero": "doughnut"},
+    {"say": "نزله", "kind": "ride", "figure": "rider", "lines": ["*نزله", "*هسه"]},
+    {"say": "واطلب", "kind": "map", "early": 0.22, "lines": ["*واطلب!"]}
+  ],
+  "cta": {"headline": "كلشي بتطبيق واحد", "button": "نزّل التطبيق", "cast": [{"asset": "father", "x": -325, "h": 860, "low": 190}, {"asset": "boy", "x": 0, "h": 570, "low": 30, "act": "hop"}]}
+}
+```
+
+* Kinds: `ring capsule window halo phone pills offer ride map type`. `window` shows the footage in a card; `"figure": "person"` cuts the speaker out of it.
+  With drawn characters use `figure` with their asset. The names in quotes after `figure`, `thing` and `items` are assets: `mfs add P father.png --as father`.
+* In `lines`, `*` marks the large line. Numbers are measured from the middle of the picture; its short side is 1080.
+* Assets: `logo` (the app's icon), `screen` (a real screenshot of the app, whole). Before a screenshot goes in, cover the person's address and name, and pictures
+  of other companies in it. Never draw a screen that the app does not have.
+* The text of `note` is copy: read it to the person with the script. Offers, ratings and numbers come from them alone, and an offer must still run on the day it is posted.
+* `zero` puts a doughnut in place of the nought: for food. Leave it out for anything else.
+* The brand's colour stays exactly as given if large white type can be read on it.
+* Pictures under 400 px look soft at the size of `thing`: ask for larger ones.

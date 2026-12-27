@@ -13,6 +13,7 @@ brief (every field optional):
             chat ["..", ".."] lines on the phone when the speaker asks people to get in touch.
   In the "brand_motion" style also: colors "#main,#second" of the brand, place, brand (the name shown when there is no logo asset),
             footer (one line at the foot of every scene, such as the account), things "no" to leave out the studio's 3D pictures.
+  In the "app_pop" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see pop_director).
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
 """
 import re
@@ -364,8 +365,8 @@ def direct(project, analyses, say=lambda m: None):
     name = brief.get("style") or ("brand_motion" if project.blank else choose_style(analyses, brief))
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
-    if project.blank and known[name].get("directing") != "brand_motion":
-        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion)")
+    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop"):
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion) or 15 (app_pop)")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:
@@ -398,6 +399,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "brand_motion":
         from . import brand_director
         return brand_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "app_pop":
+        from . import pop_director
+        return pop_director.direct(project, analyses, st, name, size, m, notes, say)
     # "thin|HEAVY" is the scene style's way of writing; here it is one phrase
     brief = {**brief, **{k: brief[k].replace("|", " ") for k in ("headline",) if brief.get(k)},
              "keywords": [k.replace("|", " ") for k in brief.get("keywords") or []]}
