@@ -2,8 +2,8 @@
 # Pack this skill together with the committed studio code into one motionforge-studio.skill file.
 # Usage: package.sh <output folder>
 set -euo pipefail
-skill="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-studio="$(cd "$skill/../../.." && pwd)"
+skill="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+studio="$(cd "$skill/../../.." && pwd -P)"
 out="$(mkdir -p "$1" && cd "$1" && pwd)"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/motionforge-studio/assets"

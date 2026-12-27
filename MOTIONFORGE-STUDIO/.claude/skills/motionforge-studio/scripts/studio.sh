@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Find or install MotionForge Studio, make sure it runs, and say where it is. Safe to run again: seconds when it is ready.
 set -euo pipefail
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 start="$PWD"
 is_studio() { [ -f "$1/pyproject.toml" ] && [ -d "$1/studio-core/mfs_core" ]; }
 
