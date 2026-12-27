@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. For a new ad it goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds ready for ElevenLabs or Gemini, search words for references - then builds the film from the voice. For footage it shows 14 numbered styles on it first, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, checks itself, and exports MP4 plus a layered project after approval. Use it whenever someone wants an ad, a reel or motion graphics for a product, shop or company, uploads clips to edit, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. For a new ad it goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds ready for ElevenLabs or Gemini, search words for reference videos with two choices - and only then builds the film. For footage it shows 14 numbered styles on it first, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a layered project after approval. Use it whenever someone wants an ad, a reel or motion graphics for a product, shop or company, uploads clips to edit, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -14,6 +14,9 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
   raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
 * **They sent footage to edit**: go on below.
 * **They sent an example to follow**: `references/reference-video.md`.
+
+**Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
+(`references/before-render.md`). The person asked for this explicitly. A script they approved or a voice they uploaded is not the answer to it.
 
 ## 1. Get the studio ready
 
@@ -37,7 +40,7 @@ caption, keyword and counter depends on them, so correct `words.txt` and load it
 Correct only what you are sure of from context; list doubtful names, places and prices for the person to confirm.
 `256GB{two hundred fifty six gigabytes}` displays the short form, timed by the spoken words.
 
-## 3. Show the styles and stop
+## 3. Show the styles, search words and two choices, then stop
 
 Write a headline from what is actually said (2 to 5 words), then:
 
@@ -46,7 +49,8 @@ $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
 (In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 14 styles on their own footage in
-about a minute and a half. Send the picture, recommend two or three with the reason (see `references/styles.md`), and ask in the same message for
+about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the search words
+and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
 
 Then end the turn. Do not run `edit` or `preview` before they choose: the person asked for this order because a finished

@@ -40,25 +40,12 @@ Then deliver, in this order:
    in the picture, room at the top for type.
 4. What to upload: the voice as MP3 or WAV, the logo as PNG, pictures of the product (transparent background is best).
 
-Ask whether to change something, or to go on with step 4. Save the approved text to `script.txt`: the studio reads the words from it.
+Ask whether to change something, or to go on with step 4 (it comes before the film, also if they answer with the voice and the pictures). Save the approved text to `script.txt`: the studio reads the words from it.
 
-## Step 4. Words to search for, then a reference or an idea
+## Step 4. Search words and two choices
 
-Give search words made for this ad, not a general list: the field, the look that suits it, the kind of video.
-
-| Where | How to search |
-|---|---|
-| Pinterest | three English phrases, e.g. `coffee shop motion graphics reel` |
-| Instagram, TikTok | five or six hashtags, English and Arabic |
-| Facebook: Meta Ad Library | the field in Arabic, country set to theirs; ads that have run for long are worth a look |
-| TikTok Creative Center | top ads, by country and field |
-| Behance, Dribbble, Vimeo | two phrases with `motion design`, `brand film`, `case study` |
-
-Add what to look for (one move, one transition, the type) and that a reference of 10 to 30 seconds is best. Links can be made up without noticing: give words, not addresses.
-Then let them choose: **(a)** upload a reference as a video file, or **(b)** describe the idea, or say "انت سويها".
-
-* (a) follow `reference-video.md` in full, say what can be recreated, then make the film with those moves and rhythm, never with its footage, faces, logo or music.
-* (b) make the film from the script.
+Follow `before-render.md`: search words made for this ad, then **1** they upload a reference video, or **2** you make it from the script and the idea. End the turn there.
+This step is never skipped because the voice and the pictures have already arrived. Only an answer to it, or a reference they already sent, starts the film.
 
 ## A character that speaks
 
