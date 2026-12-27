@@ -37,6 +37,8 @@ From a recorded voice instead of a talking video:
 
 ```bash
 mfs new projects/ad shot1.mp4 shot2.mp4 --voice voice.mp3   # the shots lie under the voice; leave them out for a film of type and pictures (style 14)
+mfs cutout tooth.jpg tooth.png                           # cut a drawing out of a green ground
+mfs character projects/ad tooth tooth.png --mouth 476,548,72 --eyes 312,438,54:640,438,54   # it speaks with the voice and blinks
 mfs analyze projects/ad
 mfs transcript projects/ad --script script.txt              # the words that were read, timed on the recording
 ```

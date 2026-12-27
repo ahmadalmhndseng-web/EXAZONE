@@ -25,6 +25,7 @@ KINDS = ("reveal", "card", "flat", "arch", "turn", "word", "scroll", "dots", "wa
 FOOTAGE = ("reveal", "card")  # they show the footage itself, with the person as a layer in front of the type
 GREY = ("flat", "turn", "scroll")  # they show the cut-out in black and white
 ENTER, LEAVE = ("cut", "spin", "doors", "peel", "iris"), ("cut", "whip", "dive", "spin", "zoom", "shrink")
+ACTS = ("ache", "talk", "hop", "float")
 GROUND = ("light", "main", "hot")  # what a word scene stands on; the last two take white type
 COLOURS = ("main", "hot", "deep", "night", "light", "ink")
 LAST = {"whip": 0.12, "dive": 0.68, "spin": 0.40, "zoom": 0.10, "shrink": 0.27}  # how long each way out takes
@@ -104,6 +105,10 @@ def figure_rect(L, S, ratio=None):
     x, top = S["figure"]
     hw, hh, half = S["hw"], S["hh"], S["hw"] * (0.52 if S["wide"] else 1)
     fig = L.get("figure")
+    if L.get("kind") == "end":  # below the cards
+        room = L.get("foot", 0.3) * 2 * hh - 50
+        h = min(room, 1.3 * half / (ratio or 1.0))
+        return -h * (ratio or 1) / 2, hh - 50 - h, h * (ratio or 1) / 2, hh - 50
     if fig == "person":  # stands on the edge of the frame; where the footage cut an arm off, the cut lies outside the frame
         ratio, (left, right) = L.get("ratio", 0.9), L.get("edges", (False, False))
         h = max(hh - top + 40, (2 * hw + 24) / ratio if left and right and not S["wide"] else 0)
@@ -351,7 +356,7 @@ class Shot:
 
     def __init__(self, c, L, t, S, who, image, words):
         self.c, self.L, self.t, self.S, self.who, self.words = c, L, t, S, who or {}, words
-        self.f, self.dur, self.pal, self.image = 30 * t, L["end"] - L["start"], L["colors"], image
+        self.f, self.dur, self.pal, self.image = 30 * (t + L.get("ahead", 0)), L["end"] - L["start"], L["colors"], image
         self.quick = clamp(self.dur / 2.4, 0.55, 1.0)  # short scenes settle sooner
         self.left = self.dur - t  # seconds until the next scene
         self.back = "#FDFDFD"
@@ -374,8 +379,37 @@ class Shot:
         if fig == "person":
             return self.who.get("cut")
         if isinstance(fig, dict):
-            return thing(fig["prop"], THINGS[fig["prop"]][2]) if "prop" in fig else picture(fig, self.image, self.pal)
+            if "prop" in fig:
+                return thing(fig["prop"], THINGS[fig["prop"]][2])
+            return picture({**fig, "asset": self._face(fig)} if fig.get("frames") else fig, self.image, self.pal)
         return None
+
+    def level(self):
+        """How loud the voice is now, 0 to 1."""
+        v = self.L.get("level") or [0.0]
+        return v[min(max(0, int(self.t * 30 + 1e-6)), len(v) - 1)]
+
+    def _face(self, fig):
+        """A drawn character that speaks: its picture with the mouth as far open as the voice is loud; now and then the eyes close."""
+        n = min(len(fig["frames"]) - 1, sum(self.level() > x for x in (0.16, 0.42, 0.72)))
+        shut = fig.get("blink") and (self.t + 0.9) % 2.1 < 0.11
+        return (fig["blink"] if shut else fig["frames"])[n]
+
+    def act(self, h):
+        """What a character does while it stands: (dx, dy, wider, higher, angle)."""
+        fig, t, v = self.L.get("figure"), self.t, self.level()
+        how = fig.get("act") if isinstance(fig, dict) else None
+        if how == "ache":  # a throb that shakes it, and dies down again
+            q = math.exp(-5 * (t % 0.9))
+            return 7 * q * math.sin(58 * t), 0, 1 + 0.018 * q, 1 - 0.022 * q + 0.012 * v, 2.2 * math.sin(2.6 * t) + 1.1 * q * math.sin(47 * t)
+        if how == "talk":
+            return 0, 0, 1 - 0.010 * v, 1 + 0.022 * v, 1.8 * math.sin(3.4 * t)
+        if how == "hop":
+            q = abs(math.sin(math.pi * t / 0.47))
+            return 0, -0.035 * h * q, 1 + 0.03 * (1 - q) ** 3, 1 - 0.04 * (1 - q) ** 3, 1.4 * math.sin(math.pi * t / 0.47)
+        if how == "float":
+            return 5 * math.sin(1.7 * t), 12 * math.sin(2.4 * t), 1, 1, 2.0 * math.sin(1.9 * t)
+        return 0, 0, 1, 1, 0
 
     def stand(self, dx=0.0, dy=0.0, scale=1.0, angle=0.0, a=1.0, shade=("#10203a", 0.34), lights=None):
         im = self.figure()
@@ -383,7 +417,9 @@ class Shot:
             return
         r = rect(*figure_rect(self.L, self.S, im.width() / im.height()))
         cx, cy = r.centerX(), min(r.bottom(), self.S["hh"])
-        with at(self.c, cx + dx, cy + dy, scale, angle, cx, cy):
+        x, y, wide, high, turn = self.act(r.height())
+        r = rect(cx - r.width() * wide / 2, cy - (cy - r.top()) * high, cx + r.width() * wide / 2, cy + (r.bottom() - cy) * high)
+        with at(self.c, cx + dx + x, cy + dy + y, scale, angle + turn, cx, cy):
             if lights:
                 soft(self.c, im, r, lights, 0.75 * a, 0.05, 0, 0)
             else:
@@ -742,6 +778,8 @@ class Shot:
             if 10 <= f < 47 and (f < 35 or int((f - 35) / 4) % 2 == 0):
                 q = start if f < 14 else e
                 c.drawLine(q, y0, q, y1, stroke())
+        if L.get("figure"):  # a character comes up at the foot
+            self.stand(0, k(f, {4: 900, 8: 520, 12: 190, 16: 20, 19: -26, 23: 6, 27: 0}))
         # the cards
         groups = {}
         for q in L["words"]:
@@ -770,8 +808,8 @@ class Shot:
                 c.drawRoundRect(rect(-X(420), top, X(420), foot), X(30), X(30), paint(pal["hot"], v))
                 for i, q in enumerate(part):
                     a = clamp((self.t - q["t"]) / 0.25)
-                    b = word_box(q)
-                    c.drawRoundRect(rect(min(b[0] - X(50), -X(290)), q["y"] - X(52), max(b[2] + X(50), X(290)), q["y"] + X(52)), X(52), X(52), paint("#ffffff", a, Style=skia.Paint.kStroke_Style, StrokeWidth=3 * s))
+                    b, h = word_box(q), max(X(52), 0.9 * q["size"])
+                    c.drawRoundRect(rect(min(b[0] - X(50), -X(290)), q["y"] - h, max(b[2] + X(50), X(290)), q["y"] + h), h, h, paint("#ffffff", a, Style=skia.Paint.kStroke_Style, StrokeWidth=3 * s))
                     self.lines(lambda p: p is q)
         if L.get("logo"):
             im = self.image(L["logo"])
@@ -1005,6 +1043,10 @@ def problems(L):
     fig = L.get("figure")
     if fig is not None and fig != "person" and not (isinstance(fig, dict) and ("asset" in fig or "body" in fig or fig.get("prop") in THINGS)):
         out.append(f"figure is \"person\", {{\"asset\": name}} or {{\"prop\": one of {', '.join(THINGS)}}}")
+    if isinstance(fig, dict) and fig.get("act") and fig["act"] not in ACTS:
+        out.append(f"unknown act '{fig['act']}' (use {', '.join(ACTS)})")
+    if isinstance(fig, dict) and fig.get("blink") and len(fig["blink"]) != len(fig.get("frames", [])):
+        out.append("figure needs as many blink pictures as frames")
     if L["kind"] in ("dots", "wall") and not L.get("items"):
         out.append("has no items")
     if L["kind"] == "dots" and any("t" not in i for i in L.get("items", [])):
@@ -1018,4 +1060,4 @@ def problems(L):
 
 def assets(L):
     fig = L.get("figure")
-    return [i["asset"] for i in L.get("items", []) if "asset" in i] + ([fig["asset"]] if isinstance(fig, dict) and "asset" in fig else []) + ([L["logo"]] if L.get("logo") else [])
+    return [i["asset"] for i in L.get("items", []) if "asset" in i] + ([fig["asset"], *fig.get("frames", []), *fig.get("blink", [])] if isinstance(fig, dict) and "asset" in fig else []) + ([L["logo"]] if L.get("logo") else [])

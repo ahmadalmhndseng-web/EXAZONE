@@ -60,6 +60,16 @@ Then let them choose: **(a)** upload a reference as a video file, or **(b)** des
 * (a) follow `reference-video.md` in full, say what can be recreated, then make the film with those moves and rhythm, never with its footage, faces, logo or music.
 * (b) make the film from the script.
 
+## A character that speaks
+
+The product or a mascot telling the story itself is the strongest idea for a film without footage. For drawings only, never for a photo of a real person.
+
+1. Give a Gemini prompt for each mood (sad, pointing, happy) and for the things: "3D cartoon ..., front view, whole body, mouth closed, **plain bright green background**, no text".
+2. Cut each out: `$MFS cutout sad.jpg sad.png` (`--several` for a picture of many small things). Look at the outline on a dark and on a light colour.
+3. `$MFS character P sad sad.png --mouth 476,548,72 --eyes 312,438,54:640,438,54 --sad` makes four mouths and closed eyes and prints the figure. Numbers are pixels of the
+   cut-out: middle of the mouth and half its width; middle and radius of each eye. Look at the pictures in `P/assets` before going on. `--white` gives a clean, shining version, for "after".
+4. Paste the figure into `pictures` with its `say`, and into `cta` as `"figure"`: it stands at the foot of the end card. The mouth follows the loudness of the voice by itself.
+
 ## Making the film
 
 | Step 1 was | Start with |
@@ -87,6 +97,9 @@ If they changed the text while recording, compare with what `analyze` printed fi
 
 * `pictures` ties a picture to a spoken word: it comes on in the scene where the word is said. `products` fill the other scenes. Each film needs three pictures or more
   per 15 seconds; with type alone it looks empty, so ask for them, or give Gemini prompts for them, before rendering.
+* `"equal": ["للرجال|والنساء|والأطفال"]` stacks things of equal weight in one size, each on its word.
+* `"end_on": "ننتظركم"` starts the end card with that word instead of after the voice, and `"length": 15` lets it stand until the ad is that long. In `cta`, `|` in `headline` makes two lines.
+* A picture item can name its scene, `"shot": "flat"` (also `arch`, `jump`), and a movement, `"act": "float"` for things, `"hop"` for happy characters. Pale pictures need `flat` or `arch`: on white they vanish.
 * Other shape than vertical: `--aspect 1:1` already with `new`, since the picture under the voice is made there.
 * No voice yet? Do not wait: a draft voice shows the rhythm, if a text-to-speech tool is at hand. Call it a draft, and swap it for theirs before export (a new project with the same brief).
 * The studio has no stock footage. What it has: 14 styles, a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces), and what the person sends. Say this

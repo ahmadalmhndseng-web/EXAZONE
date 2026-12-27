@@ -16,6 +16,13 @@ def _value(text):
         return text
 
 
+def _numbers(text):
+    v = [float(x) for x in text.split(",")]
+    if len(v) != 3:
+        raise StudioError(f"Three numbers are needed, not '{text}'")
+    return v
+
+
 def _show(report):
     mark = {"pass": "ok  ", "warn": "WARN", "fail": "FAIL"}
     for i in report["items"]:
@@ -76,6 +83,18 @@ def main(argv=None):
         c.add_argument("--behind", choices=["overlap", "clear"], help="type behind the person: partly covered, or fully separate")
         c.add_argument("--max-duration", type=float)
         c.add_argument("--brief", help="JSON file with any of these")
+    c = cmd("cutout", "Cut a picture out of a plain green ground: mfs cutout tooth.jpg tooth.png")
+    c.add_argument("picture")
+    c.add_argument("out")
+    c.add_argument("--several", action="store_true", help="many small or see-through things instead of one figure")
+    c = cmd("character", "Make a drawn character speak and blink: adds its pictures to a project and prints the figure for the brief")
+    c.add_argument("project")
+    c.add_argument("name")
+    c.add_argument("picture", help="cut-out PNG of a drawing")
+    c.add_argument("--mouth", required=True, help="x,y,half width in pixels of the picture")
+    c.add_argument("--eyes", required=True, help="x,y,radius:x,y,radius")
+    c.add_argument("--sad", action="store_true")
+    c.add_argument("--white", action="store_true", help="a clean, white version of it")
     c = cmd("transcript", "Print the words, or load them corrected: mfs transcript P --load words.txt")
     c.add_argument("project")
     c.add_argument("--load", help="corrected text in the printed format; 256GB{the words as spoken} shows 256GB")
@@ -128,6 +147,17 @@ def _run(a):
         for i, n, s in menu.numbered():
             print(f"{i:2} {n:12} {s['label_ar']}  {s['description']}")
         return 0
+    if a.cmd == "cutout":
+        import cv2
+
+        from mfs_roto.ground import cutout
+        im = cv2.imread(a.picture)
+        if im is None:
+            raise StudioError(f"Cannot read the picture {a.picture}")
+        px = cutout(im, a.several)
+        cv2.imwrite(a.out, px)
+        print(f"{a.out}: {px.shape[1]}x{px.shape[0]}, transparent background")
+        return 0
     if a.cmd == "study":
         from pathlib import Path
 
@@ -154,7 +184,9 @@ def _run(a):
         return 0
     p = Project(a.project)
     doc = T.Document(p)
-    if a.cmd == "add":
+    if a.cmd == "character":
+        print(json.dumps(P.character(p, a.name, a.picture, _numbers(a.mouth), [_numbers(e) for e in a.eyes.split(":")], a.sad, a.white), ensure_ascii=False))
+    elif a.cmd == "add":
         if a.role:
             p.add_asset(a.role, a.file)
             print(f"Added {a.role}")

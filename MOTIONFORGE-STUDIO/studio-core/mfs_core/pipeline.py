@@ -37,6 +37,28 @@ def from_voice(p, voice, clips, say=quiet):
         p.save()
 
 
+def character(p, name, picture, mouth, eyes, sad=False, white=False):
+    """Add a drawn character that speaks. Returns the figure to put into the brief."""
+    import tempfile
+    from pathlib import Path
+
+    import cv2
+
+    from mfs_motion import speaker
+    im = cv2.imread(str(picture), cv2.IMREAD_UNCHANGED)
+    if im is None or im.ndim != 3 or im.shape[2] != 4:
+        raise StudioError(f"{picture} is no picture with a transparent background: mfs cutout makes one")
+    names = {}
+    with tempfile.TemporaryDirectory(dir=p.path("work")) as d:
+        for part, pics in zip(("frames", "blink"), speaker.faces(speaker.whiter(im) if white else im, mouth, eyes, sad)):
+            names[part] = [f"{name}-{part[0]}{i}" for i in range(len(pics))]
+            for n, px in zip(names[part], pics):
+                f = Path(d) / f"{n}.png"
+                cv2.imwrite(str(f), px)
+                p.add_asset(n, f)
+    return {"asset": names["frames"][0], **names, "act": "ache" if sad else "talk"}
+
+
 def analyze(p, say=quiet):
     if not p.data["sources"]:
         raise StudioError("Add footage first: mfs add <project> <video>")

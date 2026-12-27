@@ -77,6 +77,22 @@ def stacks(words, brief, st):
     return out
 
 
+def series(words, brief):
+    """Things of equal weight that the brief lists ("equal": ["men|women|children"]) stand below each other in one size."""
+    said = [D.norm(w["w"]) for w in words]
+    for q in brief.get("equal") or []:
+        parts = [[D.norm(x) for x in p.split()] for p in q.split("|")]
+        flat = [x for p in parts for x in p]
+        i = next((i for i in range(len(said) - len(flat) + 1) if said[i:i + len(flat)] == flat), None)
+        if i is not None:
+            rows = []
+            for p, text in zip(parts, q.split("|")):
+                rows.append({"text": text, "times": [w["s"] for w in words[i:i + len(p)]], "main": True, "key": True})
+                i += len(p)
+            return {"s": rows[0]["times"][0], "e": words[i - 1]["e"], "rows": rows}, i - len(flat), i
+    return None
+
+
 def _early(b, limit):
     """The word that flies in needs time to land. If the main one is said later than `limit`, the opening words take its place."""
     main = next((r for r in b["rows"] if r["main"]), None)
@@ -98,15 +114,18 @@ def block(rows, area, F, big=340, small=92):
     x, y, w, h = area
     fonts = [F["display"] if r.get("main") or r.get("key") else F["body"] for r in rows]
     sizes = [min(big if r.get("main") else small, fit_size(r["text"], f, w, h, 1.0, wrap=False)) for r, f in zip(rows, fonts)]
+    even = len(rows) > 1 and all(r.get("main") for r in rows)
+    if even:
+        sizes = [min(sizes)] * len(rows)
     top = max((s for s, r in zip(sizes, rows) if r.get("main")), default=None)
     if top:  # a small line stays clearly smaller than the large one
         sizes = [s if r.get("main") else min(s, 0.62 * top) for s, r in zip(sizes, rows)]
-    for _ in range(12):
+    for _ in range(24):
         high = [_ink(r["text"], f, s)[1] for r, f, s in zip(rows, fonts, sizes)]
-        gap = 0.30 * min(sizes) + 14
+        gap = 0.13 * min(sizes) + 12 if even else 0.30 * min(sizes) + 14
         if sum(high) + gap * (len(rows) - 1) <= h:
             break
-        sizes = [s * 0.92 for s in sizes]
+        sizes = [s * (0.95 if even else 0.92) for s in sizes]
     at, out = y - (sum(high) + gap * (len(rows) - 1)) / 2, []
     for r, f, s, k in zip(rows, fonts, sizes, high):
         out.append({"text": r["text"], "font": f, "size": round(s, 1), "x": x, "y": round(at + k / 2, 1), "width": w})
@@ -160,6 +179,24 @@ def pictured(words, pictures, used):
     return None
 
 
+def levels(project, segs, fps, end):
+    """How loud the voice is on the timeline, 30 values a second from 0 to 1: a drawn character opens its mouth to it."""
+    from mfs_core.media import read_audio
+    out, wav = np.zeros(int(end * 30) + 2), {}
+    for s in segs:
+        if s["source"] not in wav:
+            x = read_audio(project.path("work", f"{s['source']}.wav"), 16000, mono=True)
+            x = x[:len(x) // 160 * 160].reshape(-1, 160)
+            wav[s["source"]] = np.sqrt((x.astype(np.float64) ** 2).mean(1))
+        e = wav[s["source"]]
+        for f in range(int(s["start"] / fps * 30), int((s["start"] + s["out"] - s["in"]) / fps * 30)):
+            i = int(((f + 0.5) / 30 + (s["in"] - s["start"]) / fps) * 100)
+            if f < len(out) and 0 <= i < len(e):
+                out[f] = e[max(0, i - 2):i + 3].mean()
+    top = np.percentile(out[out > 0.1 * out.max()], 92) if out.max() > 0 else 1
+    return np.clip(out / top, 0, 1) ** 0.8
+
+
 def feels(words): return any(k in D.norm(w["w"]) for k in FEEL.split() for w in words)
 
 
@@ -184,6 +221,7 @@ def choose(rows, words, brief, tall, blank=False):
             r["figure"] = mine_ or products[shown % len(products)]
             if mine_:
                 used.add(mine_["asset"])
+                wish = r["figure"].pop("shot", None)
             else:
                 shown += 1
             for _ in range(4):
@@ -191,6 +229,8 @@ def choose(rows, words, brief, tall, blank=False):
                 turn += 1
                 if r["shot"] != last and (long >= 1.5 or r["shot"] == "jump"):
                     break
+            if mine_ and wish:
+                r["shot"] = wish
         elif n == 0 and not blank:
             r["shot"] = "reveal"
         elif r["kind"] == "photo" and not blank:  # nobody in the picture: the footage itself, or type
@@ -265,13 +305,21 @@ def direct(project, analyses, st, name, size, music, notes, say):
     tl = T.new(*size, fps, name)
     tl["segments"] = segs = D.cut(analyses, st, brief, size, fps, None if spoken else 60 / synth.MOODS[st["music"]["mood"]][0])
     cta, body = brief.get("cta"), segs[-1]["start"] + T.length(segs[-1])
-    if cta:
-        segs[-1]["hold"] = round(3.1 * fps)
+    words = [w for w in C.mark_pauses(D.words_on_timeline(segs, analyses, fps), segs, analyses, fps) if w["s"] < body / fps]
+    if cta:  # the last words can be said over the end card: it starts with them
+        last = _find(words, brief["end_on"], 0) if brief.get("end_on") and words else None
+        whole = body
+        if last:
+            body = round(max(0, last[0] - 0.12) * fps)
+            words = [w for w in words if w["s"] < last[0] - 1e-6]
+        segs[-1]["hold"] = max(round(3.1 * fps) - (whole - body), round(0.6 * fps))
+        if brief.get("length"):  # a film sold as 15 seconds is 15 seconds: the end card stays that much longer, up to two
+            more = round(float(brief["length"]) * fps) - segs[-1]["start"] - T.length(segs[-1])
+            segs[-1]["hold"] += max(0, min(more, 2 * fps))
     tl["duration_frames"] = segs[-1]["start"] + T.length(segs[-1])
     end, body_end = T.seconds(tl), body / fps
     tl["layers"] = [{"id": "footage", "type": "video", "look": st["look"], "background_fx": None},
                     {"id": "person", "type": "subject", "matte": dict(CLEAN_EDGE), "shapes": [], "shadow": 0}]
-    words = [w for w in C.mark_pauses(D.words_on_timeline(segs, analyses, fps), segs, analyses, fps) if w["s"] < body_end]
     pal, at, eye = colours(st, brief), S.stage(*size), C.Eye(project, tl, analyses, say)
     tall, hh, hw = size[1] > 1.5 * size[0], at["hh"], at["hw"]
     products, asked = brief.get("products") or [], [k.replace("|", " ") for k in brief.get("keywords") or []]
@@ -285,6 +333,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 starts.append(s["start"] / fps)
         for n, (a, b) in enumerate(zip(starts, [*starts[1:], body_end])):
             rows.append({"kind": "products" if products and n == 1 else "speaker" if eye.person(a, b) else "photo", "i": 0, "j": 0, "a": a, "b": b})
+    if project.blank and len(rows) > 1 and rows[1]["b"] - rows[0]["a"] <= 3.6 and rows[0]["b"] - rows[0]["a"] < 1.5 and pictured(words[rows[1]["i"]:rows[1]["j"]], brief.get("pictures") or [], ()):
+        rows[1].update(i=rows[0]["i"], a=rows[0]["a"])  # the picture is there from the first word
+        rows.pop(0)
     _keep_together(rows, words, brief)
     snap = lambda t: round(t * fps) / fps
     for r in rows:
@@ -312,12 +363,16 @@ def direct(project, analyses, st, name, size, music, notes, say):
     for n, r in enumerate(rows):
         a, b, shot = r["a"], r["b"], r["shot"]
         mine, long = words[r["i"]:r["j"]], b - a
-        bs = stacks(mine, brief, st)
+        bs, even = stacks(mine, brief, st), series(mine, brief)
+        if even:
+            bs = [*stacks(mine[:even[1]], brief, st), even[0], *stacks(mine[even[2]:], brief, st)]
         extra = asked.pop(0) if not words and asked and n else None
         if extra:
             ws = extra.split()
             bs = [{"s": a + 0.25, "e": b, "rows": [{"text": extra, "times": [a + 0.25 + 0.12 * i for i in range(len(ws))], "main": True, "key": True}]}]
         L = {"id": f"scene-{n + 1}", "type": "motion", "kind": shot, "start": a, "end": b, "font": F["display"], "small": F["body"], "colors": pal, "words": [], "figure": r["figure"], **signs}
+        if n == 0 and project.blank and shot != "word":
+            L["ahead"] = 0.45  # the first picture is what people see before the film plays
         if shot in S.FOOTAGE:
             L["box"], face, top = footage(eye, a, b, size)
             if face:
@@ -478,6 +533,11 @@ def direct(project, analyses, st, name, size, music, notes, say):
         for q in L["words"]:
             if q.get("part") == "contact":
                 ding(a + q["t"], "pop", -20)
+    if any(isinstance(x.get("figure"), dict) and (x["figure"].get("frames") or x["figure"].get("act") == "talk") for x in layers):
+        loud = levels(project, segs, fps, end)
+        for x in layers:
+            if isinstance(x.get("figure"), dict) and x["figure"].get("frames"):
+                x["level"] = [round(float(v), 2) for v in loud[round(x["start"] * 30):round(x["end"] * 30) + 1]]
     tl["layers"] += layers
     if music:
         tl["audio"]["music"] = music
@@ -504,8 +564,10 @@ def _transitions(layers, ding):
             how = "whip"
         if kind in ("turn", "ring", "wall", "dots") and spare > S.LAST["zoom"]:
             how = "zoom"
-        if kind == "word" and spare > 0.45 and any(w.get("main") and "end" not in w for w in p["words"]):
+        if kind == "word" and spare > (0.95 if "ground" in p else 0.45) and any(w.get("main") and "end" not in w for w in p["words"]):
             how = "dive" if last != "dive" or "ground" not in p else "whip"
+        elif "ground" in p and spare > S.LAST["zoom"]:
+            how = "zoom"
         if kind == "card" and spare > S.LAST["shrink"]:
             how = "shrink"
         if q is not None and how == "dive" and p.get("ground", "light") == "light":
@@ -536,15 +598,18 @@ def end_card(cta, brief, F, pal, at, a, b, logo, headline):
     """The last scene: logo, name, a promise, a button and up to three ways to get in touch, one below the other."""
     brand = (brief.get("brand") or "").replace("|", " ").strip()
     title = brand or (cta.get("headline") or "").strip()
-    promise = [cta["headline"]] if brand and cta.get("headline") and cta["headline"] != brand else [q for q in headline[:2] if q.strip() != title]
+    promise = [q.strip() for q in cta["headline"].split("|") if q.strip()][:2] if brand and cta.get("headline") and cta["headline"] != brand else [q for q in headline[:2] if q.strip() != title]
     touch = [q.strip() for q in str(cta.get("handle") or "").split("|") if q.strip()][:3]
     parts = [*([("logo", 200)] if logo else []), *([("name", 170)] if title else []), *([("note", 130 + 95 * len(promise))] if promise else []),
              *([("button", 136)] if cta.get("button") else []), *([("contact", 118 + 130 * len(touch))] if touch else [])]
     gap = 62
     tall = sum(h for _, h in parts) + gap * (len(parts) - 1)
-    s = min(1.12, (1.52 if at["hh"] > 700 else 1.78) * at["hh"] / tall)
-    y = -tall * s / 2 - (40 if at["hh"] > 700 else 0)
+    foot = 0.36 if cta.get("figure") and at["hh"] > 700 else 0  # part of the height that belongs to a character
+    s = min(1.12, (1.52 if at["hh"] > 700 else 1.78) * at["hh"] * (1 - foot) / tall)
+    y = -tall * s / 2 - (40 if at["hh"] > 700 else 0) - foot * at["hh"] * 0.88
     L = {"id": "end-card", "type": "motion", "kind": "end", "start": a, "end": b, "font": F["display"], "small": F["body"], "colors": pal, "words": [], "scale": round(s, 3)}
+    if foot:
+        L["figure"], L["foot"] = cta["figure"], foot
 
     def put(text, font, size, w, y_, t, **kw):
         size = min(size, fit_size(text, font, w, 400, 1.0, wrap=False))
@@ -563,6 +628,6 @@ def end_card(cta, brief, F, pal, at, a, b, logo, headline):
             put(cta["button"], F["display"], 66, 560, mid, 0.55, part="button")
         else:
             for i, q in enumerate(touch):
-                put(q, F["body"], 58 if i == 0 else 46, 580, mid + (i - (len(touch) - 1) / 2) * 130 * s, round(0.68 + 0.22 * i, 3), part="contact")
+                put(q, F["body"], (76 if len(touch) == 1 else 58) if i == 0 else 46, 640 if len(touch) == 1 else 580, mid + (i - (len(touch) - 1) / 2) * 130 * s, round(0.68 + 0.22 * i, 3), part="contact")
         y += (h + gap) * s
     return L
