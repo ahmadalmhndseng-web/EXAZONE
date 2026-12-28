@@ -1,4 +1,4 @@
-# The 18 styles
+# The 19 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -20,8 +20,9 @@
 | 16 | `space` | كلام مثبت بالمشهد | one speaker with free space over the head: reviews, stories, opinions, books, education | no speaker, a head that touches the top of the picture, several people |
 | 17 | `agency` | كلام يمشي بالغرفة | one speaker, medium or wide shot: agency ads, shops, services, offers read aloud, fast confident talk; one brand colour | no speaker, several people, a calm or tender message; flashes come often |
 | 18 | `world` | عالم واحد | motion graphics without a face: apps, services, tech, courses, shops, offices that send only a voice; clear steps, numbers, an address; two brand colours | the speaker or the product itself must be seen, slow emotional stories |
+| 19 | `halftone` | إعلان وكالة | one speaker who sells: shops, offers with a price, courses, agencies, clinics; sizes or products read out, an address; one or two brand colours; a dull or untidy room, since only the person is kept | no speaker, several people, the place itself must be seen, a tight close-up whose arms are cut off on both sides |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -285,3 +286,44 @@ Without `scenes` the studio picks from the words. For a film worth sending, name
 * `"colors": "#a,#b"`: the darker one becomes the ground, and is darkened until the thin letters can be read; the other one is what glows. A very pale brand colour works well as the second.
 * No music under the voice: the ticks, clicks and sweeps are the rhythm, and it is silent for a moment before the blow at the end. `"music": "bed"` brings a quiet bed, `mfs add P song.mp3 --as music` a song.
 * Look at every scene while the camera rests, at the word on the band, and at the last scene behind the end card: it must be dim enough not to compete.
+
+# Style 19, `halftone`, in full
+
+The speaker is cut out and stands on a clean, light set, and everything that is said is built around them: a thin small line and one huge word, made from its first letter to its last over
+the head, squares that flicker for a moment, a ring of dots or lines that opens behind the back, a thread of light, a flash in which the set (never the person) turns negative. It ends on an
+offer card: logo, what is in it with ticks, a price that runs up, a button, how to reach them. The words alone make a film; for one worth sending, name the scenes, each with the word it opens on:
+
+```json
+{
+  "style": "halftone", "language": "ar", "brand": "M-ONE", "colors": "#0b3a7a,#fdc50a",
+  "scenes": [
+    {"say": "ماك بوك", "kind": "cards", "lines": ["ماك بوك", "*برو وإير"], "items": [{"asset": "pro"}, {"asset": "shop"}, {"asset": "air"}], "enter": "flash"},
+    {"say": "هسه بأنسب", "lines": ["هسه بأنسب", "*سعر"], "enter": "wave"},
+    {"say": "تلقوها", "kind": "name", "text": "M-ONE", "lines": ["تلقوها بـ"], "enter": "ribbon"},
+    {"say": "بكل الموديلات", "kind": "side", "lines": ["بكل", "*الموديلات", "وكل الألوان"], "items": [{"asset": "shop", "say": "الموديلات"}, {"asset": "blue", "say": "الألوان"}], "enter": "swap"},
+    {"say": "256GB", "kind": "list", "lines": ["ذاكرة"], "items": ["256GB", "512GB", "1TB"], "enter": "ribbon"},
+    {"say": "هسه تقدرون", "lines": ["هسه تقدرون", "*تتواصلون", "ويانا"], "icon": "chat", "enter": "swap"},
+    {"say": "عنواننا", "kind": "phone", "type": "M-ONE", "row": ["اسم المحل", "العنوان"], "pin": "توين", "lines": ["عنواننا", "*توين تاور"]}
+  ],
+  "cta": {"headline": "اسم المحل", "note": "سطر قصير", "items": ["شنو يشمل", "شنو يشمل"], "price": "", "unit": "", "button": "تواصلوا ويانا", "handle": "العنوان أو الرقم", "icon": "pin"}
+}
+```
+
+| `kind` | What happens |
+|---|---|
+| `word` | the lines over the head, the last small one beside it; `icon` adds a sign on a tile next to the head |
+| `cards` | up to three pictures jump out from behind the person, the first one in the middle |
+| `side` | the person steps aside and up to three pictures stack up beside them, each on its `say` |
+| `list` | the person is smaller and to the side, `items` build up line by line as they are said |
+| `phone` | the person leaves, a phone rises: `type` is written into the search, `row` climbs to the top, the pin falls on the word `pin`; `sign` puts an icon on its edge |
+| `name` | the brand upright and large, with the logo over it (`mfs add P logo.png --as logo`) |
+
+* `enter`: `flash` (negative; twice in a film is enough), `swap` (the person comes nearer and settles), `wave` (ring of dots), `ribbon` (thread of light, then dots), `none`. Change it from scene to scene.
+* `colors`: type first, dots and light second. The one that can be read on a light ground is used for type whichever comes first, and a pale colour is darkened.
+* Pictures make this style. No product photos? Take stills of the client's own shelves from the footage: the median of many frames of a still camera is clean and sharp. Never pictures from a reference.
+* The price, what is included and for how long come from the person. Without a price leave `price` out; the card closes up. The card has room for seven `items`.
+* Words never touch the person (`behind` is `clear`). `"behind": "overlap"` lets the head cover a little of the large word; use it only if they ask for it.
+* A list of amounts reads better after a short `word` scene that names it ("بذاكرة"), so the frame is not empty while the first amount is still to come.
+* Footage: waist-up with some air on both sides. An arm that is cut off on one side is hidden outside the frame; cut off on both sides, the person can neither step aside nor stand smaller, and the studio says so.
+  `"person": "full"` is for someone filmed from head to foot; look closely at the feet and the ground, as it has not yet been tried on a client's footage.
+* Vertical shows it best. On 16:9 the person stands on the left and the words on the right.

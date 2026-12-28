@@ -1,7 +1,7 @@
 """Timeline layers that are whole scenes, and the module that draws each type."""
-from . import brand_scenes, collage_scenes, pop_scenes, world
+from . import brand_scenes, collage_scenes, halftone, pop_scenes, world
 
-TYPES = {"collage": collage_scenes, "motion": brand_scenes, "pop": pop_scenes, "world": world}
+TYPES = {"collage": collage_scenes, "motion": brand_scenes, "pop": pop_scenes, "world": world, "halftone": halftone}
 
 
 def of(layer):

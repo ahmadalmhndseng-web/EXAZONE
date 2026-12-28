@@ -123,7 +123,7 @@ def _scenes(project, tl, r):
                     out.append(item("contrast", "warn", f"{lost:.0%} of '{q['text']}' in {x['id']} is on something as light as itself"))
                 if v < 2.5:
                     out.append(item("contrast", "warn", f"'{q['text']}' in {x['id']} is hard to read on its background (contrast {v:.1f}:1)"))
-        if (P := S.person_box(x, (W, H))) and x.get("box"):
+        if ((P := S.person_box(x, (W, H))) or hasattr(S, "person_at")) and x.get("box"):
             for s in tl["segments"]:
                 a = jsonio.load(project.path("analysis", f"{s['source']}.json"))
                 if s["source"] not in x["box"] or not s["start"] < x["end"] * fps or not s["start"] + T.length(s) > x["start"] * fps:
@@ -133,6 +133,8 @@ def _scenes(project, tl, r):
                 for face in a["faces"]:
                     t = (s["start"] + face["f"] - s["in"]) / fps - x["start"]
                     if s["in"] <= face["f"] < s["out"] and 0 <= t < dur:
+                        if hasattr(S, "person_at") and not (P := S.person_at(x, (W, H), t, s["source"])):  # someone who moves, or has left
+                            continue
                         fx, fy, fw, fh = face["box"]
                         q0 = S.to_frame([*at(fx, fy), *at(fx + fw, fy + fh)], (W, H))
                         heads += 1

@@ -16,6 +16,7 @@ brief (every field optional):
   In the "app_pop" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see pop_director).
   In the "space" style also: scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see space_director).
   In the "agency" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see agency_director).
+  In the "halftone" style also: colors, brand, person "bust" | "full", scenes [{"say", "kind", "lines", ..}, ..], cta with note, items, price, unit (see halftone_director).
   In the "world" style also: colors, brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see world_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
@@ -424,6 +425,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "agency":
         from . import agency_director
         return agency_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "halftone":
+        from . import halftone_director
+        return halftone_director.direct(project, analyses, st, name, size, m, notes, say)
     if st.get("directing") == "world":
         from . import world_director
         return world_director.direct(project, analyses, st, name, size, m, notes, say)

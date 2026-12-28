@@ -278,9 +278,30 @@ def tube(d=0.7):
     return _balance(_stereo(x * np.clip((d - t) / 0.1, 0, 1), 0.3), (-30, -12, -8, -8, -9, -10, -9, -12, -18))
 
 
+# --- sounds of the halftone style ----------------------------------------------------------------------
+
+def data(d=0.46, seed=41):
+    """Squares that flicker: a dry comb of very short, very high ticks."""
+    t, r = _t(d), _rng(seed)
+    y = np.zeros(len(t))
+    for i in range(21):
+        a, n = int((0.02 * i + r.uniform(0, 0.006)) * SR), int(0.007 * SR)
+        f, q = r.uniform(5200, 12500), np.arange(n) / SR
+        y[a:a + n] += np.sin(2 * np.pi * f * q) * np.exp(-q * 620) * r.uniform(0.35, 1) * np.sin(np.pi * min(1, (i + 2) / 22)) ** 0.5
+    return _norm(_stereo(y + 0.25 * _band(r.normal(size=len(t)), 6000, 14000) * (np.abs(y) > 0.05), 0.4, (-0.45, 0.45)), 0.7)
+
+
+def ping(d=0.75):
+    """Two clear notes, the second a fourth higher."""
+    t = _t(d)
+    note = lambda f, a: np.where(t >= a, (np.sin(2 * np.pi * f * (t - a)) + 0.32 * np.sin(2 * np.pi * 2.01 * f * (t - a)) + 0.10 * np.sin(2 * np.pi * 3.98 * f * (t - a))) * np.exp(-np.clip(t - a, 0, 9) * 8.5) * np.clip((t - a) / 0.004, 0, 1), 0)
+    return _norm(_stereo(note(1318.5, 0) + 0.85 * note(1760.0, 0.085), 0.5, (0.25, -0.25)), 0.7)
+
+
+HALFTONE = (data, ping)
 AGENCY = (boom, focus, paper, glass, ink, ball, tube)
 SPACE = (fly_through, swing_in, snap, tumble, soft_air, whip_in, draw_line, open_beam, chain, light_sweep, letters, white_flash, mouse, reverse, shimmer)
-SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE, *AGENCY)}
+SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE, *AGENCY, *HALFTONE)}
 # Where in the sound the ear hears the event, in seconds. The mixer puts this point on the visual event.
 PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38, "fly_through": 0.23, "swing_in": 0.2, "soft_air": 0.2, "whip_in": 0.1, "draw_line": 0.1, "open_beam": 0.12,
         "light_sweep": 0.1, "white_flash": 0.18, "reverse": 0.7, "shimmer": 0.1, "focus": 0.13, "paper": 0.1, "ink": 0.6}

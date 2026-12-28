@@ -60,8 +60,8 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     assert "face covered" not in warned
     ids = {x["id"] for x in tl["layers"]}
     assert {"end-card", "person", "footage"} <= ids
-    if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop", "world"):  # its scenes carry the words
-        shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world") for q in x["words"]).split()
+    if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop", "world", "halftone"):  # its scenes carry the words
+        shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world", "halftone") for q in x["words"]).split()
         assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(shown)
     elif styles()[name].get("directing") in ("space", "agency"):  # its words and its captions share what is said
         from mfs_motion import agency, space

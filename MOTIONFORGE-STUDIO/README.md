@@ -55,7 +55,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -86,6 +86,9 @@ of the eyes, a card, sheets, and an ending in ink. Same file, style 17; all opti
 
 `world` makes motion graphics from a voice alone: every scene stands on one large ground and the camera is led over it without a cut, by a drawn line, a word pulled out
 wider than the screen, stairs, or an eye whose gaze becomes a band. Same file, style 18; all options at the top of `studio-core/mfs_core/world_director.py`.
+
+`halftone` puts the speaker on a clean, light set, like an agency's ad: a small line and one huge word over the head, rings of dots, cards that jump out, lists that build up,
+a phone with a search and a map, and an offer card with ticks and a price that runs up. Same file, style 19; all options at the top of `studio-core/mfs_core/halftone_director.py`.
 
 ## Learn from a reference
 
