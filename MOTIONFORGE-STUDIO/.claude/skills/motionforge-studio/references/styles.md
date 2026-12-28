@@ -1,4 +1,4 @@
-# The 17 styles
+# The 18 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -19,8 +19,9 @@
 | 15 | `app_pop` | موشن تطبيقات | apps, delivery, food, shops with drawn characters or cut-out products; works from a voice alone | luxury, medical or formal messages, nothing to picture |
 | 16 | `space` | كلام مثبت بالمشهد | one speaker with free space over the head: reviews, stories, opinions, books, education | no speaker, a head that touches the top of the picture, several people |
 | 17 | `agency` | كلام يمشي بالغرفة | one speaker, medium or wide shot: agency ads, shops, services, offers read aloud, fast confident talk; one brand colour | no speaker, several people, a calm or tender message; flashes come often |
+| 18 | `world` | عالم واحد | motion graphics without a face: apps, services, tech, courses, shops, offices that send only a voice; clear steps, numbers, an address; two brand colours | the speaker or the product itself must be seen, slow emotional stories |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, an app, delivery or food ad with cut-out pictures → 15, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -233,3 +234,54 @@ Without `scenes` the studio picks the strongest words. For a film worth sending,
 * `"colors": "#fdc50a,#0b3a7a"`: the first is the accent, for words; the second is for large areas (paper, card, flash, the end) and for type on white. A client with a light colour such as
   yellow needs both, because yellow cannot be read on white. With one colour everything takes it.
 * Where red cannot be read on what is behind it, the studio makes the word white with a red body. To change it: `mfs set P hero-2-box pale false`, or `rows.1.pale` in a layer with rows.
+
+# Style 18, `world`, in full
+
+One large ground, and the camera travels over it from scene to scene without a single cut. Something always leads the eye onward: a line that draws itself, a word pulled out wider than the
+screen, stairs, the gaze of an eye that becomes a band. Heavy and thin letters of one family, three colours, effects in place of music. It needs a voice (`mfs new P --voice voice.mp3`); from
+footage it takes the voice only, and the speaker is not shown. Say that when you offer it.
+
+Without `scenes` the studio picks from the words. For a film worth sending, name them; each opens on the word `say`:
+
+```json
+{
+  "style": "world", "language": "ar", "brand": "M-ONE", "colors": "#fdc50a,#0b3a7a",
+  "scenes": [
+    {"say": "ماك", "kind": "open", "lines": ["*ماك بوك", "برو"], "thing": {"prop": "laptop"}, "below": ["وماك بوك", "*إير"], "link": "line"},
+    {"say": "هسه بأنسب", "kind": "rail", "lines": ["هسه بأنسب"], "text": "سعر"},
+    {"say": "تلقوها", "kind": "name", "lines": ["تلقوها بـ"], "text": "M-ONE", "link": "dash"},
+    {"say": "بكل الموديلات", "kind": "spin", "lines": ["بكل", "*الموديلات"], "below": ["وكل", "*الألوان"], "colours": ["#e8dcc6", "#59627a", "#b9cfe2"], "go": "left"},
+    {"say": "هسه موجود", "kind": "count", "lines": ["هسه موجود", "*بذاكرة"], "items": ["256GB", "512GB", "1TB", "2TB"]},
+    {"say": "وهمينه برام", "kind": "stairs", "lines": ["وهمينه", "*برام"], "items": [["16GB", "chip"], ["24GB", "chip"]]},
+    {"say": "هسه تقدرون", "kind": "click", "lines": ["هسه تقدرون"], "text": "تتواصلون ويانا"},
+    {"say": "على مود", "kind": "eye", "lines": ["على مود", "*تستفسرون"], "text": "عن الأسعار"},
+    {"say": "عنواننا", "kind": "place", "lines": ["عنواننا"], "items": ["بختياري", "توين تاور"]}
+  ],
+  "cta": {"headline": "اسم المحل", "button": "تواصلوا ويانا", "handle": "العنوان"}
+}
+```
+
+| `kind` | What happens |
+|---|---|
+| `open` | the first words far too close, then the camera falls back and the thing opens under them |
+| `words` | thin and heavy lines, with a `thing` between `lines` and `below` if wanted |
+| `button` | a glass key opens and `text` rises out of it |
+| `count` | a ring of strokes fills while `items` run up, with a tick |
+| `rail` | the word `text` is pulled out to the left past the screen, and the camera rides along it to the next scene |
+| `name` | a Latin name letter by letter with its echoes, then a dashed frame with handles; Arabic stays joined |
+| `spin` | the thing turns and changes to each of `colours` |
+| `stairs` | steps down to the left, an icon and one of `items` on each |
+| `click` | a bright button, the cursor comes and presses, and the camera is off in a whip |
+| `reveal` | the client's own cut-out picture (`"thing": {"asset": "photo1"}`) comes out of spreading ink |
+| `eye` | an eye turns, and from its pupil runs a band that carries `text` |
+| `place` | a dashed way through `items`, with a pin at the last |
+
+* `thing`: `clock`, `laptop`, `book`, `eye` are the studio's own, drawn in 3D and without any brand: say that they stand in for the real product. The client's cut-out PNG is better:
+  `mfs add P photo.png --as photo1`, then `{"asset": "photo1"}`; `"act": "flip"` turns it over like a card.
+* A heavy line of one word is drawn out (سعـــر) to the width of the lines around it. Words without two joined letters cannot be drawn out or lead as a `rail`; the studio says so.
+* `eye` needs about one second between its first word and the first word of `text`, so that it can turn. `rail` needs a next scene. Do not use one kind twice in a row.
+* `go` (`down`, `left`, `right`) says where the next scene lies, `link` (`line`, `dash`, `none`) what is drawn on the way. Change direction now and then; mostly down and left.
+* Icons for `stairs`: bulb eye clock chip pin tag phone chat bag star check box laptop heart.
+* `"colors": "#a,#b"`: the darker one becomes the ground, and is darkened until the thin letters can be read; the other one is what glows. A very pale brand colour works well as the second.
+* No music under the voice: the ticks, clicks and sweeps are the rhythm, and it is silent for a moment before the blow at the end. `"music": "bed"` brings a quiet bed, `mfs add P song.mp3 --as music` a song.
+* Look at every scene while the camera rests, at the word on the band, and at the last scene behind the end card: it must be dim enough not to compete.

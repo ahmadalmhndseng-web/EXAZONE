@@ -1,0 +1,18 @@
+{
+  "id": "world",
+  "directing": "world",
+  "label_ar": "عالم واحد",
+  "description": "Motion graphics from a voice alone: every scene stands on one large ground and the camera travels over it without a cut, led by a drawn line, a word pulled out wider than the screen, stairs or the gaze of an eye. Heavy and thin Arabic letters, a button that is pressed, a counting ring, rendered objects, effects in place of music",
+  "fonts": {"display": "ibm-plex-sans-arabic:700", "body": "ibm-plex-sans-arabic:300", "thin": "ibm-plex-sans-arabic:300", "number": "montserrat:900"},
+  "palette": {"text": "#f6ead2", "accent": "#f2705c", "bg": "#0c5a58", "ground": "#0c5a58", "ink": "#f6ead2", "hot": "#f2705c", "neutral": "#15233a"},
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.34, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.0},
+  "scenes": {"shortest": 1.2, "longest": 2.6},
+  "hero": {"anim_in": "rise", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "rise", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["line", "dash", "rail", "band"]},
+  "sfx": {"hero": "click", "cut": "soft_air", "caption": null},
+  "music": {"mood": "corporate", "gain_db": -20, "duck_db": -6}
+}

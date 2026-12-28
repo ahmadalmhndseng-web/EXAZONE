@@ -70,13 +70,14 @@ def _scenes(project, tl, r):
     hit = lambda p, q: max(0, min(p[2], q[2]) - max(p[0], q[0])) * max(0, min(p[3], q[3]) - max(p[1], q[1]))
     count = heads = 0
     for x in r.scenes:
-        ws, S = [], scenes.of(x)
+        ws, ground, S = [], [], scenes.of(x)
         for q in x["words"]:
             if S.moving(q):  # it runs through the frame on purpose
                 continue
             a, b = q["t"], min(q.get("end", 1e9), x["end"] - x["start"])
-            box = S.to_frame(S.word_box(q), (W, H))
+            box, flat = S.on_screen(x, q, (W, H)) if hasattr(S, "on_screen") else (S.to_frame(S.word_box(q), (W, H)),) * 2  # flat: where nothing but the words move it
             ws.append((q, a, b, box))
+            ground.append(flat)
             count += 1
             name = f"'{q['text']}' in {x['id']}"
             if box[0] < 0 or box[1] < 0 or box[2] > W or box[3] > H:
@@ -86,20 +87,22 @@ def _scenes(project, tl, r):
             if b - a < 0.25 or (len(q["text"]) / (b - a) > 27 and b - a < 1.5):
                 out.append(item("reading speed", "warn", f"{name} is on screen for only {max(b - a, 0):.2f}s"))
         for i, (q, a, b, box) in enumerate(ws):
-            for q2, a2, b2, box2 in ws[i + 1:]:
+            box = ground[i]
+            for (q2, a2, b2, _), box2 in zip(ws[i + 1:], ground[i + 1:]):
                 small = min((k[2] - k[0]) * (k[3] - k[1]) for k in (box, box2))
                 if max(a, a2) + 0.05 < min(b, b2) and hit(box, box2) > 0.15 * small:
                     out.append(item("overlap", "warn", f"'{q['text']}' and '{q2['text']}' overlap in {x['id']}"))
         # what the words do to the picture, on the picture itself
         dur = x["end"] - x["start"]
-        for t in sorted({round(min(b - 0.1, max(a + 0.4, (a + b) / 2), dur - 0.32), 2) for _, a, b, _ in ws if b - a > 0.45}):
+        rest = getattr(S, "at_rest", None)  # with a camera that travels a word is read while it stands still
+        for t in sorted({round(rest(x, q) if rest else min(b - 0.1, max(a + 0.4, (a + b) / 2), dur - 0.32), 2) for q, a, b, _ in ws if b - a > 0.45}):
             f = int(round((x["start"] + t) * fps))
             if f >= tl["duration_frames"] or t <= 0:
                 continue
             next(iter(r.plates(f, f + 1)))
             full, clean = r.scene(x, f), r.scene(x, f, words=False)
             for q, a, b, _ in ws:
-                if not a + 0.35 <= t <= b - 0.02:
+                if not a + 0.35 <= t <= b - 0.02 or rest and abs(t - rest(x, q)) > 0.02:
                     continue
                 z = r.w / W * S.stage(W, H)["zoom"]
                 lift = S.stage(W, H)["lift"]

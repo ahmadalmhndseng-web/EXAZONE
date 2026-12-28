@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it shows 17 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens again later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it shows 18 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens again later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -49,7 +49,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 17 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 18 styles on their own footage in
 about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
@@ -65,13 +65,13 @@ $MFS preview P
 ```
 
 `--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
-For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`) and 17 (`agency`) read their sections in `references/styles.md`: they need a brief file to be at their best.
+For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`) and 18 (`world`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Prices, phone numbers, offers and addresses come from the footage or the person. If one is missing, leave it out and say so.
 
 ## 5. Check it yourself, then send it
 
-Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 17: of every scene). Check:
+Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 18: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;
 * hair, hands and what they hold look as filmed: put a close-up beside the same moment of the footage; a cut-out look is a reason to send nothing yet;
