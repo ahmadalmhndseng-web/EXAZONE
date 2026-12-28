@@ -19,6 +19,7 @@ brief (every field optional):
   In the "halftone" style also: colors, brand, person "bust" | "full", scenes [{"say", "kind", "lines", ..}, ..], cta with note, items, price, unit (see halftone_director).
   In the "world" style also: colors, brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see world_director).
   In the "app3d" style also: colors, brand, app {"items", "circles", "glass", "wall", "neon", "tag", "sound": "music", ..} (see app3d_director).
+  In the "poem" style also: colors, poem {"scenes", "lines", "sound", "hits"} (see poem_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
@@ -383,8 +384,8 @@ def direct(project, analyses, say=lambda m: None):
     name = brief.get("style") or ("brand_motion" if project.blank else choose_style(analyses, brief))
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
-    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d"):
-        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world) or 20 (app3d)")
+    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem"):
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d) or 21 (poem)")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:
@@ -432,6 +433,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "app3d":
         from . import app3d_director
         return app3d_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "poem":
+        from . import poem_director
+        return poem_director.direct(project, analyses, st, name, size, m, notes, say)
     if st.get("directing") == "world":
         from . import world_director
         return world_director.direct(project, analyses, st, name, size, m, notes, say)

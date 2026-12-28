@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -98,6 +98,10 @@ room, stands at a drawn studio desk. Same file, style 19; all options at the top
 `app3d` is a real 3D film for an app, a shop or a delivery, from a voice or from a piece of music alone: a phone whose cards lift off the glass, a tumbling plate of glass
 between words, a white wall, solid neon words with steel rods, the logo. Drawn with OpenGL on the processor (`mfs doctor` tells whether it is there), so slowly: about 15 minutes
 for 15 seconds at full size. Same file, style 20; all options at the top of `studio-core/mfs_core/app3d_director.py`.
+
+`poem` draws a film from nothing for a poem, a song or a story: sixteen places painted with light (an alley of old Baghdad and the same alley today, two neighbours' doors, an empty chair,
+the Tigris, the Ishtar gate, a city at night), few words that light up as they are said, the recording untouched. A place of your own is a piece of GLSL in the brief. About 7 minutes for 40 seconds
+at full size. Same file, style 21; all options at the top of `studio-core/mfs_core/poem_director.py`.
 
 ## Learn from a reference
 

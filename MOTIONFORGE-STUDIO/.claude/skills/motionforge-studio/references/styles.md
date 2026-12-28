@@ -1,4 +1,4 @@
-# The 20 styles
+# The 21 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -22,8 +22,9 @@
 | 18 | `world` | عالم واحد | motion graphics without a face: apps, services, tech, courses, shops, offices that send only a voice; clear steps, numbers, an address; two brand colours | the speaker or the product itself must be seen, slow emotional stories |
 | 19 | `halftone` | إعلان وكالة | one speaker who sells: shops, offers with a price, courses, agencies, clinics; sizes or products read out, an address; one or two brand colours; a dull or untidy room, since only the person is kept | no speaker, several people, the place itself must be seen, a tight close-up whose arms are cut off on both sides |
 | 20 | `app3d` | إعلان تطبيق 3D | a real 3D film without a face, for apps, delivery, shops, restaurants, launches; from a voice of 12 to 15 seconds or from music alone; one brand colour | no app or no goods to put on a phone, long or calm explanations, the speaker or the place must be seen |
+| 21 | `poem` | قصيدة مرسومة | a poem, a song, a tale or a feeling, drawn from nothing: old Baghdad and today, the Tigris, Babylon, a home; from a recording that already has its music or a bare voice of 15 to 60 seconds; an institution, a national day, a memory | an offer or a product to sell, a speaker who must be seen, facts and numbers |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -366,3 +367,70 @@ lights up. Everything is drawn from what the person sends: no footage, no face. 
 * It is slow: a preview of 15 seconds takes several minutes and the export about 15 (the processor draws 12 pictures for each one, that is the blur). Run both in the background and say so. For quick looks at the timing: `"samples": 3` on the layer.
 * `mfs doctor` says whether 3D drawing works. On Linux it needs `libegl1 libgl1`.
 * Vertical shows it best; 4:5, 1:1 and 16:9 work, with more dark around the phone.
+
+# Style 21, `poem`, in full
+
+A film drawn from nothing for words that are recited or sung. Sixteen places painted with light, the camera always moving, one place flowing into the next, and few words lettered by hand that light up as they
+are said (from the right in Arabic). "Now" has another face: neon letters that arrive broken, with a white flash on the hit of the music. The recording stays as it is, with its own music. No face is ever drawn.
+
+| `scene` | What is seen | What happens at its `cue` | More |
+|---|---|---|---|
+| `alley` | an alley of old Baghdad at dusk, from the sky down into it | the lanterns light | |
+| `alley_now` | the same alley today: concrete, screens, neon | the change runs down the alley | best with `"cut": "flash"` |
+| `shadows` | an old man and a boy as shadows on a wall | the small one becomes the large one | |
+| `doors` | two neighbours' doors, one open | a plate of food goes over to the other | |
+| `home` | one door in cold concrete | it opens, warm light, the old bricks return | a good last scene |
+| `chair` | an empty chair, a stick, tea, prayer beads | with `"money": true` notes rain | `"cover": true`: a note fills the picture at the end, before a flash |
+| `cloth` | cloth in the wind in a dark hall | camera flashes on the hits | `"cameras": false` leaves only the cloth |
+| `workshop` | a carpenter at the bench against a window | | `"tags": false` takes the price tags away |
+| `river`, `river_gold` | the Tigris at sunset with a boat; the water close by | | |
+| `tablet` | a clay tablet under a lamp, a heart is drawn into it | writing is pressed in | |
+| `deep` | dark water | it parts into sky and sea | |
+| `star` | an eight-pointed golden star over lapis | | |
+| `ziggurat` | the ziggurat of Ur in the last light | | |
+| `gate` | the Ishtar gate, the camera goes through | | what comes next is seen behind it: put `city` or `river` after it |
+| `city` | Baghdad by the river at night | candles are set on the water | `"candles": false` |
+| `own` | a scene you write | yours | `"code"`, `"pictures"` |
+
+```json
+{
+  "style": "poem", "language": "ar",
+  "poem": {
+    "scenes": [
+      {"scene": "alley", "cue": 4.0},
+      {"scene": "doors", "say": "الجار", "cue_say": "يسأل"},
+      {"scene": "chair", "at": 15.0, "money": true, "cue": 19.5, "cover": true},
+      {"scene": "alley_now", "at": 22.4, "cut": "flash"},
+      {"scene": "home", "at": 30.0, "cue": 31.0}
+    ],
+    "lines": ["الجار|للجار", {"text": "كرسي|فارغ", "at": [16.2, 16.8], "until": 19}, {"text": "هسه", "at": 22.4, "size": 380}]
+  }
+}
+```
+
+Work in this order:
+
+1. `mfs new P --voice poem.mp3 --style poem`, `mfs analyze P`. Recited dialect over music is recognised badly. Read what was recognised, and ask the person for the poem's text if passages are
+   unclear; then `mfs transcript P --script poem.txt`. Without it only words heard with certainty are written on the picture. Never write a guessed word into somebody's poem.
+2. Write down in a line per verse what it says and which place shows it, with the second it begins. Choose the picture for the meaning, not for the single word: an empty chair says more about "the old man" than an old
+   man does. One place for 3 to 8 seconds, 5 to 8 places in 45 seconds. Keep one thread that comes back (a plate of food goes out at the start and stands at the door at the end). Put `cue` on the word where it turns.
+   The studio also chooses places by itself from the words (neighbour, river, night, money, wood …): good as a first look, never as the end.
+3. Words: one to four per place, the ones that carry the verse, not the whole text. `|` begins a new row. Never the same phrase as decoration twice.
+4. `mfs edit P`, read its notes (what stands when), `mfs preview P`, look at every place at its cue and at each crossing.
+
+* Verses about people, their dress, faith or a group are shown without judging and without anybody recognisable: cloth, light, cameras; never a figure who is mocked.
+* A poem belongs to its poet, a recital to who recites it, a song to its label: ask for permission once, in one line, and name the poet in the post.
+* `"sound"`: the studio hears whether the recording has music. `"whole"` leaves it untouched, `"voice"` lays a quiet bed under it and soft sounds at the crossings.
+* `colors`: up to four, `#letters,#glow,#neon,#second neon`. `look` (`ink`, `neon`), `place` (`top`, `middle`, `low`, or a part of the height), `size` per line. `cta` adds a name and a contact at the end.
+* `cut`: `mix` (light flows over, `"mix": 0.45` seconds), `flash` (hard, white, on a hit), `cut`.
+* A preview of 40 seconds takes 2 to 3 minutes, the export about 6 to 8 on four cores. 3D drawing must work (`mfs doctor`). Vertical shows it best; 4:5, 1:1 and 16:9 show more to the sides.
+
+## A new place for a new poem
+
+When none of the sixteen says what the verse says, draw one instead of forcing a near one: that is what makes the film theirs. Put GLSL in the scene itself: `{"scene": "own", "at": 12, "code": "void main(){ ... o=vec4(c,1.); }"}`.
+What it can use is written in `OWN` in `motion-graphics-engine/mfs_motion/poem.py`; the scenes in `shared-assets/scenes/*.glsl` are the examples to start from: `doors.glsl` for a room or a wall that light falls on (rays marched
+through simple solids), `river.glsl` for layers of drawn silhouettes with water, `cloth.glsl` for something soft in the air. `pictures` are up to two assets (`X`, `Y`), such as a silhouette in white on black drawn by code.
+
+* One light that explains the picture, one thing that moves, one thing that happens at `V.y` (the cue). Colours are light: 0.02 to 0.3 for shade, about 1 for a lit wall, 3 and more for lamps, which then glow by themselves.
+* Leave a calm, darker field for the words. Look at it at five moments before the whole film: `mfs preview` is not needed for that, `poem.frame(layer, second, (1080, 1920), 0.4)` gives one picture.
+* A place that turned out well and is useful to others: move its code to `shared-assets/scenes/name.glsl` and give it a function and a row in `SCENES_`.

@@ -1,0 +1,10 @@
+void main(){vec2 q=pix();q*=1.-.035*V.x;vec2 u=vec2(q.x+.5,(q.y+.8889)/1.7777778);vec2 w=q-vec2(.03,.30);float W=arch2(w+vec2(0.,.40),.33,.52);W=max(W,-(w.y+.40));
+ vec3 c=wood(q.yx*vec2(1.4,1.1),vec3(.050,.026,.015),vec3(.105,.055,.030));vec2 b=fract(vec2(q.x*4.5,0.))-.5;c*=.5+.5*smoothstep(.5,.46,abs(b.x));c+=c*vec3(4.,2.,.9)*exp(-max(W,0.)*5.5)*.75;
+ float mul=max(smoothstep(.012,.006,abs(w.x)),max(smoothstep(.012,.006,abs(w.y-.02)),smoothstep(.010,.005,abs(w.y+.21))));mul=max(mul,smoothstep(-.022,-.012,W));vec3 sky=mix(vec3(1.9,.86,.28),vec3(1.05,.45,.22),sat(w.y+.4));sky*=.85+.3*fbm(w*3.,3);if(W<0.)c=mix(sky,vec3(.05,.025,.014),mul);c+=vec3(1.7,.75,.25)*exp(-length(w*vec2(1.,.8))*2.6)*.16;
+ vec3 g=texture(X,u).rgb;float gl=exp(-length(w*vec2(1.,.8))*2.2);vec3 e=vec3(0.);vec2 px=vec2(1./1080.,1./1920.)*2.6;float gx=texture(X,u+vec2(px.x,0.)).g-texture(X,u-vec2(px.x,0.)).g,gy=texture(X,u+vec2(0.,px.y)).g-texture(X,u-vec2(0.,px.y)).g;
+ vec3 tim=wood(q.yx*vec2(.7,1.7)+floor(q.x*7.)*.3,vec3(.115,.055,.026),vec3(.26,.135,.062))*(.55+1.2*gl);c=mix(c,tim,g.g);c+=vec3(2.6,1.2,.4)*max(dot(vec2(gx,gy),normalize(w+.001)),0.)*g.g*gl*1.3;
+ float mx=texture(X,u+vec2(px.x,0.)).r-texture(X,u-vec2(px.x,0.)).r,my=texture(X,u+vec2(0.,px.y)).r-texture(X,u-vec2(0.,px.y)).r;c=mix(c,vec3(.022,.012,.010)+vec3(.05,.022,.010)*gl,g.r);c+=vec3(3.4,1.6,.55)*max(dot(vec2(mx,my),normalize(w-vec2(0.,.12)+.001)),0.)*g.r*1.2;
+ c=mix(c,vec3(1.5,.95,.48)*(.35+.8*gl),g.b);
+ float sh=0.;vec2 s=vec2(.03,.42);for(int i=0;i<18;i++){vec2 p=mix(q,s,float(i)/18.*.75);vec2 v=p-vec2(.03,.30);float A=max(arch2(v+vec2(0.,.40),.33,.52),-(v.y+.40));vec2 uu=vec2(p.x+.5,(p.y+.8889)/1.7777778);float k=texture(X,uu).r;sh+=smoothstep(.0,-.02,A)*(1.-k)*(.55+.45*step(.012,abs(v.x)));}c+=vec3(1.5,.72,.26)*sh/18.*.17*(.6+.6*fbm(q*3.+vec2(T*.08,-T*.05),4));
+ for(int i=0;i<34;i++){float k=float(i);vec2 a=vec2(h1(vec2(k,1.))-.5,mod(h1(vec2(k,2.))*1.7-t*(.02+.03*h1(vec2(k,3.))),1.7)-.85);a.x+=.04*sin(t*.5+k);c+=vec3(1.5,.8,.35)*exp(-dot(q-a,q-a)*(60000.))*exp(-length(a-w+q-vec2(.03,.3))*1.2);}
+ o=vec4(c*V.y,1.);}

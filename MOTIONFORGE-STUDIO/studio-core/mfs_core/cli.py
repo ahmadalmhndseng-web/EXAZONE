@@ -331,10 +331,10 @@ def _doctor():
     try:
         from mfs_motion import gl
         c = gl.context()
-        row("3D drawing", True, f"OpenGL {c.version_code / 100:.1f}, for style 20")
+        row("3D drawing", True, f"OpenGL {c.version_code / 100:.1f}, for styles 20 and 21")
         c.release()
     except (ImportError, StudioError) as e:  # every other style works without it
-        print(f"note    3D drawing is not available, so style 20 (app3d) cannot be made here: {e}")
+        print(f"note    3D drawing is not available, so styles 20 (app3d) and 21 (poem) cannot be made here: {e}")
     for n in models.REGISTRY:
         if n != "whisper-base":
             row(f"model {n}", models.is_installed(n), "" if models.is_installed(n) else "run: mfs setup")

@@ -63,6 +63,10 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
         L = tl["layers"][-1]
         assert L["type"] == "app3d" and set("السر المحتوى التصوير".split()) & {q["text"] for q in L["words"]}
         return
+    if styles()[name].get("directing") == "poem":  # drawn places with a few words; the footage only gives its voice
+        L = tl["layers"][-1]
+        assert L["type"] == "poem" and L["scenes"] and set("السر المحتوى التصوير".split()) & {q["text"] for q in L["words"]}
+        return
     assert {"end-card", "person", "footage"} <= ids
     if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop", "world", "halftone"):  # its scenes carry the words
         shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world", "halftone") for q in x["words"]).split()

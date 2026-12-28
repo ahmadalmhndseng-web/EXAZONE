@@ -1,0 +1,18 @@
+{
+  "id": "poem",
+  "directing": "poem",
+  "label_ar": "قصيدة مرسومة",
+  "description": "A film drawn from nothing for a poem, a song or a story that is told: old Baghdad's alleys and doors, the Tigris at sunset, the Ishtar gate, an empty chair, today's neon street - every place painted with light, one flowing into the next, and few words hand-lettered in warm light as they are said. The recording keeps its own music. Nobody's face is shown",
+  "fonts": {"display": "rakkas:400 / playfair-display:700", "body": "changa:500", "bold": "changa:800"},
+  "palette": {"text": "#ffeccf", "accent": "#ffc27a", "bg": "#120c0a", "ink": "#ffeccf", "main": "#ffc27a", "neon": "#ff3aa8", "second": "#1fd8ee"},
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.6, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 4.0},
+  "scenes": {"shortest": 2.6, "longest": 7.5},
+  "hero": {"anim_in": "fade", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "fade", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["fade"]},
+  "sfx": {"hero": null, "cut": "whoosh", "caption": null},
+  "music": {"mood": "cinematic", "gain_db": -15, "duck_db": -6}
+}

@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 20 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4 plus a .mfs project. Holds 528 ready templates, sounds and music. On request it makes thumbnails and carousels as social posts. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 21 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4 plus a .mfs project. Holds 528 ready templates, sounds and music. On request it makes thumbnails and carousels as social posts. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "قصيدة".
 ---
 
 # MotionForge Studio
@@ -57,7 +57,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 20 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 21 styles on their own footage in
 about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the tidied speech (the hook, the new order, what went out, length before and after), the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
@@ -73,7 +73,7 @@ $MFS preview P
 ```
 
 `--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
-For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`) and 20 (`app3d`) read their sections in `references/styles.md`: they need a brief file to be at their best.
+For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`) and 21 (`poem`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Where no style covers a moment, take a ready piece from `templates/` and lay it over the film (`references/templates.md`).
 
@@ -81,7 +81,7 @@ Prices, phone numbers, offers and addresses come from the footage or the person.
 
 ## 5. Check it yourself, then send it
 
-Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 20: of every scene). Check:
+Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 21: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;
 * hair, hands and what they hold look as filmed: put a close-up beside the same moment of the footage; a cut-out look is a reason to send nothing yet;
