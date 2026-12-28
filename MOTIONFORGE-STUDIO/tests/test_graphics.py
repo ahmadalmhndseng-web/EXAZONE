@@ -23,6 +23,7 @@ LAYERS = {
     "frame": {"color": "#ffffff"},
     "light_leak": {"colors": ["#ff8040", "#ff2060"]},
     "transition": {"kind": "flash"},
+    "clip": {"asset": "logo", "w": 300},
     "cards": {"x": 270, "y": 480, "w": 150, "rx": 180, "ry": 160, "turns": [0.9], "items": [{"body": "#d9dce1", "screen": ["#2a5bd7", "#e9d5ff"]}, {"asset": "logo"}, {"body": "#2c3447", "screen": ["#1c1f4a", "#d58be8"]}]},
     "steps": {"x": 270, "y": 480, "font": F, "size": 120, "color": "#ffffff", "done": "#80e07b", "label": "ذاكرة",
               "items": [{"t": 0.0, "n": 256, "unit": "GB"}, {"t": 0.5, "n": 512, "unit": "GB"}, {"t": 0.95, "n": 1, "unit": "TB"}]},
@@ -36,7 +37,7 @@ LAYERS = {
 def ctx():
     s = skia.Surface(100, 100)
     s.getCanvas().clear(skia.ColorCYAN)
-    return {"w": W, "h": H, "fps": 30, "asset": lambda name: s.makeImageSnapshot()}
+    return {"w": W, "h": H, "fps": 30, "asset": lambda name: s.makeImageSnapshot(), "clip": lambda L, t: skia.Image.fromarray(np.full((40, 80, 4), int(100 * t) + 50, np.uint8))}
 
 
 def frame(L, t, n=2.0):

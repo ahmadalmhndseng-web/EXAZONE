@@ -5,7 +5,8 @@ import sys
 
 from mfs_core import paths
 
-CODE = [p for p in paths.ROOT.glob("*/**/*.py") if not {".venv", ".cache", "build"} & set(p.parts)]
+# templates/ is a library of web pages with tools of its own that the skill carries; no studio code uses it
+CODE = [p for p in paths.ROOT.glob("*/**/*.py") if not {".venv", ".cache", "build", "templates"} & set(p.parts)]
 
 
 def test_no_reference_to_motionforge_ai():

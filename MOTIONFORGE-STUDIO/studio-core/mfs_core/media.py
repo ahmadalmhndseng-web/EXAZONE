@@ -96,6 +96,54 @@ class FrameReader:
         self.err.close()
 
 
+class ClipReader:
+    """Pictures of a finished clip by time, with its transparency (ProRes 4444, VP9) if it has any. Quick when asked in order."""
+
+    def __init__(self, path):
+        i = probe(path)
+        if not i["has_video"]:
+            raise StudioError(f"No picture in {path}")
+        self.path, self.fps, self.w, self.h = path, i["fps"], i["width"], i["height"]
+        self.count = max(1, i.get("frames") or round(i["duration"] * self.fps))
+        # ProRes loses its colour tags on the way; everything here is BT.709 unless it is RGB already
+        self.to_rgb = ("scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=accurate_rnd+full_chroma_int," if (i["pix_fmt"] or "").startswith("yuv") else "") + "format=rgba"
+        self.vp9, self.proc, self.at, self.last = ["-c:v", "libvpx-vp9"] if i["codec"] == "vp9" else [], None, -1, None
+
+    def _open(self, n):
+        self.close()
+        cmd = ["ffmpeg", "-nostdin", "-v", "error", "-threads", "2", *self.vp9, "-ss", f"{max(0.0, (n - 0.5) / self.fps):.6f}", "-i", str(self.path), "-an",
+               "-vf", self.to_rgb, "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
+        self.proc, self.at = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL), n - 1
+        self.last = None
+
+    def at_time(self, t):
+        return self.frame(int(t * self.fps + 1e-3))
+
+    def frame(self, n):
+        """Picture n as HxWx4 uint8, straight alpha. The last one stays after the end."""
+        n = min(max(int(n), 0), self.count - 1)
+        if self.proc is None or n < self.at or n > self.at + 60:
+            self._open(n)
+        while self.at < n:
+            buf, size = self.proc.stdout.read(self.w * self.h * 4), self.w * self.h * 4
+            if len(buf) < size:  # a container may promise a picture or two more than it holds
+                self.count = n = max(self.at + 1, n if self.last is None else 0)
+                if self.last is None and not n:
+                    raise StudioError(f"Cannot read {self.path}")
+                return self.frame(n - 1)
+            self.last, self.at = np.frombuffer(buf, np.uint8).reshape(self.h, self.w, 4), self.at + 1
+        return self.last
+
+    def close(self):
+        if self.proc is not None:
+            self.proc.kill()
+            self.proc.stdout.close()
+            self.proc.wait()
+            self.proc = None
+
+    __del__ = close
+
+
 RGB_TO_709 = "scale=out_color_matrix=bt709:in_range=pc:out_range=tv:flags=accurate_rnd+full_chroma_int"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 

@@ -15,7 +15,7 @@ import skia
 from mfs_comp import agency_fx, effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
-from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
+from mfs_core.media import ClipReader, FrameReader, FrameWriter, ffmpeg, probe, read_audio
 from mfs_motion import agency, collage, collage_scenes, scenes
 from mfs_isolation.matting import FineStore, MatteStore, matte_size
 from mfs_project.project import Project
@@ -49,7 +49,8 @@ class Renderer:
         self.effects = [x for x in self.front if x["type"] == "fx"]
         self.grader = grade.Grader(self.video.get("look", "clean"), self.w, self.h)
         self.canvas_back, self.canvas_front = (stack.Canvas(self.w, self.h, c["w"]) for _ in range(2))
-        self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset, "footage": self._footage}
+        self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset, "footage": self._footage, "clip": self._clip_at}
+        self._clips = {}
 
     @functools.lru_cache(maxsize=32)
     def info(self, source):
@@ -63,6 +64,12 @@ class Renderer:
         if img is None:
             raise StudioError(f"Cannot read image asset '{name}'")
         return img
+
+    def _clip_at(self, layer, t):
+        """The picture of a `clip` layer at its own time t."""
+        if layer["id"] not in self._clips:
+            self._clips[layer["id"]] = ClipReader(self.p.path(self.p.data["assets"][layer["asset"]]["file"]))
+        return skia.Image.fromarray(self._clips[layer["id"]].at_time(t + layer.get("from", 0)), skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType)
 
     def _footage(self):
         """The footage of the frame being drawn, at its own size and in the colours of the film."""

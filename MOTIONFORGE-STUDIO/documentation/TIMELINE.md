@@ -7,7 +7,7 @@
   `zoom` (`[from, to]`), `punch`, `camera` (moves inside the shot, instead of `zoom`: `[{"f": frame, "z": zoom, "x", "y": centre in source pixels, "curve"}]`), `hold` (extra frames that repeat the last picture).
 * `layers`: bottom to top, times in **seconds**. The first is always `video`. Layers between `video` and `subject` are
   behind the person; layers after `subject` are in front.
-* `audio`: `voice.gain_db`; `music` (`mood` or `asset`, `gain_db`, `duck_db`, `offset`, `fade_out`, and for a built-in `mood` also `drop` and `gaps`); `sfx` (`t`, `name`, `gain_db`).
+* `audio`: `voice.gain_db`; `music` (`mood` or `asset`, `gain_db`, `duck_db`, `offset`, `fade_out`, and for a built-in `mood` also `drop` and `gaps`); `sfx` (`t`, `gain_db`, and `name` for a built-in sound or `asset` for a file of the project, which starts at `t`).
 
 ## Layer types
 
@@ -26,6 +26,7 @@
 | `dot` | no numbered style: a film for a name with a dot, built by a script of the project. `kind` `film`: `name`, `beats` (seconds: `fall` `seat` `name` `leave` `drop` `plus` `goods` `turn` `near` `ask` `press` `tick` `end` `stand`, in this order), `things[].{asset,t,w,tilt}` and `stand[].{asset,x,y,w}` (an asset is 12 pictures round a thing, 4 in a row, 520 px each), `hand.{asset,x,y,w,tip}`, `button.{t,y,w,h}`, `words[]` with `tone` (ink key white) and `on` (`dot` or `button`: the word lies on it). Upright pictures only |
 | `space_*` | type that stands in the room with the speaker (style 16); what each needs is in `NEEDS` at the end of `motion-graphics-engine/mfs_motion/space.py` |
 | `ag_*` | words, ring, box, brush, torn paper, sheets, live close-ups, card text, shards, neon and ending of style 17; `NEEDS` at the end of `mfs_motion/agency.py`. `rows[].{text,voice,size,x,y,rot,times,pale,drift,fly}` (`fly: [from,to]`: past the camera and out), `voice`: plain key script shock |
+| `clip` | a finished video as a layer: `asset`, `from` (seconds to skip in it); fills the frame, or `x y` (its middle) and `w`. Keeps its transparency (ProRes 4444, VP9 in WebM). Its last picture stays until `end`; its own sound is not used |
 | `fx` | made from the picture, applied to everything stacked below it: `kind` (burn blur_zoom whip push glitch defocus silhouette swing print card), `at` (the cut), `power`. `print` and `card` last as long as the layer. Above the person only |
 
 Animations: `none fade rise drop pop slam slide_right slide_left mask_up mask_down type_on blur_in stretch flip swing wipe whip`.

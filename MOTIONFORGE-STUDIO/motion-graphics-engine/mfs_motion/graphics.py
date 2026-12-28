@@ -217,6 +217,16 @@ def image(cv, L, t, n, ctx):
     cv.drawImage(img, -img.width() / 2, -img.height() / 2, skia.SamplingOptions(skia.CubicResampler.Mitchell()), p)
 
 
+def clip(cv, L, t, n, ctx):
+    """A finished clip, transparent or not, over the frame: its middle at x, y and w wide; without them it fills the frame."""
+    img = ctx["clip"](L, t)
+    k = L.get("w", ctx["w"]) / img.width() * ease.value(L, "scale", t, 1.0)
+    cv.translate(ease.value(L, "x", t, ctx["w"] / 2), ease.value(L, "y", t, ctx["h"] / 2))
+    cv.rotate(ease.value(L, "rotation", t, 0.0))
+    cv.scale(k, k)
+    cv.drawImage(img, -img.width() / 2, -img.height() / 2, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Paint(Alphaf=ease.clamp(ease.value(L, "opacity", t, 1.0))))
+
+
 def end_card(cv, L, t, n, ctx):
     """Call to action: background panel, headline, button, handle, optional logo asset."""
     w, h = ctx["w"], ctx["h"]
@@ -587,7 +597,7 @@ GRAPHICS = {"shape": (shape, True), "lower_third": (lower_third, True), "progres
             "bars": (bars, True), "badge": (badge, True), "burst": (burst, True), "image": (image, True), "waveform": (waveform, True),
             "cards": (cards, True), "steps": (steps, True), "pill": (pill, True), "call_bar": (call_bar, True), "trend": (trend, True), "neon": (neon, True),
             "particles": (particles, False), "end_card": (end_card, False), "frame": (frame, False), "light_leak": (light_leak, False),
-            "transition": (transition, False), **space.LAYERS, **agency.LAYERS}
+            "transition": (transition, False), "clip": (clip, False), **space.LAYERS, **agency.LAYERS}
 
 
 def draw_layer(cv, L, t, length, ctx, ink=None):

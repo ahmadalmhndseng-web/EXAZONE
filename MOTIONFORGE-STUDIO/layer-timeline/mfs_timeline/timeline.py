@@ -15,7 +15,7 @@ FORMAT = "motionforge-studio-timeline/1"
 TEXT_REQ = {"text": ("text", "font", "size", "x", "y"), "captions": ("groups", "font", "size", "x", "y"),
             "lower_third": ("title", "font", "size", "x", "y", "accent", "color"), "progress_bar": ("color",),
             "counter": ("to", "font", "size", "x", "y", "color"), "bars": ("items", "w", "h", "x", "y", "font", "color", "accent", "text"),
-            "badge": ("text", "font", "size", "x", "y", "fill", "color"), "burst": ("color", "x", "y"), "image": ("asset", "w", "x", "y"),
+            "badge": ("text", "font", "size", "x", "y", "fill", "color"), "burst": ("color", "x", "y"), "image": ("asset", "w", "x", "y"), "clip": ("asset",),
             "waveform": ("levels", "rate", "w", "h", "x", "y", "color"), "shape": ("color", "x", "y"), "particles": ("colors",),
             "end_card": ("headline", "font", "bg", "color", "accent"), "frame": ("color",), "light_leak": ("colors",),
             "cards": ("items", "w", "rx", "ry", "x", "y"), "steps": ("items", "font", "size", "x", "y", "color"), "pill": ("text", "font", "size", "x", "y"),
@@ -105,13 +105,15 @@ def validate(tl, sources=None, assets=None):
             from mfs_motion import scenes
             S = scenes.of(x)
             bad += [f"layer {x['id']}: {m}" for m in S.problems(x)]
-        used = S.assets(x) if S else agency.assets(x) if k in agency.LAYERS else [x["asset"]] if k == "image" and "asset" in x else [i["asset"] for i in x.get("items", x.get("cards", [])) if "asset" in i] if k in ("cards", "space_wall") else []
+        used = S.assets(x) if S else agency.assets(x) if k in agency.LAYERS else [x["asset"]] if k in ("image", "clip") and "asset" in x else [i["asset"] for i in x.get("items", x.get("cards", [])) if "asset" in i] if k in ("cards", "space_wall") else []
         for name in used if assets is not None else []:
             if name not in assets:
                 bad.append(f"layer {x['id']}: unknown asset '{name}'")
     for e in tl["audio"].get("sfx", []):
+        if assets is not None and "asset" in e and e["asset"] not in assets:
+            bad.append(f"sound at {e['t']}s: unknown asset '{e['asset']}'")
         if not 0 <= e["t"] <= end:
-            bad.append(f"sound {e['name']} at {e['t']}s is outside the video")
+            bad.append(f"sound {e.get('asset') or e['name']} at {e['t']}s is outside the video")
     if bad:
         raise StudioError("Timeline is not valid:\n- " + "\n- ".join(bad))
     return tl

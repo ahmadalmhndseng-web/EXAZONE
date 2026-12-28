@@ -90,10 +90,13 @@ def music_stem(tl, asset, n):
     return out * db(m.get("gain_db", -9))
 
 
-def sfx_stem(tl, n):
+def sfx_stem(tl, n, asset=None):
+    """Built-in sounds by `name` (their loudest point lands on t), and files of the project by `asset` (they start at t)."""
     out = np.zeros((n, 2), np.float32)
     for e in tl["audio"].get("sfx", []):
-        if e.get("enabled", True):
+        if e.get("enabled", True) and "asset" in e:
+            _place(out, read_audio(asset(e["asset"]), SR), e["t"], db(e.get("gain_db", -8)))
+        elif e.get("enabled", True):
             _place(out, synth.SFX[e["name"]](), e["t"] - synth.PEAK.get(e["name"], 0.0), db(e.get("gain_db", -8)))
     return out
 
@@ -127,7 +130,7 @@ def build(tl, load_source, asset, cfg, out_dir):
     voice = voice * _voice_gain(voice)
     m = tl["audio"].get("music") or {}
     music = music_stem(tl, asset, n) * duck_curve(voice, m.get("duck_db", cfg["duck_db"]))[:, None]
-    stems = {"voice": voice, "music": music, "sfx": sfx_stem(tl, n)}
+    stems = {"voice": voice, "music": music, "sfx": sfx_stem(tl, n, asset)}
     raw = sum(stems.values())
     out = out_dir / "mix.wav"
     if np.abs(raw).max() < 1e-5:

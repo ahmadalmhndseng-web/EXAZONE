@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Pack this skill together with the committed studio code into one motionforge-studio.skill file.
+# The 177 MB of template files that are unchanged from their source stay out; templates/scripts/avl.py brings them the first time.
 # Usage: package.sh <output folder>
 set -euo pipefail
 skill="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -9,6 +10,17 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/motionforge-studio/assets"
 cp -r "$skill/SKILL.md" "$skill/references" "$skill/scripts" "$tmp/motionforge-studio/"
 rm "$tmp/motionforge-studio/scripts/package.sh"
+python3 -I - "$skill/templates" "$tmp/motionforge-studio/templates" <<'PY'
+import json, pathlib, shutil, sys
+a, b = map(pathlib.Path, sys.argv[1:])
+away = json.loads((a / "upstream.json").read_text(encoding="utf-8"))["files"]
+for f in a.rglob("*"):
+    rel = f.relative_to(a)
+    if f.is_file() and "__pycache__" not in rel.parts and not (rel.parts[0] == "library" and rel.relative_to("library").as_posix() in away):
+        (b / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, b / rel)
+(b / "SKILL.md").rename(b / "GUIDE.md")  # a .skill file holds one SKILL.md
+PY
 (cd "$studio" && git archive --format=tar HEAD . ':(exclude).claude') | gzip -9 > "$tmp/motionforge-studio/assets/studio.tar.gz"
 rm -f "$out/motionforge-studio.skill"
 (cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio.skill" motionforge-studio)
