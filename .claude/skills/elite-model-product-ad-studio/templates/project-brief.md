@@ -1,0 +1,18 @@
+# Project Brief
+- Brand:
+- Product name/category:
+- Market/audience:
+- Campaign objective:
+- Verified product facts (source/approval):
+- Offer/price/discount (only if confirmed):
+- CTA:
+- Platform(s):
+- Duration:
+- Aspect ratio(s):
+- Language/dialect:
+- Model reference file(s):
+- Product reference file(s):
+- Video/reference links or files:
+- Brand colors/fonts/logo rules:
+- Restrictions / must-avoid:
+- Approval contact / approval method:

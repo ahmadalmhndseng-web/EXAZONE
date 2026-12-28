@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Elite Model Product Ad Studio Project",
+  "description": "Structure only. scripts/validate_project.py also checks files and approval gates.",
+  "type": "object",
+  "required": ["project_id", "project_name", "config", "status", "assets", "approvals"],
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "project_name": {"type": "string", "minLength": 1},
+    "config": {
+      "type": "object",
+      "required": ["production_mode", "visual_style", "automation"],
+      "properties": {
+        "production_mode": {"enum": ["flow_only", "claude_edit", "both"]},
+        "visual_style": {"enum": ["adaptive", "luxury", "clean", "bold", "creative"]},
+        "automation": {"enum": ["review", "autonomous"]},
+        "depth": {"enum": ["standard", "maximum"]},
+        "aspect_ratio": {"type": "string"}
+      }
+    },
+    "status": {"enum": ["intake", "script", "reference", "storyboard", "generation", "editing", "qc", "exported", "blocked"]},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "path", "role"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "role": {"enum": ["model_reference", "product_reference", "reference_video", "footage", "logo", "audio", "other"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "propertyNames": {"enum": ["G1", "G2", "G3", "G4", "G5"]},
+      "additionalProperties": {"enum": ["pending", "approved", "auto_approved", "rejected", "not_required"]}
+    },
+    "identity_locks": {"type": "object"},
+    "open_risks": {"type": "array", "items": {"type": "string"}},
+    "deliverables": {"type": "array", "items": {"type": "string"}}
+  }
+}

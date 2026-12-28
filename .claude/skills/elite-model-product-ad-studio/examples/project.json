@@ -1,0 +1,17 @@
+{
+  "project_id": "sample-001",
+  "project_name": "Sample Model Product Commercial",
+  "config": {
+    "production_mode": "both",
+    "visual_style": "adaptive",
+    "automation": "review",
+    "depth": "maximum",
+    "aspect_ratio": "9:16"
+  },
+  "status": "intake",
+  "assets": [],
+  "approvals": {"G1": "pending", "G2": "pending", "G3": "pending", "G4": "pending", "G5": "pending"},
+  "identity_locks": {"model": {}, "product": {}},
+  "open_risks": [],
+  "deliverables": []
+}

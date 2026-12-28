@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "size": [1080, 1920],
+  "style": "luxury",
+  "colors": {},
+  "shots": [
+    {"id": "S01", "src": "assets/shot1.mp4", "in": 0, "duration": 2.5, "move": "push_in", "focus": "50% 40%", "transition": "cut", "headline": "لحظة *تسبق* الكلام", "sub": "", "text_pos": "bottom", "keep_audio": false},
+    {"id": "S02", "src": "assets/product.jpg", "duration": 3, "move": "pan_left", "focus": "50% 50%", "transition": "wipe", "headline": "تفاصيل *تنشاف*", "sub": "سطر ثاني قصير", "text_pos": "top"}
+  ],
+  "end_card": {"duration": 3, "transition": "crossfade", "product": "assets/product.png", "logo": "", "headline": "اسم *المنتج*", "cta": "اطلبه الآن", "note": ""},
+  "audio": {
+    "voiceover": "", "voiceover_at": 0.2,
+    "music": "", "music_db": -9,
+    "sfx": []
+  }
+}
