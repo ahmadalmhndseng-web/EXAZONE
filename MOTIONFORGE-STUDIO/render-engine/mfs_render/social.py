@@ -63,8 +63,9 @@ class Shelf:
 
     def __init__(self, project, tl):
         self.p, self.tl = project, tl
-        self.film = Renderer(project, tl)
-        self.bare = Renderer(project, {**tl, "layers": [x for x in tl["layers"] if x["type"] in ("video", "subject") or x in self.film.scenes]})
+        if tl:  # a post of its own has no film
+            self.film = Renderer(project, tl)
+            self.bare = Renderer(project, {**tl, "layers": [x for x in tl["layers"] if x["type"] in ("video", "subject") or x in self.film.scenes]})
         self._got = {}
 
     def get(self, q, colours):
@@ -77,7 +78,10 @@ class Shelf:
         return im.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
 
     def _asset(self, q, colours):
-        px = self._pixels(self.film._asset(q["asset"]))
+        im = skia.Image.open(str(self.p.path(self.p.data["assets"][q["asset"]]["file"])))
+        if im is None:
+            raise StudioError(f"Cannot read image asset '{q['asset']}'")
+        px = self._pixels(im)
         if (cell := q.get("cell")) is not None:  # one of the views of a thing that turns in the film
             cols, n, side = SHEET
             px = px[cell // cols * side:(cell // cols + 1) * side, cell % cols * side:(cell % cols + 1) * side]
@@ -576,6 +580,8 @@ def problems(plan, shelf_assets, props, seconds):
             out.append(f"{where}: unknown asset '{q['asset']}' (there are: {', '.join(shelf_assets)})")
         elif kinds[0] == "prop" and q["prop"] not in props:
             out.append(f"{where}: unknown prop '{q['prop']}' (there are: {', '.join(props)})")
+        elif seconds is None and kinds[0] in ("film", "person", "letter"):
+            out.append(f"{where}: this project has no film to take a picture from; add a photo with mfs add")
         elif kinds[0] in ("film", "person") and not 0 <= q[kinds[0]] <= seconds:
             out.append(f"{where}: {q[kinds[0]]} s is outside the film, which has {seconds:.1f} s")
     for name, qs in (("thumbnails", covers), ("carousel", slides)):
@@ -717,4 +723,8 @@ def make(project, tl, plan, out, say=lambda m: None):
         f = out / "sheet-carousel.jpg"
         cv2.imwrite(str(f), _sheet([_small(p, 480) for p in slides], 24, 28, min(4, max(3, math.ceil(len(slides) / 2))))[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 92])
         sheets.append(f)
+    if text := str(plan.get("caption") or "").strip():
+        f = out / "caption.txt"
+        f.write_text(text + "\n", encoding="utf-8")
+        files.append(f)
     return files, sheets, report

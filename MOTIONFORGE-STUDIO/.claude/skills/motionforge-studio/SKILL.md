@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage, brand motion, captions and music, and exports MP4 plus a .mfs file that opens later for changes. On request it makes creative thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script, or sends a reference video. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage, brand motion, captions and music, and exports MP4 plus a .mfs file that opens later for changes. On request it makes thumbnails and carousels as social posts. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script, or sends a reference video. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -14,7 +14,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
   raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
 * **They sent footage to edit**: go on below.
 * **They sent an example to follow**: `references/reference-video.md`.
-* **They want a cover, thumbnail or carousel** ("ثمنيل", "غلاف", "كاروسيل", "كرسل"): section 7. It needs a film in the studio: the one at hand, their `.mfs` file, or a video they upload.
+* **They want a cover, thumbnail or carousel** ("ثمنيل", "غلاف", "كاروسيل", "كرسل"): section 7. It is content of its own and needs no video.
 * **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
@@ -111,10 +111,10 @@ Do all editing here. Offer no layers and no steps for other editing programs. On
 without `--no-package` also writes ProRes layers with `timeline.xml` for Premiere Pro or DaVinci Resolve: about 85 MB per second of
 video, slow to write, and not tried in either program.
 
-## 7. Cover and carousel
+## 7. Thumbnail and carousel
 
 Only when the person asks for it in the conversation; the person said so. Do not make them after an export, and do not add them to a delivery unasked. If they ask for one of the two, make that one.
-They want it creative and on trend, not a tidy template: one visual idea that belongs to this film, then the pictures. How: `references/social.md`.
+They are social media content of their own, separate from any video: own topic, own words, own picture idea, with a caption. Do not retell the ad. Creative and on trend, not a tidy template. How: `references/social.md`.
 
 ## A reference video
 

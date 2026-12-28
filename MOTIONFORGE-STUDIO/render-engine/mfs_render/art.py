@@ -1,9 +1,10 @@
 """Free composition of a cover or a slide: inflated type, oversized things that run out of the picture, stickers, a chat, a search field.
 
 A picture is a list of layers from back to front, each in pixels of the finished picture. Nothing here decides how a picture looks: the
-idea comes from the film, and these are its building blocks. Every text is looked at again when the picture is finished, because a
+idea comes from whoever writes the plan, and these are its building blocks. Every text is looked at again when the picture is finished, because a
 covered dot turns an Arabic word into another one.
 """
+import functools
 import math
 
 import cv2
@@ -16,7 +17,7 @@ from mfs_motion.brand_scenes import color, paint
 from mfs_type.fonts import is_arabic_char
 from mfs_type.layout import cached, fit_size
 
-KINDS = ("puff", "type", "pic", "ball", "ring", "sticker", "chat", "search", "arrow", "scribble", "rays", "halftone")
+KINDS = ("puff", "type", "pic", "tube", "ball", "ring", "sticker", "chat", "search", "arrow", "scribble", "rays", "halftone")
 SMOOTH = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 mix = dot.mix
 
@@ -76,6 +77,66 @@ def _shaded(mask, base, deep, around, gloss=1.0):
     x = x + (np.clip(base * 1.25 + 0.08, 0, 1) - x) * back[..., None]
     a = np.clip(mask, 0, 1)[..., None]
     return np.rint(np.dstack([np.clip(x, 0, 1) * a, a]) * 255).astype(np.uint8)
+
+
+def _smooth(points, step):
+    """Points `step` pixels apart on a soft curve through the given ones."""
+    p = np.asarray(points, np.float64)
+    p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        t = np.cumsum([0, *(max(1e-6, np.hypot(*(v - u))) ** 0.5 for u, v in ((a, b), (b, c), (c, d)))])
+        x = np.linspace(t[1], t[2], max(2, int(np.hypot(*(c - b)) * 1.3 / step)), endpoint=False)[:, None]
+        mid = lambda u, v, i, j: ((t[j] - x) * u + (x - t[i]) * v) / (t[j] - t[i])
+        ab, bc, cd = mid(a, b, 0, 1), mid(b, c, 1, 2), mid(c, d, 2, 3)
+        out.append(mid(mid(ab, bc, 0, 2), mid(bc, cd, 1, 3), 1, 2))
+    return np.vstack([*out, p[-2:-1]])
+
+
+@functools.lru_cache(maxsize=16)
+def _hose(points, r, base, deep, size):
+    """A round rubber hose along the points, lit like the balloons; where it crosses itself the later part lies on top. RGBA uint8, premultiplied."""
+    W, H = size
+    base, deep, way = rgb(base), rgb(deep), _smooth(points, 3)
+    far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(way, axis=0).T))])
+    col, a, own, shade = np.zeros((H, W, 3), np.float32), np.zeros((H, W), np.float32), np.full((H, W), -1e9, np.float32), np.ones((H, W), np.float32)
+    reach, high = 1.9 * r, base + (1 - base) * 0.45
+    dark = base * 0.52 + deep * 0.16
+    for i in range(len(way) - 1):
+        (px, py), (qx, qy) = way[i], way[i + 1]
+        x0, x1 = max(0, int(min(px, qx) - reach)), min(W, int(max(px, qx) + reach) + 2)
+        y0, y1 = max(0, int(min(py, qy) - reach)), min(H, int(max(py, qy) + reach) + 2)
+        n = math.hypot(qx - px, qy - py)
+        if x0 >= x1 or y0 >= y1 or n < 1e-6:
+            continue
+        tx, ty = (qx - px) / n, (qy - py) / n
+        X, Y = np.meshgrid(np.arange(x0, x1, dtype=np.float32) - px, np.arange(y0, y1, dtype=np.float32) - py)
+        along, off = X * tx + Y * ty, X * -ty + Y * tx
+        end = np.where((i == 0) & (along < 0), along, 0) + np.where((i == len(way) - 2) & (along > n), along - n, 0)  # both ends are round
+        d = np.hypot(off, end)
+        here = (end != 0) | (along > -1.5) & (along < n + 1.5)
+        box = np.s_[y0:y1, x0:x1]
+        old = here & (own[box] > -1e8) & (far[i] - own[box] > 5 * r) & (d > r - 1)
+        shade[box] = np.where(old, np.minimum(shade[box], 0.60 + 0.40 * np.clip((d - r) / (0.9 * r), 0, 1)), shade[box])
+        on = here & (d < r + 0.5)
+        if not on.any():
+            continue
+        nx, ny = (off * -ty + end * tx) / r, (off * tx + end * ty) / r
+        z = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
+        lit = np.clip((0.78 - 0.50 * nx - 0.62 * ny + 0.60 * z) / 1.78, 0, 1)[..., None]
+        c = np.where(lit < 0.72, dark + (base - dark) * (lit / 0.72) ** 1.25, base + (high - base) * (np.clip(lit - 0.72, 0, 1) / 0.28) ** 1.4)
+        gleam = np.clip(1 - np.abs(-0.50 * nx - 0.62 * ny - 0.46) / 0.13, 0, 1) ** 1.5 * (z > 0.3)
+        c = c + (1 - c) * (0.62 * gleam)[..., None]
+        edge = np.clip(r + 0.5 - d, 0, 1)
+        own_ = far[i] - own[box] < 5 * r
+        k = np.where(own_, np.where(edge >= a[box], 1, 0), edge)  # beside itself the hose is not blended twice
+        k = np.where(on, k, 0)[..., None]
+        col[box] = c * k + col[box] * (1 - k)
+        a[box] = np.where(on, np.maximum(a[box], edge), a[box])
+        shade[box] = np.where(on & (edge > 0.5), 1, shade[box])
+        own[box] = np.where(on & (edge > 0.5), far[i], own[box])
+    col = np.clip(col * shade[..., None], 0, 1)
+    return np.rint(np.dstack([col * a[..., None], a]) * 255).astype(np.uint8)
 
 
 def _image(px): return skia.Image.fromarray(np.ascontiguousarray(px), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType).withDefaultMipmaps()
@@ -197,6 +258,14 @@ class Painter:
             self.c.clipRRect(skia.RRect.MakeRectXY(r, q.get("round", 46), q.get("round", 46)), True)
         self.c.drawImageRect(im, r, skia.SamplingOptions(skia.CubicResampler.Mitchell()) if k > 1 else SMOOTH, skia.Paint(AntiAlias=True))
         self.c.restore()
+
+    def tube(self, q):
+        """A rubber hose through the points. It can draw a thing in one line, and run on from slide to slide."""
+        r = q.get("wide", 44) / 2
+        im = _image(_hose(tuple(map(tuple, q["tube"])), r, self.col(q.get("color"), "hot"), self.pal["deep"], (self.B.W, self.B.H)))
+        if (sh := q.get("shadow", 0.32)) > 0:
+            self.c.drawImage(im, 0.25 * r, 0.6 * r, SMOOTH, skia.Paint(ImageFilter=skia.ImageFilters.Blur(0.45 * r, 0.45 * r), ColorFilter=skia.ColorFilters.Blend(color(self.pal["deep"], sh), skia.BlendMode.kSrcIn)))
+        self.c.drawImage(im, 0, 0)
 
     def ball(self, q):
         x, y, r = q["ball"]
@@ -457,6 +526,11 @@ def problems(q, where, pal, look):
             out.append(f"{w}: a layer is one of {', '.join(KINDS)}")
             continue
         k = kinds[0]
+        if k == "tube":
+            if not isinstance(x["tube"], list) or len(x["tube"]) < 2 or any(not isinstance(p, list) or len(p) != 2 or not all(isinstance(n, (int, float)) for n in p) for p in x["tube"]):
+                out.append(f"{w}: tube is a list of 2 or more points [x, y]")
+            out += [f"{w}: unknown colour '{x['color']}'"] if x.get("color") and not good(x["color"]) else []
+            continue
         for key in ("box" if k == "search" else NEEDS.get(k, k),):
             v = x.get(key)
             if not isinstance(v, list) or len(v) != SHAPES[key] or not all(isinstance(n, (int, float)) for n in v):
@@ -468,6 +542,8 @@ def problems(q, where, pal, look):
             look(x["pic"], w)
         elif k in ("puff", "type", "sticker", "search") and not str(x[k]).strip():
             out.append(f"{w}: needs a text")
+        elif k == "puff" and "گ" in x[k]:
+            out.append(f"{w}: the strokes of گ turn into a dot when they are inflated; write another word, or use type")
         elif k == "chat" and (not x["chat"] or any(len({"me", "them"} & set(m)) != 1 for m in x["chat"])):
             out.append(f"{w}: a message is {{\"me\": text}} or {{\"them\": text}}")
     return out

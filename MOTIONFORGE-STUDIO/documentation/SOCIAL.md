@@ -1,6 +1,7 @@
-# Covers and carousel: the plan
+# Thumbnails and carousel: the plan
 
-`mfs social P` prints what the film offers: colours, type, pictures, good faces, what is said. `thumbnails` and `carousel` are empty and have to be composed. `mfs social P --load plan.json [--only thumbnails|carousel]` draws it into `renders/social/`,
+A post of its own needs no film: `mfs new P --post --brand "..."`, `mfs add P photo.png --as photo`, then `mfs social P` prints an empty plan. In such a project `film`, `person` and `letter` pictures are not
+available. In the project of a film `mfs social P` prints what the film offers: colours, type, pictures, good faces, what is said. `thumbnails` and `carousel` are empty and have to be composed. `mfs social P --load plan.json [--only thumbnails|carousel]` draws it into `renders/social/`,
 keeps it in `social.json`, and checks every word: inside the visible part, readable on its ground, large enough, not overlapping another.
 
 | Key | What it is |
@@ -11,9 +12,10 @@ keeps it in `social.json`, and checks every word: inside the visible part, reada
 | `swipe` | the word on the first slide's button |
 | `thumbnails` | list of covers: `headline`, `pictures`, `tone` (`main` or `light`), `size` (`reel` 1080x1920, `youtube` 1920x1080, `feed`, `square`) |
 | `carousel` | list of 2 to 20 slides, 1080x1350: a composition, or a simple `kind` with `headline`, `line`, `pictures`, `tone` |
+| `caption` | the text for the post, saved as `caption.txt` |
 | `seam` | `{"y": 1130, "r": 92, "color": "hot"}`: half a ball on both sides of every composed slide; the halves meet at each swipe |
 
-`said`, `good_faces`, `pictures_there_are`, `seconds` and `help` are there to read; drawing ignores them.
+`topic`, `said`, `good_faces`, `pictures_there_are`, `seconds` and `help` are there to read; drawing ignores them.
 
 In a text, `|` starts a new line and `*` before a word gives it the key colour. `big` limits the size of a headline.
 
@@ -24,9 +26,10 @@ A cover or slide with `ground` and `layers`. Layers lie from back to front, in p
 
 | Layer | Shows | Also |
 |---|---|---|
-| `{"puff": "نون", "box": [x0,y0,x1,y1]}` | words like balloons, as large as the box allows | `color`, `dots` (colour of the dots of the letters), `fat` (swells the letters, 10 to 18), `missing: 0` (that dot is only a dashed ring; from right to left), `ghost: false` (no ring), `shadow`, `gloss`, `lh` |
+| `{"puff": "نون", "box": [x0,y0,x1,y1]}` | words like balloons, as large as the box allows | `color`, `dots` (colour of the dots of the letters), `fat` (swells the letters, 10 to 18), `missing: 0` (that dot is only a dashed ring; from right to left), `ghost: false` (no ring), `shadow`, `gloss`, `lh`; not for words with گ |
 | `{"type": "...", "box": [...]}` | flat type | `color`, `font`, `align`, `size`, `lh` |
 | `{"pic": picture, "box": [...]}` | a picture; the box may be larger than the frame | `flip`, `shadow`, `round` (photos), `place: "bottom"` |
+| `{"tube": [[x,y], ...]}` | a rubber hose on a soft curve through the points; where it crosses itself the later part lies on top. Start and end outside the frame at the same height, with two points level there, and it runs on from slide to slide. Bends narrower than its width look pinched | `wide`, `color`, `shadow` |
 | `{"ball": [x,y,r]}`, `{"ring": [x,y,r]}` | a glossy ball, a dashed ring | `color` |
 | `{"sticker": "...", "at": [x,y]}` | a label | `size`, `fill`, `color`, `shape: "burst"` |
 | `{"chat": [{"me": "..."}, {"them": "..."}, {"them": "..." }], "box": [...]}` | messages; the text `...` shows somebody writing | `size`, `mine`, `theirs`, `mine_ink`, `theirs_ink`, `dots` |

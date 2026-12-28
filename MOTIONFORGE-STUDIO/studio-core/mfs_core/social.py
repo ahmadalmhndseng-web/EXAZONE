@@ -1,7 +1,8 @@
-"""Covers and carousel for a film that is made: gathers what the film offers, and draws the plan once it has been written.
+"""Thumbnails and carousels. Mostly they are posts of their own, in a project without a film (mfs new P --post), with a topic of their own;
+they can also belong to a film that is made. Gathers what there is, and draws the plan once it has been written.
 
-The tool brings colours, type, pictures and good faces. The idea, the words and the composition come from whoever writes the plan; nothing
-may be promised there that the film or the client does not say.
+The tool brings colours, type, pictures and, from a film, good faces. The idea, the words and the composition come from whoever writes the plan; nothing
+may be promised there that the client, the film or a sound source does not say.
 """
 import json
 import re
@@ -16,6 +17,17 @@ from . import jsonio
 from .errors import StudioError
 
 HELP = "Find one visual idea for this film, compose thumbnails and carousel from layers (documentation/SOCIAL.md), then: mfs social P --load plan.json"
+
+POST = "A post of its own: write topic, caption, colors, thumbnails and carousel (documentation/SOCIAL.md), then: mfs social P --load plan.json"
+PLAIN = {"main": "#14313a", "hot": "#ff5a3c", "light": "#f3f1ea", "ink": "#10242b", "deep": "#0a1c22", "soft": "#cfe6e2"}
+
+
+def film(p):
+    """The timeline of the project's film, or None for a project that is only posts."""
+    return None if p.data.get("post") else T.Document(p).load()
+
+
+def pictures(p): return [n for n, a in p.data["assets"].items() if str(a["file"]).lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
 
 
 def palette(tl, st):
@@ -83,16 +95,19 @@ def shelf(p, tl):
     """The project's pictures that can stand on a cover: {name: how a plan names it}."""
     out = {}
     turning = {m["asset"] for x in tl["layers"] if x["type"] == "dot" for m in [*x["things"], *x.get("stand", [])]}
-    for name, a in p.data["assets"].items():
-        if str(a["file"]).lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
-            out[name] = {"asset": name, **({"cell": 6} if name in turning else {})}
+    for name in pictures(p):
+        out[name] = {"asset": name, **({"cell": 6} if name in turning else {})}
     return out
 
 
 def propose(p):
-    """What the film offers for its post, as a plan without pictures. The idea and the compositions have to be made up for each film."""
+    """What there is to work with, as a plan without pictures. The idea and the compositions have to be made up each time."""
     from .director import styles, words_on_timeline
-    tl, brief = T.Document(p).load(), p.data["brief"]
+    tl, brief = film(p), p.data["brief"]
+    if tl is None:
+        names = pictures(p)
+        return {"help": POST, "topic": "", "caption": "", "pictures_there_are": [{"asset": n} for n in names], "brand": brief.get("brand") or "", "logo": "logo" if "logo" in names else None,
+                "colors": {**PLAIN, **{k: v for k, v in (brief.get("colors") or {}).items() if k in PLAIN}}, "fonts": {"display": "almarai:800", "body": "almarai:400"}, "thumbnails": [], "carousel": []}
     st = styles()[tl["style"]]
     analyses = [jsonio.load(p.path("analysis", f"{s['id']}.json")) for s in p.data["sources"]]
     said, end = sentences(words_on_timeline(tl["segments"], analyses, tl["canvas"]["fps"])), T.seconds(tl)
@@ -118,10 +133,9 @@ def load(file):
 def draw(p, plan, only=None, say=lambda m: None):
     """Draw the plan. Returns (files, sheets to show, report)."""
     from mfs_render import social as S
-    tl = T.Document(p).load()
+    tl = film(p)
     whole, plan = plan, {k: v for k, v in plan.items() if not only or k not in ("thumbnails", "carousel") or k == only}
-    images = [n for n, a in p.data["assets"].items() if str(a["file"]).lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
-    if bad := S.problems(plan, images, sorted(f.stem for f in PROPS.glob("*.webp")), T.seconds(tl)):
+    if bad := S.problems(plan, pictures(p), sorted(f.stem for f in PROPS.glob("*.webp")), T.seconds(tl) if tl else None):
         raise StudioError("The plan is not ready:\n- " + "\n- ".join(bad))
     jsonio.save(p.path("social.json"), whole)
     return S.make(p, tl, plan, p.path("renders", "social"), say)

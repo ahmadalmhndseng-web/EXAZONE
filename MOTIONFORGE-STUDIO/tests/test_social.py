@@ -92,7 +92,7 @@ def test_a_list_of_amounts_reads_from_the_right():
 ART = [{"halftone": [1080, 1350, 200, 200]}, {"rays": [540, 700]}, {"puff": "نون", "box": [140, 100, 940, 560], "color": "white", "dots": "hot", "fat": 12}, {"pic": PIC, "box": [-100, 560, 300, 860], "turn": 9},
        {"type": "النقطة اللي ناقصتك", "box": [330, 590, 1000, 690], "color": "white"}, {"sticker": "اطلب هسه", "at": [800, 790], "size": 50}, {"sticker": "جديد", "at": [170, 1190], "shape": "burst", "fill": "hot", "color": "white"},
        {"chat": [{"me": "أحتاج محرار"}, {"them": "..."}], "box": [320, 860, 1000, 1160], "size": 52}, {"search": "محرار", "box": [320, 1190, 1000, 1310]}, {"ring": [60, 60, 30]}, {"ball": [1000, 60, 30]},
-       {"arrow": [80, 900, 200, 1050]}, {"scribble": [360, 700, 940, 720], "color": "soft"}]
+       {"arrow": [80, 900, 200, 1050]}, {"tube": [[60, 1150], [160, 1080], [280, 1150]], "wide": 30, "color": "soft"}, {"scribble": [360, 700, 940, 720], "color": "soft"}]
 
 
 def art_slide(*layers, **kw):
@@ -131,7 +131,20 @@ def test_a_composition_is_checked_in_words():
     assert "box needs 4 numbers" in bad({"puff": "x"})
     assert "unknown colour 'pink'" in bad({"ball": [1, 2, 3], "color": "pink"}) and "unknown colour 'sky'" in bad({"ball": [1, 2, 3]}, ground="sky")
     assert "unknown asset 'car'" in bad({"pic": {"asset": "car"}, "box": [0, 0, 9, 9]})
+    assert "strokes of گ" in bad({"puff": "گعدت", "box": [0, 0, 9, 9]})
+    assert "2 or more points" in bad({"tube": [[1, 2]]}) and "unknown colour 'pink'" in bad({"tube": [[1, 2], [3, 4]], "color": "pink"})
     assert "a message is" in bad({"chat": [{"you": "x"}], "box": [0, 0, 9, 9]})
+
+
+def test_a_hose_runs_on_from_slide_to_slide_and_lies_over_itself():
+    line = [[-60, 900], [0, 900], [300, 900]]
+    a, b = (S.slide(plan(carousel=[{"ground": g, "layers": [{"tube": t, "wide": 60}]}] * 2), 0, Shelf()).pixels()[:, :].astype(int)
+            for g, t in (("light", [*line, [540, 700], [800, 900], [1080, 900], [1140, 900]]), ("soft", [*line, [1080, 900], [1140, 900]])))
+    assert abs(a[874:926, -1] - b[874:926, 0]).max() < 14 and abs(b[874:926, -1] - a[874:926, 0]).max() < 14
+    x = A._hose(((100, 200), (300, 200), (400, 100), (300, 40), (200, 100), (200, 160), (200, 240), (200, 310), (200, 380)), 20, "#ff5a3c", "#04403f", (500, 400)).astype(int)
+    assert x[100, 495, 3] == 0 and x[330, 200, 3] == 255 and x[300, 60, 3] == 0
+    assert abs(x[200, 200, :3] - x[330, 200, :3]).max() < 12  # the later part lies on top, unbroken
+    assert x[200, 172, :3].sum() < x[200, 130, :3].sum()  # and throws a shadow on the earlier one
 
 
 def test_half_a_ball_waits_on_both_sides_of_a_composed_slide():
@@ -139,6 +152,25 @@ def test_half_a_ball_waits_on_both_sides_of_a_composed_slide():
     a, b = (S.slide(p, i, Shelf()).pixels()[1030:1170].astype(int) for i in (0, 1))
     for left, right in ((a, b), (b, a)):
         assert abs(left[:, -1] - right[:, 0]).max() < 14
+
+
+def test_a_post_needs_no_film(tmp_path, capsys):
+    root, pic = tmp_path / "post", tmp_path / "box.png"
+    skia.Image.fromarray(np.full((80, 120, 4), 255, np.uint8), skia.kRGBA_8888_ColorType).save(str(pic))
+    run = lambda *a: cli.main([str(x) for x in a])
+    assert run("new", root, "--post", "--brand", "نون") == 0 and run("add", root, pic, "--as", "box") == 0
+    capsys.readouterr()
+    assert run("social", root) == 0
+    d = json.loads(capsys.readouterr().out)
+    assert d["brand"] == "نون" and d["pictures_there_are"] == [PIC] and "said" not in d and d["thumbnails"] == d["carousel"] == []
+    file = tmp_path / "plan.json"
+    draw = lambda **kw: (file.write_text(json.dumps({**d, **kw}, ensure_ascii=False), encoding="utf-8"), run("social", root, "--load", file))[1]
+    slide = {"ground": "main", "layers": [{"pic": PIC, "box": [300, 700, 800, 1000]}, {"type": "قيس صح", "box": [200, 300, 880, 500], "color": "white"}]}
+    assert draw(carousel=[slide, slide], caption="احفظ البوست") == 0
+    assert (root / "renders/social/caption.txt").read_text(encoding="utf-8") == "احفظ البوست\n" and (root / "renders/social/carousel-02.png").exists()
+    assert draw(carousel=[slide, {"layers": [{"pic": {"film": 1}, "box": [0, 0, 9, 9]}]}]) == 1 and "has no film" in capsys.readouterr().err
+    assert run("save", root, "--to", tmp_path / "post.mfs") == 0 and run("open", tmp_path / "post.mfs", tmp_path / "again") == 0
+    assert run("new", tmp_path / "x", "a.mp4", "--post") == 1 and not (tmp_path / "x").exists()
 
 
 def test_what_is_said_is_cut_into_sentences():

@@ -1,58 +1,69 @@
-# Cover (thumbnail) and carousel, on request
+# Thumbnail and carousel, on request
 
-Still pictures for the post of a film that exists in the studio. If only a finished video was sent, `$MFS new`, `analyze` and `edit` it first, so that there is a timeline.
+These are **social media content of their own, not the video again**. The person said so after getting covers and slides that retold a finished ad. A post has its own topic, its own words, its own
+picture idea, and it works for somebody who never sees a film. Only the brand is shared: name, logo, colours, products.
+
+Only if the person asks for the cover *of a certain video* ("غلاف هذا الفيديو") does it belong to that film: see the end.
+
+## 1. Topic
+
+If the person gave one, take it. If not, offer three topics for the client in one line each and let them pick. What gives people a reason to save or send a post:
+
+* mistakes everybody makes, a checklist, "how do I choose", a myth and the truth, before and after, a question the client hears every day, a small story from the trade.
+* Not a list of what the shop sells. The client appears as the one who knows, and with name and button at the end.
+
+Facts must be true. Look them up in a sound source before writing (health, law, money above all), name the source in the caption, and send readers to a doctor or an expert where one is needed.
+No invented prices, numbers, ratings, customers or services. If nothing can be found, choose another topic.
+
+## 2. One picture idea
+
+Find **one object from the topic that can carry everything**, and let something happen to it from the first slide to the last. For "mistakes when measuring blood pressure" it is the hose of the
+device: tangled on slide 1, then drawing each mistake in one line (a speech bubble, a cup, a chair, a heart, a clock), straight and connected on the last. Others: a letter that holds the goods,
+a thread, a receipt that gets longer, a search field, a chat, a road, tape, a stain that spreads.
+
+* The first slide is a riddle or a question that the next ones answer. One thought per slide, 2 to 5 words large, one short line below.
+* 5 to 8 slides. The last: what to do now, "save this", name, button.
+* Thumbnails: three different ideas on the topic, not one in three colours. 2 to 4 words that also work at the size of a stamp.
+* Two posts for one client should not look alike: another object, another arrangement, another mix of the brand colours.
+
+If no idea comes, name three to the person in one line each.
+
+## 3. Compose
 
 ```bash
-$MFS social P > plan.json                       # colours, type, pictures, sharpest faces, what is said
-$MFS social P --load plan.json                  # draws renders/social/, checks it, prints what to look at
-$MFS social P --load plan.json --only carousel  # one part only
+$MFS new P --post --brand "..."            # a project without a film; $MFS add P logo.png --as logo, photos likewise
+$MFS social P > plan.json                  # an empty plan with colours, type and the pictures there are
+$MFS social P --load plan.json             # draws renders/social/, checks it; --only thumbnails or carousel for one part
 ```
 
-Layers, colours and slide kinds: `documentation/SOCIAL.md` in the studio folder. Read it before composing.
+Set `colors` to those of the client. Every picture is `ground` and `layers`; all layers are in `documentation/SOCIAL.md` in the studio folder, read it first. With many shapes write the plan with a
+small Python script. What makes it look current:
 
-## The idea first
+* one thing very large, cut off by the frame or filling it, on one strong colour that changes from slide to slide;
+* inflated type (`puff`) for the few large words, flat type for the line below;
+* `tube`: a rubber hose or cable that draws things in one line; let it leave every slide at the same height on both sides, so that it runs on at each swipe in either direction. `seam` does
+  this with a ball. Do not lay a picture across two slides: an app in Arabic may turn the pages the other way;
+* layers in front of each other, stickers and things a little crooked;
+* sharp pictures. A photo from the client beats a drawing; draw or render a missing thing properly, or leave it out.
 
-The person turned down neat slides with a heading, a circle and a row of products. What they liked grows out of one thought of the film that can be **seen** without reading:
+A speaker from a film is only cut out and placed; never change face, body or clothes, and keep type off the face.
 
-* Look for it in the name, the product or the hook: a letter that holds the goods like a basket, the dot that is missing, the button that gets pressed, the thing blown up until it leaves the frame,
-  the question typed into a search field, the order as a chat.
-* Let one thing carry it through everything. In the film for "نون" the orange dot is missing on slide 1, fills slide 2, is the button on slide 5 and sits in the name on slide 6.
-* Three covers are three different ideas, not one in three colours: for example a riddle, the product as hero, an action.
-* If the client's trade has a cliché (a shaking hand, a rising arrow), leave it.
+## 4. Caption
 
-If nothing comes, name three ideas to the person in one line each and let them pick.
+Write `caption` in the plan, in the dialect of the client: a first line that stops the thumb, the content in short lines, one request (save, send, comment), the source, 3 to 6 hashtags. It is saved as
+`caption.txt`. Contact details only if the person gave them; if not, leave them out and say so.
 
-## Compose
+## 5. Look at everything
 
-Give a cover or a slide `ground` and `layers`; every picture gets its own arrangement. What makes it look current:
+Both sheets, then every picture at full size. Is it clear in a second, would I stop, would I save it? If not, change the idea, not the colour. Read every word: dots that hang between two lines can
+land on a letter of the next one and change the word; give `lh` 1.28 or break the line elsewhere. Every line of the report must say `ok`.
 
-* **One thing very large**, cut off by the frame or filling it, against one strong colour. Change the ground from slide to slide.
-* **Inflated type** (`puff`) for one or two words, `fat` 10 to 18, dots of the letters in the accent colour. Long lines stay flat (`type`).
-* **Layers in front of each other:** goods behind the front of a letter, a sticker across an edge, type over the shoulders of the speaker, never over the face.
-* A little crooked: 3 to 14 degrees for stickers and things. Everything straight looks like a form.
-* **A reason to swipe:** a question on slide 1 that slide 2 answers. `seam` puts half a ball on both sides of each slide, so that the halves meet at every swipe in either direction.
-  Do not lay a picture across two slides: an app in Arabic may turn the pages the other way.
-* 5 to 7 slides, one thought each, few words. The last one has name and button.
+## 6. Send
 
-The simple kinds (`grid`, `list`, `steps` ...) are for a slide full of facts inside such a carousel, not for the whole of it.
+Thumbnails as separate PNG files, slides in order, the two sheets, the caption in the reply. Say the idea in a sentence and ask which thumbnail they want. Reel cover 1080x1920 (words in the 3:4 middle),
+`"size": "youtube"` 1920x1080, slides 1080x1350. Save the `.mfs` file: `$MFS save P --to ...`.
 
-Pictures should be sharp at the size they are shown. Draw or render a missing thing properly, or leave it out.
+## The cover of a certain film
 
-## Words
-
-* 2 to 4 on a cover, in the dialect of the film. It has to work at the size of a stamp: look at the small row in `sheet-thumbnails.jpg`.
-* Say nothing that the film, the script or the client did not: no prices, numbers, ratings or services. A slide that names goods takes the ones shown in the film; tell the person to check that the
-  client sells them. A chat is an illustration: no names of customers, no praise put into somebody's mouth.
-* Contact details only if the person gave them. If they are missing, leave them out and say so.
-* A speaker is only cut out and placed: `{"person": t}` with a second from `good_faces`, eyes open, mouth not half-way through a word, hair edge clean. Never change face, body or clothes.
-
-## Look at everything
-
-Open both sheets, then every picture at full size. Ask of each: is the idea clear in a second, would I stop scrolling? If not, change the idea, not the colour.
-Check spelling, every dot of the letters, English amounts in Arabic lines, faces free. The report must say `ok` on each line; it also notices a letter or dot that another layer covers.
-
-## Send
-
-The covers as separate PNG files, the slides in order, and the two sheets. Say in a sentence what the idea is, number the covers and ask which one they want. The cover is 1080x1920, its words lie in
-the 3:4 part the profile shows; for YouTube use `"size": "youtube"`. Slides are 1080x1350, uploaded in the order of their numbers.
-An approved film stays approved: covers and slides do not touch it. They are kept in the project, so save the `.mfs` file after making them.
+`$MFS social P` in the project of the film prints its colours, type, pictures, `said` and `good_faces` (seconds for `{"person": t}`: eyes open, mouth not half-way through a word, clean hair edge).
+If only a finished video was sent, `$MFS new`, `analyze` and `edit` it first. Say nothing on it that the film does not. An approved film stays approved.

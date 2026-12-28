@@ -62,6 +62,7 @@ def main(argv=None):
     c.add_argument("project")
     c.add_argument("videos", nargs="*")
     c.add_argument("--voice", help="a recorded voice as the base: the videos lie under it, without their own sound; with no video the film is made of type, pictures and drawings")
+    c.add_argument("--post", action="store_true", help="a project for thumbnails and carousels only, without a film")
     briefed = [c]
     c = cmd("add", "Add a video, or an asset such as music or a logo")
     c.add_argument("project")
@@ -126,7 +127,7 @@ def main(argv=None):
     c = cmd("export", "Render the approved version: final MP4 and editable package")
     c.add_argument("project")
     c.add_argument("--no-package", action="store_true")
-    c = cmd("social", "Covers and a carousel for the finished film: prints what the film offers, and draws a written plan with --load")
+    c = cmd("social", "Thumbnails and a carousel, as posts of their own or for a finished film: prints what there is, and draws a written plan with --load")
     c.add_argument("project")
     c.add_argument("--load", help="the plan (JSON), with its words written")
     c.add_argument("--only", choices=["thumbnails", "carousel"])
@@ -184,10 +185,17 @@ def _run(a):
 
     from . import pipeline as P
     if a.cmd == "new":
-        if not a.videos and not a.voice:
-            raise StudioError("Give at least one video, or a recorded voice with --voice")
+        if a.post and (a.videos or a.voice):
+            raise StudioError("--post makes a project without a film: leave the videos and the voice out")
+        if not a.videos and not a.voice and not a.post:
+            raise StudioError("Give at least one video, a recorded voice with --voice, or --post for thumbnails and carousels without a film")
         p = Project.create(a.project)
         _brief(p, a)
+        if a.post:
+            p.data["post"] = True
+            p.save()
+            print(f"Created {p.root} for posts. Add logo and pictures with mfs add, then: mfs social")
+            return 0
         if a.voice:
             P.from_voice(p, a.voice, a.videos, say)
             print(f"Created {p.root} from a voice" + (f" with {len(a.videos)} clip(s) under it." if a.videos else ", without footage.") + " Your originals were copied, not changed.")
@@ -198,7 +206,7 @@ def _run(a):
         return 0
     if a.cmd == "open":
         p = P.open_saved(a.file, a.project, say)
-        print(f"Opened {p.root}: {p.state}. Go on with mfs layers, set, preview.")
+        print(f"Opened {p.root}: " + ("posts. Go on with mfs social." if p.data.get("post") else f"{p.state}. Go on with mfs layers, set, preview."))
         return 0
     p = Project(a.project)
     doc = T.Document(p)

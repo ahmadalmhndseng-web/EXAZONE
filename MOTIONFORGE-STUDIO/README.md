@@ -34,8 +34,9 @@ mfs undo projects/client1
 mfs approve projects/client1 --reviewer "Name" --said "approved"
 mfs export projects/client1      # refused unless exactly this version was approved
 
-mfs social projects/client1 > plan.json                 # for covers and a carousel: the film's colours, type, pictures, best faces; compose them in the plan
-mfs social projects/client1 --load plan.json            # 1080x1920 (or 1920x1080) covers and 1080x1350 slides in renders/social
+mfs new projects/post1 --post --brand "..."             # thumbnails and a carousel as a post of their own, without a film
+mfs social projects/post1 > plan.json                   # an empty plan (in the project of a film: its colours, type, pictures, best faces); compose the pictures in it
+mfs social projects/post1 --load plan.json              # 1080x1920 (or 1920x1080) covers and 1080x1350 slides in renders/social
 
 mfs save projects/client1 --to client1.mfs     # the whole project in one small file: footage, edits, cut-outs, approvals
 mfs open client1.mfs projects/client1          # go on with it in another session or on another machine
@@ -125,7 +126,7 @@ words, beats and sounds. It is for understanding the rhythm; no footage or music
   and moving a line moves what is said. It works by the words and does not understand them, so read the plan before loading it. `--off` goes back to the filmed order.
 * **Type behind the person:** `mfs edit P --behind overlap` (the default) lets the head cover part of the type. `--behind clear` keeps
   the type on the same layer but where neither head nor body ever touches it; every frame is checked.
-* **Covers and carousel:** each picture is composed from layers: inflated type with balls for its dots, things larger than the frame, stickers, a chat, a search field, the cut-out speaker. Words on a cover stay inside the 3:4 middle that a
+* **Thumbnails and carousel:** posts of their own, or for a film. Each picture is composed from layers: a hose that draws in one line and runs on from slide to slide, inflated type with balls for its dots, things larger than the frame, stickers, a chat, a search field, the cut-out speaker. Words on a cover stay inside the 3:4 middle that a
   profile shows. The slides join at the same height on both sides, because an app in Arabic may swipe the other way. The plan format: `documentation/SOCIAL.md`.
 * Cutting out works on **people**. For a product, draw a roto shape (see `documentation/TIMELINE.md`).
 * On a tight close-up there may be no room for type behind the person. The studio then leaves its own keywords out and
