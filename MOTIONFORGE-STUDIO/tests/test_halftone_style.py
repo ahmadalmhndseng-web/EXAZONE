@@ -67,13 +67,13 @@ def person(L):
     return H.person(L, ("s1", rgb, a), 0.5, SIZE)
 
 
-def test_a_negative_turns_the_set_and_not_the_person():
+def test_a_negative_turns_the_whole_picture_and_only_for_a_moment():
     L = film_layer(who={"rect": {"s1": [-450, -100, 450, 1100]}, "full": False}, box={"s1": [0, 0, 1, 1]}, words=[word("سعر", t=-1)])
     who = person(L)
     plain, neg = H.frame(L, 0.01, SIZE, 0.5, who), H.frame({**L, "flashes": [0.0]}, 0.01, SIZE, 0.5, who)
     assert plain[:40].mean() > 200 and neg[:40].mean() < 40
     y, x = 420, 135  # the middle of the body
-    assert np.abs(plain[y, x].astype(int) - neg[y, x]).max() < 6
+    assert np.abs(255 - plain[y, x].astype(int) - neg[y, x]).max() < 45
     assert np.array_equal(H.frame({**L, "flashes": [0.0]}, 0.5, SIZE, 0.5, who), H.frame(L, 0.5, SIZE, 0.5, who))
 
 
@@ -83,6 +83,27 @@ def test_someone_who_comes_in_is_larger_first_and_the_cut_of_the_footage_stays_o
     assert b[2] - b[0] > 1.3 * (a[2] - a[0]) and c[2] - c[0] < 0.75 * (a[2] - a[0])
     assert all(q[3] >= H.stage(*SIZE)["hh"] for q in (a, b, c)) and (c[0] + c[2]) / 2 == pytest.approx(300, abs=1)
     assert H.person_at({**L, "show": [[0, 1.5]]}, SIZE, 2.0, "s1") is None
+
+
+def test_an_arm_cut_off_by_the_edge_gets_a_round_end_and_the_rest_stays():
+    a = np.zeros((1000, 560), np.uint8)
+    cv2.ellipse(a, (300, 300), (110, 150), 0, 0, 360, 255, -1)
+    cv2.ellipse(a, (280, 700), (330, 330), 0, 0, 360, 255, -1)  # wider than the picture: cut on both sides
+    b = H._round_off(a)
+    assert a[700, 0] and b[700, 2] > 0.9 and b[np.where(a[:, 0])[0][3], 0] < 0.5  # full in the middle of the cut, round at its ends
+    assert np.array_equal(b[:460] > 0.5, a[:460] > 127) and ((a > 127) & (b < 0.5)).sum() < 0.02 * (a > 127).sum()
+    whole = np.zeros((1000, 560), np.uint8)
+    cv2.circle(whole, (280, 400), 200, 255, -1)
+    assert ((H._round_off(whole) > 0.5) != (whole > 127)).sum() <= 12  # a curve is no cut
+
+
+def test_someone_cut_off_at_the_waist_stands_behind_a_desk():
+    who = {"rect": {"s1": [-337, -342, 405, 331]}, "full": False}
+    L = film_layer(who={**who, "desk": {"w": 770, "h": 380, "x": 9}}, box={"s1": [0, 0, 1, 1]})
+    img, bare = H.frame(L, 1.0, SIZE, 0.5, person(L)), H.frame({**L, "who": who}, 1.0, SIZE, 0.5, person({**L, "who": who}))
+    y, x = 240 + 520 // 4, 135
+    assert np.abs(img[y, x].astype(int) - bare[y, x]).max() > 20
+    assert img[240 + 900 // 4, x].mean() > 200  # the floor is seen under the desk
 
 
 def test_type_stands_clear_of_the_outline_and_inside_the_picture():
@@ -155,6 +176,7 @@ def test_a_film_from_the_words_alone_passes_and_type_never_touches_the_speaker(f
     from mfs_render.render import Renderer
     tl, _ = pipeline.edit(film)
     L, end = [x for x in tl["layers"] if x["type"] == "halftone"]
+    assert [x["isolation"] for x in tl["layers"] if x["type"] == "subject"] == ["fine"]
     assert (L["kind"], end["kind"]) == ("film", "end") and L["end"] == end["start"] and L["who"]
     said, shown = set(e2e.TEXT.replace("،", " ").replace(".", " ").split()), " ".join(q["text"] for q in L["words"]).split()
     assert len(said & set(shown)) >= 0.8 * len(said)

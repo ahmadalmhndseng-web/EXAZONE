@@ -7,6 +7,9 @@ DEFAULTS = {"smooth": 0.0, "black": 0.04, "white": 0.96, "choke": 0.0, "feather"
 # For type right behind the head: half-transparent rims, which show the old background over the type, become clean edges.
 CLEAN_EDGE = {"smooth": 0.9, "black": 0.36, "white": 0.82}
 
+# For mattes that are clean already (see FineStore): the hair keeps its softness.
+FINE_EDGE = {"smooth": 0.4, "black": 0.06, "white": 0.94, "stabilize": 0.35}
+
 
 class Refiner:
     """Clean one shot's mattes in frame order. reset() at every cut."""

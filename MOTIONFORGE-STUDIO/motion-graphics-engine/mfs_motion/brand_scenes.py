@@ -252,7 +252,7 @@ def person(L, px, unit, size):
         a = np.clip(a, 0, 1)
     else:  # on a flat colour the old background must not show at the edge: a little tighter, and the edge takes its colour from inside
         r = max(0.8, size[1] / 900)
-        a = np.clip((cv2.GaussianBlur(a, (0, 0), 1.4 * r) - 0.5) * 2.6, 0, 1)
+        a = np.clip((cv2.GaussianBlur(a, (0, 0), 0.7 * r) - 0.24) / 0.62, 0, 1) if L.get("fine") else np.clip((cv2.GaussianBlur(a, (0, 0), 1.4 * r) - 0.5) * 2.6, 0, 1)
         core = (a > 0.98).astype(np.float32)[..., None]
         near, much = cv2.GaussianBlur(c * core, (0, 0), 5 * r), cv2.GaussianBlur(core, (0, 0), 5 * r)[..., None]
         c = np.where((much > 0.02) & (core < 0.5), near / np.maximum(much, 0.02), c)

@@ -89,6 +89,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
 
 ## 7. Known limits, by design
 
+* `FineStore` (the subject's `isolation: fine`) is about four times as slow as `MatteStore`: `rvm_resnet50` on the person's part of the frame at full size, then `room.py` takes off
+  whatever at the edge looks like the empty room. With a moving camera there is no empty room and the model stands alone.
 * Matting targets **people**. Products and objects need a roto shape.
 * RobustVideoMatting is GPL-3.0: fine for making videos, but redistributing the studio with that model
   carries GPL obligations. It is downloaded, not committed.

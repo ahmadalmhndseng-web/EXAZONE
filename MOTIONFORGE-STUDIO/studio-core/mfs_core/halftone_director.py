@@ -12,10 +12,13 @@ products that jump out from behind the speaker, the place on the map of a phone.
             place is marked on the map
     name    the brand in upright letters, with the logo if there is one
   items are {"asset": name} or {"body": colour, "screen": [colours]}; with "whole" a product is shown whole on its card, "scroll" runs a tall picture
+          "tabs": ["small", "words"] for the first and the last card; "front": a word over the desk, in front of everything
   enter   flash (negative) | swap (the person comes nearer and settles, with a ring of lines) | wave (a ring of dots) | ribbon (light, then dots) | none
   colors  "type, light": the first colour is for words, the second for dots, squares and light. The one that can be read is used for words
-  person  "bust" (as a rule) or "full": the whole body on the ground, for someone who stands and was filmed from head to foot
-  behind  "clear" (as a rule): the words never touch the person. "overlap": the head covers a little of the word
+  person  "desk" (as a rule in a tall picture): they stand small in the middle of the set, at a studio desk that begins where the footage, or a
+          table in it, cuts them off. "bust": large, cut off by the edge of the picture. "full": the whole body on the ground, for someone
+          who was filmed from head to foot
+  behind  "overlap": the huge word stands behind the head, as in the film this style was learnt from. "clear" (as a rule): words never touch the person
 
 The offer is cta {"headline", "note" (such as "for one month"), "items": [..], "price": "7000 AED", "unit", "button", "handle", "icon"}.
 """
@@ -30,7 +33,7 @@ from mfs_audio import synth
 from mfs_isolation.matting import matte_size
 from mfs_motion import halftone as H
 from mfs_motion.collage import _mix
-from mfs_roto.refine import CLEAN_EDGE
+from mfs_roto.refine import FINE_EDGE
 from mfs_timeline import timeline as T
 from mfs_type.layout import cached, direction, fit_size
 
@@ -85,6 +88,7 @@ class Cast:
     def __init__(self, eye, segs, brief, size, end):
         self.eye, self.S, self.fps = eye, H.stage(*size), eye.fps
         self.full = brief.get("person") == "full"
+        self.desk = None
         self.box, self.rect, self.cuts, self.seen = {}, {}, {}, []
         S, self.wide = self.S, self.S["wide"]
         for s in segs:
@@ -97,8 +101,12 @@ class Cast:
             q, old = list(got[s["source"]]), self.box.get(s["source"])
             self.box[s["source"]] = q if not old else [min(q[0], old[0]), min(q[1], old[1]), max(q[2], old[2]), min(q[3], old[3])]
             self.seen.append((a, b))
+        want = brief.get("person") or ("desk" if S["hh"] > 700 else "bust")
+        self.at_desk = want == "desk"
         for src in self.box:
             self._place(src, end)
+        if self.at_desk and self.box:
+            self._furnish()
         self.here = bool(self.box)
         x = [self._free(src) for src in self.box]
         self.side = -1 if any(c[0] for c in self.cuts.values()) and not any(c[1] for c in self.cuts.values()) else 1  # where there is room to step to
@@ -118,6 +126,8 @@ class Cast:
         for m in self._mattes(src, 0, end, 12):
             see = np.maximum(see, m)
         see = see > 128
+        if self.at_desk and not self._table(src, end):
+            self.at_desk = False
         if self.full:
             ys = np.where(see.any(1))[0]
             self.box[src][3] = min(1.0, ys.max() / see.shape[0] + 0.004)
@@ -126,10 +136,18 @@ class Cast:
         body = see[int(y0 * mh):int(y1 * mh)]
         edge = lambda col: float(body[:, col].mean()) > 0.05
         self.cuts[src] = [x0 < 0.01 and edge(1), x1 > 0.99 and edge(-2)]
+        if self.at_desk:  # an elbow that touches the edge now and then is rounded off; a body that is cut all along is not
+            self.cuts[src] = [bool(v) and float(body[:, c].mean()) > 0.30 for v, c in zip(self.cuts[src], (1, -2))]
+            if any(self.cuts[src]):
+                self.at_desk = False
+                return self._place(src, end)
         ratio = (x1 - x0) * i["width"] / ((y1 - y0) * i["height"])
         hair = np.where(body.any(1))[0].min() / len(body)
         hw, hh = S["hw"], S["hh"]
-        if self.full:
+        if self.at_desk:
+            top, foot = -0.31 * hh, 0.345 * hh
+            h = (foot - top) / (1 - hair)
+        elif self.full:
             h = (0.78 * hh + 0.12 * hh) if not self.wide else 1.62 * hh
             foot = 0.80 * hh if not self.wide else 0.86 * hh
         else:
@@ -143,6 +161,45 @@ class Cast:
         mid = (float(np.median(np.array(heads), 0)[[0, 2]].mean()) - x0) / (x1 - x0) if heads else 0.5
         x = -0.47 * hw if self.wide else 0.0
         self.rect[src] = [round(float(v), 1) for v in (x - mid * w, foot - h, x + (1 - mid) * w, foot)]
+
+    def _table(self, src, end):
+        """Where the desk begins: the height at which a table or the edge of the footage cuts the person off. False if that is too high up."""
+        x0, y0, x1, y1 = self.box[src]
+        heads = self.eye.faces(0, end).get(src)
+        ends = []
+        for m in self._mattes(src, 0, end, 12):
+            mh, mw = m.shape
+            f = np.median(np.array(heads), 0) if heads else [x0 + 0.35 * (x1 - x0), 0, x1 - 0.35 * (x1 - x0), y0 + 0.2 * (y1 - y0)]
+            half = 1.1 * (f[2] - f[0]) * mw
+            mid = (f[0] + f[2]) / 2 * mw
+            part = m[:, max(0, int(mid - half)):max(1, int(mid + half))] > 128
+            low = np.where(part.any(0), mh - part[::-1].argmax(0), mh)
+            ends.append(np.percentile(low, 8) / mh)
+        if not ends or not heads:
+            return False
+        face = float(np.median(np.array(heads), 0)[3] - np.median(np.array(heads), 0)[1])
+        cut = float(np.percentile(ends, 15)) - 0.004
+        if cut - y0 < 2.0 * face:
+            return False
+        self.box[src][3] = min(cut, y1) if y1 > cut else y1
+        return True
+
+    def _furnish(self):
+        """A desk as wide as the arms ever reach where they meet it."""
+        lo, hi = [], []
+        for src, (l, t, r, b) in self.rect.items():
+            q = self.box[src]
+            for m in self._mattes(src, 0, 1e9, 6):
+                mh, mw = m.shape
+                row = np.where((m[int((q[3] - 0.05) * mh):int(q[3] * mh), int(q[0] * mw):int(q[2] * mw)] > 128).any(0))[0]
+                if len(row):
+                    n = int(q[2] * mw) - int(q[0] * mw)
+                    lo.append(l + row[0] / n * (r - l) - (l + r) / 2)
+                    hi.append(l + row[-1] / n * (r - l) - (l + r) / 2)
+        if not lo:
+            return
+        a, b = float(np.percentile(lo, 1)) - 26, float(np.percentile(hi, 99)) + 26
+        self.desk = {"w": round(b - a), "h": round(0.395 * self.S["hh"]), "x": round((a + b) / 2, 1)}
 
     def _free(self, src, z=1.0, x=0.0):
         """How far the person must step aside so that an arm the footage cut off ends outside the frame."""
@@ -162,6 +219,13 @@ class Cast:
         far = [self._free(src, z, x) for src in self.box]
         return round(max(far, key=lambda v: abs(v - x)) if far else x, 1), z
 
+    def table_at(self, pose):
+        """The height of the desk's upper edge, or a place over the chest for someone without one."""
+        r = next(iter(self.rect.values()), [0, 0, 0, 0.5 * self.S["hh"]])
+        return r[3] + self.desk["h"] * (1 - pose[1]) if self.desk else 0.42 * self.S["hh"]
+
+    def who(self): return {"rect": self.rect, "full": self.full, **({"desk": self.desk} if self.desk else {})}
+
     def outline(self, a, b, poses):
         """A function (x0, x1) -> the highest point of the person between two places across the frame, for the time from a to b."""
         rows = []
@@ -176,7 +240,7 @@ class Cast:
             top = np.where(part.any(0), part.argmax(0) / part.shape[0], 9.0)
             for x, z in poses:
                 r = self.rect[src]
-                r = H._stand({"pose": [[0, x, z, 0]], "who": {"full": self.full}}, 0.0, self.S, r)[0]
+                r = H._stand({"pose": [[0, x, z, 0]], "who": self.who()}, 0.0, self.S, r)[0]
                 xs = r[0] + (np.arange(len(top)) + 0.5) / len(top) * (r[2] - r[0])
                 rows.append((xs, np.where(top < 2, r[1] + top * (r[3] - r[1]), 1e9)))
 
@@ -210,7 +274,7 @@ def compose(rows, low, F, S, clear, area=None, most=None):
     roof = -hh + (225 if hh > 700 else 70)
     z = min(1.0, hh / 960 * 1.25)
     size = min((most or 330) * z, *(fit_size(r["text"], F["display"], wide, 420 * z, 1.0, wrap=False) for r in main))
-    thin = 88 * z
+    thin = 104 * z
     tail = None
     for _ in range(40):
         ws = [ink(r["text"], F["display"], size) for r in main]
@@ -220,7 +284,7 @@ def compose(rows, low, F, S, clear, area=None, most=None):
         s1 = min(thin, 0.42 * size, fit_size(before["text"], F["body"], 0.94 * wide, 200, 1.0, wrap=False)) if before else 0
         h1 = ink(before["text"], F["body"], s1)[1] + 0.12 * size + 18 if before else 0
         base = min(low(mid - w / 2 - 0.05 * size, mid + w / 2 + 0.05 * size), 0.80 * hh)
-        foot = base - CLEAR if clear else base + 0.24 * ws[-1][1]
+        foot = base - CLEAR if clear else base + 0.40 * ws[-1][1]
         tail = None
         if after:
             s2 = min(thin, 0.42 * size, fit_size(after["text"], F["body"], 0.94 * wide, 200, 1.0, wrap=False))
@@ -353,8 +417,8 @@ def choose(words, brief, st, end, eye, blank_ok):
 def direct(project, analyses, st, name, size, music, notes, say):
     """Returns (timeline, notes)."""
     brief, fps, F, files = project.data["brief"], project.fps, st["fonts"], project.data["assets"]
-    if brief.get("person", "bust") not in ("bust", "full"):
-        raise StudioError("person must be bust or full")
+    if brief.get("person", "bust") not in ("bust", "full", "desk"):
+        raise StudioError("person must be desk, bust or full")
     tl = T.new(*size, fps, name)
     spoken = any(a["speech"]["words"] for a in analyses)
     tl["segments"] = segs = D.cut(analyses, st, brief, size, fps, None if spoken else 60 / synth.MOODS[st["music"]["mood"]][0])
@@ -375,7 +439,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
     tl["duration_frames"] = segs[-1]["start"] + T.length(segs[-1])
     end, body_end = math.floor(T.seconds(tl) * 1e4) / 1e4, body / fps  # never past the last frame by rounding
     tl["layers"] = [{"id": "footage", "type": "video", "look": st["look"], "background_fx": None},
-                    {"id": "person", "type": "subject", "matte": dict(CLEAN_EDGE), "shapes": [], "shadow": 0}]
+                    {"id": "person", "type": "subject", "isolation": "fine", "matte": dict(FINE_EDGE), "shapes": [], "shadow": 0}]
     pal, S, eye = colours(st, brief), H.stage(*size), C.Eye(project, tl, analyses, say)
     hw, hh, wide = S["hw"], S["hh"], S["wide"]
     cast = Cast(eye, segs, brief, size, body_end)
@@ -400,9 +464,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
         notes.append("The headline is not said, so it is not shown: this style writes what is heard. Give the first of the brief's scenes lines to show it")
 
     L = {"id": "film", "type": "halftone", "kind": "film", "start": 0.0, "end": round(body_end if cta else end, 4), "font": F["display"], "small": F["body"], "colors": pal, "words": [],
-         "pose": [], "show": [], "swaps": [], "flashes": [], "waves": [], "ribbons": [], "squares": [], "cards": [], "tiles": [], "phones": []}
+         "pose": [], "show": [], "swaps": [], "flashes": [], "waves": [], "ribbons": [], "bars": [], "squares": [], "cards": [], "tiles": [], "phones": []}
     if cast.here:
-        L["who"], L["box"] = {"rect": cast.rect, "full": cast.full}, cast.box
+        L["who"], L["box"] = cast.who(), cast.box
     sfx, seed, turn = [], itertools.count(1), itertools.cycle(("data", "ping"))
     ding = lambda t, what, g: sfx.append({"t": round(min(max(t, 0), end), 3), "name": what, "gain_db": g})
     area0 = (0.44 * hw, 0.98 * hw) if wide else None
@@ -424,12 +488,14 @@ def direct(project, analyses, st, name, size, music, notes, say):
 
         # where the person stands
         if kind == "side" and not wide:
-            now = cast.stand(0.94, aside * 0.44 * hw)
+            now = cast.stand(0.74, aside * 0.38 * hw) if cast.desk else cast.stand(0.94, aside * 0.44 * hw)
         elif kind == "list" and not wide:
-            now = cast.stand(0.80, aside * 0.40 * hw)
+            now = cast.stand(0.76, 0.0) if cast.desk else cast.stand(0.80, aside * 0.40 * hw)
+        elif kind == "cards" and cast.desk:
+            now = cast.stand(0.72, 0.0)
         else:
             now = cast.stand(1.0, 0.0)
-        near = (now[0], round(now[1] * 1.03, 4))  # they come a little nearer as long as they speak
+        near = (now[0], round(now[1] * (1.02 if cast.desk else 1.03), 4))  # they come a little nearer as long as they speak
         if kind != "phone":
             jump = enter == "swap" or after_phone
             L["pose"].append([round(a, 3), *now, 0 if jump or n == 0 else 0.46])
@@ -442,6 +508,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
             L["flashes"].append(round(a, 3))
             ding(a, "whip_in", -12)
             ding(a + 0.10, "boom", -14)
+            if n:
+                way = -1 if rtl else 1
+                L["bars"].append({"t": round(a + 0.12, 3), "x": round(-way * 0.92 * hw, 1), "way": way, "y": round(-0.40 * hh, 1), "w": round(0.78 * hw)})
         elif enter == "swap":
             L["swaps"].append(round(a, 3))
             L["waves"].append({"t": round(a + 0.05, 3), "kind": "lines", "x": now[0], "y": round(0.22 * hh, 1)})
@@ -455,7 +524,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
             ding(a + 0.04, "soft_air" if enter == "wave" else "boom", -13)
 
         low = cast.outline(a, b, poses) if cast.here and kind != "phone" else (lambda x0, x1: 0.35 * hh)
-        area, most = area0, None
+        area, most, extra = area0, None, []
 
         if r["rows"] and kind != "list" and stop <= L["end"]:  # a word that is said last still stands for a moment
             for q in r["rows"]:
@@ -488,6 +557,14 @@ def direct(project, analyses, st, name, size, music, notes, say):
                                    "w": round(w * u), "h": round(h * u), "from": [cx, round(top + 120, 1)], "tilt": 0 if centre else (3.5 if slot > (m - 1) / 2 else -3.5), "spin": 18 if slot > (m - 1) / 2 else -18})
                 ding(t + 0.05, "pop", -13)
             L["cards"].append(L["cards"].pop(-m))  # the middle one lies on top
+            on = sorted(L["cards"][-m:], key=lambda q: -q["x"] if rtl else q["x"])
+            for text, q in zip(r.get("tabs") or [], [on[0], on[-1]] if m > 1 else on):
+                hit = _find(words[r["i"]:r["j"]], text, 0)
+                extra.append({"text": text, "times": [hit[0] if hit else q["t"] + 0.3] * len(text.split()), "font": F["body"], "size": round(62 * u, 1), "x": q["x"], "y": round(q["y"] - q["h"] / 2 - 4, 1), "tab": True, "over": True})
+            if r.get("front"):
+                hit, text = _find(words[r["i"]:r["j"]], r["front"], 0), r["front"]
+                size_ = min(150.0, fit_size(text, F["display"], 1.30 * hw, 300, 1.0, wrap=False))
+                extra.append({"text": text, "times": [hit[0] if hit else a + 0.9] * len(text.split()), "font": F["display"], "size": round(size_, 1), "x": now[0], "y": round(cast.table_at(now) + 0.24 * hh * now[1], 1), "tone": "front", "main": True, "over": True})
             ding(a + 0.12, "boom", -13)
             roof_ = min(q["y"] - q["h"] / 2 for q in L["cards"][-m:]) - 8
             body_ = low
@@ -501,7 +578,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
                 hit = _find(words[r["i"]:r["j"]], q["say"], 0) if q.get("say") else None
                 t = max(a + 0.12 + (0.0 if hit else 0.5 * i), hit[0] - 0.14 if hit else 0)
                 dx, dy, tilt = spots[i]
-                L["cards"].append({**{k: v for k, v in q.items() if k != "say"}, "t": round(t, 3), "end": stop, "x": round(cx + dx * hw, 1), "y": round(dy * hh, 1), "w": round(330 * u), "h": round(430 * u), "tilt": tilt, "line": True})
+                L["cards"].append({**{k: v for k, v in q.items() if k != "say"}, "t": round(t, 3), "end": stop, "x": round(cx + dx * hw, 1), "y": round(dy * hh, 1), "w": round(330 * u), "h": round(430 * u), "tilt": tilt, "line": True, "rim": "#ffffff"})
                 L["squares"].append({"t": round(t, 3), "x": round(cx + dx * hw, 1), "y": round(dy * hh, 1), "seed": next(seed)})
                 ding(t + 0.02, "draw_line", -15)
                 ding(t + 0.18, "pop", -13)
@@ -509,10 +586,10 @@ def direct(project, analyses, st, name, size, music, notes, say):
             body_ = low
             low = lambda x0, x1, f=body_, y=roof_: min(f(x0, x1), y if x0 < cx + 190 and x1 > cx - 190 else 1e9)
         elif kind == "phone":
-            top = -0.315 * hh if not wide else -0.86 * hh
-            u = min(1.0, (0.97 * hh - top) / 1100)
-            ph = {"t": round(max(0, a + 0.02), 3), "end": stop, "s": round(u, 3), "y": round(top + 550 * u, 1), "x": 0 if not wide else round(-0.45 * hw, 1), "rtl": rtl,
-                  "type": r.get("type") or brand or " ".join(q["text"] for q in r["rows"]), "row": r.get("row") or [brand or r.get("place", ""), (r.get("place") if brand else None) or (cta or {}).get("handle", "")], "icon": r.get("icon", "pin" if r.get("pin") else "chat")}
+            top = -0.36 * hh if not wide else -0.86 * hh
+            u = min(1.06, (0.92 * hh - top) / H.PHONE[1])
+            ph = {"t": round(max(0, a + 0.02), 3), "end": stop, "s": round(u, 3), "y": round(top + H.PHONE[1] / 2 * u, 1), "x": 0 if not wide else round(-0.45 * hw, 1), "rtl": rtl,
+                  "type": r.get("type") or brand or " ".join(q["text"] for q in r["rows"]), "row": r.get("row") or [brand or r.get("place", ""), (r.get("place") if brand else None) or (cta or {}).get("handle", "")], "icon": r.get("icon", "home")}
             typed = 0.35 + 0.05 * len(ph["type"])
             ph["climb"] = round(typed + 0.35, 3)
             if r.get("pin"):
@@ -532,9 +609,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
             ding(a + ph["climb"] + 0.2, "swish", -14)
             low = (lambda x0, x1, y=top - 14: y) if not wide else (lambda x0, x1: 0.45 * hh)
             most = 250
-            if r.get("sign"):
-                L["tiles"].append({"t": round(a + ph["climb"] + 0.15, 3), "end": stop, "x": round(ph["x"] - (1 if rtl else -1) * (270 * u + 14), 1), "y": round(top + 610 * u, 1), "icon": r["sign"], "s": round(150 * u)})
-                ding(a + ph["climb"] + 0.2, "pop", -13)
+            if r.get("sign", "search"):
+                L["tiles"].append({"t": round(a + 0.42, 3), "end": stop, "x": round(ph["x"] - (1 if rtl else -1) * (H.PHONE[0] / 2 * u + 18), 1), "y": round(top + 232 * u, 1), "icon": r.get("sign", "search"), "s": round(136 * u), "tilt": -9 if rtl else 9})
+                ding(a + 0.46, "pop", -13)
 
         # the words
         made = []
@@ -547,11 +624,11 @@ def direct(project, analyses, st, name, size, music, notes, say):
                     hit = _find(mine, q.pop("say", q["text"]), items[-1]["t"] + 0.05 if items else 0)
                     q["t"] = hit[0] if hit else (items[-1]["t"] + 0.4 if items else a + 0.3)
                 items.append(q)
-            side = -aside if not wide else 1  # the lines stand where the person does not
+            side = (1 if rtl else -1) if cast.desk else -aside if not wide else 1  # the lines stand where the person does not
             x_edge = side * (hw - 90)
             room, roof = 1.36 * hw if not wide else 0.95 * hw, -hh + (225 if hh > 700 else 70)
             lead = split(r["rows"])[0] or split(r["rows"])[1][0] if r["rows"] else None
-            s = min(190.0 * min(1.0, hh / 960 * 1.2), *(fit_size(q["text"], F["display"], room, 999, 1.0, wrap=False) for q in items))
+            s = min((235.0 if cast.desk else 190.0) * min(1.0, hh / 960 * 1.2), *(fit_size(q["text"], F["display"], room, 999, 1.0, wrap=False) for q in items))
             right = rtl if not wide else True
             for _ in range(40):
                 sizes = [ink(q["text"], F["display"], s) for q in items]
@@ -590,11 +667,11 @@ def direct(project, analyses, st, name, size, music, notes, say):
                     L["tiles"].append({"t": round(big["times"][0] - 0.05, 3), "end": stop, "asset": "logo", "x": big["x"], "y": round(y, 1), "s": 180, "tilt": -6})
                     ding(big["times"][0], "pop", -10)
         elif r["rows"]:
-            made = compose(r["rows"], low, F, S, clear, area, most)
-        for i, q in enumerate(made):
+            made = compose(r["rows"], low, F, S, clear or kind in ("cards", "side", "phone"), area, most)
+        for i, q in enumerate([*made, *extra]):
             ts = [round(max(t - EARLY, a + 0.02) if n else t - EARLY, 3) for t in q["times"]]
-            slant = 0 if q.pop("upright", False) else 0.13
-            q.update(t=ts[0], times=ts, slant=slant, behind=kind != "phone", to=[now[0] if kind != "phone" else q["x"], round(min(q["y"] + 160, 0.1 * hh), 1)])
+            slant = 0 if q.pop("upright", False) else 0.21 if direction(q["text"]) == "ltr" else 0.15
+            q.update(t=ts[0], times=ts, slant=slant, behind=kind != "phone" and not q.pop("over", False), to=[now[0] if kind != "phone" else q["x"], round(min(q["y"] + 160, 0.1 * hh), 1)])
             if stop <= L["end"]:
                 q["end"] = max(stop, round(ts[-1] + 0.25, 3)) if stop - ts[-1] < 0.25 else stop
             L["words"].append(q)
@@ -636,7 +713,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
             if q.get("end", 99) > body_end - 0.36 and q["times"][-1] < body_end - 0.8:
                 q["end"] = round(body_end - 0.12, 3)
         tl["layers"].append(offer(cta, brief, F, pal, S, round(body_end, 4), end, "logo" in files, rtl, ding))
-    for name_ in ("show", "swaps", "flashes", "waves", "ribbons", "squares", "cards", "tiles", "phones"):
+    for name_ in ("show", "swaps", "flashes", "waves", "ribbons", "bars", "squares", "cards", "tiles", "phones"):
         if not L[name_] and name_ != "show":
             L.pop(name_)
     if music:
@@ -680,36 +757,36 @@ def offer(cta, brief, F, pal, S, a, end, logo, rtl, ding):
     hw, hh, long = S["hw"], S["hh"], end - a
     title = (cta.get("headline") or brief.get("brand") or "").replace("|", " ").strip()
     note, items, price = cta.get("note"), list(cta.get("items") or [])[:7], str(cta.get("price") or "").strip()
-    L = {"id": "end-card", "type": "halftone", "kind": "end", "start": a, "end": end, "font": F["display"], "small": F["body"], "colors": pal, "words": []}
+    L = {"id": "end-card", "type": "halftone", "kind": "end", "start": a, "end": end, "font": F["wide"], "small": F["body"], "colors": pal, "words": []}
     u = 1.0
-    w = min(800, 1.72 * hw) * (1 if not S["wide"] else 1.15)
+    w = min(756, 1.72 * hw) * (1 if not S["wide"] else 1.15)
     bold = "ibm-plex-sans-arabic:700 / montserrat:700"
-    inside = w - 130
+    inside = w - 104
     parts = []  # (what, height, space above)
     if title:
-        parts.append(("title", 104 if items or price else 150, 0))
+        parts.append(("title", 84 if items or price else 150, 0))
     if note:
         parts.append(("note", 50, 24))
-    step = 66 if len(items) > 5 else 76
+    step = 74 if len(items) > 5 else 84
     if items:
         parts.append(("items", step * len(items) - (step - 44), 46))
     if price:
-        parts.append(("price", 128, 78))
+        parts.append(("price", 132, 84))
         if cta.get("unit"):
             parts.append(("unit", 40, 20))
     if cta.get("button"):
-        parts.append(("button", 104, 48))
-    R = 92 if logo else 0
-    head, foot = (R + 38 if R else 70), 58
+        parts.append(("button", 78, 56))
+    R = 80 if logo or brief.get("brand") else 0
+    head, foot = (R + 44 if R else 70), 74
     high = sum(h + g for _, h, g in parts) + head + foot
-    bar = 132 if cta.get("handle") else 0
-    total = high + R + (bar + 44 if bar else 0)
+    bar = 146 if cta.get("handle") else 0
+    total = high + R + (bar + 38 if bar else 0)
     limit = (0.80 if hh > 700 else 0.90) * 2 * hh
     u = min(1.22 * u, limit / total, 1.84 * hw / w)
-    y0 = -total * u / 2 - 0.055 * hh * (hh > 700) + R * u
+    y0 = -total * u / 2 - 0.045 * hh * (hh > 700) + R * u
     L["card"] = {"w": round(w * u), "h": round(high * u), "y": round(y0 + high * u / 2, 1)}
     if R:
-        L["mark"] = {"t": 0.30, "y": round(y0, 1), "r": round(R * u), "asset": "logo", "tint": "#ffffff"}
+        L["mark"] = {"t": 0.30, "y": round(y0, 1), "r": round(R * u), **({"asset": "logo", "tint": "#ffffff"} if logo else {"text": brief["brand"].replace("|", " ")})}
         ding(a + 0.34, "swing_in", -14)
     ding(a + 0.10, "fly_through", -11)
     y, t = y0 + head * u, 0.36
@@ -721,7 +798,7 @@ def offer(cta, brief, F, pal, S, a, end, logo, rtl, ding):
         y += gap * u
         mid = y + h * u / 2
         if what == "title":
-            word(title, F["display"], fit(title, F["display"], 128 if items or price else 200, inside, h), 0, mid, t, tone="main", main=True)
+            word(title, F["wide"], fit(title, F["wide"], 86 if items or price else 170, inside, h), 0, mid, t, main=True, flat=True)
             ding(a + t + 0.05, "data", -17)
             t += 0.22
         elif what == "note":
@@ -729,25 +806,24 @@ def offer(cta, brief, F, pal, S, a, end, logo, rtl, ding):
             t += 0.14
         elif what == "items":
             side, L["items"] = 1 if rtl else -1, []
-            size = min(fit(q, bold, 46, inside - 74, 54) for q in items)
+            size = min(fit(q, bold, 43, inside - 66, 54) for q in items)
             for i, q in enumerate(items):
                 y_ = y + (22 + step * i) * u
                 w_ = ink(q, bold, size)[0]
-                L["items"].append({"t": round(t, 3), "x": round(side * (inside / 2 - 22) * u, 1), "y": round(y_, 1), "s": round(u, 3)})
-                word(q, bold, size, side * ((inside / 2 - 74) * u - w_ / 2), y_, t + 0.03, still=True)
+                L["items"].append({"t": round(t, 3), "x": round(side * (inside / 2 - 20) * u, 1), "y": round(y_, 1), "s": round(u, 3)})
+                word(q, bold, size, side * ((inside / 2 - 62) * u - w_ / 2), y_, t + 0.03, still=True)
                 ding(a + t + 0.04, "tick", -13)
                 t += 0.14
         elif what == "price":
-            L["rule"] = {"t": round(t, 3), "y": round(y - 38 * u, 1)}
+            L["rule"] = {"t": round(t, 3), "y": round(y - 42 * u, 1)}
             digits = re.search(r"\d[\d,.]*", price)
             run = {}
             if digits and digits[0].replace(",", "").isdigit():
                 n = int(digits[0].replace(",", ""))
                 run = {"count": [round(n * 0.12), n], "digits": digits[0], "run": 0.85}
-            word(price, F["display"], fit(price, F["display"], 170, inside, h), 0, mid, t + 0.10, tone="main", main=True, still=not run, **run)
+            word(price, F["price"], fit(price, F["price"], 176, inside, h), 0, mid, t + 0.10, main=True, flat=True, still=not run, **run)
             if run:
                 L["words"][-1]["still"] = True
-                L["words"][-1]["tone"] = "ink"
                 for i in range(9):
                     ding(a + t + 0.12 + 0.85 * (i / 9) ** 1.8, "click", -15)
             ding(a + t + 0.10 + run.get("run", 0), "ding", -12)
@@ -757,24 +833,24 @@ def offer(cta, brief, F, pal, S, a, end, logo, rtl, ding):
             t += 0.1
         else:
             text = cta["button"]
-            size = fit(text, F["display"], 62, inside - 120, 58)
-            wide = max(ink(text, F["display"], size)[0] + 150 * u, 380 * u)
+            size = fit(text, F["wide"], 52, inside - 160, 44)
+            wide = max(ink(text, F["wide"], size)[0] + 150 * u, 416 * u)
             L["button"] = {"t": round(t, 3), "y": round(mid, 1), "w": round(wide), "h": round(h * u), "press": round(min(t + 0.9, long - 0.6), 3), "shine": [round(t + 0.45, 3), round(t + 1.8, 3)]}
-            word(text, F["display"], size, 0, mid, t, tone="white", still=True, part="button")
+            word(text, F["wide"], size, 0, mid, t, tone="white", still=True, part="button")
             ding(a + t + 0.05, "pop", -11)
             ding(a + L["button"]["press"], "mouse", -8)
             ding(a + t + 0.50, "light_sweep", -19)
             t += 0.24
         y += h * u
     if bar:
-        text = cta["handle"]
-        y = y0 + (high + 44 + bar / 2) * u
-        size = fit(text, bold, 52, w - 220, 60)
-        w_ = ink(text, bold, size)[0]
-        whole = min(w * u, w_ + 210 * u)
-        side = 1 if rtl else -1
-        L["bar"] = {"t": round(t, 3), "y": round(y, 1), "w": round(whole), "h": round(bar * 0.92 * u), "icon": cta.get("icon", "chat"), "icon_x": round(side * (whole / 2 - 68 * u), 1)}
-        word(text, bold, size, -side * 46 * u, y, t + 0.22, tone="white", still=True)
+        rows_, thin = C._rows(cta["handle"])[:2], "ibm-plex-sans-arabic:500 / montserrat:500"
+        y = y0 + (high + 38 + bar / 2) * u
+        size = min(fit(q, thin, 44 if len(rows_) > 1 else 50, w - 330, 54) for q in rows_)
+        side, whole = 1 if rtl else -1, max(600 * u, max(ink(q, thin, size)[0] for q in rows_) + 300 * u)
+        L["bar"] = {"t": round(t, 3), "y": round(y, 1), "w": round(whole), "h": round(bar * u), "icon": cta.get("icon", "chat"), "icon_x": round(side * (whole / 2 - 70 * u), 1)}
+        for i, q in enumerate(rows_):
+            x_ = side * (whole / 2 - 136 * u - ink(q, thin, size)[0] / 2)
+            word(q, thin, size, x_, y + ((i - 0.5) * 54 * u if len(rows_) > 1 else 0), t + 0.22 + 0.12 * i, tone="white", still=True)
         ding(a + t + 0.12, "swish", -14)
         ding(a + t + 0.30, "ping", -14)
     late = max((q["t"] for q in L["words"]), default=0)

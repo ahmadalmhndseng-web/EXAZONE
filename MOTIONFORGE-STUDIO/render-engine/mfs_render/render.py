@@ -17,7 +17,7 @@ from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg, probe, read_audio
 from mfs_motion import agency, collage, collage_scenes, scenes
-from mfs_isolation.matting import MatteStore, matte_size
+from mfs_isolation.matting import FineStore, MatteStore, matte_size
 from mfs_project.project import Project
 from mfs_roto import clean
 from mfs_roto.refine import Refiner, apply_shapes
@@ -34,12 +34,12 @@ class Renderer:
         self.w = width or c["w"]
         self.h = round(c["h"] * self.w / c["w"] / 2) * 2
         self.scale = self.w / c["w"]
-        self.store = MatteStore(project.path("work", "mattes"), project.config["matting"])
         self.video = tl["layers"][0]
         kinds = [x["type"] for x in tl["layers"]]
         i = kinds.index("subject") if "subject" in kinds else None
         self.subject = tl["layers"][i] if i is not None and tl["layers"][i].get("enabled", True) else None
         on = lambda xs: [x for x in xs if x.get("enabled", True) and x["type"] not in ("video", "subject")]
+        self.store = (FineStore if (self.subject or {}).get("isolation") == "fine" else MatteStore)(project.path("work", "mattes"), project.config["matting"])
         self.back = on(tl["layers"][1:i]) if self.subject else []
         self.front = on(tl["layers"][i:]) if self.subject else on(tl["layers"][1:])
         self.scenes = [x for x in [*self.back, *self.front] if scenes.of(x)]  # each fills the frame

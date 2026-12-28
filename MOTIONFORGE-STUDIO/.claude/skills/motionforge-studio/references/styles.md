@@ -290,15 +290,14 @@ Without `scenes` the studio picks from the words. For a film worth sending, name
 # Style 19, `halftone`, in full
 
 The speaker is cut out and stands on a clean, light set, and everything that is said is built around them: a thin small line and one huge word, made from its first letter to its last over
-the head, squares that flicker for a moment, a ring of dots or lines that opens behind the back, a thread of light, a flash in which the set (never the person) turns negative. It ends on an
+the head, squares that flicker for a moment, a ring of dots or lines that opens behind the back, a thread of light that runs over the body, a flash in which the whole picture turns negative. It ends on an
 offer card: logo, what is in it with ticks, a price that runs up, a button, how to reach them. The words alone make a film; for one worth sending, name the scenes, each with the word it opens on:
 
 ```json
 {
-  "style": "halftone", "language": "ar", "brand": "M-ONE", "colors": "#0b3a7a,#fdc50a",
+  "style": "halftone", "language": "ar", "brand": "M-ONE", "colors": "#d7120d", "behind": "overlap",
   "scenes": [
-    {"say": "ماك بوك", "kind": "cards", "lines": ["ماك بوك", "*برو وإير"], "items": [{"asset": "pro"}, {"asset": "shop"}, {"asset": "air"}], "enter": "flash"},
-    {"say": "هسه بأنسب", "lines": ["هسه بأنسب", "*سعر"], "enter": "wave"},
+    {"say": "ماك بوك", "kind": "cards", "lines": ["*ماك بوك"], "tabs": ["برو", "وإير"], "front": "بأنسب سعر", "items": [{"asset": "shop"}, {"asset": "pro"}, {"asset": "air"}], "enter": "flash"},
     {"say": "تلقوها", "kind": "name", "text": "M-ONE", "lines": ["تلقوها بـ"], "enter": "ribbon"},
     {"say": "بكل الموديلات", "kind": "side", "lines": ["بكل", "*الموديلات", "وكل الألوان"], "items": [{"asset": "shop", "say": "الموديلات"}, {"asset": "blue", "say": "الألوان"}], "enter": "swap"},
     {"say": "256GB", "kind": "list", "lines": ["ذاكرة"], "items": ["256GB", "512GB", "1TB"], "enter": "ribbon"},
@@ -312,7 +311,7 @@ offer card: logo, what is in it with ticks, a price that runs up, a button, how 
 | `kind` | What happens |
 |---|---|
 | `word` | the lines over the head, the last small one beside it; `icon` adds a sign on a tile next to the head |
-| `cards` | up to three pictures jump out from behind the person, the first one in the middle |
+| `cards` | up to three pictures jump out from behind the person, the first one in the middle; `tabs` are two small words on the outer cards, `front` a word over the desk, in front of everything |
 | `side` | the person steps aside and up to three pictures stack up beside them, each on its `say` |
 | `list` | the person is smaller and to the side, `items` build up line by line as they are said |
 | `phone` | the person leaves, a phone rises: `type` is written into the search, `row` climbs to the top, the pin falls on the word `pin`; `sign` puts an icon on its edge |
@@ -322,7 +321,10 @@ offer card: logo, what is in it with ticks, a price that runs up, a button, how 
 * `colors`: type first, dots and light second. The one that can be read on a light ground is used for type whichever comes first, and a pale colour is darkened.
 * Pictures make this style. No product photos? Take stills of the client's own shelves from the footage: the median of many frames of a still camera is clean and sharp. Never pictures from a reference.
 * The price, what is included and for how long come from the person. Without a price leave `price` out; the card closes up. The card has room for seven `items`.
-* Words never touch the person (`behind` is `clear`). `"behind": "overlap"` lets the head cover a little of the large word; use it only if they ask for it.
+* Words never touch the person (`behind` is `clear`). `"behind": "overlap"` puts the huge word behind the head, which covers part of it, as in the film this style was learnt from. If they want the reference exactly but also words that never touch, render both and let them choose.
+* The person stands small in the middle, at a drawn studio desk that begins where the footage or a counter cuts them off (`"person": "desk"`, as a rule in vertical films). Say that the desk is drawn. `"bust"` is the large version, cut off by the edge of the picture.
+* The cut-out is made with a stronger model and checked against the empty room behind the person, so nothing of the old background stays on the edge. The first render of new footage therefore takes about 5 minutes per 30 seconds longer; say so, and run it in the background. It is at its best when the camera stood still. Compare close-ups of the hair, both sleeves and the hands with the footage before sending.
+* Asked for the reference's look exactly? Leave out the client's colours and use its red (`#d7120d` alone); otherwise take the client's.
 * A list of amounts reads better after a short `word` scene that names it ("بذاكرة"), so the frame is not empty while the first amount is still to come.
 * Footage: waist-up with some air on both sides. An arm that is cut off on one side is hidden outside the frame; cut off on both sides, the person can neither step aside nor stand smaller, and the studio says so.
   `"person": "full"` is for someone filmed from head to foot; look closely at the feet and the ground, as it has not yet been tried on a client's footage.

@@ -88,7 +88,8 @@ of the eyes, a card, sheets, and an ending in ink. Same file, style 17; all opti
 wider than the screen, stairs, or an eye whose gaze becomes a band. Same file, style 18; all options at the top of `studio-core/mfs_core/world_director.py`.
 
 `halftone` puts the speaker on a clean, light set, like an agency's ad: a small line and one huge word over the head, rings of dots, cards that jump out, lists that build up,
-a phone with a search and a map, and an offer card with ticks and a price that runs up. Same file, style 19; all options at the top of `studio-core/mfs_core/halftone_director.py`.
+a phone with a search and a map, and an offer card with ticks and a price that runs up. The speaker, cut out by a stronger model whose edge is checked against the empty
+room, stands at a drawn studio desk. Same file, style 19; all options at the top of `studio-core/mfs_core/halftone_director.py`.
 
 ## Learn from a reference
 

@@ -36,13 +36,14 @@ def fresh(tmp_path, **brief):
 
 def keep_mattes(p):
     """Share finished mattes with the next test; they depend only on the footage."""
-    dst = base_project() / "work" / "mattes"
-    dst.mkdir(exist_ok=True)
-    for f in p.path("work", "mattes").glob("s1_*.mkv"):
-        if not (dst / f.name).exists():
-            tmp = dst / f".{p.root.parent.name}-{f.name}"
-            shutil.copyfile(f, tmp)
-            tmp.replace(dst / f.name)
+    for kind in ("mattes", "mattes-fine"):
+        dst = base_project() / "work" / kind
+        dst.mkdir(exist_ok=True)
+        for f in [*p.path("work", kind).glob("s1_*.mkv"), *p.path("work", kind).glob("room_s1.npz")]:
+            if not (dst / f.name).exists():
+                tmp = dst / f".{p.root.parent.name}-{f.name}"
+                shutil.copyfile(f, tmp)
+                tmp.replace(dst / f.name)
 
 
 def rgba(path, f, w, h):

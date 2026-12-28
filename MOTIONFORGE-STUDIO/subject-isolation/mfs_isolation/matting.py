@@ -5,12 +5,15 @@ the slow model again; only showing new parts of the footage does.
 """
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import numpy as np
 
 from mfs_core import models
 from mfs_core.media import FrameReader, FrameWriter
+
+from . import room
 
 WARMUP = 6  # frames the recurrent model needs to settle
 
@@ -100,3 +103,80 @@ class MatteStore:
             raise KeyError(f"No matte for {source} frames {a}-{b}")
         p, off = hit
         return FrameReader(p, off, off + b - a, info["fps"], *matte_size(info), gray=True)
+
+
+class FineStore(MatteStore):
+    """Mattes for a person who leaves their room and stands on a new, light background, where every trace of the old one shows.
+
+    A stronger model looks at the person alone, at the full size of the footage, and the edge is then checked against the empty room
+    (see room.py). About four times as slow as the usual mattes, which are made first: they say where the person is."""
+
+    MODEL, WARM, LIMIT = "rvm_resnet50", 10, 1100
+
+    def __init__(self, folder, cfg):
+        super().__init__(folder.with_name(folder.name + "-fine"), cfg)
+        self.coarse = MatteStore(folder, cfg)
+
+    def _room(self, source, video, info, say):
+        path = self.folder / f"room_{source}.npz"
+        if not path.exists():
+            say(f"{source}: looking for the empty room behind the person")
+            size = matte_size(info)
+            total = int(info.get("frames") or info["duration"] * info["fps"]) - 1
+            cap, frames, mattes = cv2.VideoCapture(str(video)), [], []
+            matter = Matter(self.cfg["model"], working_side(info, self.cfg["working_long_side"]) * max(size) // max(info["width"], info["height"]), self.cfg["threads"])
+            for f in np.unique(np.linspace(0, max(0, total - 1), room.SAMPLES).astype(int)):
+                cap.set(cv2.CAP_PROP_POS_FRAMES, int(f))
+                ok, x = cap.read()
+                if ok:
+                    x = cv2.resize(x[..., ::-1], size, interpolation=cv2.INTER_AREA)
+                    matter.reset()
+                    matter(x)
+                    frames.append(x)
+                    mattes.append(matter(x))
+            cap.release()
+            got = room.empty(frames, mattes) if frames else None
+            tmp = path.with_name(f".{os.getpid()}_{path.name}")
+            np.savez_compressed(tmp, **({"pic": got[0], "sure": got[1]} if got else {}))
+            tmp.replace(path)
+        d = np.load(path)
+        return (d["pic"], d["sure"]) if "pic" in d else None
+
+    def ensure(self, source, video, info, a, b, say=lambda m: None):
+        if self.find(source, a, b):
+            return 0
+        self.coarse.ensure(source, video, info, a, b, say)
+        w, h, fps, (mw, mh) = info["width"], info["height"], info["fps"], matte_size(info)
+        behind, seen = self._room(source, video, info, say), np.zeros((mh, mw), np.uint8)
+        for m in self.coarse.read(source, a, b, info):
+            seen = np.maximum(seen, m)
+        ys, xs = np.where(seen > 25)
+        if not len(ys):
+            ys, xs = np.array([0, mh - 1]), np.array([0, mw - 1])
+        pad = round(0.05 * max(np.ptp(xs), np.ptp(ys))) + 16
+        x0, y0 = max(0, xs.min() - pad) // 2 * 2, max(0, ys.min() - pad) // 2 * 2
+        x1, y1 = min(mw, xs.max() + pad), min(mh, ys.max() + pad)
+        side = min(max(x1 - x0, y1 - y0), self.LIMIT)
+        say(f"{source}: cutting the person out cleanly, frames {a}-{b}")
+        n = min(4, os.cpu_count() or 1, max(1, (b - a) // 20))
+        cuts = [a + (b - a) * i // n for i in range(n + 1)]
+        models.get(self.MODEL)
+
+        def part(i):
+            out, first = [], max(0, cuts[i] - self.WARM)
+            matter = Matter(self.MODEL, side, max(1, (os.cpu_count() or 1) // n))
+            for f, x in enumerate(FrameReader(video, first, cuts[i + 1], fps, w, h), first):
+                x = np.ascontiguousarray((x if (mw, mh) == (w, h) else cv2.resize(x, (mw, mh), interpolation=cv2.INTER_AREA))[y0:y1, x0:x1])
+                m = matter(x)
+                if f >= cuts[i]:
+                    out.append(room.clean(x, m, (behind[0][y0:y1, x0:x1], behind[1][y0:y1, x0:x1]), mh) if behind else m)
+            return out
+        out = self.folder / f"{source}_{a}_{b}.mkv"
+        tmp = out.with_name("." + out.name)
+        with ThreadPoolExecutor(n) as pool, FrameWriter(tmp, mw, mh, fps, "gray") as wr:
+            for m in room.tidy(sum(pool.map(part, range(n)), []), mh):
+                whole = np.zeros((mh, mw), np.uint8)
+                whole[y0:y1, x0:x1] = m
+                wr.write(whole)
+        tmp.replace(out)
+        return b - a

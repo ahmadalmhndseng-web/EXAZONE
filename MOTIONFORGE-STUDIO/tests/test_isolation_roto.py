@@ -1,3 +1,4 @@
+import cv2
 import numpy as np
 import pytest
 
@@ -5,7 +6,8 @@ import media as M
 from mfs_core import config
 from mfs_core.media import FrameReader, FrameWriter, ffmpeg
 from mfs_footage.conform import conform
-from mfs_isolation.matting import Matter, MatteStore
+from mfs_isolation import room
+from mfs_isolation.matting import FineStore, Matter, MatteStore
 from mfs_roto import refine
 
 
@@ -93,3 +95,63 @@ def test_matte_cache_is_reused_and_frame_accurate(person, tmp_path):
     rep = refine.matte_report([r(a) for a in whole])
     print("\n", rep)
     assert rep["flicker"] < 0.01
+
+
+def shop(n=16, shake=0):
+    """Someone who sways before a shelf: the room, the frames and the true mattes."""
+    rng = np.random.default_rng(3)
+    back = np.full((270, 200, 3), 200, np.float32)
+    back[60:75], back[150:160], back[:, 90:96] = (120, 80, 40), (60, 60, 70), (150, 190, 230)
+    if shake:  # a shelf full of goods
+        back = cv2.resize(rng.uniform(20, 230, (27, 20, 3)).astype(np.float32), (200, 270), interpolation=cv2.INTER_NEAREST)
+    frames, true = [], []
+    for i in range(n):
+        x, a = 100 + round(45 * np.sin(i * 1.3)), np.zeros((270, 200), np.float32)
+        cv2.circle(a, (x, 90), 28, 1.0, -1)
+        cv2.rectangle(a, (x - 34, 125), (x + 34, 270), 1.0, -1)
+        a = cv2.GaussianBlur(a, (0, 0), 1.0)
+        b = np.roll(back, rng.integers(-shake, shake + 1, 2) if shake else (0, 0), (0, 1))
+        frames.append(np.clip(b * (1 - a[..., None]) + np.float32([50, 35, 40]) * a[..., None] + rng.normal(0, 1.5, b.shape), 0, 255).astype(np.uint8))
+        true.append((a * 255).astype(np.uint8))
+    return back, frames, true
+
+
+def test_the_empty_room_is_found_behind_someone_who_sways_and_not_with_a_moving_camera():
+    back, frames, true = shop()
+    pic, sure = room.empty(frames, true)
+    assert (sure > 0.5).mean() > 0.6 and np.abs(pic - back)[sure > 0.5].mean() < 3
+    assert room.empty(frames[:6], true[:6]) is None
+    assert room.empty(shop(shake=25)[1], true) is None
+
+
+def test_what_looks_like_the_room_is_taken_off_the_edge_and_the_person_stays():
+    back, frames, true = shop()
+    got = room.empty(frames, true)
+    halo = np.maximum(true[3], (cv2.dilate(true[3], np.ones((15, 15), np.uint8)) * 0.55).astype(np.uint8))  # a wide half-transparent rim of the shop
+    out = room.clean(frames[3], halo, got)
+    solid, rim = true[3] > 250, (true[3] == 0) & (halo > 100)
+    assert rim.sum() > 1000 and out[rim].mean() < 0.12 * halo[rim].mean() and out[solid].min() > 240
+
+
+def test_scraps_and_single_frame_flicker_go_and_a_hand_stays():
+    a = np.zeros((1080, 600), np.uint8)
+    cv2.circle(a, (300, 500), 180, 255, -1)
+    cv2.circle(a, (80, 300), 45, 255, -1)  # a hand held away from the body
+    b = a.copy()
+    cv2.circle(b, (550, 900), 6, 255, -1)  # a speck, in one frame only
+    cv2.line(b, (300, 320), (300, 200), 255, 3)
+    out = room.tidy([a, b, a], 1080)[1]
+    assert out[900, 550] == 0 and out[230, 300] == 0 and out[500, 300] == 255 and out[300, 80] == 255
+    scrap = a.copy()
+    cv2.line(scrap, (480, 500), (590, 500), 255, 3)
+    assert room.tidy([scrap] * 3, 1080)[1][500, 560] == 0
+
+
+@pytest.mark.slow
+def test_the_fine_mattes_agree_with_the_usual_ones_and_are_kept(person, tmp_path):
+    d, info = person
+    st = FineStore(tmp_path / "m", config.load()["matting"])
+    assert st.ensure("s1", d / "s1.mp4", info, 5, 25) == 20 and st.ensure("s1", d / "s1.mp4", info, 8, 20) == 0
+    fine, usual = (np.stack(list(q.read("s1", 5, 25, info))) > 127 for q in (st, st.coarse))
+    assert (tmp_path / "m-fine" / "room_s1.npz").exists()
+    assert (fine & usual).sum() / (fine | usual).sum() > 0.93
