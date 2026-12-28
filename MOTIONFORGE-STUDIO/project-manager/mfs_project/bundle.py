@@ -14,7 +14,7 @@ from mfs_core.errors import StudioError
 
 from .project import Project
 
-FILES = ("project.json", "timeline.json", "approvals.json", "sources/*", "assets/*", "analysis/*", "work/history/*", "work/mattes/*",
+FILES = ("project.json", "timeline.json", "approvals.json", "social.json", "sources/*", "assets/*", "analysis/*", "work/history/*", "work/mattes/*",
          "review/round-*/*.json", "review/round-*/*.jpg", "review/round-*/*.html")
 FOLDERS = ("sources", "assets", "work", "analysis", "renders", "review")
 

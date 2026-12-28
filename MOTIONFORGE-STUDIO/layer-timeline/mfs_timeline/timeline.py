@@ -98,7 +98,7 @@ def validate(tl, sources=None, assets=None):
             continue
         if miss := [r for r in TEXT_REQ[k] if r not in x and r not in x.get("keyframes", {})]:
             bad.append(f"layer {x['id']}: missing {', '.join(miss)}")
-        if k not in ("video", "subject") and not (0 <= x.get("start", -1) < x.get("end", -1) <= end + 1e-6):
+        if k not in ("video", "subject") and not (0 <= x.get("start", -1) < x.get("end", -1) <= end + 6e-4):  # times are stored to the millisecond, frames are not
             bad.append(f"layer {x['id']}: time {x.get('start')}-{x.get('end')} is outside 0-{end:.2f}")
         S = None
         if k in ("collage", "motion", "pop", "world", "halftone", "dot") and not miss:

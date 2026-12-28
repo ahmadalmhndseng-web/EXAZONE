@@ -126,6 +126,10 @@ def main(argv=None):
     c = cmd("export", "Render the approved version: final MP4 and editable package")
     c.add_argument("project")
     c.add_argument("--no-package", action="store_true")
+    c = cmd("social", "Covers and a carousel for the finished film: prints a plan to edit, and draws it with --load")
+    c.add_argument("project")
+    c.add_argument("--load", help="the plan (JSON), with its words written")
+    c.add_argument("--only", choices=["thumbnails", "carousel"])
     c = cmd("save", "Put the whole project into one small file, to go on with it later")
     c.add_argument("project")
     c.add_argument("--to", help="where to write it (default: renders/<project>.mfs)")
@@ -278,6 +282,15 @@ def _run(a):
         print(f"Final: {facts['file']}")
         if "package" in facts:
             print(f"Editable package: {p.path('package')} ({len(facts['package']['layers'])} layers)")
+    elif a.cmd == "social":
+        from . import social
+        if not a.load:
+            print(json.dumps(social.propose(p), ensure_ascii=False, indent=1))
+            return 0
+        files, sheets, rep = social.draw(p, social.load(a.load), a.only, say)
+        _show({"items": rep})
+        print("\n".join([*(f"File: {f}" for f in files), *(f"Look at: {f}" for f in sheets)]))
+        return 1 if any(i["level"] == "fail" for i in rep) else 0
     elif a.cmd == "save":
         out = P.save(p, a.to)
         print(f"Saved {out} ({out.stat().st_size / 1e6:.0f} MB). Open it anywhere with: mfs open <file> <new folder>")

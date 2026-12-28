@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even without naming the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage, brand motion, captions and music, and exports MP4 plus a .mfs file that opens later for changes. It also makes covers (thumbnails) and carousel posts. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script, or sends a reference video. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -14,6 +14,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
   raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
 * **They sent footage to edit**: go on below.
 * **They sent an example to follow**: `references/reference-video.md`.
+* **They want a cover, thumbnail or carousel** ("ثمنيل", "غلاف", "كاروسيل", "كرسل"): section 7. It needs a film in the studio: the one at hand, their `.mfs` file, or a video they upload.
 * **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
@@ -109,6 +110,11 @@ in any later conversation the person uploads it with the change they want ("غي
 Do all editing here. Offer no layers and no steps for other editing programs. Only if the person asks for them, `$MFS export P`
 without `--no-package` also writes ProRes layers with `timeline.xml` for Premiere Pro or DaVinci Resolve: about 85 MB per second of
 video, slow to write, and not tried in either program.
+
+## 7. Cover and carousel
+
+After an export, make three covers and a carousel of 5 to 7 slides for the film without being asked again, and send them with the MP4; the person posts all of it. On request also alone.
+`$MFS social P > plan.json`, write the words yourself, `$MFS social P --load plan.json`, look at every picture, send. How: `references/social.md`.
 
 ## A reference video
 

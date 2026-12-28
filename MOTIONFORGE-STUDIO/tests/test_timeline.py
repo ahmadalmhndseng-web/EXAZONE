@@ -51,6 +51,13 @@ def test_broken_timelines_are_refused_with_a_reason(change, message):
         T.validate(tl, {"s1": 200}, set())
 
 
+def test_an_end_rounded_to_the_millisecond_is_inside():
+    tl = sample()
+    tl["duration_frames"], tl["segments"][1]["out"] = 71, 101
+    tl["layers"][2].update(start=1.0, end=2.367)  # 71 frames are 2.36667 s
+    T.validate(tl)
+
+
 def test_edit_save_undo(tmp_path):
     p = Project.create(tmp_path / "p")
     p.data["sources"].append({"id": "s1"})

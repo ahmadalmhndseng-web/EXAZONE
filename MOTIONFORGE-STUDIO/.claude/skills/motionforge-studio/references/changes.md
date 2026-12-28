@@ -17,6 +17,7 @@
 | Their own song | `mfs add P song.mp3 --as music`, then `edit` |
 | Shorter video | `mfs edit P --max-duration 20` |
 | For another platform | `mfs edit P --aspect 4:5` (or 1:1, 16:9) |
+| Another cover or slide | change the words in `social.json` (copy it first), `mfs social P --load` it, `--only thumbnails` or `carousel` for one part |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 
 Ids differ between styles, so look at `mfs layers P` first. All settings: `documentation/TIMELINE.md` in the studio folder.
