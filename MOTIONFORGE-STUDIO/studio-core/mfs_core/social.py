@@ -1,7 +1,7 @@
-"""Covers and carousel for a film that is made: proposes a plan from the film itself, and draws the plan once it has been edited.
+"""Covers and carousel for a film that is made: gathers what the film offers, and draws the plan once it has been written.
 
-The tool only proposes. The words on a cover sell the film, so whoever edits the plan writes them; nothing may be promised there that
-the film or the client does not say.
+The tool brings colours, type, pictures and good faces. The idea, the words and the composition come from whoever writes the plan; nothing
+may be promised there that the film or the client does not say.
 """
 import json
 import re
@@ -15,7 +15,7 @@ from mfs_timeline import timeline as T
 from . import jsonio
 from .errors import StudioError
 
-HELP = "Write the words yourself, then: mfs social P --load plan.json"
+HELP = "Find one visual idea for this film, compose thumbnails and carousel from layers (documentation/SOCIAL.md), then: mfs social P --load plan.json"
 
 
 def palette(tl, st):
@@ -90,9 +90,8 @@ def shelf(p, tl):
 
 
 def propose(p):
-    """A first plan as a dict, from what the film says and shows."""
+    """What the film offers for its post, as a plan without pictures. The idea and the compositions have to be made up for each film."""
     from .director import styles, words_on_timeline
-    from .menu import best_moment
     tl, brief = T.Document(p).load(), p.data["brief"]
     st = styles()[tl["style"]]
     analyses = [jsonio.load(p.path("analysis", f"{s['id']}.json")) for s in p.data["sources"]]
@@ -101,22 +100,11 @@ def propose(p):
     cta = brief.get("cta") or {}
     name = brief.get("brand") or (L or {}).get("name") or cta.get("headline") or ""
     things, seen = shelf(p, tl), faces(p, tl)
-    pics = [q for n, q in things.items() if n not in ("logo", "hand")]
-    lines = [s["text"] for s in said] or [brief.get("headline") or name or p.data["name"]]
-    hook = (brief.get("headline") or "").replace("|", " ").strip() or lines[0]
-    size = "youtube" if tl["canvas"]["w"] > tl["canvas"]["h"] else "reel"
-    at = round(best_moment(tl), 2)
-    ways = [[{"person": t}] for t in seen] + ([pics[:3]] if pics else []) + [[{"film": at, "words": False}]]
-    covers = [{"headline": h, "tone": tone, "size": size, "pictures": w} for h, tone, w in zip([hook, lines[0], lines[-1]], ("main", "light", "main"), (ways * 3)[:3])]
-    slides = [{"kind": "cover", "headline": hook, "pictures": ways[0] if not seen else pics[:1] or [{"film": at, "words": False}]}]
-    for i, s in enumerate(said[1:-1][:5]):
-        slides.append({"kind": "picture", "headline": s["text"], "pictures": [pics[i % len(pics)]] if pics else [{"film": s["t"], "words": False}]})
-    slides.append({"kind": "end", "tone": "main", "headline": lines[-1], **({"button": cta["button"]} if cta.get("button") else {}), "contact": [q.strip() for q in str(cta.get("handle") or "").split("|") if q.strip()], "pictures": pics[:5]})
     display, body = (L["font"], L["small"]) if L else (st["fonts"]["display"], st["fonts"]["body"])
     body = re.sub(r":[123]00\b", ":400", body)  # hairline type is lost on a small still
     return {"help": HELP, "said": [f"{s['t']:.1f} s: {s['text']}" for s in said], "good_faces": seen, "pictures_there_are": [*things.values()], "seconds": round(end, 2),
             "brand": name, "logo": "logo" if "logo" in things else None, "swipe": "اسحب", "colors": palette(tl, st), "fonts": {"display": display, "body": body},
-            "thumbnails": covers, "carousel": slides}
+            "thumbnails": [], "carousel": []}
 
 
 def load(file):

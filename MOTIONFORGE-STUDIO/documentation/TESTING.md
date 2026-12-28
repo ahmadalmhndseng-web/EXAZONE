@@ -1,7 +1,7 @@
 # Testing
 
 ```bash
-.venv/bin/pytest -m "not slow"     # 418 tests, about 50 s, no downloads
+.venv/bin/pytest -m "not slow"     # 423 tests, about 50 s, no downloads
 .venv/bin/pytest -m slow           # 75 tests with real models and footage, about 9 min on 4 cores
 ```
 

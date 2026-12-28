@@ -126,7 +126,7 @@ def main(argv=None):
     c = cmd("export", "Render the approved version: final MP4 and editable package")
     c.add_argument("project")
     c.add_argument("--no-package", action="store_true")
-    c = cmd("social", "Covers and a carousel for the finished film: prints a plan to edit, and draws it with --load")
+    c = cmd("social", "Covers and a carousel for the finished film: prints what the film offers, and draws a written plan with --load")
     c.add_argument("project")
     c.add_argument("--load", help="the plan (JSON), with its words written")
     c.add_argument("--only", choices=["thumbnails", "carousel"])

@@ -19,6 +19,7 @@ from mfs_timeline import timeline as T
 from mfs_type.fonts import is_arabic_char
 from mfs_type.layout import cached, fit_size
 
+from . import art
 from .render import Renderer
 
 SIZES = {"reel": (1080, 1920), "youtube": (1920, 1080), "feed": (1080, 1350), "square": (1080, 1080)}
@@ -172,7 +173,7 @@ class Board:
         self.pal, self.F = plan["colors"], plan["fonts"]
         self.surface = skia.Surface(*size)
         self.c = self.surface.getCanvas()
-        self.said = []
+        self.said, self.look, self.places = [], [], {}
 
     def pixels(self):
         return np.ascontiguousarray(self.surface.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3])
@@ -362,6 +363,9 @@ def cover(plan, q, shelf, words=True):
     size = SIZES[q.get("size", "reel")]
     B = Board(size, plan, shelf, q.get("tone", "main"), words)
     W, H, k = B.W, B.H, B.k
+    if q.get("layers"):
+        B.look = art.compose(B, q)
+        return B
     pics = q.get("pictures") or []
     B.ground()
     wide = W > H
@@ -442,6 +446,11 @@ def slide(plan, i, shelf, words=True):
     kind = q.get("kind", "picture")
     B = Board(SLIDE, plan, shelf, q.get("tone", "main" if i % 2 else "light"), words)
     W, H, m = B.W, B.H, 84
+    if q.get("layers"):
+        B.look = art.compose(B, q)
+        if plan.get("seam"):
+            art.seam(B, plan["seam"])
+        return B
     pics = q.get("pictures") or []
     B.ground()
     if kind == "end":
@@ -578,6 +587,9 @@ def problems(plan, shelf_assets, props, seconds):
                 out.append(f"{w}: unknown kind '{q['kind']}' (use {', '.join(KINDS)})")
             if name == "thumbnails" and q.get("size", "reel") not in SIZES:
                 out.append(f"{w}: size is one of {', '.join(SIZES)}")
+            if q.get("layers"):
+                out += art.problems(q, w, plan.get("colors", {}), lambda p, at: look(p, at, True))
+                continue
             shown = name == "thumbnails" and any("film" in x and x.get("words", True) for x in q.get("pictures") or [])
             if not str(q.get("headline") or "").strip() and q.get("kind") != "end" and not shown:
                 out.append(f"{w}: needs a headline")
@@ -608,6 +620,7 @@ def check(B, clean, name, safe):
             seen.add(("warn", f"'{s['text']}' is hard to read on its ground (contrast {v:.1f}:1)"))
         if s["size"] < s["least"]:
             seen.add(("warn", f"'{s['text']}' is small ({s['size']:.0f} px): use fewer words"))
+    seen |= set(art.judge(B, B.look, safe))
     boxes = {}
     for s in B.said:
         b = boxes.setdefault(s["text"], list(s["box"]))
@@ -619,7 +632,7 @@ def check(B, clean, name, safe):
             if min(p[2], q[2]) - max(p[0], q[0]) > 4 and min(p[3], q[3]) - max(p[1], q[1]) > 4:
                 seen.add(("warn", f"'{a}' and '{b}' overlap"))
     out += [{"level": lv, "check": name, "message": m} for lv, m in sorted(seen)]
-    return out or [{"level": "pass", "check": name, "message": f"{len(names)} texts, all readable and inside the visible part"}]
+    return out or [{"level": "pass", "check": name, "message": f"{len(names) + len(B.look)} texts, all readable and inside the visible part"}]
 
 
 def _sheet(pics, gap, back, cols=None):
@@ -669,6 +682,9 @@ def make(project, tl, plan, out, say=lambda m: None):
         cv2.imwrite(str(f), px[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 6])
         files.append(f)
         report.extend(check(B, clean, name, safe))
+        for text, at in B.places.items():
+            if at:
+                say(f"{name}: dots of '{text}' at {at}")
         return px
     covers = []
     for i, q in enumerate(plan.get("thumbnails") or []):

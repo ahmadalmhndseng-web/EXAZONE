@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage, brand motion, captions and music, and exports MP4 plus a .mfs file that opens later for changes. It also makes covers (thumbnails) and carousel posts. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script, or sends a reference video. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 19 numbered styles, waits for a choice, then edits with type behind the speaker, collage, brand motion, captions and music, and exports MP4 plus a .mfs file that opens later for changes. On request it makes creative thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script, or sends a reference video. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -113,8 +113,8 @@ video, slow to write, and not tried in either program.
 
 ## 7. Cover and carousel
 
-After an export, make three covers and a carousel of 5 to 7 slides for the film without being asked again, and send them with the MP4; the person posts all of it. On request also alone.
-`$MFS social P > plan.json`, write the words yourself, `$MFS social P --load plan.json`, look at every picture, send. How: `references/social.md`.
+Only when the person asks for it in the conversation; the person said so. Do not make them after an export, and do not add them to a delivery unasked. If they ask for one of the two, make that one.
+They want it creative and on trend, not a tidy template: one visual idea that belongs to this film, then the pictures. How: `references/social.md`.
 
 ## A reference video
 
