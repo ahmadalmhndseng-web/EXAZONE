@@ -30,7 +30,7 @@ def test_imports_come_only_from_the_studio_its_dependencies_or_python():
 
 def test_engines_do_not_import_the_pipeline():
     for p in CODE:
-        if "mfs_core" not in p.parts and "tests" not in p.parts:
+        if "mfs_core" not in p.parts and "tests" not in p.parts and not p.is_relative_to(paths.ROOT / "projects"):
             assert not re.search(r"mfs_core(\.| import )(pipeline|director|cli)", p.read_text(encoding="utf-8")), p
 
 

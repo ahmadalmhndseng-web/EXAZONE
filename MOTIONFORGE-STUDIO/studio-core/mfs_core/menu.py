@@ -45,7 +45,7 @@ def pick(which):
 def best_moment(tl):
     """The second at which most of the big type is on screen; the first of them if there are several."""
     end = tl["duration_frames"] / tl["canvas"]["fps"]
-    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone")]
+    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot")]
     if paper:  # the scene with the most words up at once, once they have landed
         up = lambda x, t: sum(q["t"] + 0.45 <= t <= q.get("end", 99) for q in x["words"]) + 0.5 * (x["kind"] in ("speaker", "reveal", "arch", "turn", "window") or x.get("figure") == "person")
         return max((x["start"] + t for x in paper for t in np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
