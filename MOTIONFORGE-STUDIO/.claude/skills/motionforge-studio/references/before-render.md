@@ -26,7 +26,7 @@ Then the two choices, numbered so that a digit is enough, and the end of the tur
 > **1.** أدور وأرفع لك فيديو مرجع، وتسوي بنفس حركاته وإيقاعه.
 > **2.** ماكو مرجع، سويه أنت: من السكربت والفكرة.
 
-With footage of theirs, choice 2 is: pick a number from the picture of the styles, which goes into the same message.
+With footage of theirs, choice 2 is: pick a number from the picture of the styles, which goes into the same message, together with the tidied speech (`tidy-speech.md`).
 
 ## After the answer
 

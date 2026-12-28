@@ -18,6 +18,7 @@ brief (every field optional):
   In the "agency" style also: colors "#main" of the brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see agency_director).
   In the "world" style also: colors, brand, scenes [{"say": "words the scene opens with", "kind": ..}, ..] (see world_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
+  order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
             from a camera that stands still; pixels of the footage, edge = a line under it such as the front of a shelf
   music     "auto" (synthesised) | "none"      or add a music file as the project asset "music"
@@ -40,6 +41,7 @@ from . import jsonio, paths
 from .errors import StudioError
 from .media import read_audio
 
+PAUSE = 0.4  # the longest silence left in a film whose speech was put in order; a longer one is cut down to 0.3
 ASPECT = {"9:16": (1080, 1920), "4:5": (1080, 1350), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 STOP = set("""و في من على عن الى إلى هذا هذه هذي ذلك التي الذي اللي هو هي هم انا أنا انت أنت نحن احنا كان كانت يكون مع او أو ثم لكن بس لان لأن اذا إذا كل بعد قبل
 الاول الأول الاولى الثاني الثانية الثالث الثالثة الرابع الخامس الاخير الأخير اول أول ثاني ثالث اغلب أغلب بعض حتى واحد اثنين ثلاثة راح رح مو ما لا لم لن قد يا اي أي شي شيء هاي هناك هنا اليوم جدا جداً كلش بكم لكم عليكم اهلا أهلا وسهلا مرحبا السلام
@@ -93,14 +95,20 @@ def cut(analyses, st, brief, size, fps, beat):
     pace, segs, total = st["pace"], [], 0
     limit = brief.get("max_duration")
     spoken = any(a["speech"]["words"] for a in analyses)
-    for a in analyses:
+    order = brief.get("order") if spoken else None
+    by, tight = {a["id"]: a for a in analyses}, min(pace["max_pause"], PAUSE) if order else pace["max_pause"]
+    if order and (gone := {q[0] for q in order} - set(by)):
+        raise StudioError(f"The order of the speech names footage the project does not have: {', '.join(sorted(gone))}. Make it again with mfs tidy")
+    for a, only in [(by[q[0]], [q[1:]]) for q in order] if order else [(a, None) for a in analyses]:
         info, sp = a["info"], a["speech"]
         if spoken:
-            keep = [(0, info["duration"])] if brief.get("pauses") == "keep" else editing.keep_ranges(sp, info["duration"], pace["max_pause"])
+            keep = [(0, info["duration"])] if brief.get("pauses") == "keep" else editing.keep_ranges(sp, info["duration"], tight)
             if not keep:
                 continue
-            if parts := brief.get("parts"):  # only these seconds of the footage
+            if parts := only or brief.get("parts"):  # only these seconds of the footage
                 keep = [(max(s, p), min(e, q)) for p, q in parts for s, e in keep if min(e, q) - max(s, p) > 0.15]
+            if only:  # a rest without a word in it, beside something that was left out
+                keep = [(s, e) for s, e in keep if any(s <= (w["s"] + w["e"]) / 2 < e for w in sp["words"])]
             keep = [r for s, e in keep for r in _split(s, e, sp["words"], pace["max_shot"])]
         else:
             shot = pace["shot"]

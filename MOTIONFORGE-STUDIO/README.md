@@ -3,7 +3,7 @@
 Automatic video editing with a person's approval before anything is exported. Standalone: it shares nothing with
 any other project.
 
-Give it talking-head footage or silent clips. It cuts the pauses, reframes to the face, cuts the person out of the
+Give it talking-head footage or silent clips. It cuts the pauses and repeated takes, opens with the best sentence, reframes to the face, cuts the person out of the
 background, puts type behind and in front of them, adds word-timed Arabic or English captions, graphics, music and
 effects, checks its own work, and shows you a preview. After you approve, it exports an MP4 and an editable layered project.
 
@@ -20,6 +20,8 @@ Needs Python 3.11+ and FFmpeg with x264, ProRes and zscale. On Linux also `libeg
 ```bash
 source .venv/bin/activate
 mfs new projects/client1 talk.mp4 --style viral --headline "سر التسويق" --cta "ابدأ اليوم" --cta-button "راسلنا" --cta-handle "@client"
+mfs tidy projects/client1 > plan.txt          # what is said as a plan: retakes out, best sentence first; change it as you like
+mfs tidy projects/client1 --load plan.txt     # and use it
 mfs menu projects/client1        # every style on this footage in one numbered picture; choose with --style 3
 mfs edit projects/client1        # analyses the footage and builds the timeline
 mfs preview projects/client1     # renders, checks, opens a review round
@@ -112,6 +114,8 @@ words, beats and sounds. It is for understanding the rhythm; no footage or music
   `mfs transcript P > words.txt`, edit the file, then `mfs transcript P --load words.txt` and `mfs edit P`. The words are timed again
   and every later edit uses them. `256GB{two hundred fifty six gigabytes}` shows the short form, timed by the spoken one.
   `mfs set P captions groups.0.words.1.w "الناس"` changes a word in the current timeline only.
+* **What is said, in order:** `mfs tidy P` prints one line for each sentence. `>` opens the film, `x` is left out, `?` should be looked at, `[words]` are cut out,
+  and moving a line moves what is said. It works by the words and does not understand them, so read the plan before loading it. `--off` goes back to the filmed order.
 * **Type behind the person:** `mfs edit P --behind overlap` (the default) lets the head cover part of the type. `--behind clear` keeps
   the type on the same layer but where neither head nor body ever touches it; every frame is checked.
 * Cutting out works on **people**. For a product, draw a roto shape (see `documentation/TIMELINE.md`).

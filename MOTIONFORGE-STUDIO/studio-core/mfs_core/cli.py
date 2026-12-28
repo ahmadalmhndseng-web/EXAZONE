@@ -99,6 +99,10 @@ def main(argv=None):
     c.add_argument("project")
     c.add_argument("--load", help="corrected text in the printed format; 256GB{the words as spoken} shows 256GB")
     c.add_argument("--script", help="text file with exactly what was read: used in place of what was recognised")
+    c = cmd("tidy", "Put what is said in order: prints a plan without silences and repetitions, with the best sentence first; load it once it reads well")
+    c.add_argument("project")
+    c.add_argument("--load", help="the plan, changed where needed")
+    c.add_argument("--off", action="store_true", help="back to the order it was filmed in")
     c = cmd("set", "Change one setting: mfs set P hero-1 text 'new words'   mfs set P audio music.gain_db -12")
     for a in ("project", "target", "path", "value"):
         c.add_argument(a)
@@ -216,6 +220,20 @@ def _run(a):
             with open(a.load, encoding="utf-8") as f:
                 print(f"{A.correct(p, f.read())} words timed. Run mfs edit to use them.")
         print(A.transcript(p), end="")
+    elif a.cmd == "tidy":
+        from . import speech_cut
+        if a.off:
+            p.data["brief"].pop("order", None)
+            p.save()
+            print("The speech is back in the order it was filmed in. Run mfs edit to use it.")
+        elif a.load:
+            with open(a.load, encoding="utf-8") as f:
+                said, sec, filmed, doubt = speech_cut.apply(p, f.read())
+            print("\n".join(said) + f"\n\n{sec:.0f}s, from {filmed:.0f}s of footage. Run mfs edit to use it.")
+            for q in doubt:
+                print(f"  !! {q}")
+        else:
+            print(speech_cut.propose(p), end="")
     elif a.cmd == "menu":
         _brief(p, a)
         out, rows = P.style_menu(p, a.only, say)

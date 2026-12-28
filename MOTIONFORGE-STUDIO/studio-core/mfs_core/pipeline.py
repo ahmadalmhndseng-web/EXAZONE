@@ -91,6 +91,9 @@ def edit(p, say=quiet):
     """Run the auto-director. Replaces the timeline; the old one stays in the undo history."""
     from .director import direct
     tl, notes = direct(p, _analyses(p, say), say)
+    b = p.data["brief"] or {}
+    if tl["segments"] and not b.get("order") and b.get("pauses") != "keep" and any(a["speech"]["words"] for a in _analyses(p, say)):
+        notes.append("What is said is in the order it was filmed, with every repetition: mfs tidy puts it in order")
     if titles := (p.data["brief"] or {}).get("clean"):  # titles burned into the footage, to be taken off
         tl["layers"][0]["clean"] = titles
     T.Document(p).save(tl, "automatic edit")

@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, script for 15, 30 or 45 seconds for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it shows 18 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens again later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even if they never name the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for reference videos - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 18 numbered styles, waits for a choice, then edits with type behind the speaker, collage or brand motion, captions, music and effects, and exports MP4 plus a .mfs project file that opens later for changes. Use it whenever someone wants an ad, a reel or motion graphics, uploads clips to edit or a .mfs file, asks for styles or an ad script, or sends a reference video to take apart, even without naming the studio. Arabic requests belong here too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل على الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "كولاج", "موشن كرافيك", "حلل هذا المرجع", "صدر الفيديو".
 ---
 
 # MotionForge Studio
@@ -41,6 +41,12 @@ caption, keyword and counter depends on them, so correct `words.txt` and load it
 Correct only what you are sure of from context; list doubtful names, places and prices for the person to confirm.
 `256GB{two hundred fifty six gigabytes}` displays the short form, timed by the spoken words.
 
+### Clean the speech, best sentence first
+
+For every raw video of someone talking, without being asked: `$MFS tidy P > plan.txt`, edit the plan as `references/tidy-speech.md` says, `$MFS tidy P --load plan.txt`.
+Silences and repeated takes go, the speech is put in a professional order, and the film opens with its best sentence as the hook. The person asked for this as a standing wish.
+The tool only proposes: read the whole speech and decide yourself, and never let a cut change what the speaker meant.
+
 ## 3. Show the styles, search words and two choices, then stop
 
 Write a headline from what is actually said (2 to 5 words), then:
@@ -50,7 +56,7 @@ $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
 (In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 18 styles on their own footage in
-about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the search words
+about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the tidied speech (the hook, the new order, what went out, length before and after), the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
 
