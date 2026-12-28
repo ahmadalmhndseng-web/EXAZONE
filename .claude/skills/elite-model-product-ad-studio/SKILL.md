@@ -1,7 +1,7 @@
 ---
 name: elite-model-product-ad-studio
-description: Makes premium ads that pair a model or person with a product - script, reference choice, identity locks, storyboard, video-generation prompts, then a real edit to a finished MP4 with Arabic text, voice, music and quality checks. Use when the user wants an ad, commercial or reel for a product with a model, asks for a product ad from photos or footage, or says إعلان منتج, إعلان موديل, إعلان مع منتج, برومبتات لقطات إعلان.
-version: 1.1.0
+description: Makes premium ads that pair a model or person with a product - script, reference choice, identity locks, storyboard, video-generation prompts, then a real edit to a finished MP4 with Arabic text, voice, music and quality checks. Use when the user wants an ad, commercial or reel for a product with a model, asks for a product ad from photos or footage, or says إعلان منتج, إعلان موديل, إعلان مع منتج, برومبتات لقطات إعلان, or sends a product photo and wants a model prompt or motion prompt for Google Flow (برومبت موديل, برومبت تحريك).
+version: 1.2.0
 ---
 
 # Elite Model + Product Ad Studio
@@ -19,6 +19,10 @@ Turn photos or footage of a model and a product into a finished ad. Speak with t
 6. Do not imitate a real person's voice, and do not put a real person in an ad they did not agree to. Music and fonts must be licensed.
 7. Source files are never overwritten; every render gets a new version number.
 8. Ask one short question at a time, and only when the answer changes the work.
+
+## Which path
+- **A product photo, and prompts for Google Flow wanted** (or a product photo with no other request): follow [engines/product-to-flow.md](engines/product-to-flow.md). First the model image prompt, then, once the user sends back the picture, the motion prompts.
+- **A complete ad:** the path below. Its generated shots use the same engine.
 
 ## The path
 Do the steps in order. Stop at each gate, show the result briefly, and wait for the answer. Record gates in `project.json` (`approved`, `rejected`, or `not_required` for G4 only).
