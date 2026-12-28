@@ -70,6 +70,7 @@ def item(q: str) -> dict:
 
 
 def lib(*args: str, **kw) -> subprocess.CompletedProcess:
+    fetch_all(set(LATER["files"]) - set(LATER["heavy"]))  # lib.py asks the internet when the library is not whole
     return subprocess.run([sys.executable, str(SKILL / "scripts/lib.py"), *args], env={**os.environ, "AI_VIDEO_LIBRARY": str(LIB)}, **kw)
 
 
@@ -122,7 +123,6 @@ def main() -> None:
                 continue
             print(block.rstrip() + (f"\n    Arabic: {v[0]}{' - ' + v[1] if v[1] else ''}" if v else ""))
     elif a[0] == "show":
-        fetch_all(set(LATER["files"]) - set(LATER["heavy"]))
         lib(*a)
         v = ratings().get(item(a[1])["id"])
         if v:

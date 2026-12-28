@@ -48,8 +48,8 @@ Any piece can be a layer of a studio project, so it is previewed, changed, appro
 
 ## Files
 
-In the repository everything is on disk, the 45 music tracks included. The small `.skill` file leaves the pieces out: the first `AVL use`
-or `AVL show` then brings 56 MB, and music and the heavy frames of two themes when a piece needs them (`AVL fetch all` for everything).
+In the repository everything is on disk, the 45 music tracks included. The small `.skill` file leaves the pieces out: the first `AVL`
+command then brings 56 MB, and music and the heavy frames of two themes when a piece needs them (`AVL fetch all` for everything).
 They come from the reviewed version at raw.githubusercontent.com, and a file whose fingerprint differs is refused.
 
 ## Keeping it as it is
