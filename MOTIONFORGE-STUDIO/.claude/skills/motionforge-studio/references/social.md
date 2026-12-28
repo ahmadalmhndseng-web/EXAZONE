@@ -5,6 +5,9 @@ picture idea, and it works for somebody who never sees a film. Only the brand is
 
 Only if the person asks for the cover *of a certain video* ("غلاف هذا الفيديو") does it belong to that film: see the end.
 
+**The standard.** The person approved one carousel and said to work with ideas like it: look at `references/post-example.jpg` before you start. `scripts/post_example.py` writes its plan and holds the lines
+(knot, speech bubble, cup, chair, heart, clock, question mark) to take or to learn from. Match its level, not its look: the next client gets another object and other drawings.
+
 ## 1. Topic
 
 If the person gave one, take it. If not, offer three topics for the client in one line each and let them pick. What gives people a reason to save or send a post:
@@ -21,7 +24,11 @@ Find **one object from the topic that can carry everything**, and let something 
 device: tangled on slide 1, then drawing each mistake in one line (a speech bubble, a cup, a chair, a heart, a clock), straight and connected on the last. Others: a letter that holds the goods,
 a thread, a receipt that gets longer, a search field, a chat, a road, tape, a stain that spreads.
 
+What a trade has that can run from slide to slide and draw: dentist, floss; phones and laptops, the charging cable; tailor or clothes, the thread; restaurant, a noodle or a line of sauce; café, the steam;
+property, the measuring tape; delivery, the road; school, the pencil line; gym, the skipping rope; electrician, the wire. Try the least expected one first.
+
 * The first slide is a riddle or a question that the next ones answer. One thought per slide, 2 to 5 words large, one short line below.
+* The parts of the approved one: 2 to 4 inflated words on top, the drawing in the middle, one advice of two short lines below, another strong ground on every slide, a small numbered sticker.
 * 5 to 8 slides. The last: what to do now, "save this", name, button.
 * Thumbnails: three different ideas on the topic, not one in three colours. 2 to 4 words that also work at the size of a stamp.
 * Two posts for one client should not look alike: another object, another arrangement, another mix of the brand colours.

@@ -1,5 +1,7 @@
 """Covers and carousel: the plan is checked, words stay readable and uncropped, slides join, and the film's own people and pictures are used."""
 import json
+import runpy
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -171,6 +173,17 @@ def test_a_post_needs_no_film(tmp_path, capsys):
     assert draw(carousel=[slide, {"layers": [{"pic": {"film": 1}, "box": [0, 0, 9, 9]}]}]) == 1 and "has no film" in capsys.readouterr().err
     assert run("save", root, "--to", tmp_path / "post.mfs") == 0 and run("open", tmp_path / "post.mfs", tmp_path / "again") == 0
     assert run("new", tmp_path / "x", "a.mp4", "--post") == 1 and not (tmp_path / "x").exists()
+
+
+EXAMPLE = Path(__file__).parents[1] / ".claude/skills/motionforge-studio/scripts/post_example.py"
+
+
+@pytest.mark.skipif(not EXAMPLE.exists(), reason="the studio inside the skill comes without the skill")
+def test_the_example_of_the_skill_can_be_drawn():
+    example = runpy.run_path(str(EXAMPLE))["PLAN"]
+    assert S.problems(example, [], [], None) == []
+    for i in range(len(example["carousel"])):
+        assert [r for r in S.check(S.slide(example, i, Shelf()), None, "x", (34, 20, 1046, 1330)) if r["level"] != "pass"] == []
 
 
 def test_what_is_said_is_cut_into_sentences():
