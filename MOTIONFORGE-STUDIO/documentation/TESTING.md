@@ -1,8 +1,8 @@
 # Testing
 
 ```bash
-.venv/bin/pytest -m "not slow"     # 426 tests, about 60 s, no downloads
-.venv/bin/pytest -m slow           # 75 tests with real models and footage, about 9 min on 4 cores
+.venv/bin/pytest -m "not slow"     # 442 tests, about 110 s, no downloads
+.venv/bin/pytest -m slow           # 78 tests with real models and footage, about 15 min on 4 cores
 ```
 
 Slow tests fetch sample footage of real people (Intel `sample-videos`, CC BY 4.0) and make a synthetic voice with known
@@ -23,8 +23,9 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
 | `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |
 | film from a voice and its script, no footage | words timed, edit, render and checks | all pass |
-| 14 styles, 4 shapes | full edit, render and checks on real footage | all pass |
+| 20 styles, 4 shapes | full edit, render and checks on real footage | all pass |
 | Speed | 13.1 s vertical video, 1080x1920 | analysis and edit 30 s, preview 15 s, final 33 s, layers 194 s |
+| Speed of style 20 (`app3d`) | 15.9 s vertical film, 1080x1920, 12 pictures blended into each | 14 min |
 
 Each word-timing figure comes from one short clip, and the start offset was calibrated on those same clips, so expect
 somewhat larger errors on real recordings with noise or music.

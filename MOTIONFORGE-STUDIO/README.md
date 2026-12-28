@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -94,6 +94,10 @@ wider than the screen, stairs, or an eye whose gaze becomes a band. Same file, s
 `halftone` puts the speaker on a clean, light set, like an agency's ad: a small line and one huge word over the head, rings of dots, cards that jump out, lists that build up,
 a phone with a search and a map, and an offer card with ticks and a price that runs up. The speaker, cut out by a stronger model whose edge is checked against the empty
 room, stands at a drawn studio desk. Same file, style 19; all options at the top of `studio-core/mfs_core/halftone_director.py`.
+
+`app3d` is a real 3D film for an app, a shop or a delivery, from a voice or from a piece of music alone: a phone whose cards lift off the glass, a tumbling plate of glass
+between words, a white wall, solid neon words with steel rods, the logo. Drawn with OpenGL on the processor (`mfs doctor` tells whether it is there), so slowly: about 15 minutes
+for 15 seconds at full size. Same file, style 20; all options at the top of `studio-core/mfs_core/app3d_director.py`.
 
 ## Learn from a reference
 

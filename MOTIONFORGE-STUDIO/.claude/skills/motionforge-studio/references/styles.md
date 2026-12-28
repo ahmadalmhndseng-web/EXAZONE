@@ -1,4 +1,4 @@
-# The 19 styles
+# The 20 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -21,8 +21,9 @@
 | 17 | `agency` | كلام يمشي بالغرفة | one speaker, medium or wide shot: agency ads, shops, services, offers read aloud, fast confident talk; one brand colour | no speaker, several people, a calm or tender message; flashes come often |
 | 18 | `world` | عالم واحد | motion graphics without a face: apps, services, tech, courses, shops, offices that send only a voice; clear steps, numbers, an address; two brand colours | the speaker or the product itself must be seen, slow emotional stories |
 | 19 | `halftone` | إعلان وكالة | one speaker who sells: shops, offers with a price, courses, agencies, clinics; sizes or products read out, an address; one or two brand colours; a dull or untidy room, since only the person is kept | no speaker, several people, the place itself must be seen, a tight close-up whose arms are cut off on both sides |
+| 20 | `app3d` | إعلان تطبيق 3D | a real 3D film without a face, for apps, delivery, shops, restaurants, launches; from a voice of 12 to 15 seconds or from music alone; one brand colour | no app or no goods to put on a phone, long or calm explanations, the speaker or the place must be seen |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -329,3 +330,39 @@ offer card: logo, what is in it with ticks, a price that runs up, a button, how 
 * Footage: waist-up with some air on both sides. An arm that is cut off on one side is hidden outside the frame; cut off on both sides, the person can neither step aside nor stand smaller, and the studio says so.
   `"person": "full"` is for someone filmed from head to foot; look closely at the feet and the ground, as it has not yet been tried on a client's footage.
 * Vertical shows it best. On 16:9 the person stands on the left and the words on the right.
+
+# Style 20, `app3d`, in full
+
+A real 3D film: a phone spins out of the dark and stands, its cards lift off the glass, and the camera flies to each thing in the moment it is named; then once round the logo while the
+icon stands up in rings of light. A plate of glass tumbles between white words, a white wall carries the claim, solid neon words hang in the dark, drip, and steel rods fall in front of them, and the logo
+lights up. Everything is drawn from what the person sends: no footage, no face. A footage project gives only its voice.
+
+```json
+{
+  "style": "app3d", "pauses": "keep", "language": "ar", "brand": "اسم التطبيق", "colors": "#e0243f",
+  "app": {
+    "items":   [{"name": "برگر", "asset": "burger", "color": ["#ffb347", "#c8321e"]}, {"name": "مندي", "asset": "mandi"}, {"name": "دونات", "asset": "donut"}],
+    "circles": [{"name": "ماما", "asset": "mother", "box": [0.43, 0.13, 0.80]}, {"name": "الصغير", "asset": "boy", "say": "والصغير"}],
+    "glass": ["كلشي", "بتطبيق", "واحد"], "wall": ["وخصم", "لحد", {"text": "50%", "say": "خمسين"}], "neon": ["نزّله", "هسه", "واطلب!"],
+    "tag": "كلشي بتطبيق واحد",
+    "hello": ["سطر صغير", "سطر كبير"], "note": ["عنوان الخبر", "سطر تحته"], "buttons": ["اطلب هسه", "العروض"],
+    "sections": [["مطاعم", "برگر ومندي"], ["ماركت", "مواد بيتك"]], "tiles": ["pic1", "pic2", "pic3"], "outline": ["مطاعم", "ماركت", "حلويات"]
+  },
+  "cta": {"handle": "الرقم أو الحساب"}
+}
+```
+
+* Write the script for it: three to six things by name, then the brand's name, then three times two or three short words (what it is, the claim, the call). 13 to 14 seconds of voice.
+  Two things named within half a second of each other: the camera goes to one of them only.
+* `items` are cut-out PNG pictures (`mfs add P burger.png --as burger`): food, products, a laptop. Without a picture the card carries the name in type. `circles` are people, branches or categories;
+  `box` is where the face is: middle, top edge and width, as parts of the picture.
+* `glass`, `wall` and `neon` take one to three words each. `{"text": "50%", "say": "خمسين"}` when it is written differently from how it is said. The last word of `wall` is the big one; the last of `neon` is golden and
+  the rods fall only when there are three. Without them the studio chooses from the speech, which is only good for a first look.
+* The screen is a drawn app, not theirs: say so. Its texts (`hello`, `note`, `buttons`, `sections`) come from the person or from their own app; what is not given stays empty. Never an offer they did not state.
+* `mfs add P logo.png --as logo`: the studio takes the sign off its coloured ground by itself. Look at it on the phone, on the glass and at the end.
+* `colors`: the brand's colour as it is, then one for the last neon word (gold when left out).
+* Music instead of a voice: `mfs new P --voice song.mp3`, and `"sound": "music"` in `app`. The scenes then change on the hits of the music, the song is the whole sound, and the camera visits as many things as there
+  is time for (`"stops": ["item0", "circle1"]` chooses them). A song by somebody else can be muted or claimed on Instagram and TikTok: say it once, in one line. With a voice, the bed is the studio's own dark beat, written on the cuts of the film.
+* It is slow: a preview of 15 seconds takes several minutes and the export about 15 (the processor draws 12 pictures for each one, that is the blur). Run both in the background and say so. For quick looks at the timing: `"samples": 3` on the layer.
+* `mfs doctor` says whether 3D drawing works. On Linux it needs `libegl1 libgl1`.
+* Vertical shows it best; 4:5, 1:1 and 16:9 work, with more dark around the phone.

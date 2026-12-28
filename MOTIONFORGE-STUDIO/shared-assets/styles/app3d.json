@@ -1,0 +1,18 @@
+{
+  "id": "app3d",
+  "directing": "app3d",
+  "label_ar": "إعلان تطبيق 3D",
+  "description": "A real 3D film for an app, a shop or a delivery: the phone spins in, its cards lift off the glass and the camera flies to each thing as it is named, circles the logo until the icon stands up in rings of light; a tumbling plate of glass between words, a white wall with the claim, solid neon words that drip while steel rods fall, and the logo. From a voice, or on the hits of a piece of music without any voice",
+  "fonts": {"display": "tajawal:900 / montserrat:900", "body": "ibm-plex-sans-arabic:500", "bold": "ibm-plex-sans-arabic:700"},
+  "palette": {"text": "#ffffff", "accent": "#e0243f", "bg": "#0c0809", "main": "#e0243f", "second": "#ffa511"},
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.24, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.0},
+  "scenes": {"shortest": 1.0, "longest": 7.0},
+  "hero": {"anim_in": "pop", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "pop", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["whip", "flash", "band"]},
+  "sfx": {"hero": "impact", "cut": "boom", "caption": null},
+  "music": {"mood": "trap", "gain_db": -7, "duck_db": -4}
+}

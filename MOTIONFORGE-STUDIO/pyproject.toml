@@ -12,6 +12,7 @@ dependencies = [
   "scipy>=1.14",
   "opencv-python-headless>=4.10",
   "skia-python>=138",
+  "moderngl>=5.12",
   "uharfbuzz>=0.45",
   "fonttools[woff]>=4.55",
   "onnxruntime>=1.20",

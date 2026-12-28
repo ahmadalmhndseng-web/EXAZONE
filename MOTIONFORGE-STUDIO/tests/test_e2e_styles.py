@@ -59,6 +59,10 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     print(f"\n{name}: {len(tl['layers'])} layers, warnings: {sorted(warned)}")
     assert "face covered" not in warned
     ids = {x["id"] for x in tl["layers"]}
+    if styles()[name].get("directing") == "app3d":  # few words on a phone and in space; the footage only gives its voice
+        L = tl["layers"][-1]
+        assert L["type"] == "app3d" and set("السر المحتوى التصوير".split()) & {q["text"] for q in L["words"]}
+        return
     assert {"end-card", "person", "footage"} <= ids
     if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop", "world", "halftone"):  # its scenes carry the words
         shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world", "halftone") for q in x["words"]).split()

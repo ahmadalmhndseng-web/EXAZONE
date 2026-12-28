@@ -1,4 +1,6 @@
 """Sound effects and music beds made in code, so every sound is free of third-party rights. Mono float32 in, stereo out."""
+import itertools
+
 import numpy as np
 from scipy.signal import butter, sosfilt
 
@@ -316,16 +318,98 @@ MOODS = {  # bpm, chord roots (semitones from A2), minor?, drums, brightness
     "house": (122, (0, 3, 8, 10), True, 1.0, 0.7),
     "bounce": (90, (0, 7, 9, 5), False, 0.95, 0.95),
     "drive": (128, (0, 9, 5, 7), False, 0.85, 0.9),
+    "trap": (137.14, (0, 8, 10, 7), True, 1.0, 0.5),
     "agency": (91, (0, 8, 5, 7), True, 0.6, 0.4),
 }
 
 
-def music(mood, duration, bpm=None, seed=11, drop=None, gaps=()):
+def trap(duration, cuts=None, stops=(), seed=7):
+    """A dark beat for a film of five scenes: few deep hits and bells until the first cut, then the full beat; every cut has its bass."""
+    B, n, r = 60 / MOODS["trap"][0], int(duration * SR), _rng(seed)
+    c = [0.0, *(cuts or [round(duration * k / B) * B for k in (.44, .555, .706, .839)])]
+    out, A0, last = np.zeros((n + 4 * SR, 2)), c[1], c[4]
+    of = lambda i, k: c[i] + k * ((c[i + 1] if i < 4 else duration) - c[i])  # a moment inside scene i
+
+    def add(t, x, g=1., pan=0.):
+        i, x = int(max(t, 0) * SR), np.stack([x * min(1, 1 - pan), x * min(1, 1 + pan)], 1) if x.ndim == 1 else x
+        if i < len(out):
+            out[i:i + len(x)] += g * x[:len(out) - i]
+
+    def bass(t, f, d, g, slide=None):
+        q = _t(d)
+        fr = f * (1 + 2.2 * np.exp(-q * 45)) + (0 if slide is None else (slide - f) * np.clip((q - d * .45) / (d * .3), 0, 1))
+        add(t, _band(np.tanh(2.4 * np.sin(2 * np.pi * np.cumsum(fr) / SR)) * np.clip(q / .003, 0, 1) * np.exp(-q * 1.1) * np.clip((d - q) / .06, 0, 1), None, 1500), g)
+        q = _t(.02)
+        add(t, _band(r.normal(size=len(q)), 1500, None) * np.exp(-q * 260), g * .22)
+
+    def clap(t, g=.3):
+        q = _t(.28)
+        add(t, _band(r.normal(size=len(q)), 900, 6500) * (np.exp(-q * 22) + .8 * np.exp(-((q - .012) / .003) ** 2)), g)
+
+    def hat(t, g=.09, d=.05, pan=.2):
+        q = _t(d)
+        add(t, _band(r.normal(size=len(q)), 7500, None) * np.exp(-q * 4 / d), g, pan)
+
+    def bell(t, f, g=.08, pan=0.):
+        q = _t(1.1)
+        x = sum(a * np.sin(2 * np.pi * f * m * q + .6 * np.sin(2 * np.pi * f * 1.41 * q) * np.exp(-q * 9)) * np.exp(-q * d) for m, a, d in ((1, 1, 4.5), (2.01, .4, 7), (3.02, .18, 11)))
+        add(t, x * np.clip(q / .002, 0, 1), g, pan)
+        add(t + .33, _band(x, None, 2200), g * .33, -pan)
+    roots, first = (55., 43.65, 49., 41.2), -int(np.ceil(A0 / (4 * B)))
+    for k in range(first, int((last - A0) / (4 * B)) + 1):  # the bed
+        f, q, t = roots[k % 4] * 2, _t(4 * B + .5), A0 + k * 4 * B
+        e = np.clip(q / .3, 0, 1) * np.clip((len(q) / SR - q) / .5, 0, 1)
+        x = sum(np.sin(2 * np.pi * f * m * (1 + dt) * q + m) / m ** 1.4 for m in (1, 1.5, 2, 2.378 if k % 4 == 0 else 2.52, 3, 4) for dt in (-.002, .0015))
+        add(t, _band((x * e)[max(0, -int(t * SR)):], None, 1500 if k < 0 else 1100), .055 if k < 0 else .026)
+    tune = (0, None, 3, 7, None, 8, 7, 3, 0, None, 3, 10, None, 8, 7, 5)
+    for k in range(-int(2 * A0 / B), int(2 * (last - A0) / B)):
+        if (note := tune[k % 16]) is not None:
+            bell(A0 + k * B / 2, 440 * 2 ** (note / 12), .15 if k < -1 else .08, .35 if k % 2 else -.35)
+    bass(.06, 55, .8, .40)  # before the first cut
+    for t, f in zip([1.01, *list(stops)[2::2]], itertools.cycle((55, 43.65, 49))):
+        bass(t, f, .8, .52)
+        clap(t, .10)
+    for k in range(-int(A0 / B), -1):
+        t = A0 + k * B
+        if k % 2:
+            clap(t, .08)
+        hat(t + B / 2, .06)
+        if 1. < t < A0 - 1.1:
+            q = _t(.22)
+            add(t, np.sin(2 * np.pi * (48 * q + 1.6 * (1 - np.exp(-q * 40)))) * np.exp(-q * 14), .30)
+    q = _t(min(1.0, A0))
+    x = _band(r.normal(size=len(q)), 2500, None) * .5 + .11 * np.sin(np.pi * np.cumsum(300 * 30 ** q) / SR)
+    add(A0 - q[-1] - .06, x * (q / q[-1]) ** 2.6, .32)
+    for i, k, f, d, g, s in ((1, 0, 55, .85, .66, None), (1, .5, 55, .40, .5, None), (1, .75, 43.65, .40, .5, None), (2, 0, 49, 1.0, .66, None), (2, .455, 49, .45, .5, 41.2), (2, .66, 41.2, .75, .5, 55),
+                             (3, 0, 55, .50, .66, None), (3, .26, 43.65, .65, .5, None), (3, .61, 49, .70, .5, 41.2), (4, 0, 55, 2.2, .66, None)):
+        bass(of(i, k), f, d, g, s)
+    for i, k in ((1, .5), (2, .27), (2, .766), (3, .26), (3, .78)):
+        clap(of(i, k), .30)
+    for k in range(int((last - .1 - A0) / (B / 4))):
+        t = A0 + k * B / 4
+        if not (of(2, .77) < t < of(2, .89) or c[2] - .16 < t < c[2] or last - .25 < t):
+            hat(t, (.11 if k % 4 == 0 else .065) * (1 if k % 2 == 0 else .7), .045, .25 if k % 2 else -.2)
+            if k % 16 in (6, 7, 14):
+                hat(t + B / 12, .05, .03)
+                hat(t + B / 6, .055, .03)
+    for d, f, g, p in ((0, 440, .16, 0), (.22, 659.3, .12, .3), (.44, 880, .12, -.3)):
+        bell(last + d, f, g, p)
+    q = _t(2.5)
+    add(last, _band(sum(np.sin(2 * np.pi * f * m * q) / m for f in (110, 164.8, 220, 277.2) for m in (1, 2, 3)), None, 1300) * np.clip(q / .02, 0, 1) * np.exp(-q * .9), .035)
+    out, k = out[:n], min(n, int(.7 * SR))
+    out[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+    return _norm(np.tanh(1.1 * out), 0.8), np.arange(A0 % B, duration, B)
+
+
+def music(mood, duration, bpm=None, seed=11, drop=None, gaps=(), cuts=None, stops=()):
     """A loop-free bed. Returns (stereo float32, beat times).
 
     drop: second at which kick and bass come in, always at the start of a bar; before it only chords and melody play.
     gaps: moments at which the drums and bass leave out one beat.
+    cuts, stops: for "trap", the four seconds at which the film's scenes change and those at which its camera arrives.
     """
+    if mood == "trap":
+        return trap(duration, cuts, stops)
     if drop:
         bar = 240 / (bpm or MOODS[mood][0])
         early = -drop % bar

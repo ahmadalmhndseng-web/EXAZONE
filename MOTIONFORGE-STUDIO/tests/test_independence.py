@@ -15,7 +15,7 @@ def test_no_reference_to_motionforge_ai():
 
 
 def test_imports_come_only_from_the_studio_its_dependencies_or_python():
-    allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "ai_edge_litert", "sherpa_onnx", "soundfile",
+    allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "moderngl", "ai_edge_litert", "sherpa_onnx", "soundfile",
                "pytest", "edge_tts", "media", "e2e", "test_type_motion", "test_collage_style"}
     for p in CODE:
         if p.is_relative_to(paths.ROOT / "projects"):  # one-off scripts of a film, such as models built in Blender, are not the studio

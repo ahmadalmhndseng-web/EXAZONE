@@ -80,7 +80,7 @@ def music_stem(tl, asset, n):
                 y = read_audio(asset(m["asset"]), SR)
                 x = np.concatenate([x[:-f], x[-f:] * (1 - r) + y[:f] * r, y[f:]])
     else:
-        x, _ = synth.music(m["mood"], n / SR + 0.1, m.get("bpm"), drop=m.get("drop"), gaps=m.get("gaps", ()))
+        x, _ = synth.music(m["mood"], n / SR + 0.1, m.get("bpm"), drop=m.get("drop"), gaps=m.get("gaps", ()), cuts=m.get("cuts"), stops=m.get("stops", ()))
     x = x[:n].astype(np.float32)
     out = np.zeros((n, 2), np.float32)
     out[:len(x)] = x
