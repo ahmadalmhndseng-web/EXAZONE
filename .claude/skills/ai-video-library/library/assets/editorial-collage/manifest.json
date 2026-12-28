@@ -1,0 +1,80 @@
+{
+  "pack": "Editorial Collage",
+  "source": "theaimd-manav-reel",
+  "channels": [
+    "all"
+  ],
+  "items": [
+    {
+      "slug": "eye",
+      "title": "Orange-Iris Eye Cutout",
+      "file": "eye.png",
+      "status": "approved",
+      "bestFor": "Surveillance, attention, computer vision, or watch-closely beats on dark or grid grounds.",
+      "tags": [
+        "eye",
+        "vision",
+        "watch",
+        "surveillance",
+        "orange",
+        "collage",
+        "editorial",
+        "transparent"
+      ]
+    },
+    {
+      "slug": "hand-point",
+      "title": "Pointing Hand Cutout",
+      "file": "hand-point.png",
+      "status": "approved",
+      "bestFor": "Click, tap, add, or press moves where a halftone hand slides in to tap a UI button or highlight a receipt.",
+      "tags": [
+        "hand",
+        "point",
+        "press",
+        "click",
+        "tap",
+        "halftone",
+        "collage",
+        "editorial",
+        "transparent"
+      ]
+    },
+    {
+      "slug": "hands-typing",
+      "title": "Hands Typing on Keyboard Cutout",
+      "file": "hands-typing.png",
+      "status": "approved",
+      "bestFor": "Prompting, coding, automation, or writing beats where hands enter from the bottom edge to type.",
+      "tags": [
+        "hands",
+        "typing",
+        "keyboard",
+        "code",
+        "prompt",
+        "halftone",
+        "collage",
+        "editorial",
+        "transparent"
+      ]
+    },
+    {
+      "slug": "planet",
+      "title": "Halftone Ringed Planet Cutout",
+      "file": "planet.png",
+      "status": "approved",
+      "bestFor": "Scale, global reach, space, or big-world metaphors in warm orange and cream halftone.",
+      "tags": [
+        "planet",
+        "saturn",
+        "world",
+        "global",
+        "scale",
+        "orange",
+        "halftone",
+        "collage",
+        "transparent"
+      ]
+    }
+  ]
+}

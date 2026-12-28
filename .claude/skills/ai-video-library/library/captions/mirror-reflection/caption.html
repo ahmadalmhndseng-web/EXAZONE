@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Key Word Standing on Its Reflection</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "ISerif"; src: url("../../assets/fonts/instrument-serif-italic.woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Pop8"; src: url("../../assets/fonts/poppins-latin-800-normal.woff2"); font-weight: 800; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a1512; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #0a1512; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: brightness(.78) contrast(1.08); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(6,14,12,.1), rgba(6,14,12,0) 38%, rgba(6,14,12,.78) 72%, rgba(6,14,12,.92)); }
+
+.cap { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; opacity: 0; }
+.lead { font: italic 400 112px/1 "ISerif", serif; letter-spacing: -.02em; color: #fffdf6; }
+.lead span { display: inline-block; margin: 0 .11em; opacity: 0; }
+.half { position: relative; height: .76em; overflow: hidden; font: 800 172px/1 "Pop8", sans-serif; letter-spacing: -.035em; color: var(--key); }
+.half b { position: absolute; left: 0; right: 0; top: -.155em; display: block; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+.mirror { transform: scaleY(-1); margin-top: 6px; opacity: .5; -webkit-mask-image: linear-gradient(to top, #000, rgba(0,0,0,.25) 45%, transparent 78%); mask-image: linear-gradient(to top, #000, rgba(0,0,0,.25) 45%, transparent 78%); }
+.mirror b { filter: blur(2px); }
+.edge { width: 0; height: 3px; margin: 3px auto 0; background: linear-gradient(90deg, transparent, var(--key), transparent); opacity: .8; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="mirror-reflection" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="bg" src="../../themes/styles/marigold/assets/presenter-b-full.webp" alt="" />
+  <div class="shade"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    color: "#8fe0ff",
+    lines: [                                            // lead = small words [text, when spoken] · key = the big word
+      { lead: [["it", 0.04], ["starts", 0.16], ["with", 0.4]], key: ["patience", 0.62], out: 1.7 },
+      { lead: [["and", 1.76], ["ends", 1.92], ["in", 2.14]], key: ["mastery", 2.32], out: 9 },
+    ],
+  };
+  document.documentElement.style.setProperty("--key", CONFIG.color);
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.02 }, { scale: 1.07, duration: CONFIG.duration, ease: "none" }, 0);
+  CONFIG.lines.forEach((l) => {
+    const el = document.createElement("div");
+    el.className = "cap";
+    el.innerHTML = `<div class="lead">${l.lead.map(([t]) => `<span>${t}</span>`).join("")}</div>` +
+      `<div class="half real"><b>${l.key[0]}</b></div><div class="edge"></div><div class="half mirror"><b>${l.key[0]}</b></div>`;
+    document.getElementById("caps").appendChild(el);
+    const q = (s) => el.querySelector(s), at = l.key[1];
+    tl.set(el, { opacity: 1 }, l.lead[0][1]);
+    el.querySelectorAll(".lead span").forEach((s, k) =>
+      tl.fromTo(s, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, l.lead[k][1]));
+    tl.fromTo(q(".edge"), { width: 0 }, { width: 860, duration: .3, ease: "power3.out" }, at - .1);
+    // Both halves travel away from the same line, so they always meet at the surface.
+    tl.fromTo([q(".real b"), q(".mirror b")], { yPercent: 105 }, { yPercent: 0, duration: .5, ease: "expo.out" }, at);
+    tl.fromTo(q(".mirror b"), { skewX: 9 }, { skewX: 0, duration: 1, ease: "elastic.out(1,.45)" }, at + .05);
+    tl.to(q(".edge"), { opacity: 0, duration: .4 }, at + .4);
+    if (l.out < CONFIG.duration) {
+      tl.to([q(".real b"), q(".mirror b")], { yPercent: 105, duration: .16, ease: "power3.in" }, l.out - .14);
+      tl.to(q(".lead"), { opacity: 0, duration: .12 }, l.out - .12);
+    }
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["mirror-reflection"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

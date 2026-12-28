@@ -1,0 +1,112 @@
+{
+  "pack": "Launch Editorial",
+  "theme": "theme-style-launch-editorial",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "le-3d-storefront-backdrop",
+      "title": "3D Storefront Behind Speaker + Whip Zoom",
+      "file": "le-3d-storefront-backdrop.html",
+      "duration": 2.6,
+      "posterAt": 1.55,
+      "whenToUse": "Opening hook: a tilted product feed builds behind the speaker's head, then the shot whips out to a wide. Needs a background plate plus a cutout of your speaker.",
+      "tags": [
+        "3d",
+        "storefront",
+        "hook",
+        "behind-subject",
+        "depth",
+        "whip-zoom",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "le-focus-product-card",
+      "title": "Focus-Rack Product Listing Card",
+      "file": "le-focus-product-card.html",
+      "duration": 2.8,
+      "posterAt": 1.75,
+      "whenToUse": "Show one product listing over the speaker while focus slides left to right across title, stars and price. Use for a single item, not a list.",
+      "tags": [
+        "product",
+        "card",
+        "focus-rack",
+        "depth-of-field",
+        "ecommerce",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "le-perspective-stat",
+      "title": "Wall-Plane Perspective Stat",
+      "file": "le-perspective-stat.html",
+      "duration": 2.8,
+      "posterAt": 1.75,
+      "whenToUse": "Lock a huge number to the wall's perspective so the speaker's head and shoulder overlap it. Use when the shot has a visible wall angle.",
+      "tags": [
+        "stat",
+        "number",
+        "perspective",
+        "3d",
+        "behind-subject",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "le-mist-dashboard-rise",
+      "title": "White-Mist Seller Central Dashboard",
+      "file": "le-mist-dashboard-rise.html",
+      "duration": 3.0,
+      "posterAt": 2.2,
+      "whenToUse": "Bridge from dark talking head to proof: white mist climbs, the shot pans up and a full analytics dashboard rises, then pushes in.",
+      "tags": [
+        "dashboard",
+        "transition",
+        "mist",
+        "chart",
+        "saas",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "le-checklist-proof-stack",
+      "title": "Checklist to Analytics Proof Stack",
+      "file": "le-checklist-proof-stack.html",
+      "duration": 3.4,
+      "posterAt": 2.75,
+      "whenToUse": "Light-canvas proof beat: checklist focuses row by row, slides up, and the rank and review charts scale in below with one-word captions.",
+      "tags": [
+        "checklist",
+        "chart",
+        "light-mode",
+        "proof",
+        "focus-rack",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "le-phase-card-stack",
+      "title": "Dark Slate Phase Stack",
+      "file": "le-phase-card-stack.html",
+      "duration": 2.6,
+      "posterAt": 1.6,
+      "whenToUse": "Four-step framework over defocusing b-roll: each slate card springs from a sliver while its label wipes in left to right.",
+      "tags": [
+        "phases",
+        "framework",
+        "cards",
+        "stack",
+        "dark",
+        "launch-editorial"
+      ],
+      "status": "approved"
+    }
+  ]
+}

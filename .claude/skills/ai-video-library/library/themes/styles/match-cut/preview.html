@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: many photos, one circle</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="match-cut-preview" data-start="0" data-duration="11.9667" data-fps="30" data-width="1080" data-height="1920">
+  <audio id="mix" src="assets/match-cut-demo.mp3" data-start="0" data-duration="11.9667" data-track-index="1" data-volume="1"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="match-cut.js"></script>
+<script>
+(function () {
+  /* Every move of the theme in one short film. In your video the word times come from the voice.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 14, p: "../../../assets/round-photos/dandelion.webp" },
+      { f: 8, p: "../../../assets/round-photos/sunflower.webp" },
+      { f: 6, p: "../../../assets/round-photos/sea-anemone.webp" },
+      { f: 5, p: "../../../assets/round-photos/purple-sea-urchin.webp" },
+      { f: 5, p: "../../../assets/round-photos/gold-firework.webp" },
+      { f: 12, p: "../../../assets/round-photos/sun-bronze.webp" },
+      { f: 7, p: "../../../assets/round-photos/galaxy-pinwheel.webp" },
+      { f: 7, p: "../../../assets/round-photos/helix-nebula-pale.webp", still: true },
+      { f: 6, p: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 6, p: "../../../assets/round-photos/galaxy-tilted-white.webp" },
+      { f: 5, l: "../../../assets/round-photos/orange-gazania.webp", r: "../../../assets/round-photos/sun-gold.webp" },
+      { f: 5, l: "../../../assets/round-photos/iris-green-gold.webp", r: "../../../assets/round-photos/sun-gold.webp" },
+      { f: 5, l: "../../../assets/round-photos/iris-green-gold.webp", r: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 5, l: "../../../assets/round-photos/red-sea-urchin.webp", r: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 5, l: "../../../assets/round-photos/red-sea-urchin.webp", r: "../../../assets/round-photos/supernova-violet.webp" },
+      { f: 5, l: "../../../assets/round-photos/coffered-dome.webp", r: "../../../assets/round-photos/supernova-violet.webp" },
+      { f: 5, l: "../../../assets/round-photos/coffered-dome.webp", r: "../../../assets/round-photos/black-hole.webp" },
+      { f: 5, l: "../../../assets/round-photos/spiral-stairs.webp", r: "../../../assets/round-photos/black-hole.webp" },
+      { f: 5, l: "../../../assets/round-photos/spiral-stairs.webp", r: "../../../assets/round-photos/galaxy-whirlpool-red.webp" },
+      { f: 5, l: "../../../assets/round-photos/snowflake-plates.webp", r: "../../../assets/round-photos/galaxy-whirlpool-red.webp", tone: 0.5 },
+      { f: 5, l: "../../../assets/round-photos/snowflake-plates.webp", r: "../../../assets/round-photos/earth-africa.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/ringed-fungus.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/supernova-pale.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/stone-rose-window.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/sun-dark-patch.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/urchin-on-stones.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/helix-nebula-gold.webp", tone: 1, still: true },
+      { f: 5, p: "../../../assets/round-photos/painted-dome.webp", tone: 1 },
+      { f: 4, p: "../../../assets/round-photos/snowflake-in-disc.webp" },
+      { f: 4, p: "../../../assets/round-photos/queen-annes-lace.webp" },
+      { f: 4, p: "../../../assets/round-photos/yellow-water-lily.webp" },
+      { f: 4, p: "../../../assets/round-photos/passion-flower.webp" },
+      { f: 4, p: "../../../assets/round-photos/iris-hazel.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/turkey-tail-fungus.webp" },
+      { f: 4, p: "../../../assets/round-photos/silver-mirror.webp" },
+      { f: 4, p: "../../../assets/round-photos/gold-clock.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/tower-clock.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/stained-glass-rose.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/gold-dome.webp" },
+      { f: 4, p: "../../../assets/round-photos/ferris-wheel.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/coral-atoll.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/crater-lake.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/hurricane.webp" },
+      { f: 4, p: "../../../assets/round-photos/full-moon.webp" },
+      { f: 4, p: "../../../assets/round-photos/earth-americas.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/sun-blue.webp" },
+      { f: 4, p: "../../../assets/round-photos/helix-nebula-teal.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/hourglass-nebula.webp" },
+      { f: 4, p: "../../../assets/round-photos/galaxy-pinwheel-glow.webp" },
+      { f: 13, p: "../../../assets/round-photos/total-eclipse.webp" },
+      { f: 5, p: "../../../assets/round-photos/iris-brown.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-blue.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-hazel.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-green-gold.webp", still: true },
+      { f: 76, eye: "../../../assets/round-photos/iris-grey-blue.webp", pupil: 128, each: 6, dive: 20, in: [
+        "../../../assets/round-photos/galaxy-pinwheel.webp",
+        "../../../assets/round-photos/city-lights-gold.webp",
+        "../../../assets/round-photos/sea-anemone.webp",
+        "../../../assets/round-photos/earth-africa.webp",
+        "../../../assets/round-photos/sun-gold.webp",
+        "../../../assets/round-photos/snowflake-plates.webp",
+        "../../../assets/round-photos/city-lights-star.webp",
+        "../../../assets/round-photos/galaxy-whirlpool-violet.webp",
+        "../../../assets/round-photos/dandelion.webp"] },
+    ],
+    lines: [
+      { at: 0.12, out: 1.22, words: [["Something", 0.17], ["small", 0.47]] },
+      { at: 1.30, out: 2.48, words: [["Something", 1.35], ["huge", 1.65]] },
+      { at: 2.56, out: 3.98, words: [["Side", 2.61], ["by", 2.87], ["side", 3.13]] },
+      { at: 4.06, out: 5.48, words: [["you", 4.11], ["can't", 4.37], ["tell", 4.63]] },
+      { at: 5.63, out: 8.28, words: [["One", 5.68], ["shape", 5.98], ["at", 6.28], ["every", 6.58], ["size", 6.88]] },
+      { at: 8.67, out: 9.83, words: [["Look", 8.72], ["long", 8.99], ["enough", 9.26]] },
+      { at: 9.93, out: 11.35, words: [["and", 9.98], ["it", 10.22], ["looks", 10.46], ["back", 10.70]] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["match-cut-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

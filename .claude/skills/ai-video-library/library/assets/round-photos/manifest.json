@@ -1,0 +1,1682 @@
+{
+  "pack": "Round Photos",
+  "channels": [
+    "all"
+  ],
+  "theme": "theme-style-match-cut",
+  "note": "Real photos, 1080x1920. The round thing in every one sits at x 540, y 860 with a radius of 400, so they can be cut together at 4 frames each. CC0, public domain or NASA: see licence and link on each item. NASA pictures are free to use with their credit line, and must not suggest that NASA endorses anything.",
+  "items": [
+    {
+      "slug": "round-sunflower",
+      "title": "Sunflower",
+      "file": "sunflower.webp",
+      "bestFor": "Pairs with a bronze or gold sun.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/229775695",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/229775695",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "yellow",
+        "plant",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-wild-sunflower",
+      "title": "Wild sunflower",
+      "file": "wild-sunflower.webp",
+      "bestFor": "Pairs with a gold sun or a burst.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/28073080",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/28073080",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "yellow",
+        "plant",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-orange-gazania",
+      "title": "Orange gazania",
+      "file": "orange-gazania.webp",
+      "bestFor": "Pairs with a gold sun.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/102461927",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/102461927",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "orange",
+        "petals",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-pale-gazania",
+      "title": "Pale gazania",
+      "file": "pale-gazania.webp",
+      "bestFor": "A calm flower between two busy pictures.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/90531607",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/90531607",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "cream",
+        "petals",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-yellow-water-lily",
+      "title": "Yellow water lily",
+      "file": "yellow-water-lily.webp",
+      "bestFor": "One warm, simple shape.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/20251504",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/20251504",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "yellow",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-daisy",
+      "title": "White daisy",
+      "file": "daisy.webp",
+      "bestFor": "The plainest flower, good as a first picture.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/162036259",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/162036259",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "white",
+        "petals",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-queen-annes-lace",
+      "title": "Queen Anne's lace",
+      "file": "queen-annes-lace.webp",
+      "bestFor": "Pairs with a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/131083524",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/131083524",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "white",
+        "branching",
+        "black",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-passion-flower",
+      "title": "Passion flower",
+      "file": "passion-flower.webp",
+      "bestFor": "Pairs with an iris or a nebula.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/90022590",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/90022590",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "flower",
+        "purple",
+        "black",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-dandelion",
+      "title": "Dandelion",
+      "file": "dandelion.webp",
+      "bestFor": "Pairs with a star cluster.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.rawpixel.com/image/3284324/free-photo-image-dandelion-flower-beautiful",
+      "licence": "CC0",
+      "link": "https://www.rawpixel.com/image/3284324/free-photo-image-dandelion-flower-beautiful",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "seed",
+        "white",
+        "fluffy",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-agave-burst",
+      "title": "Agave from above",
+      "file": "agave-burst.webp",
+      "bestFor": "Pairs with a firework or a brain cell.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/73814750",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/73814750",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "plant",
+        "spikes",
+        "burst",
+        "black",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-sea-anemone",
+      "title": "Sea anemone",
+      "file": "sea-anemone.webp",
+      "bestFor": "Pairs with the Helix nebula or an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/101684736",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/101684736",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "sea",
+        "blue",
+        "rays",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-mushroom-coral",
+      "title": "Mushroom coral",
+      "file": "mushroom-coral.webp",
+      "bestFor": "Dense dots, good in a small-to-big run.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/263036785",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/263036785",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "sea",
+        "coral",
+        "dots",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-purple-sea-urchin",
+      "title": "Purple sea urchin",
+      "file": "purple-sea-urchin.webp",
+      "bestFor": "Pairs with a firework or a brain cell.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/207128098",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/207128098",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "sea",
+        "spikes",
+        "purple",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-red-sea-urchin",
+      "title": "Red sea urchin",
+      "file": "red-sea-urchin.webp",
+      "bestFor": "Pairs with a supernova remnant.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/37081279",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/37081279",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "sea",
+        "spikes",
+        "red",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-urchin-on-stones",
+      "title": "Sea urchin on stones",
+      "file": "urchin-on-stones.webp",
+      "bestFor": "Dark hole in the middle: pairs with a black hole or a pupil.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/55854040",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/55854040",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "sea",
+        "spikes",
+        "hole",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-turkey-tail-fungus",
+      "title": "Turkey tail fungus",
+      "file": "turkey-tail-fungus.webp",
+      "bestFor": "Ring on ring, pairs with a rose window.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/17714364",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/17714364",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "mushroom",
+        "rings",
+        "wood",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-ringed-fungus",
+      "title": "Ringed fungus",
+      "file": "ringed-fungus.webp",
+      "bestFor": "Pairs with a crater or tree rings.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://www.inaturalist.org/observations/342350181",
+      "licence": "CC0",
+      "link": "https://www.inaturalist.org/observations/342350181",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "mushroom",
+        "rings",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-snowflake-in-disc",
+      "title": "Snowflake in a dark disc",
+      "file": "snowflake-in-disc.webp",
+      "bestFor": "First picture of a small-to-big run.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Wilson_A._Bentley,_Snowflake,_c._1905,_Gelatin_silver_printing-out-paper_print,_10.1_x_7.6_cm,_MoMA,_393.2006.png",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Wilson_A._Bentley,_Snowflake,_c._1905,_Gelatin_silver_printing-out-paper_print,_10.1_x_7.6_cm,_MoMA,_393.2006.png",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "ice",
+        "crystal",
+        "white",
+        "black"
+      ]
+    },
+    {
+      "slug": "round-snowflake-plates",
+      "title": "Snowflake with six plates",
+      "file": "snowflake-plates.webp",
+      "bestFor": "Pairs with a spiral galaxy.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_872.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_872.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "ice",
+        "crystal",
+        "white",
+        "black"
+      ]
+    },
+    {
+      "slug": "round-snowflake-star",
+      "title": "Snowflake star",
+      "file": "snowflake-star.webp",
+      "bestFor": "Very clear at 4 frames.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_814.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_814.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "ice",
+        "crystal",
+        "white",
+        "black"
+      ]
+    },
+    {
+      "slug": "round-snowflake-ferns",
+      "title": "Feathered snowflake",
+      "file": "snowflake-ferns.webp",
+      "bestFor": "Pairs with city lights from space.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_815.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Bentley_Snowflake_815.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "ice",
+        "crystal",
+        "white",
+        "black"
+      ]
+    },
+    {
+      "slug": "round-gold-firework",
+      "title": "Gold firework",
+      "file": "gold-firework.webp",
+      "bestFor": "Pairs with a brain cell or a sea urchin.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Bratislava_New_Year_Fireworks.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Bratislava_New_Year_Fireworks.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "burst",
+        "gold",
+        "night"
+      ]
+    },
+    {
+      "slug": "round-red-firework",
+      "title": "Red firework",
+      "file": "red-firework.webp",
+      "bestFor": "Pairs with a supernova remnant.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Fireworks_red_(1).jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Fireworks_red_(1).jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "nature",
+        "burst",
+        "red",
+        "night"
+      ]
+    },
+    {
+      "slug": "round-iris-green-gold",
+      "title": "Green-gold iris",
+      "file": "iris-green-gold.webp",
+      "bestFor": "Pairs with a nebula.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Chartreuse_eye_color_(human).jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Chartreuse_eye_color_(human).jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "eye",
+        "eye",
+        "pupil",
+        "green",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-iris-grey-blue",
+      "title": "Grey-blue iris",
+      "file": "iris-grey-blue.webp",
+      "bestFor": "Big black pupil: put other pictures inside it.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Left_Blue_Eye.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Left_Blue_Eye.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "eye",
+        "eye",
+        "pupil",
+        "blue",
+        "grey"
+      ]
+    },
+    {
+      "slug": "round-iris-blue",
+      "title": "Blue iris",
+      "file": "iris-blue.webp",
+      "bestFor": "Pairs with a teal sun.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Close_up_shot_of_the_human_eye,_9_August_2024.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Close_up_shot_of_the_human_eye,_9_August_2024.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "eye",
+        "eye",
+        "pupil",
+        "blue",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-iris-hazel",
+      "title": "Hazel iris",
+      "file": "iris-hazel.webp",
+      "bestFor": "Pairs with a sea anemone.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Green_eye_with_brown_central_heterochromia,_green_hazel_eye.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Green_eye_with_brown_central_heterochromia,_green_hazel_eye.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "eye",
+        "eye",
+        "pupil",
+        "brown",
+        "green",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-iris-brown",
+      "title": "Brown iris",
+      "file": "iris-brown.webp",
+      "bestFor": "Pairs with Mars-coloured or gold pictures.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:A_human_male_brown_eye.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:A_human_male_brown_eye.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "eye",
+        "eye",
+        "pupil",
+        "brown",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-tower-clock",
+      "title": "Tower clock from inside",
+      "file": "tower-clock.webp",
+      "bestFor": "For time, or in the middle of a small-to-big run.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Independence_Hall_tower,_clock_face,_interior_(c234fa88-155d-451f-671d-627e6f22f40d).jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Independence_Hall_tower,_clock_face,_interior_(c234fa88-155d-451f-671d-627e6f22f40d).jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "clock",
+        "time",
+        "white"
+      ]
+    },
+    {
+      "slug": "round-gold-clock",
+      "title": "Gold mantel clock",
+      "file": "gold-clock.webp",
+      "bestFor": "For time.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1951.550",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1951.550",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "clock",
+        "time",
+        "gold",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-small-clock",
+      "title": "Small enamel clock",
+      "file": "small-clock.webp",
+      "bestFor": "For time.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1966.476",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1966.476",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "clock",
+        "time",
+        "white",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-stained-glass-rose",
+      "title": "Stained glass rose window",
+      "file": "stained-glass-rose.webp",
+      "bestFor": "Pairs with a flower or a firework.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Stained_glass_window,_rose_window,_west_facade,_Le%C3%B3n_Cathedral,_Spain.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Stained_glass_window,_rose_window,_west_facade,_Le%C3%B3n_Cathedral,_Spain.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "window",
+        "church",
+        "colour",
+        "black",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-stone-rose-window",
+      "title": "Stone rose window",
+      "file": "stone-rose-window.webp",
+      "bestFor": "Pairs with a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:St._Basil_Church,_Carrick,_rose_window,_2020-12-10,_01.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:St._Basil_Church,_Carrick,_rose_window,_2020-12-10,_01.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "window",
+        "church",
+        "stone",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-brick-rose-window",
+      "title": "Brick rose window",
+      "file": "brick-rose-window.webp",
+      "bestFor": "Pairs with a sunflower.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Rose-window-Cathedral-Lodi.JPG",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Rose-window-Cathedral-Lodi.JPG",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "window",
+        "church",
+        "orange"
+      ]
+    },
+    {
+      "slug": "round-painted-dome",
+      "title": "Painted chapel dome",
+      "file": "painted-dome.webp",
+      "bestFor": "Pairs with a sun or a flower.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Dome_Cappella_Chigi_from_inside,_Santa_Maria_del_Popolo,_Rome,_Italy.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Dome_Cappella_Chigi_from_inside,_Santa_Maria_del_Popolo,_Rome,_Italy.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "dome",
+        "ceiling",
+        "gold",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-coffered-dome",
+      "title": "Coffered dome",
+      "file": "coffered-dome.webp",
+      "bestFor": "Dark hole in the middle: pairs with a black hole.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Ceiling_Dome._Catholic_Cathedral_Christchurch._(11407946325).jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Ceiling_Dome._Catholic_Cathedral_Christchurch._(11407946325).jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "dome",
+        "ceiling",
+        "brown",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-gold-dome",
+      "title": "Gold cathedral dome",
+      "file": "gold-dome.webp",
+      "bestFor": "Blue centre: pairs with an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Interior_dome_-_Cathedral_Basilica_of_Saint_Joseph,_San_Jose,_California_-_DSC03764.JPG",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Interior_dome_-_Cathedral_Basilica_of_Saint_Joseph,_San_Jose,_California_-_DSC03764.JPG",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "dome",
+        "ceiling",
+        "gold",
+        "blue",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-glass-skylight",
+      "title": "Glass skylight",
+      "file": "glass-skylight.webp",
+      "bestFor": "Pairs with a spider web or a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Spiral_staircase_in_the_Vatican_Museums_from_bottom_02.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Spiral_staircase_in_the_Vatican_Museums_from_bottom_02.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "window",
+        "ceiling",
+        "lines",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-spiral-stairs",
+      "title": "Spiral staircase",
+      "file": "spiral-stairs.webp",
+      "bestFor": "Pairs with a spiral galaxy.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Spiral_Staircase,_Keck_Center_(U.S._National_Academies)_(Portrait_View).jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Spiral_Staircase,_Keck_Center_(U.S._National_Academies)_(Portrait_View).jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "stairs",
+        "spiral",
+        "grey",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-ferris-wheel",
+      "title": "Ferris wheel",
+      "file": "ferris-wheel.webp",
+      "bestFor": "Large man-made step in a small-to-big run.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://commons.wikimedia.org/wiki/File:Ferris_Wheel_and_Moon_Together_in_the_Annual_Fair_at_Vidisha.jpg",
+      "licence": "CC0",
+      "link": "https://commons.wikimedia.org/wiki/File:Ferris_Wheel_and_Moon_Together_in_the_Annual_Fair_at_Vidisha.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "wheel",
+        "fair",
+        "sky",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-enamel-plate",
+      "title": "Blue enamel plate",
+      "file": "enamel-plate.webp",
+      "bestFor": "Pairs with Earth.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1987.58",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1987.58",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "plate",
+        "flowers",
+        "blue",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-mandala",
+      "title": "Painted mandala",
+      "file": "mandala.webp",
+      "bestFor": "For belief, maps of the world, or order.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1993.4",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1993.4",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "painting",
+        "red",
+        "geometry",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-dragon-mirror",
+      "title": "Bronze openwork mirror",
+      "file": "dragon-mirror.webp",
+      "bestFor": "Pairs with a crater.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1999.220",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1999.220",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "bronze",
+        "green",
+        "metal",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-lotus-mirror",
+      "title": "Bronze lotus mirror",
+      "file": "lotus-mirror.webp",
+      "bestFor": "Pairs with a flower.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1999.221",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1999.221",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "bronze",
+        "green",
+        "metal",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-silver-mirror",
+      "title": "Dark bronze mirror",
+      "file": "silver-mirror.webp",
+      "bestFor": "Pairs with an iris or the moon.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1995.332",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1995.332",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "bronze",
+        "silver",
+        "metal",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-metal-rosette",
+      "title": "Metal rosette",
+      "file": "metal-rosette.webp",
+      "bestFor": "Pairs with a sunflower.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. CC0, free to use. Source: https://clevelandart.org/art/1914.795.n",
+      "licence": "CC0",
+      "link": "https://clevelandart.org/art/1914.795.n",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "made by people",
+        "metal",
+        "flower",
+        "gold",
+        "cc0"
+      ]
+    },
+    {
+      "slug": "round-city-lights-gold",
+      "title": "City at night, gold grid",
+      "file": "city-lights-gold.webp",
+      "bestFor": "Pairs with a brain cell. Milan from the space station.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://commons.wikimedia.org/wiki/File:Milan_at_Night.JPG",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://commons.wikimedia.org/wiki/File:Milan_at_Night.JPG",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "city",
+        "night",
+        "orange",
+        "map"
+      ]
+    },
+    {
+      "slug": "round-city-lights-star",
+      "title": "City at night, star of roads",
+      "file": "city-lights-star.webp",
+      "bestFor": "Pairs with a brain cell or a firework. Moscow from the space station.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://commons.wikimedia.org/wiki/File:ISS-30_Moscow,_Russia.jpg",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://commons.wikimedia.org/wiki/File:ISS-30_Moscow,_Russia.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "city",
+        "night",
+        "orange",
+        "blue"
+      ]
+    },
+    {
+      "slug": "round-city-lights-river",
+      "title": "City at night by a river",
+      "file": "city-lights-river.webp",
+      "bestFor": "Pairs with a brain cell. Quebec City from the space station.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Chris Williams), free to use. Source: https://images.nasa.gov/details/iss074e0334334",
+      "licence": "NASA",
+      "credit": "NASA/Chris Williams",
+      "link": "https://images.nasa.gov/details/iss074e0334334",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "city",
+        "night",
+        "river"
+      ]
+    },
+    {
+      "slug": "round-city-lights-yellow",
+      "title": "City at night, yellow",
+      "file": "city-lights-yellow.webp",
+      "bestFor": "Pairs with a firework.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Steve Swanson), free to use. Source: https://images.nasa.gov/details/iss040e090323",
+      "licence": "NASA",
+      "credit": "NASA/Steve Swanson",
+      "link": "https://images.nasa.gov/details/iss040e090323",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "city",
+        "night",
+        "yellow"
+      ]
+    },
+    {
+      "slug": "round-city-lights-white",
+      "title": "City at night, white grid",
+      "file": "city-lights-white.webp",
+      "bestFor": "Pairs with a snowflake. Almaty from the space station.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://images.nasa.gov/details/iss072e792891",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://images.nasa.gov/details/iss072e792891",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "city",
+        "night",
+        "white",
+        "grid"
+      ]
+    },
+    {
+      "slug": "round-crater-lake",
+      "title": "Round blue lake from space",
+      "file": "crater-lake.webp",
+      "bestFor": "Pairs with an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://images.nasa.gov/details/iss013e54243",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://images.nasa.gov/details/iss013e54243",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "lake",
+        "blue",
+        "water"
+      ]
+    },
+    {
+      "slug": "round-coral-atoll",
+      "title": "Coral atoll from space",
+      "file": "coral-atoll.webp",
+      "bestFor": "Island step in a small-to-big run.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://images.nasa.gov/details/iss024e011914",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://images.nasa.gov/details/iss024e011914",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "sea",
+        "island",
+        "teal"
+      ]
+    },
+    {
+      "slug": "round-meteor-crater",
+      "title": "Meteor crater from above",
+      "file": "meteor-crater.webp",
+      "bestFor": "Pairs with an iris or fungus rings.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. Public domain, free to use. Source: https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg",
+      "licence": "Public domain",
+      "link": "https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "crater",
+        "desert"
+      ]
+    },
+    {
+      "slug": "round-hurricane",
+      "title": "Hurricane from space",
+      "file": "hurricane.webp",
+      "bestFor": "Pairs with a spiral galaxy.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA), free to use. Source: https://images.nasa.gov/details/iss065e319500",
+      "licence": "NASA",
+      "credit": "NASA",
+      "link": "https://images.nasa.gov/details/iss065e319500",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "seen from above",
+        "storm",
+        "cloud",
+        "spiral"
+      ]
+    },
+    {
+      "slug": "round-full-moon",
+      "title": "Full moon",
+      "file": "full-moon.webp",
+      "bestFor": "Last quiet step before Earth.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Kim Shiflett), free to use. Source: https://images.nasa.gov/details/KSC-20170809-PH_KLS02_0009",
+      "licence": "NASA",
+      "credit": "NASA/Kim Shiflett",
+      "link": "https://images.nasa.gov/details/KSC-20170809-PH_KLS02_0009",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "moon",
+        "grey"
+      ]
+    },
+    {
+      "slug": "round-earth-americas",
+      "title": "Earth, the Americas",
+      "file": "earth-americas.webp",
+      "bestFor": "Opens a trip outward: Earth, sun, nebula, galaxy.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NOAA/NASA GOES Project), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e002012",
+      "licence": "NASA",
+      "credit": "NOAA/NASA GOES Project",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002012",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "planet",
+        "earth",
+        "blue"
+      ]
+    },
+    {
+      "slug": "round-earth-africa",
+      "title": "Earth, Africa",
+      "file": "earth-africa.webp",
+      "bestFor": "Pairs with an enamel plate or a blue iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL), free to use. Source: https://images.nasa.gov/details/PIA00076",
+      "licence": "NASA",
+      "credit": "NASA/JPL",
+      "link": "https://images.nasa.gov/details/PIA00076",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "planet",
+        "earth",
+        "blue"
+      ]
+    },
+    {
+      "slug": "round-sun-gold",
+      "title": "Sun, gold",
+      "file": "sun-gold.webp",
+      "bestFor": "Pairs with a sunflower or a gazania.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/GSFC/Solar Dynamics Observatory), free to use. Source: https://images.nasa.gov/details/PIA26681",
+      "licence": "NASA",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory",
+      "link": "https://images.nasa.gov/details/PIA26681",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "star",
+        "yellow"
+      ]
+    },
+    {
+      "slug": "round-sun-bronze",
+      "title": "Sun, bronze",
+      "file": "sun-bronze.webp",
+      "bestFor": "Pairs with a sunflower.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/SDO/AIA), free to use. Source: https://images.nasa.gov/details/PIA17669",
+      "licence": "NASA",
+      "credit": "NASA/SDO/AIA",
+      "link": "https://images.nasa.gov/details/PIA17669",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "star",
+        "brown",
+        "orange"
+      ]
+    },
+    {
+      "slug": "round-sun-dark-patch",
+      "title": "Sun with a dark patch",
+      "file": "sun-dark-patch.webp",
+      "bestFor": "Good in one-colour runs.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/GSFC/Solar Dynamics Observatory), free to use. Source: https://images.nasa.gov/details/PIA17914",
+      "licence": "NASA",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory",
+      "link": "https://images.nasa.gov/details/PIA17914",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "star",
+        "brown"
+      ]
+    },
+    {
+      "slug": "round-sun-teal",
+      "title": "Sun, teal",
+      "file": "sun-teal.webp",
+      "bestFor": "Pairs with a blue iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/GSFC/SDO), free to use. Source: https://images.nasa.gov/details/PIA19680",
+      "licence": "NASA",
+      "credit": "NASA/GSFC/SDO",
+      "link": "https://images.nasa.gov/details/PIA19680",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "star",
+        "green"
+      ]
+    },
+    {
+      "slug": "round-sun-blue",
+      "title": "Sun, blue",
+      "file": "sun-blue.webp",
+      "bestFor": "Strong single colour.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/SDO), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e002035",
+      "licence": "NASA",
+      "credit": "NASA/SDO",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002035",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "star",
+        "blue"
+      ]
+    },
+    {
+      "slug": "round-total-eclipse",
+      "title": "Total solar eclipse",
+      "file": "total-eclipse.webp",
+      "bestFor": "The full stop: hold it in silence for 10 frames, then cut to an eye.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Carla Thomas), free to use. Source: https://images.nasa.gov/details/AFRC2017-0233-006",
+      "licence": "NASA",
+      "credit": "NASA/Carla Thomas",
+      "link": "https://images.nasa.gov/details/AFRC2017-0233-006",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "sun",
+        "moon",
+        "black",
+        "ring",
+        "silence"
+      ]
+    },
+    {
+      "slug": "round-ring-nebula",
+      "title": "Ring nebula",
+      "file": "ring-nebula.webp",
+      "bestFor": "Pairs with an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Hubble Heritage Team), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e001465",
+      "licence": "NASA",
+      "credit": "NASA/Hubble Heritage Team",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001465",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "nebula",
+        "rainbow",
+        "ring"
+      ]
+    },
+    {
+      "slug": "round-helix-nebula-teal",
+      "title": "Helix nebula, teal",
+      "file": "helix-nebula-teal.webp",
+      "bestFor": "Looks like an eye.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/Univ. of Ariz.), free to use. Source: https://images.nasa.gov/details/PIA09178",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/Univ. of Ariz.",
+      "link": "https://images.nasa.gov/details/PIA09178",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "nebula",
+        "eye",
+        "red"
+      ]
+    },
+    {
+      "slug": "round-helix-nebula-pale",
+      "title": "Helix nebula, pale",
+      "file": "helix-nebula-pale.webp",
+      "bestFor": "Pairs with a sea anemone or an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech), free to use. Source: https://images.nasa.gov/details/PIA09962",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech",
+      "link": "https://images.nasa.gov/details/PIA09962",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "nebula",
+        "eye"
+      ]
+    },
+    {
+      "slug": "round-helix-nebula-gold",
+      "title": "Helix nebula, gold",
+      "file": "helix-nebula-gold.webp",
+      "bestFor": "Pairs with an iris.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/Harvard-Smithsonian CfA), free to use. Source: https://images.nasa.gov/details/PIA03294",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+      "link": "https://images.nasa.gov/details/PIA03294",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "nebula",
+        "eye",
+        "gold"
+      ]
+    },
+    {
+      "slug": "round-hourglass-nebula",
+      "title": "Hourglass nebula",
+      "file": "hourglass-nebula.webp",
+      "bestFor": "An eye inside two rings.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA), free to use. Source: https://images.nasa.gov/details/PIA14442",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/ESA, the Hubble Heritage Team STScI/AURA",
+      "link": "https://images.nasa.gov/details/PIA14442",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "nebula",
+        "orange",
+        "eye"
+      ]
+    },
+    {
+      "slug": "round-supernova-pale",
+      "title": "Supernova remnant, pale",
+      "file": "supernova-pale.webp",
+      "bestFor": "Good in one-colour runs.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/Chandra X-Ray Observatory), free to use. Source: https://images.nasa.gov/details/PIA06908",
+      "licence": "NASA",
+      "credit": "NASA/Chandra X-Ray Observatory",
+      "link": "https://images.nasa.gov/details/PIA06908",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "explosion",
+        "pink"
+      ]
+    },
+    {
+      "slug": "round-supernova-violet",
+      "title": "Supernova remnant, violet",
+      "file": "supernova-violet.webp",
+      "bestFor": "Pairs with a red sea urchin.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/CXC/STScI/JPL-Caltech/UIUC/Univ. of Minn.), free to use. Source: https://images.nasa.gov/details/PIA09071",
+      "licence": "NASA",
+      "credit": "NASA/CXC/STScI/JPL-Caltech/UIUC/Univ. of Minn.",
+      "link": "https://images.nasa.gov/details/PIA09071",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "explosion",
+        "purple"
+      ]
+    },
+    {
+      "slug": "round-galaxy-pinwheel",
+      "title": "Pinwheel galaxy",
+      "file": "galaxy-pinwheel.webp",
+      "bestFor": "Pairs with a spiral staircase or a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/STScI), free to use. Source: https://images.nasa.gov/details/PIA11796",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/STScI",
+      "link": "https://images.nasa.gov/details/PIA11796",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "blue"
+      ]
+    },
+    {
+      "slug": "round-galaxy-pinwheel-glow",
+      "title": "Pinwheel galaxy, glowing",
+      "file": "galaxy-pinwheel-glow.webp",
+      "bestFor": "Strong blue and white.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/UCLA), free to use. Source: https://images.nasa.gov/details/PIA14403",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/UCLA",
+      "link": "https://images.nasa.gov/details/PIA14403",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "cyan"
+      ]
+    },
+    {
+      "slug": "round-galaxy-barred",
+      "title": "Barred spiral galaxy",
+      "file": "galaxy-barred.webp",
+      "bestFor": "A clear S shape.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA, ESA, and The Hubble Heritage Team (STScI/AURA) Acknowledgment: P. Knezek (WIYN)), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e002154",
+      "licence": "NASA",
+      "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA) Acknowledgment: P. Knezek (WIYN)",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002154",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "white"
+      ]
+    },
+    {
+      "slug": "round-galaxy-pair",
+      "title": "Two galaxies touching",
+      "file": "galaxy-pair.webp",
+      "bestFor": "For two things meeting.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA, ESA, the Hubble Heritage Team STScI/AURA-ESA/Hubble Collaboration, and W. Keel University of Alabama, Tuscaloosa), free to use. Source: https://images.nasa.gov/details/PIA10388",
+      "licence": "NASA",
+      "credit": "NASA, ESA, the Hubble Heritage Team STScI/AURA-ESA/Hubble Collaboration, and W. Keel University of Alabama, Tuscaloosa",
+      "link": "https://images.nasa.gov/details/PIA10388",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "pair"
+      ]
+    },
+    {
+      "slug": "round-galaxy-whirlpool-violet",
+      "title": "Whirlpool galaxy, violet",
+      "file": "galaxy-whirlpool-violet.webp",
+      "bestFor": "Pairs with a spiral staircase.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: X-ray: NASA/CXC; UV: NASA/JPL-Caltech; Optical: NASA/ESA/STScI/AURA; IR: NASA/JPL-Caltech/Univ. of Ariz.), free to use. Source: https://images.nasa.gov/details/PIA10200",
+      "licence": "NASA",
+      "credit": "X-ray: NASA/CXC; UV: NASA/JPL-Caltech; Optical: NASA/ESA/STScI/AURA; IR: NASA/JPL-Caltech/Univ. of Ariz.",
+      "link": "https://images.nasa.gov/details/PIA10200",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "purple"
+      ]
+    },
+    {
+      "slug": "round-galaxy-whirlpool-core",
+      "title": "Whirlpool galaxy, close",
+      "file": "galaxy-whirlpool-core.webp",
+      "bestFor": "Fills the whole frame.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA)), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e001925",
+      "licence": "NASA",
+      "credit": "NASA, ESA, S. Beckwith (STScI), and the Hubble Heritage Team (STScI/AURA)",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001925",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "pink"
+      ]
+    },
+    {
+      "slug": "round-galaxy-whirlpool-red",
+      "title": "Whirlpool galaxy, red dust",
+      "file": "galaxy-whirlpool-red.webp",
+      "bestFor": "Pairs with a spiral staircase.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA, ESA, M. Regan and B. Whitmore (STScI), and R. Chandar (University of Toledo)), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e001935",
+      "licence": "NASA",
+      "credit": "NASA, ESA, M. Regan and B. Whitmore (STScI), and R. Chandar (University of Toledo)",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001935",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "red"
+      ]
+    },
+    {
+      "slug": "round-galaxy-tilted-pink",
+      "title": "Tilted galaxy, pink",
+      "file": "galaxy-tilted-pink.webp",
+      "bestFor": "Moves well with a slow turn.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/ESA/Harvard-Smithsonian CfA), free to use. Source: https://images.nasa.gov/details/PIA09579",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/ESA/Harvard-Smithsonian CfA",
+      "link": "https://images.nasa.gov/details/PIA09579",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "pink"
+      ]
+    },
+    {
+      "slug": "round-galaxy-tilted-white",
+      "title": "Tilted galaxy, white",
+      "file": "galaxy-tilted-white.webp",
+      "bestFor": "Moves well with a slow turn.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/Harvard-Smithsonian CfA), free to use. Source: https://images.nasa.gov/details/PIA09337",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
+      "link": "https://images.nasa.gov/details/PIA09337",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral",
+        "white"
+      ]
+    },
+    {
+      "slug": "round-galaxy-pale-spiral",
+      "title": "Pale spiral galaxy",
+      "file": "galaxy-pale-spiral.webp",
+      "bestFor": "Pairs with a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech/SSC), free to use. Source: https://images.nasa.gov/details/PIA07903",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech/SSC",
+      "link": "https://images.nasa.gov/details/PIA07903",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral"
+      ]
+    },
+    {
+      "slug": "round-galaxy-soft-spiral",
+      "title": "Soft spiral galaxy",
+      "file": "galaxy-soft-spiral.webp",
+      "bestFor": "Pairs with a snowflake.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA) Acknowledgement: W. Blair (STScI/Johns Hopkins University) and R. O'Connell (University of Virginia)), free to use. Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e001262",
+      "licence": "NASA",
+      "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA) Acknowledgement: W. Blair (STScI/Johns Hopkins University) and R. O'Connell (University of Virginia)",
+      "link": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001262",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "spiral"
+      ]
+    },
+    {
+      "slug": "round-cartwheel-galaxy",
+      "title": "Cartwheel galaxy",
+      "file": "cartwheel-galaxy.webp",
+      "bestFor": "A ring with a bright hub: pairs with a wheel or a clock.",
+      "desc": "Real photo, 1080x1920, lined up on the match-cut circle. NASA picture (credit: NASA/JPL-Caltech), free to use. Source: https://images.nasa.gov/details/PIA03296",
+      "licence": "NASA",
+      "credit": "NASA/JPL-Caltech",
+      "link": "https://images.nasa.gov/details/PIA03296",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "galaxy",
+        "ring",
+        "colour"
+      ]
+    },
+    {
+      "slug": "round-black-hole",
+      "title": "Black hole (simulation)",
+      "file": "black-hole.webp",
+      "bestFor": "Pairs with a dome or a pupil. A scientific simulation, not a photo.",
+      "desc": "A scientific simulation, not a photo. NASA picture (credit: NASA, ESA, and D. Coe, J. Anderson, and R. van der Marel (STScI)), free to use. Source: https://images.nasa.gov/details/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o",
+      "licence": "NASA",
+      "credit": "NASA, ESA, and D. Coe, J. Anderson, and R. van der Marel (STScI)",
+      "link": "https://images.nasa.gov/details/behemoth-black-hole-found-in-an-unlikely-place_26209716511_o",
+      "tags": [
+        "round",
+        "circle",
+        "match-cut",
+        "photo",
+        "space",
+        "black",
+        "hole",
+        "stars",
+        "simulation"
+      ]
+    }
+  ]
+}

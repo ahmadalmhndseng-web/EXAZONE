@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blueprint: Circled Spot Opens into a Round Detail</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/blueprint/theme.css" />
+</head>
+<body>
+<div id="stage" class="bp-stage" data-composition-id="bp-detail-zoom" data-start="0" data-duration="3.6" data-fps="60" data-width="1080" data-height="1920">
+  <div id="sheet"></div><div id="scene" class="bp-scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/blueprint/bp-kit.js"></script>
+<script src="../../../themes/styles/blueprint/bp-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    title: { lines: [["Zoom", "in"], ["far", "enough"]] },
+    parts: ["Gate", "In", "Out"],
+    state: ["Switch is", "off", "on"],
+    on: 2.1,                                         // when it turns on (s)
+    dur: 3.6,
+  };
+  const tl = gsap.timeline({ paused: true });
+  BP.sheet(document.getElementById("sheet"));
+  BP.scene.detail(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 3.6);
+  window.__timelines["bp-detail-zoom"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

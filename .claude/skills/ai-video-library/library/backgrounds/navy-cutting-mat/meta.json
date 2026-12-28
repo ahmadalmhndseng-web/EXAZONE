@@ -1,0 +1,33 @@
+{
+  "id": "bg-navy-cutting-mat",
+  "slug": "navy-cutting-mat",
+  "title": "Navy Cutting Mat",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "static",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Tech explainers, UI window flights, cursor demos, AI breakdowns, and clean card-based reels",
+  "desc": "Self-contained deep navy architectural cutting mat (#0b1f40 / #0e2854) with crisp 46px and 230px grid lines, ruler tick numbers, 45-degree guides, amber angle mark, overhead soft desk light, edge vignette, and monochrome SVG film grain.",
+  "palette": [
+    "#0b1f40",
+    "#0e2854",
+    "#183b72",
+    "#d7ebff",
+    "#ffbe2e"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "navy",
+    "blue",
+    "cutting-mat",
+    "grid",
+    "desk",
+    "ui",
+    "clean",
+    "grain",
+    "canvas"
+  ]
+}

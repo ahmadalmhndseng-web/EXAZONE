@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Speaker Punch In and Out</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/cobalt-grid/theme.css" />
+</head>
+<body>
+<div id="stage" class="cg-stage" data-composition-id="cg-speaker-punch" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene" class="cg-layer"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-kit.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-art.js"></script>
+<script src="../../../themes/styles/cobalt-grid/cg-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    dur: 3.2,
+    speaker: "a", poses: [{ at: 2.2, src: "b" }],    // or your own; footage must hold up at 1.35x: shoot or export at 1.5x size
+    start: 1.35,
+    moves: [
+      { at: .03, to: 1, dur: .65, ease: CG.E.open },     // frame-one pull-out
+      { at: 1.1, to: 1.25, dur: .64, ease: CG.E.push },  // slow lean-in while a point builds
+      { at: 2.2, to: 1, dur: .69, ease: CG.E.punch },    // quick release on the next phrase
+    ],
+  // Words: t text · at start (s) · d entrance length · in rise|slide|trail · k s(mall) l(ight caps) b(old) h(ero) · f fill
+  // Start each word where the one before it lands. base = baseline y.
+    lines: [
+      { base: 1061, left: 254, words: [{ t: "the frame", in: "slide", at: .75, d: .2 }] },
+      { base: 1170, left: 252, words: [{ t: "LEANS IN", k: "h", at: 1.1, d: .17 }] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  CG.scene.talk(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.dur);
+  window.__timelines["cg-speaker-punch"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

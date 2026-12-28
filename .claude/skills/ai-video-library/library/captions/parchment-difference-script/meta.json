@@ -1,0 +1,41 @@
+{
+  "id": "cap-parchment-difference-script",
+  "slug": "parchment-difference-script",
+  "title": "Difference-Blend Script & Stacked Sans",
+  "style": "kinetic-stack",
+  "motion": "Blur-to-sharp word un-focus with staggered Inter lines overlapping an Edwardian Script hero word in difference blend mode",
+  "where": "speaker",
+  "theme": "theme-style-parchment-lime",
+  "from": "Parchment Lime",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.25,
+  "palette": [
+    "#ffffff",
+    "#c9a86c",
+    "#cade00",
+    "#1e3a5f"
+  ],
+  "fonts": [
+    "Inter",
+    "Edwardian Script ITC"
+  ],
+  "bestFor": "Editorial talking-head reels over dark or denim shirts where white text in mix-blend-mode: difference naturally turns into luminous gold foil with zero drop shadows.",
+  "desc": "Tightly stacked Inter 700 lines overlapping a giant Edwardian Script hero word using mix-blend-mode: difference; each word un-blurs straight into sharpness with no slide or scale.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "script",
+    "difference",
+    "gold-foil",
+    "blur",
+    "editorial",
+    "talking-head",
+    "parchment-lime"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

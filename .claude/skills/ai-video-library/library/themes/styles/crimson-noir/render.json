@@ -1,0 +1,66 @@
+{
+ "accent": [
+  232,
+  21,
+  46
+ ],
+ "money": [
+  64,
+  214,
+  120
+ ],
+ "text": [
+  255,
+  255,
+  255
+ ],
+ "skew": 0,
+ "hero_accent": false,
+ "flash_in": true,
+ "glow": 1.0,
+ "room": {
+  "center": [
+   1.0,
+   0.995,
+   0.99
+  ],
+  "edge": [
+   0.915,
+   0.91,
+   0.905
+  ],
+  "light": true,
+  "text": [
+   232,
+   21,
+   46
+  ]
+ },
+ "grade": {
+  "bg_blur": 13,
+  "bg_gamma": 1.5,
+  "bg_exposure": 0.58,
+  "bg_sat": 1.05,
+  "bg_tint": [
+   0.8,
+   0.93,
+   1.06
+  ],
+  "bg_warm": [
+   1.5,
+   1.0,
+   0.62
+  ],
+  "fg_gamma": 1.12,
+  "fg_gain": 1.16,
+  "fg_sat": 0.9,
+  "fg_tint": [
+   0.985,
+   1.0,
+   0.965
+  ],
+  "falloff": 0.6,
+  "side": 0.22,
+  "vignette": 0.55
+ }
+}

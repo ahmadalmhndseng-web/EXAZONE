@@ -1,0 +1,38 @@
+{
+  "id": "cap-quiet-serif-line",
+  "slug": "quiet-serif-line",
+  "title": "Quiet serif line, one word at a time",
+  "style": "word-pop",
+  "motion": "Words of one short line rise 10 px and fade in exactly as they are spoken; the line keeps its place",
+  "where": "full",
+  "theme": "theme-style-match-cut",
+  "from": "Match Cut",
+  "channels": [
+    "all"
+  ],
+  "duration": 3.2,
+  "posterAt": 2.7,
+  "palette": [
+    "#fffbf2",
+    "#000000"
+  ],
+  "fonts": [
+    "Instrument Serif"
+  ],
+  "bestFor": "Deep, slow voices over very busy pictures: match cuts, space, nature, memory. The words must not fight the picture, so no colour, no box, no bounce. Lines of 2 to 5 words. Not for tips, tools or fast talkers, where the key word needs weight.",
+  "desc": "Instrument Serif Italic in warm white at 92 px, centred under the picture, with a soft black glow behind it. The width of the whole line is set from the start, so nothing jumps when the next word comes.",
+  "tags": [
+    "captions",
+    "serif",
+    "italic",
+    "quiet",
+    "cinematic",
+    "deep talk",
+    "philosophy",
+    "word-by-word",
+    "minimal",
+    "poetic"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

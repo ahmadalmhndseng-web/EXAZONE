@@ -1,0 +1,78 @@
+/// Red blood cells: one biconcave disc, and words filled with them.
+namespace bloodshot.transfusion
+
+/// The dimpled disc of a red blood cell, radius 1.
+priv fn cell_mesh(rings: u64, segments: u64) -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Profile3D> = []
+    for i in 0..(rings + 1) {
+        let a = -1.5707964 + 3.1415927 * i.to_f32() / rings.to_f32()
+        let r = std.f32.cos(a)
+        let q = r * r
+        let half = (0.13 + 0.66*q - 0.33*q*q) * std.f32.sin(a)
+        path.push(p(if i == 0 || i == rings { 0.0 } else { r }, half))
+    }
+    bloodshot.Mesh3D.lathe(path.view_of(), segments)
+}
+
+/// Fresh red: wet, glossy, a little light inside.
+priv fn flesh(shade: f32) -> bloodshot.Material3D {
+    bloodshot.Material3D {
+        albedo: v(0.34 + 0.26 * shade, 0.004 + 0.006 * shade, 0.012 + 0.010 * shade)
+        roughness: 0.30, base_ior: 1.45
+        clearcoat: 1.0, coat_roughness: 0.07, coat_ior: 1.5
+    }
+}
+
+priv fn side(ax: f32, ay: f32, bx: f32, by: f32, px: f32, py: f32) -> f32 {
+    (bx - ax) * (py - ay) - (by - ay) * (px - ax)
+}
+
+priv fn inside(tris: Vec<[f32; 6]>, x: f32, y: f32) -> bool {
+    for s in tris {
+        let a = side(s[0], s[1], s[2], s[3], x, y)
+        let b = side(s[2], s[3], s[4], s[5], x, y)
+        let c = side(s[4], s[5], s[0], s[1], x, y)
+        if (a >= 0.0 && b >= 0.0 && c >= 0.0) || (a <= 0.0 && b <= 0.0 && c <= 0.0) { return true }
+    }
+    false
+}
+
+/// Points that fill `text`, centred on the origin and `width` wide, in rows `gap` apart.
+priv fn fill_word(text: str, width: f32, gap: f32) -> Vec<bloodshot.V3> needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    let line = bloodshot.DisplayLine.shape(text, bloodshot.DisplayFace { slot: ANTON, size_pt: 100.0, squeeze: 0.68, tracking_em: 0.05 })?
+    let k = width / line.width_pt
+    let tris: Vec<[f32; 6]> = []
+    for q in line.layout.triangles {
+        let c = q.cluster.to_u64()
+        let left = line.cluster_mid_x(c) - line.layout.clusters[c].advance * 0.5 * line.up * 0.68 - line.width_pt * 0.5
+        let up = line.up
+        tris.push([
+            (left + q.ax * up * 0.68) * k, (-q.ay * up - line.cap_pt * 0.5) * k
+            (left + q.bx * up * 0.68) * k, (-q.by * up - line.cap_pt * 0.5) * k
+            (left + q.cx * up * 0.68) * k, (-q.cy * up - line.cap_pt * 0.5) * k
+        ])
+    }
+    let tall = line.cap_pt * k
+    let row = gap * 0.866
+    let rows = (tall / row).to_u64() + 2
+    let cols = (width / gap).to_u64() + 2
+    let inset = gap * 0.55
+    let out: Vec<bloodshot.V3> = []
+    for j in 0..rows {
+        for i in 0..cols {
+            let shift = if j % 2 == 0 { 0.0 } else { gap * 0.5 }
+            let x = i.to_f32() * gap + shift - width * 0.5
+            let y = j.to_f32() * row - tall * 0.5
+            // Stay a little inside the letter so round cells keep its holes open.
+            if inside(tris, x, y) && inside(tris, x - inset, y) && inside(tris, x + inset, y) { out.push(v(x, y, 0.0)) }
+        }
+    }
+    out
+}
+
+/// A cell of size `s` at `at`, tipped by random angles that drift with `spin`.
+priv fn cell_pose(i: u64, at: bloodshot.V3, s: f32, spin: f32, loose: f32) -> bloodshot.Transform3D {
+    let face = bloodshot.Transform3D { x: v(s, 0.0, 0.0), y: v(0.0, 0.0, s), z: v(0.0, -s, 0.0), origin: at }
+    let axis = v(spread(i, 3), spread(i, 4), 0.35 * spread(i, 5)).unit()
+    face.rotated_about(axis, (0.55 * spread(i, 6) + spin * (0.6 + rnd(i, 7))) * loose)
+}

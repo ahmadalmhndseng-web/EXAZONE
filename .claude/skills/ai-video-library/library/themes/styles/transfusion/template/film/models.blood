@@ -1,0 +1,155 @@
+/// Every object in the film, turned, swept or grown from numbers.
+namespace bloodshot.transfusion
+
+/// Teardrop resting on y = 0, two units tall.
+priv fn drop_mesh() -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.lathe([
+        p(0.0, 0.0), p(0.14, 0.012), p(0.27, 0.05), p(0.40, 0.118)
+        p(0.51, 0.21), p(0.60, 0.33), p(0.655, 0.46), p(0.68, 0.60)
+        p(0.675, 0.74), p(0.645, 0.88), p(0.595, 1.02), p(0.53, 1.16)
+        p(0.455, 1.30), p(0.375, 1.44), p(0.295, 1.57), p(0.22, 1.69)
+        p(0.152, 1.80), p(0.095, 1.89), p(0.048, 1.96), p(0.016, 1.995), p(0.0, 2.0)
+    ], 160)
+}
+
+/// The inside of a vessel, 90 units long, with soft folds.
+priv fn tube_mesh() -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Profile3D> = []
+    for i in 0..361 {
+        let y = i.to_f32() * 0.25
+        let r = 2.15 + 0.10 * std.f32.sin(y * 2.4) + 0.12 * std.f32.sin(y * 0.83 + 1.0) + 0.05 * std.f32.sin(y * 5.1)
+        path.push(p(r, y))
+    }
+    path.reverse()
+    bloodshot.Mesh3D.lathe(path.view_of(), 72)
+}
+
+/// A seamless round studio: flat floor that curls up into the wall.
+priv fn cove_mesh() -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Profile3D> = [p(18.0, 40.0), p(18.0, 20.0)]
+    for i in 0..25 {
+        let a = 1.5707964 * i.to_f32() / 24.0
+        path.push(p(12.0 + 6.0 * std.f32.cos(a), 6.0 - 6.0 * std.f32.sin(a)))
+    }
+    path.push(p(6.0, 0.0)); path.push(p(0.0, 0.0))
+    bloodshot.Mesh3D.lathe(path.view_of(), 120)
+}
+
+/// Ribbed tin bin, open at the top, 2.2 tall.
+priv fn can_mesh() -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Profile3D> = [p(0.0, 0.03), p(0.66, 0.03), p(0.70, 0.0), p(0.735, 0.03)]
+    for i in 0..85 {
+        let u = i.to_f32() / 84.0
+        let rib = std.f32.sin(u * 3.1415927 * 9.0)
+        path.push(p(0.74 + 0.16 * u + 0.022 * rib * rib, 0.08 + 2.02 * u))
+    }
+    path.push(p(0.945, 2.12)); path.push(p(0.965, 2.16)); path.push(p(0.945, 2.20)); path.push(p(0.90, 2.18))
+    path.push(p(0.88, 2.05)); path.push(p(0.72, 0.10)); path.push(p(0.0, 0.10))
+    bloodshot.Mesh3D.lathe(path.view_of(), 120)
+}
+
+priv fn lid_mesh() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D.lathe([
+        p(0.0, -0.02), p(0.98, -0.06), p(1.01, -0.04), p(1.01, 0.02), p(0.97, 0.05), p(0.80, 0.07)
+        p(0.78, 0.11), p(0.50, 0.17), p(0.24, 0.20), p(0.0, 0.21)
+    ], 96)
+    m.sweep([
+        bloodshot.section3d(v(-0.24, 0.17, 0.0), 0.035, 0.035), bloodshot.section3d(v(-0.22, 0.34, 0.0), 0.035, 0.035)
+        bloodshot.section3d(v(0.0, 0.41, 0.0), 0.035, 0.035), bloodshot.section3d(v(0.22, 0.34, 0.0), 0.035, 0.035)
+        bloodshot.section3d(v(0.24, 0.17, 0.0), 0.035, 0.035)
+    ], v(0.0, 0.0, 1.0), 14, 8)
+    m
+}
+
+/// Three-lobed knot, about 1.1 across the middle.
+priv fn knot_mesh() -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Sweep3D> = []
+    for i in 0..97 {
+        let a = std.f32.TAU * i.to_f32() / 96.0
+        let r = 0.72 + 0.30 * std.f32.cos(3.0 * a)
+        path.push(bloodshot.section3d(v(r * std.f32.cos(2.0 * a), r * std.f32.sin(2.0 * a), 0.42 * std.f32.sin(3.0 * a)), 0.20, 0.20))
+    }
+    let m = bloodshot.Mesh3D {}
+    m.sweep(path.view_of(), v(0.0, 0.0, 1.0), 28, 4)
+    m
+}
+
+/// White of the eye, open where the iris sits. Radius 1, facing +y before it is turned.
+priv const IRIS: f32 = 0.46
+
+priv fn globe_mesh() -> bloodshot.Mesh3D {
+    let path: Vec<bloodshot.Profile3D> = []
+    let last = std.f32.acos(IRIS)
+    for i in 0..61 {
+        let a = -1.5707964 + (last + 1.5707964) * i.to_f32() / 60.0
+        path.push(p(if i == 0 { 0.0 } else { std.f32.cos(a) }, std.f32.sin(a)))
+    }
+    path.push(p(IRIS - 0.004, std.f32.sin(last) - 0.05))
+    path.push(p(IRIS - 0.006, std.f32.sin(last) - 0.18))
+    path.push(p(0.0, std.f32.sin(last) - 0.20))
+    bloodshot.Mesh3D.lathe(path.view_of(), 144)
+}
+
+/// Clear bulge over the iris.
+priv fn cornea_mesh() -> bloodshot.Mesh3D {
+    let rim = std.f32.sin(std.f32.acos(IRIS))
+    let path: Vec<bloodshot.Profile3D> = []
+    for i in 0..25 {
+        let u = i.to_f32() / 24.0
+        let r = (IRIS + 0.012) * std.f32.cos(u * 1.5707964)
+        path.push(p(if i == 24 { 0.0 } else { r }, rim - 0.01 + 0.27 * std.f32.sin(u * 1.5707964)))
+    }
+    bloodshot.Mesh3D.lathe(path.view_of(), 96)
+}
+
+/// Thin red vessels that wander from the back of the eye towards the iris.
+priv fn vein_mesh() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    for i in 0..64 {
+        let around = std.f32.TAU * (i.to_f32() + 0.7 * rnd(i, 1)) / 64.0
+        let up = -0.85 + 0.5 * rnd(i, 2)
+        let climb = 0.075 + 0.035 * rnd(i, 3)
+        let path: Vec<bloodshot.Sweep3D> = []
+        let turn = around
+        let drift: f32 = 0.0
+        for k in 0..15 {
+            let u = k.to_f32() / 14.0
+            drift = 0.55 * drift + 0.075 * spread(i * 31 + k, 4)
+            turn += drift
+            up += climb * (1.0 - 0.25 * u)
+            let lat = std.num.min(up, 1.0)
+            let ring = std.f32.cos(lat)
+            let thick = (0.0125 - 0.0095 * u) * (0.7 + 0.8 * rnd(i, 5))
+            path.push(bloodshot.section3d(v(ring * std.f32.cos(turn), std.f32.sin(lat), ring * std.f32.sin(turn)), thick, thick))
+        }
+        m.sweep(path.view_of(), v(0.0, 1.0, 0.0), 7, 3)
+    }
+    m
+}
+
+priv fn build_film(mut g: bloodshot.Geometry3D) -> Film needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+    Film {
+        cell: g.add(cell_mesh(16, 28))
+        drop: g.add(drop_mesh())
+        card: g.add(bloodshot.Mesh3D.panel())
+        floor: g.add(bloodshot.Mesh3D.lathe([p(40.0, 0.0), p(12.0, 0.0), p(0.0, 0.0)], 96))
+        tube: g.add(tube_mesh())
+        can: g.add(can_mesh())
+        lid: g.add(lid_mesh())
+        cove: g.add(cove_mesh())
+        bar: g.add(bloodshot.Mesh3D.slab(v(1.0, 1.0, 1.0), 0.12))
+        globe: g.add(globe_mesh())
+        veins: g.add(vein_mesh())
+        cornea: g.add(cornea_mesh())
+        fibre: g.add(bloodshot.Mesh3D.sphere(1.0, 14))
+        disc: g.add(bloodshot.Mesh3D.lathe([p(1.0, 0.0), p(0.5, 0.0), p(0.0, 0.0)], 72))
+        limbus: g.add(bloodshot.Mesh3D.ring(IRIS - 0.035, IRIS + 0.015, 0.03, 0.012, 96))
+        ball: g.add(bloodshot.Mesh3D.sphere(1.0, 64))
+        knot: g.add(knot_mesh())
+        pad: g.add(bloodshot.Mesh3D.slab(v(1.0, 0.5, 1.0), 0.16))
+        press: set_all_type()?
+        word: fill_word("BLOOD", 2.10, 0.040)?
+        source: read_source()?
+        mono: bloodshot.exact_advance("0000000000", 100.0, ui.FACE_MONO) / 1000.0
+    }
+}

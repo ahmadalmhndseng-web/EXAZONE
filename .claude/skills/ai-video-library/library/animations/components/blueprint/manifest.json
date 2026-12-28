@@ -1,0 +1,158 @@
+{
+  "pack": "Blueprint",
+  "theme": "theme-style-blueprint",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "bp-draw-on-hook",
+      "title": "Part Draws Itself, Then Gets Measured",
+      "file": "bp-draw-on-hook.html",
+      "type": "hook",
+      "where": "full",
+      "duration": 3.2,
+      "posterAt": 2.4,
+      "status": "testing",
+      "whenToUse": "Opening shot for \"what's inside\" and \"how it works\" videos. Thin construction lines shoot across the sheet, the outline is drawn over them, the details fill in and a dimension measures it. The title is readable from the first half second.",
+      "tags": [
+        "hook",
+        "opening",
+        "line drawing",
+        "draw on",
+        "technical",
+        "measure",
+        "chip",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-exploded-layers",
+      "title": "Closed Part Lifts Apart into Layers",
+      "file": "bp-exploded-layers.html",
+      "type": "object",
+      "where": "full",
+      "duration": 3.6,
+      "posterAt": 2.9,
+      "status": "testing",
+      "whenToUse": "Name the parts of anything: a product, a tech stack, a team, a recipe. The closed part lifts apart along dashed guides, and each layer gets a leader line, a name and a short note. One layer is marked in yellow.",
+      "tags": [
+        "object",
+        "exploded view",
+        "layers",
+        "parts",
+        "isometric",
+        "3d",
+        "stack",
+        "anatomy",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-unit-count",
+      "title": "Big Number with a Square for Every Unit",
+      "file": "bp-unit-count.html",
+      "type": "number",
+      "where": "full",
+      "duration": 3.0,
+      "posterAt": 2.5,
+      "status": "testing",
+      "whenToUse": "Make a large number feel large. The number counts up while one square is hatched for every unit, so the size is seen as well as read. Works from about 20 to 120 units.",
+      "tags": [
+        "number",
+        "counter",
+        "stat",
+        "scale",
+        "grid",
+        "units",
+        "billion",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-detail-zoom",
+      "title": "Circled Spot Opens into a Round Detail",
+      "file": "bp-detail-zoom.html",
+      "type": "transition",
+      "where": "full",
+      "duration": 3.6,
+      "posterAt": 2.9,
+      "status": "testing",
+      "whenToUse": "Go from the whole thing to one small part of it. The pencil circles a spot, two lines fan out and the spot opens into a large round detail where a switch turns on and lets charges across.",
+      "tags": [
+        "transition",
+        "zoom",
+        "detail",
+        "magnify",
+        "switch",
+        "on off",
+        "close-up",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-wired-route",
+      "title": "One Dot Travels a Wired Process",
+      "file": "bp-wired-route.html",
+      "type": "list",
+      "where": "full",
+      "duration": 4.6,
+      "posterAt": 3.05,
+      "status": "testing",
+      "whenToUse": "Explain a process in three or four steps. The steps are wired together, a yellow dot travels the wire and each step lights while the dot is inside it. Turn on loop when the process repeats.",
+      "tags": [
+        "steps",
+        "process",
+        "flow",
+        "diagram",
+        "route",
+        "loop",
+        "how it works",
+        "list",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-measured-stacks",
+      "title": "Two Stacks Built to the Same Scale",
+      "file": "bp-measured-stacks.html",
+      "type": "compare",
+      "where": "full",
+      "duration": 3.4,
+      "posterAt": 3.2,
+      "status": "testing",
+      "whenToUse": "Compare two amounts honestly. Both stacks are built from the same slabs, dropped one at a time and measured. The pencil circles the winner and writes the difference.",
+      "tags": [
+        "comparison",
+        "versus",
+        "bars",
+        "chart",
+        "stack",
+        "before-after",
+        "numbers",
+        "blueprint"
+      ]
+    },
+    {
+      "slug": "bp-title-block-end",
+      "title": "Title Block Filled In as the Sign-Off",
+      "file": "bp-title-block-end.html",
+      "type": "ending",
+      "where": "full",
+      "duration": 3.0,
+      "posterAt": 2.7,
+      "status": "testing",
+      "whenToUse": "End card. The title block found in the corner of real drawings is ruled and filled in: next topic, your handle, sheet number and a handwritten call to action. Above it the next drawing waits as dashes.",
+      "tags": [
+        "ending",
+        "outro",
+        "cta",
+        "follow",
+        "end-card",
+        "title block",
+        "signature",
+        "blueprint"
+      ]
+    }
+  ]
+}

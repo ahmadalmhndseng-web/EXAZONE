@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Torn Label Strips Slapped On</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "BarlowC"; src: url("../../assets/fonts/barlow-condensed-700-normal.woff2"); font-weight: 700; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1918; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #1a1918; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: grayscale(1) contrast(1.22) brightness(.86); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(16,15,14,.1), rgba(16,15,14,0) 45%, rgba(16,15,14,.55)); }
+
+.strip { position: absolute; opacity: 0; filter: drop-shadow(0 14px 16px rgba(0,0,0,.45)); }
+.strip i { position: relative; display: block; padding: .06em .3em .1em; font: normal 700 100px/1 "BarlowC", sans-serif; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
+.strip i::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .3; mix-blend-mode: multiply; }
+.ink i { background: #141312; color: #f1eadb; }
+.paper i { background: #f1eadb; color: #141312; }
+.red i { background: #e2332a; color: #fff6e6; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="taped-labels" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+  <div id="cam" style="position:absolute;inset:0"><img class="photo" id="bg" src="../../themes/styles/lime-tv/assets/presenter-b-full.webp" alt="" /></div>
+  <div class="shade"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    // t text · at when spoken · x, y left top corner · size · rot tilt · tone ink | paper | red
+    sets: [
+      { out: 1.72, strips: [
+        { t: "nobody reads", at: 0.06, x: 130, y: 1118, size: 128, rot: -5, tone: "ink" },
+        { t: "the", at: 0.5, x: 700, y: 1236, size: 112, rot: 3, tone: "paper" },
+        { t: "fine print", at: 0.72, x: 118, y: 1362, size: 206, rot: -3, tone: "red" },
+      ] },
+      { out: 9, strips: [
+        { t: "so make it", at: 1.84, x: 170, y: 1132, size: 140, rot: 3.5, tone: "ink" },
+        { t: "huge", at: 2.3, x: 250, y: 1306, size: 290, rot: -4, tone: "red" },
+      ] },
+    ],
+  };
+  // Torn left and right ends, always the same for the same strip.
+  const rnd = (s) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const torn = (seed) => {
+    const r = rnd(seed), n = 9, a = [], b = [];
+    for (let k = 0; k <= n; k++) {
+      const y = ((k / n) * 100).toFixed(1);
+      b.push(`calc(100% - ${(r() * 15).toFixed(1)}px) ${y}%`);
+      a.unshift(`${(r() * 15).toFixed(1)}px ${y}%`);
+    }
+    return `polygon(${b.concat(a).join(",")})`;
+  };
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.03 }, { scale: 1.09, duration: CONFIG.duration, ease: "none" }, 0);
+
+  CONFIG.sets.forEach((s, si) => {
+    s.strips.forEach((c, i) => {
+      const el = document.createElement("div");
+      el.className = "strip " + c.tone;
+      el.style.cssText = `left:${c.x}px;top:${c.y}px;z-index:${i + 1}`;
+      el.innerHTML = `<i style="font-size:${c.size}px;clip-path:${torn(71 + si * 40 + i * 13)}">${c.t}</i>`;
+      document.getElementById("caps").appendChild(el);
+      tl.set(el, { opacity: 1 }, c.at);
+      tl.fromTo(el, { scale: 1.26, rotation: c.rot * -1.4 }, { scale: 1, rotation: c.rot, duration: .15, ease: "power3.in" }, c.at);
+      tl.fromTo("#cam", { y: 0, scale: 1 }, { y: 9, scale: 1.012, duration: .05, ease: "power2.out", immediateRender: false }, c.at + .15);
+      tl.to("#cam", { y: 0, scale: 1, duration: .2, ease: "power3.out" }, c.at + .2);
+      if (s.out < CONFIG.duration) {
+        tl.to(el, { y: 260 + i * 60, rotation: c.rot + (i % 2 ? 16 : -14), duration: .24, ease: "power3.in" }, s.out - .12 + i * .03);
+        tl.to(el, { opacity: 0, duration: .08 }, s.out + .04 + i * .03);
+      }
+    });
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["taped-labels"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

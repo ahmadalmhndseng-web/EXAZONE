@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Whiteboard: Two drawings side by side, one is circled</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+html, body { margin: 0; background: #e9eae5; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9eae5; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="wb-this-or-that" data-start="0" data-duration="5.6" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="engine/hands.js"></script><script src="engine/core.js"></script><script src="engine/people.js"></script><script src="engine/things.js"></script><script src="engine/stage.js"></script>
+<!-- pictures the engine loads by itself, named here so that a copy of this file brings them along: "engine/assets/pen.webp" "engine/assets/red.webp" "engine/assets/blue.webp" "engine/assets/green.webp" "engine/assets/hl.webp" "engine/assets/metal.webp" "engine/assets/push.webp" "engine/assets/erase.webp" "engine/assets/board-stucco.jpg" "engine/assets/board-clean.jpg" "engine/assets/board-grid.jpg" -->
+<script>
+// CONFIG: words, drawings and times (seconds). *stars* = red. Drawings are names from engine/things.js (robot, phone, mail, clock ...).
+// board: "stucco", "clean" or "grid". pace: drawing speed. Longer texts need a smaller size and a longer length.
+const CONFIG = {
+  board: "stucco", length: 5.6, pace: 1.2,
+  title: "Before bed",
+  left: { drawing: "phone", text: "scroll" },
+  right: { drawing: "book", text: "read" },
+  winner: "right",             // "left" or "right"
+};
+
+film({ board: CONFIG.board, pace: CONFIG.pace || 1, end: 0 });
+scene("", [
+  write(CONFIG.title, { id: "title", at: [540, 380], size: 128 }),
+  draw(CONFIG.left.drawing, { id: "left", at: [285, 850], size: 400 }),
+  write(CONFIG.left.text, { id: "leftWord", at: [285, 1190], size: 96, max: 440 }),
+  draw(CONFIG.right.drawing, { id: "right", at: [795, 850], size: 400, how: "push" }),
+  write(CONFIG.right.text, { id: "rightWord", at: [795, 1190], size: 96, max: 440 }),
+  strike(CONFIG.winner == "right" ? "left" : "right"),
+  circle(CONFIG.winner == "right" ? "rightWord" : "leftWord", { color: "green" }),
+], { len: CONFIG.length });
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d"), LEN = CONFIG.length;
+  let now = 0, ready = false;
+  const draw = (t) => { now = t; if (ready) render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: LEN, duration: LEN, ease: "none" }, 0);
+  window.__timelines["wb-this-or-that"] = tl;
+  load().then(() => { ready = true; draw(now); });
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

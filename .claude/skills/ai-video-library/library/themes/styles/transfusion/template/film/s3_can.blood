@@ -1,0 +1,74 @@
+/// 6 to 8 s. The garbage collector meets a drop of blood.
+namespace bloodshot.transfusion
+
+priv const CRUSH: f32 = 1.0
+
+/// Height left of the can.
+priv fn can_left(t: f32) -> f32 {
+    if t < CRUSH { 1.0 } else {
+        let d = t - CRUSH
+        0.10 + 0.90 * std.f32.exp(-30.0 * d) + 0.035 * std.f32.exp(-6.0 * d) * std.f32.sin(24.0 * d)
+    }
+}
+
+priv fn can_pose(t: f32) -> bloodshot.Transform3D {
+    let k = can_left(t)
+    let wide = 1.0 + 0.42 * (1.0 - k)
+    let nervous = if t > 0.45 && t < CRUSH { 0.018 * std.f32.sin(t * 70.0) } else { 0.0 }
+    sized(v(nervous, 0.0, 0.0), wide, k, wide)
+}
+
+priv fn hammer_pose(t: f32) -> bloodshot.Transform3D {
+    let u = ui.clamp01((t - 0.72) / (CRUSH - 0.72))
+    let y = if t < CRUSH { mixf(8.4, 2.2, u * u) } else { 2.4 * can_left(t) - 0.2 }
+    let d = std.num.max(t - CRUSH, 0.0)
+    let sy = if t < CRUSH { 1.12 } else { 1.0 - 0.40 * std.f32.exp(-4.2 * d) * std.f32.sin(15.0 * d + 0.5) }
+    let s = 1.55 / std.f32.sqrt(sy)
+    sized(v(0.0, y, 0.0), s, 1.55 * sy, s)
+}
+
+priv fn lid_pose(t: f32) -> bloodshot.Transform3D {
+    if t < CRUSH {
+        let hop = if t > 0.45 { 0.03 * std.f32.abs(std.f32.sin(t * 40.0)) } else { 0.0 }
+        return sized(v(0.0, 2.2 + hop, 0.0), 1.0, 1.0, 1.0)
+    }
+    let d = t - CRUSH
+    let s = 1.0 - std.f32.exp(-3.0 * d)
+    let at = v(2.3 * s, 2.2 + 5.2 * d - 5.6 * d * d, 4.2 * s)
+    sized(at, 1.0, 1.0, 1.0).rotated_about(v(0.5, 0.2, -0.8).unit(), 7.5 * d)
+}
+
+priv fn can_camera(t: f32) -> bloodshot.Camera3D {
+    let d = std.num.max(t - CRUSH, 0.0)
+    let shake = if t > CRUSH { 0.12 * std.f32.exp(-7.0 * d) * std.f32.sin(55.0 * d) } else { 0.0 }
+    let a = 0.38 - 0.22 * t
+    let z = pick(11.6, 8.8) - 0.7 * t
+    let level = pick(2.75, 1.72)
+    aside(look(v(std.f32.sin(a) * z, level + 0.25 + shake, std.f32.cos(a) * z), v(0.0, level + shake, 0.0), z, 6.0), pick(0.0, -1.85))
+}
+
+priv fn garbage(r: Film, mut stage: bloodshot.Stage, t: f32, words: bool) {
+    let dt = stage.shutter_s
+    roll(mut stage, can_camera(t), can_camera(t + dt), v(0.95, 0.89, 0.84))
+    stage.scene3d.instance(r.cove, bloodshot.Transform3D {}, bloodshot.Material3D { albedo: v(0.80, 0.74, 0.68), roughness: 0.75 })
+    let tin = bloodshot.Material3D { albedo: v(0.42, 0.43, 0.45), metallic: 1.0, roughness: 0.27 }
+    put(mut stage, r.can, can_pose(t), can_pose(t + dt), tin)
+    put(mut stage, r.lid, lid_pose(t), lid_pose(t + dt), tin)
+    if t > 0.7 {
+        put(mut stage, r.drop, hammer_pose(t), hammer_pose(t + dt), bloodshot.Material3D {
+            albedo: v(0.60, 0.006, 0.016), roughness: 0.2, clearcoat: 1.0, coat_roughness: 0.03, coat_ior: 1.5
+        })
+    }
+    stage.scene3d.area_light(r.card, v(-5.5, 8.0, 5.0), v(0.0, 1.0, 0.0), UP, 2.6, 3.6, v(430.0, 405.0, 380.0))
+    if words {
+        let ink = ui.Color.srgb(28u8, 14u8, 14u8, 1.0)
+        if t < CRUSH {
+            slam(r.press, mut stage, "Garbage", Line { x: pick(44.0, 72.0), y: pick(150.0, 254.0), align: 0.0, ink, scale: pick(1.0, 1.25) }, t, 0.0)
+            slam(r.press, mut stage, "collector?", Line { x: pick(44.0, 72.0), y: pick(214.0, 332.0), align: 0.0, ink, scale: pick(1.0, 1.25) }, t, 0.08)
+        } else {
+            slam(r.press, mut stage, "Not needed.", Line { x: pick(44.0, 72.0), y: pick(150.0, 278.0), align: 0.0, scale: pick(1.0, 1.25), ink: ui.Color.srgb(196u8, 8u8, 22u8, 1.0) }, t, CRUSH)
+            slam(r.press, mut stage, "Memory is checked before it runs.", Line { x: pick(46.0, 75.0), y: pick(192.0, 326.0), align: 0.0, ink }, t, CRUSH + 0.2)
+        }
+    }
+    grade(mut stage, 0.10)
+}

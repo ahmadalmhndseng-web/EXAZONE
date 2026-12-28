@@ -1,0 +1,38 @@
+{
+  "id": "cap-cobalt-gradient-rise",
+  "slug": "cobalt-gradient-rise",
+  "title": "Gradient Rise Caption",
+  "style": "kinetic-stack",
+  "motion": "Straight 50px vertical rise with dead landing on blue gradient caps",
+  "where": "speaker",
+  "theme": "theme-style-cobalt-grid",
+  "from": "Cobalt Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 2.6,
+  "posterAt": 1.6,
+  "palette": [
+    "#62deff",
+    "#1c8ffc",
+    "#ffffff",
+    "#0b1a2e"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Opening claim or any line with one blue hero phrase over the speaker. Caps rise 50px in a straight line and land dead. Two stacked caps lines at most; use the letter trail for connective words.",
+  "desc": "Opening claim or any line with one blue hero phrase over the speaker. Caps rise 50px in a straight line and land dead. Two stacked caps lines at most; use the letter trail for connective words.",
+  "tags": [
+    "captions",
+    "cobalt-grid",
+    "gradient",
+    "hook",
+    "kinetic-stack",
+    "talking-head",
+    "typography"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

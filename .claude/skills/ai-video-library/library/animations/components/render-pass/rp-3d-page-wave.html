@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — 3D 540-Page Scanning Wave</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/render-pass/theme.css" />
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="rp-3d-page-wave" data-start="0" data-duration="3.4" data-fps="30" data-width="1080" data-height="1920">
+  <img class="rp-full" src="../../../themes/styles/render-pass/assets/dusk-bg.webp" style="filter:brightness(1.1) saturate(1.1)" alt="" />
+  <div class="rp-layer" style="left:0;top:620px;width:1080px;height:1300px;background:linear-gradient(transparent,#2b1b12 16%)"></div>
+  <canvas id="c3d" class="rp-full" width="1080" height="1920"></canvas>
+  <div class="rp-head"></div>
+  <div class="rp-foot"></div>
+  <div class="rp-big" style="left:66px;top:250px;font-size:320px"><span id="ct">0</span>%</div>
+  <div id="sub" class="rp-sm" style="left:74px;top:566px;font-size:44px;font-weight:800;letter-spacing:-0.03em"></div>
+  <div id="card" class="rp-card" style="left:72px;top:1190px;width:580px;padding:24px 32px">
+    <div id="cTitle" style="font-size:42px;font-weight:800;letter-spacing:-0.03em"></div>
+    <div id="cNote" style="font-size:29px;opacity:.82;margin-top:6px"></div>
+  </div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/render-pass/assets/scenes3d.bundle.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    targetPct: 94,
+    pages: 540,
+    cols: 18,
+    accent: "#ff8a3c",
+    subtitle: "of planted errors caught\nacross 540 company pages",
+    cardTitle: "Previous version: 65%",
+    cardNote: "Independent long-context benchmark"
+  };
+
+  document.getElementById("sub").innerHTML = CONFIG.subtitle.replace(/\n/g, "<br>");
+  document.getElementById("cTitle").textContent = CONFIG.cardTitle;
+  document.getElementById("cNote").textContent = CONFIG.cardNote;
+
+  RP3D.init({ pages: { pages: CONFIG.pages, cols: CONFIG.cols, accent: CONFIG.accent } });
+  const ctx = document.getElementById("c3d").getContext("2d");
+  const ct = document.getElementById("ct");
+  const state = { p: 0, pct: 0 };
+
+  function render3D() {
+    RP3D.draw("pages", state.p, ctx, 2);
+    ct.textContent = String(Math.round(state.pct));
+  }
+
+  const tl = gsap.timeline({ paused: true, onUpdate: render3D });
+  tl.fromTo(state, { p: 0 }, { p: 1, duration: CONFIG.duration, ease: "none" }, 0);
+  tl.fromTo(state, { pct: 0 }, { pct: CONFIG.targetPct, duration: 1.45, ease: "power3.out" }, 0.15);
+  tl.fromTo("#sub", { y: 44, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "power3.out" }, 0.85);
+  tl.fromTo("#card", { y: 54, opacity: 0, filter: "blur(12px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.2)" }, 1.45);
+  render3D();
+
+  window.__timelines["rp-3d-page-wave"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

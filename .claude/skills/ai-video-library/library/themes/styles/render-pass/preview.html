@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — Theme Showcase</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  .sc { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; visibility: hidden; }
+  .tile-cell { position: absolute; width: 181px; height: 176px; background-size: 1080px 1920px; }
+  .seam { position: absolute; top: -40px; width: 7px; height: 2000px; background: var(--rp-accent); box-shadow: 0 0 24px rgba(255,122,43,.85); pointer-events: none; }
+  .legend { position: absolute; left: 74px; top: 262px; display: flex; gap: 20px; align-items: center; font-size: 50px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
+  .sw { display: inline-block; width: 42px; height: 42px; border-radius: 10px; }
+  .bar-num { position: absolute; width: 150px; text-align: center; font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 12px 32px rgba(0,0,0,.6); }
+  .eq-sign { position: absolute; left: 460px; top: 366px; width: 160px; height: 96px; border-top: 28px solid var(--rp-cream); border-bottom: 28px solid var(--rp-cream); }
+  .day-row { position: absolute; left: 166px; top: 254px; display: flex; gap: 16px; }
+  .day-pip { width: 92px; height: 80px; border-radius: 18px; background: var(--rp-accent); color: var(--rp-ink); font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="theme-style-render-pass" data-start="0" data-duration="15.6" data-fps="30" data-width="1080" data-height="1920">
+
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- Beat 1 (0.0 - 2.6s): Wireframe tile resolve behind speaker -->
+  <section class="sc" id="s1">
+    <img class="rp-full" src="assets/presenter-a-room.webp" style="filter:saturate(.92) brightness(.88)" alt="" />
+    <div id="gridOpen" class="rp-layer" style="inset:0"></div>
+    <div class="rp-lab" style="left:368px;top:252px">NEW RELEASE</div>
+    <div id="s1Hero" class="rp-big" style="left:70px;top:350px;width:940px;text-align:center;font-size:138px">RENDER PASS</div>
+    <img class="rp-full" src="assets/presenter-a.webp" alt="" />
+    <div class="rp-foot"></div>
+    <div class="rp-cap" style="top:1398px">Wireframe dissolves into <b>full colour</b></div>
+  </section>
+
+  <!-- Beat 2 (2.6 - 5.2s): 3-stage diagonal render-pass wipe -->
+  <section class="sc" id="s2">
+    <img class="rp-full" src="assets/prop-final.webp" alt="" />
+    <div id="wClay" class="rp-full"><img class="rp-full" src="assets/prop-clay.webp" alt="" /></div>
+    <div id="wWire" class="rp-full"><img class="rp-full" src="assets/prop-wire.webp" alt="" /></div>
+    <div id="sm2" class="seam"></div>
+    <div id="sm1" class="seam"></div>
+    <div class="rp-head"></div><div class="rp-foot"></div>
+    <div id="s2Hero" class="rp-big" style="left:70px;top:270px;width:940px;text-align:center;font-size:184px">3 PASSES</div>
+    <div class="rp-sm" style="left:74px;top:526px;font-size:40px;font-weight:800">Mesh → Clay → Final Render</div>
+    <div class="rp-cap" style="top:1398px">One frame sweeps <b>wireframe to final</b></div>
+  </section>
+
+  <!-- Beat 3 (5.2 - 7.8s): 3D clay-vs-gloss benchmark bars -->
+  <section class="sc" id="s3">
+    <img class="rp-full" src="assets/dusk-bg.webp" alt="" />
+    <div class="rp-head"></div>
+    <canvas id="cBars" class="rp-full" width="1080" height="1920"></canvas>
+    <div class="legend"><i class="sw" style="background:var(--rp-accent)"></i>New Engine <i class="sw" style="background:var(--rp-clay);margin-left:18px"></i>Rival</div>
+    <div id="barNums" class="rp-layer" style="inset:0"></div>
+    <div class="rp-sm" style="left:84px;top:1172px;width:250px;text-align:center">Code<br>Bench</div>
+    <div class="rp-sm" style="left:356px;top:1172px;width:250px;text-align:center">Agent<br>Tasks</div>
+    <div class="rp-sm" style="left:628px;top:1172px;width:250px;text-align:center">Index<br>Score</div>
+    <div class="rp-foot"></div>
+    <div class="rp-cap" style="top:1398px">Glossy accent beats <b>matte clay rival</b></div>
+  </section>
+
+  <!-- Beat 4 (7.8 - 10.4s): 3D cost-fraction cubes -->
+  <section class="sc" id="s4">
+    <img class="rp-full" src="assets/dusk-bg.webp" alt="" />
+    <div class="rp-head"></div>
+    <canvas id="cCubes" class="rp-full" width="1080" height="1920"></canvas>
+    <div class="rp-sm" style="left:72px;top:262px;font-size:54px;font-weight:800;letter-spacing:-0.035em">Same score, 1/3 the cost</div>
+    <div id="s4Frac" class="rp-big" style="left:525px;top:500px;width:330px;text-align:center;font-size:320px">⅓</div>
+    <div class="rp-sm" style="left:100px;top:1262px;width:360px;text-align:center">Legacy Stack<br>3× cost</div>
+    <div class="rp-sm" style="left:512px;top:1262px;width:350px;text-align:center">New Engine<br>1× cost</div>
+    <div class="rp-foot"></div>
+    <div class="rp-cap" style="top:1398px">Wireframe shows what you <b>don't pay</b></div>
+  </section>
+
+  <!-- Beat 5 (10.4 - 13.0s): Swinging equal price tags behind speaker -->
+  <section class="sc" id="s5">
+    <img class="rp-full" src="assets/presenter-b-room.webp" style="filter:saturate(.9) brightness(.84)" alt="" />
+    <div class="rp-lab" style="left:336px;top:248px">SAME PRICE</div>
+    <div class="eq-sign"></div>
+    <div id="tL" class="rp-tag" style="left:64px;top:470px"><div style="font-size:36px;font-weight:800">v4</div><div style="font-size:50px;font-weight:800;line-height:1.2;margin-top:10px">$4 in<br>$20 out</div></div>
+    <div id="tR" class="rp-tag" style="left:772px;top:470px"><div style="font-size:36px;font-weight:800">v5</div><div style="font-size:50px;font-weight:800;line-height:1.2;margin-top:10px">$4 in<br>$20 out</div></div>
+    <img class="rp-full" src="assets/presenter-b.webp" alt="" />
+    <div class="rp-foot"></div>
+    <div class="rp-cap" style="top:1398px">Same pricing, <b>bigger leap</b></div>
+  </section>
+
+  <!-- Beat 6 (13.0 - 15.6s): Morning relight + wireframe loop outro -->
+  <section class="sc" id="s6">
+    <img class="rp-full" src="assets/presenter-a-room.webp" style="filter:brightness(1.02) saturate(1.1) sepia(.12)" alt="" />
+    <div id="gridClose" class="rp-layer" style="inset:0"></div>
+    <div class="day-row" id="s6Days"></div>
+    <div id="s6Hero" class="rp-big" style="left:70px;top:352px;width:940px;text-align:center;font-size:210px">FOLLOW</div>
+    <img class="rp-full" src="assets/presenter-a.webp" alt="" />
+    <div class="rp-foot"></div>
+    <div class="rp-cap" style="top:1398px">Loops cleanly back to <b>wireframe</b></div>
+  </section>
+
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="assets/scenes3d.bundle.js"></script>
+<script>
+(function () {
+  function fillGrid(hostId, wireUrl) {
+    const host = document.getElementById(hostId), out = [];
+    for (let r = 0; r < 11; r++) {
+      for (let c = 0; c < 6; c++) {
+        const k = Math.hypot(c - 3.6, r - 4.2) + ((c * 7 + r * 5) % 4) * 0.42;
+        const el = document.createElement("div");
+        el.className = "tile-cell";
+        el.style.cssText = `left:${c * 180}px;top:${r * 175}px;background-image:url(${wireUrl});background-position:-${c * 180}px -${r * 175}px`;
+        host.appendChild(el);
+        out.push({ el, k });
+      }
+    }
+    return out;
+  }
+
+  const openCells = fillGrid("gridOpen", "assets/presenter-a-wire.webp");
+  const closeCells = fillGrid("gridClose", "assets/presenter-a-wire.webp");
+  "MTWTFSS".split("").forEach(d => {
+    const p = document.createElement("div"); p.className = "day-pip"; p.textContent = d;
+    document.getElementById("s6Days").appendChild(p);
+  });
+
+  RP3D.init({
+    bars: { pairs: [[57.6, 44.1], [73.0, 67.3], [65, 61]], accent: "#ff6a1a", clay: "#b9b3aa" },
+    cubes: { rivalCount: 3, heroCount: 1, accent: "#ff6a1a", clay: "#b9b3aa" }
+  });
+  const bCtx = document.getElementById("cBars").getContext("2d");
+  const cCtx = document.getElementById("cCubes").getContext("2d");
+  const barNums = document.getElementById("barNums");
+
+  const st = { a: 1280, b: 1280, bp: 0, cp: 0 };
+  const ang = Math.atan(240 / 1920);
+  const clip = x => `polygon(0 0, ${x + 120}px 0, ${x - 120}px 1920px, 0 1920px)`;
+
+  function sync() {
+    document.getElementById("wWire").style.clipPath = clip(st.a);
+    document.getElementById("wClay").style.clipPath = clip(st.b);
+    document.getElementById("sm1").style.transform = `translateX(${st.a - 4}px) rotate(${ang}rad)`;
+    document.getElementById("sm2").style.transform = `translateX(${st.b - 4}px) rotate(${ang}rad)`;
+    if (st.bp > 0.001) {
+      const pts = RP3D.draw("bars", st.bp, bCtx, 1);
+      barNums.innerHTML = pts.map((p, j) =>
+        `<div class="bar-num" style="left:${p.x - 75}px;top:${p.y - 74}px;font-size:${j % 2 ? 40 : 56}px;opacity:${p.k};color:${j % 2 ? 'var(--rp-cream)' : 'var(--rp-accent)'}">${(p.n * p.k).toFixed(j > 3 ? 0 : 1)}</div>`
+      ).join("");
+    }
+    if (st.cp > 0.001) RP3D.draw("cubes", st.cp, cCtx, 1);
+  }
+
+  const beats = [[0, 2.6], [2.6, 5.2], [5.2, 7.8], [7.8, 10.4], [10.4, 13.0], [13.0, 15.6]];
+  const tl = gsap.timeline({ paused: true, onUpdate: sync });
+
+  beats.forEach(([a, e], i) => {
+    const el = document.getElementById("s" + (i + 1));
+    tl.set(el, { visibility: "visible", zIndex: i }, Math.max(0, a - (i ? 0.12 : 0)));
+    if (i < 5) tl.set(el, { visibility: "hidden" }, e + 0.12);
+    if (i) tl.fromTo(el, { opacity: 0, scale: 1.24, filter: "blur(20px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, a - 0.12);
+    if (i < 5) tl.to(el, { scale: 1.14, filter: "blur(14px)", duration: 0.24, ease: "power2.in" }, e - 0.12);
+  });
+
+  // Beat 1
+  openCells.forEach(({ el, k }) => tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.3 + k * 0.18));
+  tl.fromTo("#s1Hero", { y: 60, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.3)" }, 0.1);
+
+  // Beat 2
+  tl.set(st, { a: 1280, b: 1280 }, 2.5);
+  tl.to(st, { a: 410, b: 560, duration: 1.6, ease: "power2.inOut" }, 2.75);
+  tl.to(st, { a: -240, b: -240, duration: 0.65, ease: "power2.in" }, 4.45);
+  tl.fromTo("#s2Hero", { y: 60, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.3)" }, 3.3);
+
+  // Beat 3
+  tl.fromTo(st, { bp: 0.01 }, { bp: 1, duration: 2.6, ease: "none" }, 5.2);
+
+  // Beat 4
+  tl.fromTo(st, { cp: 0.01 }, { cp: 1, duration: 2.6, ease: "none" }, 7.8);
+  tl.fromTo("#s4Frac", { y: 64, opacity: 0, filter: "blur(16px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.3)" }, 9.35);
+
+  // Beat 5
+  tl.fromTo("#tL", { rotate: -26, opacity: 0 }, { rotate: 0, opacity: 1, duration: 1.4, ease: "elastic.out(1, 0.42)" }, 10.6);
+  tl.fromTo("#tR", { rotate: 24, opacity: 0 }, { rotate: 0, opacity: 1, duration: 1.4, ease: "elastic.out(1, 0.42)" }, 10.75);
+
+  // Beat 6
+  tl.fromTo("#s6Days .day-pip", { scale: 0 }, { scale: 1, duration: 0.25, stagger: 0.06, ease: "back.out(1.8)" }, 13.15);
+  tl.fromTo("#s6Hero", { y: 60, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "back.out(1.3)" }, 13.45);
+  closeCells.forEach(({ el, k }) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.16 }, Math.min(15.4, 15.5 - k * 0.2)));
+
+  tl.set({}, {}, 15.6);
+  sync();
+  window.__timelines["theme-style-render-pass"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

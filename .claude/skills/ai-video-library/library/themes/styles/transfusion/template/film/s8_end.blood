@@ -1,0 +1,119 @@
+/// 20 to 28 s. A fast recap, the reveal, and the end card that falls back into frame one.
+namespace bloodshot.transfusion
+
+/// Eight shots, a quarter second each.
+priv fn recap(r: Film, mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
+    let k = std.num.min((t / 0.25).to_u64(), 7)
+    let u = t - k.to_f32() * 0.25
+    let word = match k {
+        0 => { studio(r, mut pv, mut stage, 1.62 + u * 1.4, false); "3D" }
+        1 => { eye(r, mut stage, 2.44 + u * 0.8, false); "LIGHT" }
+        2 => { fall(r, mut stage, 1.04 + u * 0.8, false); "PHYSICS" }
+        3 => { fall(r, mut stage, 3.58 + u * 0.9, false); "TYPE" }
+        4 => { vessel(r, mut stage, 1.1 + u * 1.6, false); "MOTION" }
+        5 => { pads(r, mut pv, mut stage, 0.98 + u, 1.0, false); "SOUND" }
+        6 => { lines(r, mut pv, mut stage, 0.98 + u, false); "CUTS" }
+        _ => { studio(r, mut pv, mut stage, 2.55 + u * 1.8, false); "CODE" }
+    }
+    say(r.press, mut stage, word, Line { y: pick(540.0, 336.0), scale: 1.0 + 0.07 * std.f32.exp(-16.0 * u) })
+}
+
+/// The film's own source, scrolling, with the lines counted as they pass.
+priv fn reveal(r: Film, mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32) {
+    sheet(mut pv, "night", night())
+    if t < 0.5 { slam(r.press, mut stage, "No camera.", Line { y: pick(500.0, 292.0), scale: pick(1.0, 1.25) }, t, 0.0); return }
+    if t < 1.0 { slam(r.press, mut stage, "No footage.", Line { y: pick(500.0, 292.0), scale: pick(1.0, 1.25) }, t, 0.5); return }
+    let total = r.source.len().to_f32()
+    let u = in_out(part(t, 1.0, 1.45))
+    let step = pick(15.0, 17.0)
+    let top = u * (total - pick(60.0, 29.0))
+    let first = top.to_u64()
+    let slide = top - first.to_f32()
+    let dim = 0.86 * (1.0 - 0.72 * in_out(part(t, 2.05, 0.3)))
+    for i in 0..65 {
+        let n = first + i
+        if n < r.source.len() && r.source[n].len() > 0 {
+            let y = (i.to_f32() - slide) * step - 4.0
+            if y >= 0.0 {
+                let ink = if r.source[n].starts_with("///") { ash() } else if r.source[n].starts_with("p") || r.source[n].starts_with("name") { red() } else { bone() }
+                code(mut pv, mut stage, "src${i}", r.source[n], pick(20.0, 48.0), y, pick(10.5, 12.0), ui.Color { a: dim, ..ink })
+            }
+        }
+    }
+    // Counted once a frame, so the digits stay sharp.
+    let frame = std.f32.floor(t * 30.0 + 0.5) / 30.0
+    let seen = (total * ui.clamp01(in_out(part(frame, 1.0, 1.45)) * 1.02)).to_u64()
+    bloodshot.draw_panel_spec(mut pv, "plate", ui.Rect { x: 0.0, y: pick(352.0, 145.0), w: W, h: 250.0 }, bloodshot.PanelSpec { fill: ui.Color { a: 0.88, ..night() } })
+    stage.layer_begin(pv, bloodshot.gpu.LayerTransform {})
+    slam(r.press, mut stage, "This whole film is", Line { y: pick(412.0, 205.0) }, t, 1.0)
+    digits(r, mut stage, seen, W * 0.5, pick(528.0, 321.0))
+    slam(r.press, mut stage, "lines of Blood.", Line { y: pick(578.0, 371.0) }, t, 1.1)
+    stage.layer_end(pv)
+}
+
+/// A number set in the poster face, centred on `x`.
+priv fn digits(r: Film, mut stage: bloodshot.Stage, n: u64, x: f32, y: f32) {
+    let text = if n >= 1000 { "${n / 1000},${(n % 1000) / 100}${(n % 100) / 10}${n % 10}" } else { "${n}" }
+    let width: f32 = 0.0
+    for i in 0..text.len() { width += if text.byte(i) == ',' { 26.0 } else { 58.0 } }
+    let at = x - width * 0.5
+    for i in 0..text.len() {
+        let w = if text.byte(i) == ',' { 26.0 } else { 58.0 }
+        say(r.press, mut stage, text[i..i + 1], Line { x: at + w * 0.5, y })
+        at += w
+    }
+}
+
+/// The word, then every cell pours into the drop that opens the film.
+priv fn finale_pose(r: Film, i: u64, t: f32) -> bloodshot.Transform3D {
+    let start = 2.18 + 0.24 * rnd(i, 61)
+    let u = in_out(part(t, start, 0.36))
+    let q = r.word[i]
+    let gather = part(t, 0.0, 0.42 + 0.2 * rnd(i, 62))
+    let far = v(3.4 * spread(i, 63), 2.6 + 3.2 * spread(i, 64), 3.0 * spread(i, 65))
+    let home = v(q.x + pick(0.0, -1.955), q.y + pick(2.95, 2.29), 0.045 * spread(i, 9))
+    let a = std.f32.TAU * rnd(i, 66)
+    let core = v(0.42 * rnd(i, 67) * std.f32.cos(a), 1.84 + 0.5 * spread(i, 68), 0.42 * rnd(i, 67) * std.f32.sin(a))
+    let at = far.lerp(home, out_expo(gather)).lerp(core, u)
+    cell_pose(i, at, mixf(0.034, 0.075, u), 0.5 * t + 2.0 * u, mixf(0.5, 2.0, u))
+}
+
+priv fn end_card(r: Film, mut stage: bloodshot.Stage, t: f32) {
+    let dt = stage.shutter_s
+    let home = fall_camera(0.0)
+    let u = in_out(part(t, 2.0, 0.8))
+    let hold = if WIDE { look(v(-0.12 + 0.05 * t, 1.90, 6.84), v(0.0, 1.90, 0.0), 6.84, 4.0) } else { look(v(-0.5 + 0.18 * t, 2.35, 7.7), v(0.0, 2.35, 0.0), 7.7, 4.0) }
+    let cam = bloodshot.Camera3D {
+        eye: hold.eye.lerp(home.eye, u), target: hold.target.lerp(home.target, u)
+        focus_distance: mixf(hold.focus_distance, home.focus_distance, u)
+        ..home
+    }
+    roll(mut stage, cam, cam, v(0.016, 0.006, 0.008))
+    let whole = part(t, 2.52, 0.20)
+    if whole < 1.0 {
+        for i in 0..r.word.len() { put(mut stage, r.cell, finale_pose(r, i, t), finale_pose(r, i, t + dt), flesh(rnd(i, 1))) }
+    }
+    if whole > 0.0 {
+        let s = std.num.max(pop(whole * 0.9) / pop(0.9), 0.02)
+        let d = drop_pose(0.0)
+        let pose = bloodshot.Transform3D { x: d.x.mul(s), y: d.y.mul(s), z: d.z.mul(s), origin: d.origin.add(v(0.0, 0.62 * (1.0 - s), 0.0)) }
+        stage.scene3d.instance(r.drop, pose, bloodshot.Material3D {
+            albedo: v(0.55, 0.006, 0.018), roughness: 0.2, clearcoat: 1.0, coat_roughness: 0.03, coat_ior: 1.5
+        })
+    }
+    stage.scene3d.instance(r.floor, bloodshot.Transform3D {}, wet_floor())
+    let aim = v(0.0, 1.9, 0.0)
+    stage.scene3d.area_light(r.card, v(-4.4, 6.2, 4.2), aim, UP, 1.7, 4.4, v(230.0, 205.0, 190.0))
+    stage.scene3d.area_light(r.card, v(3.8, 3.2, -2.6), aim, UP, 1.0, 4.2, v(260.0, 28.0, 30.0))
+    stage.scene3d.area_light(r.card, v(3.6, 1.8, 5.0), aim, UP, 1.0, 2.6, v(210.0, 150.0, 136.0).lerp(v(46.0, 20.0, 18.0), in_out(part(t, 2.2, 0.5))))
+    let away = 1.0 - part(t, 2.12, 0.14)
+    let left = pick(270.0, 210.0)
+    let right = pick(270.0, 660.0)
+    slam(r.press, mut stage, "the language", Line { x: left, y: pick(514.0, 334.0), alpha: away }, t, 0.3)
+    slam(r.press, mut stage, if WIDE { "BLOODSHOT lockup" } else { "BLOODSHOT" }, Line { x: right, y: pick(664.0, 292.0), alpha: away }, t, 0.5)
+    slam(r.press, mut stage, "the film studio", Line { x: right, y: pick(710.0, 334.0), alpha: away }, t, 0.7)
+    slam(r.press, mut stage, "Free. Open source. Very early.", Line { y: pick(784.0, 424.0), alpha: away }, t, 0.9)
+    slam(r.press, mut stage, "github.com/anomalyco", Line { y: pick(820.0, 458.0), alpha: away }, t, 1.0)
+    slam(r.press, mut stage, "Unofficial fan film", Line { y: pick(854.0, 490.0), alpha: away, ink: ash() }, t, 1.1)
+    grade(mut stage, 0.22)
+}

@@ -1,0 +1,35 @@
+{
+  "id": "cap-amber-skewed-glow",
+  "slug": "amber-skewed-glow",
+  "title": "Dual-Weight Skewed Glow Captions",
+  "style": "kinetic-stack",
+  "motion": "Blur-in word pop with scale settle on skewed amber hero words",
+  "where": "speaker",
+  "theme": "theme-style-amber-studio",
+  "from": "Amber Studio",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.6,
+  "posterAt": 2.85,
+  "palette": [
+    "#ffffff",
+    "#ff8a1f",
+    "#0d0906"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Word-timed talking-head captions with white Inter 650 setup + skewed glowing amber punch words.",
+  "desc": "Word-timed talking-head captions with white Inter 650 setup + skewed glowing amber punch words.",
+  "tags": [
+    "amber-studio",
+    "captions",
+    "kinetic",
+    "kinetic-stack",
+    "typography"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

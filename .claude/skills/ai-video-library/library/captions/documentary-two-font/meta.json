@@ -1,0 +1,41 @@
+{
+  "id": "cap-documentary-two-font",
+  "slug": "documentary-two-font",
+  "title": "Two-Font Captions, Word by Word",
+  "style": "word-pop",
+  "motion": "Italic serif filler words slide up while bold sans key words pop in word by word",
+  "where": "speaker",
+  "theme": "theme-style-warm-documentary",
+  "from": "Warm Documentary",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.45,
+  "palette": [
+    "#ffffff",
+    "#ff6b2b",
+    "#111111"
+  ],
+  "fonts": [
+    "Instrument Serif",
+    "Inter"
+  ],
+  "bestFor": "Captions over any footage or speaker. Filler words in italic serif slide up, the words that matter pop in bold sans. Two to four words at a time; give each word its real voice time. Not for long sentences that must stay on screen.",
+  "desc": "Captions over any footage or speaker. Filler words in italic serif slide up, the words that matter pop in bold sans. Two to four words at a time; give each word its real voice time. Not for long sentences that must stay on screen.",
+  "tags": [
+    "captions",
+    "documentary",
+    "kinetic",
+    "orange",
+    "serif",
+    "two-font",
+    "warm",
+    "warm-documentary",
+    "word-by-word",
+    "word-pop"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

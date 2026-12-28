@@ -1,0 +1,40 @@
+{
+  "id": "starter-transfusion-16x9",
+  "slug": "transfusion-16x9",
+  "title": "Transfusion Launch Film",
+  "file": "index.html",
+  "poster": "poster.jpg",
+  "duration": 28,
+  "posterAt": 12.6,
+  "audio": true,
+  "theme": "theme-style-transfusion",
+  "bestFor": "Launch films with no voice for a programming language, developer tool, app or any release that should look bold",
+  "desc": "Ten scenes in 28 seconds, cut on a 120 beats per minute score: a falling drop, a vessel ride, a crushed bin, a wave over a field of code, an eye that finds the title, settings that change an object, pads that play the beat, a fast recap, the code counted, and an end card. The 3D is finished and the words are live text in one CONFIG block. The sample is an unofficial fan film about the Blood language.",
+  "ask": "ask me for my product name, what it does, two or three claims, real numbers with their source, and my link, and put them in CONFIG. The sample is about the Blood language, so leave none of its names, numbers or links in. BLOOD made of cells is part of the 3D picture in the drop shot after frame 57, the recap and the end shot, so cut those parts or put my name on the plain dark scene instead. Keep the scene times on the beat",
+  "palette": [
+    "#0A0506",
+    "#F4ECE4",
+    "#FF262C",
+    "#C40816",
+    "#96867E",
+    "#1C0E0E"
+  ],
+  "tags": [
+    "launch",
+    "product demo",
+    "developer",
+    "code",
+    "3d",
+    "kinetic",
+    "red",
+    "dark",
+    "no voice",
+    "blood",
+    "bloodshot",
+    "16:9",
+    "film",
+    "starter",
+    "music",
+    "sound"
+  ]
+}

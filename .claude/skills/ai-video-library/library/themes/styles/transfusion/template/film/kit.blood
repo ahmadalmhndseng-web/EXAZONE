@@ -1,0 +1,202 @@
+/// Shared kit: palette, fonts, small maths and hard-cut type.
+namespace bloodshot.transfusion
+
+pub const BPM: f64 = 120.0
+pub const ANTON: u8 = 20
+pub const MONA: u8 = 21
+pub const CODE: u8 = 22
+pub const CODE_B: u8 = 23
+/// Canvas in points. For the upright cut: WIDE false, W 540, H 960, MID 270.
+pub const WIDE: bool = true
+pub const W: f32 = 960.0
+pub const H: f32 = 540.0
+pub const MID: f32 = 480.0
+/// True leaves out all type and panels: bare pictures to set other words on.
+pub const PLATE: bool = false
+
+/// Upright value or wide value, for whichever frame is being made.
+priv fn pick(tall: f32, wide: f32) -> f32 { if WIDE { wide } else { tall } }
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv fn p(radius: f32, height: f32) -> bloodshot.Profile3D { bloodshot.profile3d(radius, height) }
+
+priv fn bone() -> ui.Color { ui.Color.srgb(244u8, 236u8, 228u8, 1.0) }
+priv fn ash() -> ui.Color { ui.Color.srgb(150u8, 134u8, 130u8, 1.0) }
+priv fn night() -> ui.Color { ui.Color.srgb(10u8, 5u8, 6u8, 1.0) }
+priv fn red() -> ui.Color { ui.Color.srgb(255u8, 38u8, 44u8, 1.0) }
+
+priv fn fonts() needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    let dir = "target/fonts/"
+    let ok = bloodshot.register_font_file("${dir}Anton-Regular.ttf", ANTON)
+        && bloodshot.register_font_file("${dir}MonaSans-Bold.ttf", MONA)
+        && bloodshot.register_font_file("${dir}JetBrainsMono-Regular.ttf", CODE)
+        && bloodshot.register_font_file("${dir}JetBrainsMono-Bold.ttf", CODE_B)
+    if !ok { fail bloodshot.Error { kind: bloodshot.ErrorKind.Host, detail: "a font in target/fonts is missing" } }
+}
+
+/// Repeatable random number in 0..1 for item `i`, channel `k`.
+priv fn rnd(i: u64, k: u64) -> f32 {
+    let a = std.f32.sin((i % 100000).to_f32() * 12.9898 + k.to_f32() * 78.233 + 1.7) * 43758.547
+    a - std.f32.floor(a)
+}
+
+priv fn spread(i: u64, k: u64) -> f32 { rnd(i, k) * 2.0 - 1.0 }
+
+/// Seconds into a move, clamped to 0..1.
+priv fn part(t: f32, start: f32, dur: f32) -> f32 { ui.clamp01((t - start) / dur) }
+
+priv fn out_expo(u: f32) -> f32 { if u >= 1.0 { 1.0 } else { 1.0 - std.f32.exp(-6.9 * u) } }
+priv fn in_cubic(u: f32) -> f32 { u * u * u }
+priv fn in_out(u: f32) -> f32 { u * u * u * (u * (u * 6.0 - 15.0) + 10.0) }
+priv fn mixf(a: f32, b: f32, u: f32) -> f32 { a + (b - a) * u }
+
+/// Lands past 1 and comes back.
+priv fn pop(u: f32) -> f32 {
+    if u <= 0.0 { 0.0 } else { 1.0 - std.f32.exp(-7.0 * u) * std.f32.cos(9.5 * u) }
+}
+
+/// Every line of display type in the film, shaped once at build time.
+pub struct Press {
+    lines: Vec<bloodshot.DisplayLine>
+    keys: Vec<str>
+}
+
+priv fn set_type(mut press: Press, text: str, face: u8, size: f32, track: f32) needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    press.lines.push(bloodshot.DisplayLine.shape(text, bloodshot.DisplayFace { slot: face, size_pt: size, tracking_em: track })?)
+    press.keys.push(text.clone())
+}
+
+/// Where a line sits: centred on `x`, baseline at `y`.
+@derive(Copy)
+pub struct Line {
+    x: f32 = MID
+    y: f32 = 200.0
+    ink: ui.Color = ui.Color.srgb(244u8, 236u8, 228u8, 1.0)
+    align: f32 = 0.5
+    alpha: f32 = 1.0
+    scale: f32 = 1.0
+}
+
+priv fn spot(l: Line) -> bloodshot.DisplaySpot {
+    bloodshot.DisplaySpot { x: l.x, y: l.y, align: l.align, scale: l.scale, ink: l.ink, alpha: l.alpha }
+}
+
+priv fn say(press: Press, mut stage: bloodshot.Stage, text: str, l: Line) {
+    if PLATE || l.alpha <= 0.004 { return }
+    for i in 0..press.keys.len() {
+        if press.keys[i] == text { press.lines[i].draw(mut stage, spot(l)); return }
+    }
+}
+
+/// Letters rise and snap in one after another from `at` seconds.
+priv fn slam(press: Press, mut stage: bloodshot.Stage, text: str, l: Line, t: f32, at: f32) {
+    if PLATE || t < at { return }
+    for k in 0..press.keys.len() {
+        if press.keys[k] == text {
+            let rise = press.lines[k].face.size_pt * 0.55
+            press.lines[k].draw_with(mut stage, spot(l)) { i, _n =>
+                let u = out_expo(part(t, at + i.to_f32() * 0.014, 0.34))
+                bloodshot.GlyphPose { dy: rise * (1.0 - u), rot_rad: 0.10 * (1.0 - u), alpha: ui.clamp01(u * 2.4) }
+            }
+            return
+        }
+    }
+}
+
+/// Everything a scene can draw with, built once.
+pub struct Film {
+    priv cell: bloodshot.MeshId
+    priv drop: bloodshot.MeshId
+    priv card: bloodshot.MeshId
+    priv floor: bloodshot.MeshId
+    priv tube: bloodshot.MeshId
+    priv can: bloodshot.MeshId
+    priv lid: bloodshot.MeshId
+    priv cove: bloodshot.MeshId
+    priv bar: bloodshot.MeshId
+    priv globe: bloodshot.MeshId
+    priv veins: bloodshot.MeshId
+    priv cornea: bloodshot.MeshId
+    priv fibre: bloodshot.MeshId
+    priv disc: bloodshot.MeshId
+    priv limbus: bloodshot.MeshId
+    priv ball: bloodshot.MeshId
+    priv knot: bloodshot.MeshId
+    priv pad: bloodshot.MeshId
+    priv press: Press
+    priv word: Vec<bloodshot.V3>
+    priv source: Vec<str>
+    /// Width of one code letter at 1 pt.
+    priv mono: f32
+}
+
+priv const UP: bloodshot.V3 = bloodshot.V3 { x: 0.0, y: 1.0, z: 0.0 }
+
+priv fn look(eye: bloodshot.V3, aim: bloodshot.V3, focus: f32, fstop: f32) -> bloodshot.Camera3D {
+    bloodshot.Camera3D.photograph(eye, aim, focus, 0.24, 0.42, fstop)
+}
+
+/// Open the shutter on a scene lit by `air`, with the film's shared quality settings.
+priv fn roll(mut stage: bloodshot.Stage, open: bloodshot.Camera3D, close: bloodshot.Camera3D, air: bloodshot.V3) {
+    stage.scene3d.begin_shutter(open, close, bloodshot.Trace3D {
+        spp: 48u32, bounces: 5u32, sample_key: .Some(191u64), denoise_passes: 0u32, firefly_limit: 5.0
+        environment: air, exposure: 1.15
+    })
+}
+
+priv fn grade(mut stage: bloodshot.Stage, vignette: f32) {
+    stage.set_cinema_grade(bloodshot.gpu.CinemaGrade {
+        log_contrast: 1.06, bloom_threshold: 1.3, bloom_intensity: 0.07, bloom_radius_px: 24.0, vignette
+    })
+}
+
+priv fn put(mut stage: bloodshot.Stage, mesh: bloodshot.MeshId, open: bloodshot.Transform3D, close: bloodshot.Transform3D, mat: bloodshot.Material3D) {
+    stage.scene3d.moving_instance(mesh, open, close, mat)
+}
+
+/// The same camera moved sideways, so the subject can stand off centre beside the type.
+priv fn aside(c: bloodshot.Camera3D, x: f32) -> bloodshot.Camera3D {
+    bloodshot.Camera3D { eye: c.eye.add(v(x, 0.0, 0.0)), target: c.target.add(v(x, 0.0, 0.0)), ..c }
+}
+
+/// Beside the type when there is type, in the middle when there is not.
+priv fn framed(c: bloodshot.Camera3D, words: bool) -> bloodshot.Camera3D {
+    if words { c } else { aside(c, -c.target.x) }
+}
+
+priv fn sized(at: bloodshot.V3, x: f32, y: f32, z: f32) -> bloodshot.Transform3D {
+    bloodshot.Transform3D { x: v(x, 0.0, 0.0), y: v(0.0, y, 0.0), z: v(0.0, 0.0, z), origin: at }
+}
+
+/// One solid colour behind flat type.
+priv fn sheet(mut pv: ui.View<bloodshot.PreviewMsg>, key: str, fill: ui.Color) {
+    let _ = bloodshot.draw_panel_spec(mut pv, key, ui.Rect { x: 0.0, y: 0.0, w: W, h: H }, bloodshot.PanelSpec { fill })
+}
+
+/// Code in the terminal face, left edge at `x`.
+priv fn code(mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, key: str, text: str, x: f32, y: f32, size: f32, ink: ui.Color) {
+    if PLATE { return }
+    bloodshot.draw_text_spec(mut pv, mut stage, key, text, bloodshot.TextSpec { x, y, size_pt: size, face: ui.FACE_MONO, ink })
+}
+
+/// Darkens the left of the frame, behind a column of type.
+priv fn shade_left(mut pv: ui.View<bloodshot.PreviewMsg>, wide: f32, strength: f32) {
+    if PLATE { return }
+    let w: f32 = 4.0
+    let count = (wide / w).to_u64()
+    for i in 0..count {
+        let a = strength * (1.0 - in_out(ui.clamp01((i.to_f32() / count.to_f32() - 0.18) / 0.82)))
+        let _ = bloodshot.draw_panel_spec(mut pv, "left${i}", ui.Rect { x: i.to_f32() * w, y: 0.0, w, h: H }, bloodshot.PanelSpec { fill: ui.Color { a, ..night() } })
+    }
+}
+
+/// Darkens the top of the frame so type stays readable over a busy picture.
+priv fn shade_top(mut pv: ui.View<bloodshot.PreviewMsg>, tall: f32, strength: f32) {
+    if PLATE { return }
+    for i in 0..42 {
+        let u = i.to_f32() / 41.0
+        let a = strength * (1.0 - in_out(ui.clamp01((u - 0.55) / 0.45)))
+        let h = tall / 42.0
+        let _ = bloodshot.draw_panel_spec(mut pv, "shade${i}", ui.Rect { x: 0.0, y: i.to_f32() * h, w: W, h }, bloodshot.PanelSpec { fill: ui.Color { a, ..night() } })
+    }
+}

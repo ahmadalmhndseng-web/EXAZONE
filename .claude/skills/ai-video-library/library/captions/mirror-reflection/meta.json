@@ -1,0 +1,41 @@
+{
+  "id": "cap-mirror-reflection",
+  "slug": "mirror-reflection",
+  "title": "Key Word Standing on Its Reflection",
+  "style": "kinetic-stack",
+  "motion": "A serif italic lead-in, then a heavy caps word rises out of the waterline while its reflection sinks away",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.25,
+  "palette": [
+    "#fffdf6",
+    "#8fe0ff",
+    "#0a1512"
+  ],
+  "fonts": [
+    "Instrument Serif",
+    "Poppins"
+  ],
+  "bestFor": "Premium podcast clips, calm advice, founder stories. One key word per line, up to nine letters. Needs a dark lower third so the reflection can be seen.",
+  "desc": "Serif italic lead-in over a heavy caps key word that rises from an invisible surface, mirrored underneath with a soft fade.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "reflection",
+    "mirror",
+    "podcast",
+    "premium",
+    "serif",
+    "italic",
+    "caps",
+    "elegant"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

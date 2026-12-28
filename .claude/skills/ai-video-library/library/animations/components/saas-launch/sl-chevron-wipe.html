@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SaaS Launch: Chevron Wipe</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/saas-launch/theme.css" />
+</head>
+<body>
+<div id="stage" class="sl-stage" data-composition-id="sl-chevron-wipe" data-start="0" data-duration="3.0" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/saas-launch/sl-kit.js"></script>
+<script>
+const CONFIG = {
+  from: "You ask once",
+  to: "It runs every time",
+  at: 1.1, length: 0.8,             // when the wipe starts and how long it takes, in seconds
+  colors: {},                       // your brand: { accent: "#...", deep: "#...", tint: "#...", ink: "#..." }
+};
+
+(function () {
+  const DUR = 3.0, stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  SL.theme(CONFIG.colors);
+  SL.headline(stage, tl, 0, { phrases: [{ text: CONFIG.from, size: 200, hold: 3 }] }, CONFIG.at + CONFIG.length);
+  const next = SL.headline(stage, tl, CONFIG.at, { ground: "blue", color: "#fff", delay: 0.3, phrases: [{ text: CONFIG.to, size: 200, hold: 2 }] }, DUR);
+  SL.chevrons(stage, tl, CONFIG.at, CONFIG.length, next.host);   // works with any scene element as the last argument
+  tl.set({}, {}, DUR);
+  window.__timelines["sl-chevron-wipe"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

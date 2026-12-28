@@ -1,0 +1,213 @@
+{
+  "pack": "Chromatic Contrast",
+  "theme": "theme-style-chromatic-contrast",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "cc-bill-sweep-hook",
+      "title": "Floating Prop Sweep + Italic Glow Hook",
+      "file": "cc-bill-sweep-hook.html",
+      "duration": 3.0,
+      "posterAt": 1.35,
+      "status": "approved",
+      "whenToUse": "Scroll-stopping money, growth, or sales hook: layered bills sweep across foreground/background while a tight-tracked italic chromatic headline reveals and whips out left.",
+      "tags": [
+        "hook",
+        "money",
+        "dollar",
+        "italic",
+        "chromatic",
+        "glow",
+        "whip-pan",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-checkmark-drift-title",
+      "title": "3D Checkmark Parallax Drift + Italic Title",
+      "file": "cc-checkmark-drift-title.html",
+      "duration": 2.8,
+      "posterAt": 1.4,
+      "status": "approved",
+      "whenToUse": "Frictionless promise or proof line ('without resistance', 'zero guesswork'): depth-layered 3D emerald checkmarks drift diagonally across pure black behind an italic glow headline.",
+      "tags": [
+        "checkmarks",
+        "3d",
+        "parallax",
+        "italic",
+        "chromatic",
+        "glow",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-iris-emoji-reveal",
+      "title": "Circular Iris Reveal + Floating Reaction Emojis",
+      "file": "cc-iris-emoji-reveal.html",
+      "duration": 3.0,
+      "posterAt": 1.75,
+      "status": "approved",
+      "whenToUse": "Sudden tone shift from dark to bright white studio ground: a dot expands into a full-frame circular iris revealing dark chromatic copy and 3 popping reaction emojis.",
+      "tags": [
+        "iris",
+        "transition",
+        "white-vignette",
+        "emoji",
+        "reaction",
+        "chromatic",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-prop-floating-wipe",
+      "title": "Depth-Blurred Floating 3D Symbols + Diagonal Wipe",
+      "file": "cc-prop-floating-wipe.html",
+      "duration": 3.0,
+      "posterAt": 1.5,
+      "status": "approved",
+      "whenToUse": "Call-out line on bright studio ground surrounded by depth-blurred 3D symbols, closing with a crisp -48° diagonal black curtain wipe into a dark beat.",
+      "tags": [
+        "diagonal-wipe",
+        "transition",
+        "dollar",
+        "3d",
+        "white-vignette",
+        "italic",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-arc-glow-headline",
+      "title": "Stacked Glow Title + Curved-Arc Neon Subword",
+      "file": "cc-arc-glow-headline.html",
+      "duration": 2.8,
+      "posterAt": 1.45,
+      "status": "approved",
+      "whenToUse": "Introducing a core concept or framework word: white setup line blurs in while each letter of the neon-mint accent word swings up from a curved downward arc.",
+      "tags": [
+        "headline",
+        "arc",
+        "stagger",
+        "neon",
+        "mint",
+        "glow",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-prop-slide-bullets",
+      "title": "Hero Prop Slide-Left + Staggered Bullets → Close-Up Pan",
+      "file": "cc-prop-slide-bullets.html",
+      "duration": 3.5,
+      "posterAt": 1.55,
+      "status": "approved",
+      "whenToUse": "Two-sided metaphor ('outside vs inside', 'surface vs core'): a glowing 3D object enters centered, slides left beside staggered bullets, then whip-pans right into a glowing close-up.",
+      "tags": [
+        "bullets",
+        "list",
+        "metaphor",
+        "3d-prop",
+        "whip-pan",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-red-green-pill-compare",
+      "title": "Red vs Green Neon Pill Comparison Over Prop",
+      "file": "cc-red-green-pill-compare.html",
+      "duration": 3.6,
+      "posterAt": 2.75,
+      "status": "approved",
+      "whenToUse": "'Don't say X, say Y' contrast beat: a red neon-outlined pill over a floating product prop whip-pans into a green neon rounded box with word-by-word reveal and smooth zoom-out settle.",
+      "tags": [
+        "comparison",
+        "pills",
+        "red",
+        "green",
+        "neon",
+        "before-after",
+        "whip-pan",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-brain-white-pan",
+      "title": "White-Stage Object Callout → Whip-Pan Punchline",
+      "file": "cc-brain-white-pan.html",
+      "duration": 3.4,
+      "posterAt": 1.4,
+      "status": "approved",
+      "whenToUse": "Explaining a psychological reason on bright white vignette: floating 3D brain framed by staggered dark words whip-pans horizontally into a bold 3-line dark punchline.",
+      "tags": [
+        "brain",
+        "psychology",
+        "white-vignette",
+        "whip-pan",
+        "motion-blur",
+        "kinetic-type",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-macro-zoomout-stack",
+      "title": "Macro Blurred Object Zoom-Out + Rising Type Stack",
+      "file": "cc-macro-zoomout-stack.html",
+      "duration": 3.4,
+      "posterAt": 2.35,
+      "status": "approved",
+      "whenToUse": "Transitioning into the payoff beat: setup text floats over a blurred 5× macro prop texture before snapping out to the sharp object lifting over a rising 3-tier ascending stack.",
+      "tags": [
+        "zoom-out",
+        "macro",
+        "brain",
+        "kinetic-type",
+        "stack",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-vertical-whip-diamond",
+      "title": "Vertical Motion-Blur Whip-Pan → Centerpiece Prop",
+      "file": "cc-vertical-whip-diamond.html",
+      "duration": 3.2,
+      "posterAt": 2.25,
+      "status": "approved",
+      "whenToUse": "Core takeaway reveal ('package your pitch / inside [value]'): 2-line setup whips upward with vertical SVG motion blur as a glowing centerpiece prop and bracketed label rise into place.",
+      "tags": [
+        "vertical-whip",
+        "motion-blur",
+        "diamond",
+        "value",
+        "reveal",
+        "dark",
+        "chromatic-contrast"
+      ]
+    },
+    {
+      "slug": "cc-minimal-word-outro",
+      "title": "Minimal Chromatic Word-Pulse Outro + Series Card",
+      "file": "cc-minimal-word-outro.html",
+      "duration": 3.2,
+      "posterAt": 2.2,
+      "status": "approved",
+      "whenToUse": "Clean editorial end card for a reel series: sequential centered soft-bloom words land on pure black, settling on the series title and subtle footer handle before fading out.",
+      "tags": [
+        "outro",
+        "end-card",
+        "series",
+        "minimal",
+        "chromatic",
+        "glow",
+        "dark",
+        "chromatic-contrast"
+      ]
+    }
+  ]
+}

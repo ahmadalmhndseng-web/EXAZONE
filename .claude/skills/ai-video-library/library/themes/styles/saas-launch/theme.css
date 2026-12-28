@@ -1,0 +1,181 @@
+/* SaaS Launch: widescreen product-launch film theme (1920x1080, 16:9).
+   Flat colour only. Re-skin: change the five brand colours below, or pass `colors` in a CONFIG. */
+@font-face { font-family: "SL Display"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "SL UI"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+:root {
+  /* the brand: five flat colours */
+  --sl-accent: #0866F5;
+  --sl-deep: #0548B4;
+  --sl-tint: #DCE9FF;
+  --sl-ink: #101418;
+  --sl-canvas: #F6F8FA;
+  /* neutrals */
+  --sl-paper: #FFFFFF;
+  --sl-body: #3D4652;
+  --sl-quiet: #66707D;
+  --sl-line: #E3E8EE;
+  --sl-soft: #F1F4F8;
+  --sl-dot: #D3DAE4;
+  --sl-ok: #0E7C5A;
+  /* depth: plain soft shadows */
+  --sl-shadow: 0 2px 4px rgba(16,24,40,.05), 0 18px 40px rgba(16,24,40,.09), 0 60px 120px rgba(16,24,40,.13);
+  --sl-shadow-sm: 0 1px 2px rgba(16,24,40,.06), 0 10px 26px rgba(16,24,40,.08);
+  --sl-display: "SL Display", "Helvetica Neue", Arial, sans-serif;
+  --sl-ui: "SL UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--sl-canvas); font-family: var(--sl-ui); -webkit-font-smoothing: antialiased; }
+.sl-stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--sl-canvas); color: var(--sl-ink); font-family: var(--sl-ui); }
+.sl-scene { position: absolute; inset: 0; overflow: hidden; background: var(--sl-canvas); visibility: hidden; }
+.sl-scene.first { visibility: visible; }
+.sl-layer { position: absolute; inset: 0; }
+.sl-abs { position: absolute; left: 0; top: 0; }
+
+/* ---------- ground: one flat colour, with a second tone moving on it ---------- */
+.sl-ground { position: absolute; inset: 0; overflow: hidden; background: var(--sl-canvas); }
+.sl-ground svg { position: absolute; left: 0; top: 0; display: block; }
+.sl-ground.tint { background: var(--sl-tint); }
+.sl-ground.tint circle { stroke: color-mix(in srgb, var(--sl-tint) 94%, var(--sl-accent)); }
+.sl-ground.blue { background: var(--sl-accent); }
+.sl-ground.blue circle { stroke: color-mix(in srgb, var(--sl-accent) 94%, #000); }
+.sl-ground.ink { background: var(--sl-ink); }
+.sl-ground.ink circle { stroke: color-mix(in srgb, var(--sl-ink) 95%, #fff); }
+
+/* ---------- type ---------- */
+.sl-line { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; white-space: nowrap; font-family: var(--sl-display); font-weight: 560; letter-spacing: -.045em; line-height: 1.12; color: var(--sl-ink); }
+.sl-w { display: block; flex: none; }
+.sl-w > span { display: block; padding: 0 .03em .1em; margin-bottom: -.1em; }
+.sl-hi, .sl-hi > span { color: var(--sl-accent); }
+.sl-white { color: #fff; }
+.sl-sub { position: absolute; left: 0; right: 0; text-align: center; font-size: 44px; font-weight: 480; letter-spacing: -.018em; line-height: 1.3; color: var(--sl-body); }
+.sl-sub.sl-white { color: #fff; }
+
+/* ---------- icon tile: a solid block with a visible side ---------- */
+.sl-tile { position: relative; display: grid; place-items: center; border-radius: 24%; color: #fff; background: var(--sl-accent); box-shadow: 0 .075em 0 var(--sl-deep), 0 .2em .4em rgba(16,24,40,.2); }
+.sl-tile svg { position: relative; width: 56%; height: 56%; }
+
+/* ---------- lockup ---------- */
+.sl-lockup { display: flex; align-items: center; white-space: nowrap; font-family: var(--sl-display); font-weight: 640; letter-spacing: -.045em; line-height: 1; }
+.sl-lockup .mk { flex: none; display: block; }
+.sl-lockup .mk svg, .sl-lockup .mk img { display: block; width: 100%; height: 100%; }
+
+/* ---------- message bubbles ---------- */
+.sl-bub { position: absolute; height: 128px; border-radius: 64px; background: #fff; overflow: hidden; box-shadow: 0 24px 60px rgba(16,24,40,.12); }
+.sl-bub .tx { position: absolute; left: 52px; top: 0; height: 128px; display: flex; align-items: center; gap: .24em; width: max-content; font-size: 60px; font-weight: 520; letter-spacing: -.032em; color: var(--sl-ink); }
+.sl-bub .dots { position: absolute; left: 0; top: 0; width: 176px; height: 128px; display: flex; align-items: center; justify-content: center; gap: 13px; }
+.sl-bub .dots i { width: 20px; height: 20px; border-radius: 50%; background: #66707D; }
+.sl-bub.go { background: var(--sl-accent); }
+.sl-bub.go .tx { color: #fff; }
+
+/* ---------- cursor ---------- */
+.sl-cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 40; }
+.sl-cursor svg { position: absolute; left: -10px; top: -8px; width: 128px; height: 128px; overflow: visible; filter: drop-shadow(0 22px 22px rgba(16,24,40,.28)); }
+.sl-ring { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%; border: 7px solid var(--sl-accent); opacity: 0; }
+
+/* ---------- product window (1600 x 900) ---------- */
+.sl-cam { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+.sl-app { position: absolute; inset: 0; border-radius: 30px; background: #fff; overflow: hidden; font-size: 23px; letter-spacing: -.012em; color: var(--sl-ink); }
+.sl-appframe { position: absolute; inset: 0; border-radius: 30px; box-shadow: 0 0 0 1.5px rgba(16,24,40,.10), var(--sl-shadow); }
+.sl-app .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-side { position: absolute; left: 0; top: 0; width: 290px; height: 900px; background: #F6F8FA; border-right: 1.5px solid var(--sl-line); }
+.sl-side .sl-lockup { position: absolute; left: 30px; top: 32px; font-size: 38px; }
+.sl-nav { position: absolute; left: 16px; right: 16px; height: 54px; border-radius: 14px; display: flex; align-items: center; gap: 15px; padding: 0 16px; font-weight: 500; color: var(--sl-body); }
+.sl-nav svg { width: 25px; height: 25px; flex: none; }
+.sl-nav b { margin-left: auto; font-weight: 560; color: var(--sl-quiet); font-size: 21px; }
+.sl-nav.on { background: #fff; color: var(--sl-ink); font-weight: 600; box-shadow: var(--sl-shadow-sm); }
+.sl-nav.on svg { color: var(--sl-accent); }
+.sl-side h6 { position: absolute; left: 32px; font-size: 19px; font-weight: 560; color: var(--sl-quiet); }
+.sl-list { position: absolute; left: 290px; top: 0; width: 450px; height: 900px; border-right: 1.5px solid var(--sl-line); }
+.sl-list h5 { position: absolute; left: 28px; top: 32px; font: 640 33px/1.1 var(--sl-display); letter-spacing: -.03em; }
+.sl-list .cnt { position: absolute; right: 28px; top: 34px; font-size: 23px; font-weight: 560; color: var(--sl-quiet); }
+.sl-row { position: absolute; left: 14px; right: 14px; height: 118px; border-radius: 18px; }
+.sl-row.on { background: var(--sl-tint); }
+.sl-row .sl-av { position: absolute; left: 14px; top: 18px; }
+.sl-row strong { position: absolute; left: 78px; top: 17px; font-weight: 620; font-size: 23px; }
+.sl-row time { position: absolute; right: 16px; top: 19px; font-size: 19px; color: var(--sl-quiet); }
+.sl-row p { position: absolute; left: 78px; right: 14px; top: 49px; font-size: 21px; color: var(--sl-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-row em { position: absolute; left: 78px; top: 81px; font-style: normal; font-size: 18px; font-weight: 540; color: var(--sl-quiet); }
+.sl-row em.ok { color: var(--sl-ok); opacity: 0; }
+.sl-av { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font: 640 20px/1 var(--sl-display); letter-spacing: 0; color: #fff; }
+.sl-conv { position: absolute; left: 740px; top: 0; right: 0; height: 900px; }
+.sl-conv header { position: absolute; left: 36px; right: 36px; top: 0; height: 104px; display: flex; align-items: center; gap: 18px; border-bottom: 1.5px solid var(--sl-line); }
+.sl-conv header strong { font: 640 30px/1.1 var(--sl-display); letter-spacing: -.028em; }
+.sl-conv header span { font-size: 21px; color: var(--sl-quiet); }
+.sl-pill { margin-left: auto; position: relative; width: 128px; height: 46px; }
+.sl-pill i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 23px; font-style: normal; font-size: 20px; font-weight: 600; }
+.sl-pill .a { background: #FFF0DF; color: #8A4A00; }
+.sl-pill .b { background: #DDF6EB; color: #0B6A4B; opacity: 0; }
+.sl-said { position: absolute; left: 36px; max-width: 620px; padding: 20px 26px; border-radius: 26px 26px 26px 8px; background: var(--sl-soft); font-size: 25px; line-height: 1.38; }
+.sl-draft { position: absolute; left: 36px; right: 36px; top: 476px; height: 388px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 2px rgba(8,102,245,.45), 0 20px 50px rgba(16,24,40,.10); }
+.sl-draft .lab { position: absolute; left: 28px; top: 26px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 620; color: var(--sl-accent); }
+.sl-draft .lab .mk { width: 28px; height: 28px; }
+.sl-draft .lab .mk svg, .sl-draft .lab .mk img { display: block; width: 100%; height: 100%; }
+.sl-draft p { position: absolute; left: 28px; right: 28px; top: 74px; font-size: 27px; line-height: 1.42; letter-spacing: -.016em; }
+.sl-chips { position: absolute; left: 28px; top: 216px; display: flex; gap: 12px; }
+.sl-chips span { height: 44px; padding: 0 17px; border-radius: 13px; display: flex; align-items: center; gap: 9px; background: var(--sl-soft); font-size: 20px; font-weight: 520; color: var(--sl-body); }
+.sl-chips svg { width: 20px; height: 20px; color: var(--sl-ok); }
+.sl-btn { position: absolute; border-radius: 20px; display: grid; place-items: center; font-weight: 620; letter-spacing: -.018em; color: #fff; background: var(--sl-ink); overflow: hidden; }
+.sl-btn > span { grid-area: 1/1; display: flex; align-items: center; gap: .42em; }
+.sl-btn svg { width: 1.1em; height: 1.1em; }
+.sl-btn .fill { position: absolute; inset: 0; background: var(--sl-accent); opacity: 0; }
+.sl-btn.ghost { background: var(--sl-soft); color: var(--sl-body); }
+.sl-mask { position: absolute; border-radius: 34px; box-shadow: 0 0 0 4000px rgba(246,248,250,.84); }
+.sl-float { position: absolute; display: flex; align-items: center; gap: 16px; height: 84px; padding: 0 30px 0 20px; border-radius: 24px; background: #fff; box-shadow: var(--sl-shadow); font-size: 27px; font-weight: 580; letter-spacing: -.02em; color: var(--sl-ink); white-space: nowrap; }
+.sl-float .ic { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--sl-accent); }
+.sl-float .ic svg { width: 27px; height: 27px; }
+
+/* ---------- prompt box ---------- */
+.sl-prompt { position: absolute; border-radius: 34px; background: #fff; box-shadow: 0 0 0 1.5px rgba(5,72,180,.14), 0 10px 22px rgba(5,72,180,.10); }
+.sl-prompt .typed { position: absolute; left: 36px; top: 34px; white-space: pre; font-size: 40px; font-weight: 480; letter-spacing: -.026em; line-height: 1.2; }
+.sl-prompt .ph { position: absolute; left: 36px; top: 34px; font-size: 40px; font-weight: 440; letter-spacing: -.026em; line-height: 1.2; color: #8A94A1; }
+.sl-prompt .caret { position: absolute; left: 36px; top: 34px; width: 3px; height: 46px; border-radius: 2px; background: var(--sl-accent); }
+.sl-prompt .tools { position: absolute; left: 28px; bottom: 26px; display: flex; gap: 12px; }
+.sl-prompt .tools span { height: 54px; padding: 0 18px; border-radius: 16px; background: var(--sl-soft); display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 520; letter-spacing: -.015em; color: var(--sl-body); }
+.sl-prompt .tools svg { width: 26px; height: 26px; }
+.sl-prompt .send { position: absolute; right: 26px; bottom: 24px; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--sl-accent); }
+.sl-prompt .send svg { width: 34px; height: 34px; }
+
+/* ---------- workflow ---------- */
+.sl-node { position: absolute; width: 430px; height: 172px; border-radius: 32px; background: #fff; box-shadow: 0 0 0 1.5px rgba(16,24,40,.08), var(--sl-shadow); }
+.sl-node .ic { position: absolute; left: 26px; top: 26px; width: 68px; height: 68px; border-radius: 21px; display: grid; place-items: center; background: var(--sl-tint); color: var(--sl-accent); overflow: hidden; }
+.sl-node .ic svg { position: relative; width: 36px; height: 36px; }
+.sl-node .ic .lit { position: absolute; inset: 0; background: var(--sl-accent); display: grid; place-items: center; color: #fff; opacity: 0; }
+.sl-node strong { position: absolute; left: 114px; top: 27px; font: 620 32px/1.15 var(--sl-display); letter-spacing: -.03em; white-space: nowrap; }
+.sl-node small { position: absolute; left: 114px; top: 67px; font-size: 23px; letter-spacing: -.012em; color: var(--sl-quiet); white-space: nowrap; }
+.sl-node .bar { position: absolute; left: 26px; right: 26px; bottom: 26px; height: 10px; border-radius: 5px; background: #E3E8EE; overflow: hidden; }
+.sl-node .bar i { position: absolute; inset: 0; border-radius: 5px; background: var(--sl-accent); transform-origin: 0 50%; }
+.sl-node .tick { position: absolute; right: -16px; top: -16px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--sl-ok); color: #fff; box-shadow: 0 0 0 7px #fff, 0 12px 24px rgba(18,128,92,.3); }
+.sl-node .tick svg { width: 32px; height: 32px; }
+
+/* ---------- bento ---------- */
+.sl-cell { position: absolute; border-radius: 40px; background: #1C2229; }
+.sl-bento { position: absolute; border-radius: 40px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.3); overflow: hidden; color: var(--sl-ink); }
+.sl-bento h4 { position: absolute; left: 36px; right: 30px; font: 620 40px/1.12 var(--sl-display); letter-spacing: -.034em; }
+.sl-bento small { position: absolute; left: 36px; right: 30px; font-size: 28px; line-height: 1.32; letter-spacing: -.014em; color: var(--sl-quiet); }
+.sl-bento .art { position: absolute; left: 0; top: 0; right: 0; }
+
+/* ---------- numbers ---------- */
+.sl-stat { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.sl-stat .n { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 600 420px/1 var(--sl-display); letter-spacing: -.06em; color: #fff; }
+.sl-stat .n sup { font-size: .46em; vertical-align: baseline; position: relative; top: -.62em; letter-spacing: -.03em; margin-left: .04em; }
+.sl-stat .l { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 80px; font-weight: 540; letter-spacing: -.03em; color: #fff; top: 230px; }
+
+/* ---------- before / after ---------- */
+.sl-half { position: absolute; inset: 0; overflow: hidden; }
+.sl-tag { position: absolute; top: 74px; height: 72px; padding: 0 32px; border-radius: 36px; display: flex; align-items: center; font-size: 34px; font-weight: 600; letter-spacing: -.022em; }
+.sl-grip { position: absolute; top: 0; width: 8px; height: 1080px; margin-left: -4px; background: #fff; box-shadow: 0 0 40px rgba(16,24,40,.22); }
+.sl-grip b { position: absolute; left: -44px; top: 496px; width: 96px; height: 96px; border-radius: 50%; background: #fff; box-shadow: var(--sl-shadow); display: grid; place-items: center; color: var(--sl-accent); }
+.sl-grip b svg { width: 52px; height: 52px; }
+
+/* ---------- quotes ---------- */
+.sl-quote { position: absolute; border-radius: 36px; background: #fff; box-shadow: 0 0 0 1.5px rgba(16,24,40,.07), var(--sl-shadow-sm); padding: 38px 40px; }
+.sl-quote p { font: 560 45px/1.18 var(--sl-display); letter-spacing: -.034em; text-wrap: balance; }
+.sl-quote .who { position: absolute; left: 40px; bottom: 34px; display: flex; align-items: center; gap: 17px; font-size: 23px; line-height: 1.3; letter-spacing: -.012em; color: var(--sl-quiet); }
+.sl-quote .who b { display: block; font-weight: 620; color: var(--sl-ink); }
+.sl-quote .sl-av { width: 60px; height: 60px; font-size: 23px; }
+
+/* ---------- closing button ---------- */
+.sl-cta { position: absolute; height: 124px; border-radius: 62px; padding: 0 64px; display: flex; align-items: center; gap: 22px; background: #fff; color: var(--sl-ink); font: 620 50px/1 var(--sl-display); letter-spacing: -.034em; white-space: nowrap; box-shadow: 0 30px 80px rgba(4,40,110,.28); }
+.sl-cta svg { width: 46px; height: 46px; }

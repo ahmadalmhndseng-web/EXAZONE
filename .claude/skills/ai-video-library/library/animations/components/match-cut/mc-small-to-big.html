@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: From a snowflake to a galaxy</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="mc-small-to-big" data-start="0" data-duration="3.7" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* The photos are in order of real size.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 7, p: "../../../assets/round-photos/snowflake-in-disc.webp" },
+      { f: 4, p: "../../../assets/round-photos/snowflake-star.webp" },
+      { f: 4, p: "../../../assets/round-photos/queen-annes-lace.webp" },
+      { f: 4, p: "../../../assets/round-photos/yellow-water-lily.webp" },
+      { f: 4, p: "../../../assets/round-photos/pale-gazania.webp" },
+      { f: 4, p: "../../../assets/round-photos/passion-flower.webp" },
+      { f: 4, p: "../../../assets/round-photos/iris-hazel.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/mushroom-coral.webp" },
+      { f: 4, p: "../../../assets/round-photos/turkey-tail-fungus.webp" },
+      { f: 4, p: "../../../assets/round-photos/metal-rosette.webp" },
+      { f: 4, p: "../../../assets/round-photos/silver-mirror.webp" },
+      { f: 4, p: "../../../assets/round-photos/gold-clock.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/tower-clock.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/stained-glass-rose.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/gold-dome.webp" },
+      { f: 4, p: "../../../assets/round-photos/glass-skylight.webp" },
+      { f: 4, p: "../../../assets/round-photos/ferris-wheel.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/coral-atoll.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/crater-lake.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/hurricane.webp" },
+      { f: 4, p: "../../../assets/round-photos/full-moon.webp" },
+      { f: 4, p: "../../../assets/round-photos/earth-americas.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/sun-blue.webp" },
+      { f: 4, p: "../../../assets/round-photos/helix-nebula-teal.webp", still: true },
+      { f: 4, p: "../../../assets/round-photos/supernova-pale.webp" },
+      { f: 8, p: "../../../assets/round-photos/galaxy-pinwheel-glow.webp" },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mc-small-to-big"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

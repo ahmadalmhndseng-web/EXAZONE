@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Render Pass — 3D Clay-vs-Gloss Benchmark Bars</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/render-pass/theme.css" />
+<style>
+  .legend { position: absolute; left: 74px; top: 262px; display: flex; gap: 20px; align-items: center; font-size: 50px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; }
+  .sw { display: inline-block; width: 42px; height: 42px; border-radius: 10px; }
+  .bar-num { position: absolute; width: 150px; text-align: center; font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 12px 32px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="stage" class="rp-stage" data-composition-id="rp-3d-benchmark-bars" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+  <img class="rp-full" src="../../../themes/styles/render-pass/assets/dusk-bg.webp" alt="" />
+  <div class="rp-head"></div>
+  <canvas id="c3d" class="rp-full" width="1080" height="1920"></canvas>
+  <div class="legend">
+    <i class="sw" id="swHero" style="background:var(--rp-accent)"></i><span id="lblHero"></span>
+    <i class="sw" id="swRival" style="background:var(--rp-clay);margin-left:18px"></i><span id="lblRival"></span>
+  </div>
+  <div id="nums" class="rp-layer" style="inset:0;pointer-events:none"></div>
+  <div id="cats" class="rp-layer" style="inset:0;pointer-events:none"></div>
+  <div id="source" class="rp-sm" style="left:74px;top:1310px;opacity:.76;font-size:30px"></div>
+  <div class="rp-foot"></div>
+  <div class="rp-grain"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/render-pass/assets/scenes3d.bundle.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.0,
+    heroName: "Model A",
+    rivalName: "Model B",
+    accent: "#ff6a1a",
+    clay: "#b9b3aa",
+    source: "Published launch benchmarks (zero-based scale)",
+    categories: ["Coding\nBench", "Terminal\nTasks", "Reasoning\nIndex"],
+    pairs: [[57.6, 44.1], [73.0, 67.3], [65, 61]],
+    decimals: [1, 1, 0]
+  };
+
+  document.getElementById("lblHero").textContent = CONFIG.heroName;
+  document.getElementById("lblRival").textContent = CONFIG.rivalName;
+  document.getElementById("swHero").style.background = CONFIG.accent;
+  document.getElementById("swRival").style.background = CONFIG.clay;
+  document.getElementById("source").textContent = CONFIG.source;
+
+  const cats = document.getElementById("cats");
+  const xs = [84, 356, 628];
+  CONFIG.categories.forEach((label, i) => {
+    const el = document.createElement("div");
+    el.className = "rp-sm";
+    el.style.cssText = `left:${xs[i]}px;top:1172px;width:250px;text-align:center`;
+    el.innerHTML = label.replace(/\n/g, "<br>");
+    cats.appendChild(el);
+  });
+
+  RP3D.init({ bars: { pairs: CONFIG.pairs, accent: CONFIG.accent, clay: CONFIG.clay } });
+  const ctx = document.getElementById("c3d").getContext("2d");
+  const nums = document.getElementById("nums");
+  const state = { p: 0 };
+
+  function render3D() {
+    const pts = RP3D.draw("bars", state.p, ctx, 2);
+    nums.innerHTML = pts.map((p, j) => {
+      const dec = CONFIG.decimals[Math.floor(j / 2)] ?? 1;
+      const isRival = j % 2 === 1;
+      return `<div class="bar-num" style="left:${p.x - 75}px;top:${p.y - 74}px;font-size:${isRival ? 40 : 56}px;opacity:${p.k};color:${isRival ? 'var(--rp-cream)' : CONFIG.accent}">${(p.n * p.k).toFixed(dec)}</div>`;
+    }).join("");
+  }
+
+  const tl = gsap.timeline({ paused: true, onUpdate: render3D });
+  tl.fromTo(state, { p: 0 }, { p: 1, duration: CONFIG.duration, ease: "none" }, 0);
+  render3D();
+
+  window.__timelines["rp-3d-benchmark-bars"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

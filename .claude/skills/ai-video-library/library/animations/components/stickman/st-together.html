@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stickman: Two people meet with a high five and celebrate</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: InterV; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="st-together" data-start="0" data-duration="4.6" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="engine.js"></script>
+<script>
+// CONFIG: the whole scene. Change look (studio, paper, chalk, flat, clean), words, people, actions and props.
+// Every field is explained in https://github.com/Aaryan6/skills/blob/main/stickman/references/scene.md. Units: 720 x 1280, seconds.
+const CONFIG = {
+  colors: {},                  // e.g. { accent: '#2563eb', bg: '#ffffff' } on top of the look
+  fade: 0,
+  shots: [
+    { look: 'clean', len: 4.6, floor: 980,
+      people: [{ id: 'a', x: 70, size: 1.6, wears: ['bun', 'dress:#2563eb'], do: [[0, 'walk', { to: 278 }], [1.2, 'highfive', { dir: 'right' }], [2.3, 'cheer']] }, { id: 'b', x: 442, size: 1.6, dir: 'left', wears: ['short', 'tie:#f59e0b'], do: [[0, 'wave', { dir: 'left' }], [1.2, 'highfive', { dir: 'left' }], [2.5, 'dance']] }],
+      props: [{ is: 'star', x: 360, y: 560, size: 1.8, from: 1.55 }, { is: 'heart', x: 180, y: 520, size: 1, from: 1.75 }, { is: 'heart', x: 545, y: 530, size: 1.1, from: 1.95 }],
+      text: [{ text: 'Do it *together*', y: 230, size: 70 }] }
+  ],
+};
+film(CONFIG);
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d");
+  let now = -1;
+  const draw = (t) => { now = t; render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0);
+  window.__timelines["st-together"] = tl;
+  draw(0); document.fonts.load("700 40px InterV").then(() => draw(now));
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

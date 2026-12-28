@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transfusion: Change a value, the object changes</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/transfusion/theme.css" />
+</head>
+<body>
+<div id="stage" class="tf-stage" data-composition-id="tf-change-the-code" data-start="0" data-duration="4" data-fps="30" data-width="1920" data-height="1080">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/transfusion/assets/frames/studio.js"></script>
+<script src="../../../themes/styles/transfusion/transfusion.js"></script>
+<script>
+(function () {
+  /* Change the words and their seconds. The 3D shot has no words in it. All options are at the top of themes/styles/transfusion/transfusion.js. */
+  const CONFIG = {
+    duration: 4,
+    shots: [
+      {"t": 0, "seq": "studio", "shade": "left", "shadeIn": 2.5},
+    ],
+    lines: [
+      {"text": "Change the code.", "x": 144, "y": 856, "size": 92, "at": 0, "out": 1.5, "fade": 0.08},
+      {"text": "The film changes.", "x": 144, "y": 856, "size": 92, "at": 1.5, "out": 3.45, "fade": 0.1},
+    ],
+    knobs: {"x": 144, "y": 256, "at": 0, "out": 4, "rows": [["mesh:", "sphere", "knot", 2.0], ["roughness:", "0.90", "0.06", 0.5], ["metallic:", "0.0", "1.0", 1.0], ["albedo:", "clay", "blood", 1.5], ["count:", "1", "48", 2.5], ["gravity:", "0.0", "9.8", 3.0]]},
+  };
+  const tl = gsap.timeline({ paused: true });
+  TF.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["tf-change-the-code"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Marigold: Who, what, why: three glowing diagrams</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/marigold/theme.css" />
+<style>
+.pn { position: absolute; inset: 0; } .pn svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" class="mg-stage" data-composition-id="mg-who-what-why" data-start="0" data-duration="4.5" data-fps="60" data-width="1080" data-height="1920">
+<div class="mg-black"></div>
+  <div class="pn" id="p0"><svg viewBox="0 0 1080 1920"><g id="crowd"></g><g class="mg-glow-y"><g id="tg" stroke="#FFCD30" stroke-width="7" fill="none"><circle cx="540" cy="838" r="150"/><path d="M540 650V715M540 961V1026M352 838H417M663 838H728"/></g></g></svg></div>
+  <div class="pn" id="p1"><svg viewBox="0 0 1080 1920" class="mg-glow-y"><path id="kn" fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="820" r="24" fill="#fff"/><path id="hd" d="M940 775L1000 820L940 865Z"/></svg></div>
+  <div class="pn" id="p2"><svg viewBox="0 0 1080 1920"><g id="gr"></g></svg></div>
+<div class="mg-grain" data-grain></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/marigold/theme.js"></script>
+<script>
+(function () {
+  const DUR = 4.5, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  // stand-in photos: put your footage and its cutout here
+  $$("[data-room]").forEach((e) => (e.innerHTML = MG.room)); $$("[data-subject]").forEach((e) => (e.innerHTML = MG.subject));
+  MG.fill();
+  const tl = gsap.timeline({ paused: true });
+  const CONFIG = { step: 1.5, text: [[["WHO", "k"], ["it's", "g"], ["for", "sy"]], [["WHAT", "k"], ["it", "g"], ["fixes", "sy"]], [["WHY", "k"], ["choose", "g"], ["you", "sy"]]] };
+  const Y = "#FFCD30", S = CONFIG.step;
+  CONFIG.text.forEach((r, k) => MG.lockup(tl, "#p" + k, [r.map(([t, s], n) => [t, s, k * S + 0.15 + n * 0.16])], { top: 1330 }));
+  // who: a crowd dims, one person is found
+  let h = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) { const hot = r === 3 && c === 3; h += `<g class="${hot ? "hot" : "cr"}" transform="translate(${540 + (c - 3) * 140} ${295 + r * 160}) scale(1.25)"><g>${MG.person((r * 3 + c) % 2 ? "f" : "m", "down", hot ? Y : "#fff")}</g></g>`; }
+  $("#crowd").innerHTML = h;
+  tl.fromTo("#crowd > g > g", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.006 }, 0.02); tl.to("#crowd .cr > g", { opacity: 0.2, duration: 0.3 }, 0.5); tl.to("#crowd .hot > g", { scale: 1.3, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2)" }, 0.5);
+  tl.fromTo("#tg", { scale: 2, opacity: 0, svgOrigin: "540 838" }, { scale: 1, opacity: 1, svgOrigin: "540 838", duration: 0.4, ease: "power4.out" }, 0.45);
+  // what: a tangle pulls straight into an arrow
+  const s = { u: 0 }, W = [[[-0.35,3,0.91],[0.30,4,0.43],[0.07,5,2.19],[-0.88,7,3.04]], [[0.42,3,2.60],[0.44,5,0.54],[0.65,6,4.96],[0.47,8,1.34]]], f = (a, q) => a.reduce((v, [A, F, p]) => v + A * Math.sin(2 * Math.PI * F * q + p), 0);
+  const draw = () => {
+    let d = ""; for (let i = 0; i <= 260; i++) { const q = i / 260, w = (q > 0.1 && q < 0.9 ? Math.pow(Math.sin((Math.PI * (q - 0.1)) / 0.8), 0.7) : 0) * (1 - s.u); d += (i ? "L" : "M") + (140 + 800 * q + 150 * f(W[0], q) * w).toFixed(1) + " " + (820 + 135 * f(W[1], q) * w).toFixed(1); }
+    const c = gsap.utils.interpolate("#ffffff", Y, s.u); $("#kn").setAttribute("d", d); $("#kn").setAttribute("stroke", c); $("#hd").setAttribute("fill", c);
+  };
+  draw(); tl.to(s, { u: 1, duration: 0.65, ease: "power3.inOut", onUpdate: draw }, S + 0.4);
+  // why: one tile of nine lights up
+  h = ""; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (r !== 1 || c !== 1) h += `<g transform="translate(${540 + (c - 1) * 270} ${560 + r * 270})"><g class="gc"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#3a3a40"/><g transform="translate(0 -74) scale(1.5)">${MG.person((r + c) % 2 ? "m" : "f", "down", "#96969c")}</g></g></g>`;
+  $("#gr").innerHTML = h + `<g transform="translate(540 830)"><g id="me"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#3a3a40"/><g transform="translate(0 -74) scale(1.5)">${MG.person("f", "down", "#111113")}</g></g></g>`;
+  tl.to("#me > rect", { fill: Y, duration: 0.2 }, 2 * S + 0.5); tl.to("#me > rect", { attr: { rx: 44 }, duration: 0.2 }, 2 * S + 0.5); tl.fromTo("#me", { scale: 1, svgOrigin: "0 0" }, { scale: 1.36, svgOrigin: "0 0", duration: 0.42, ease: "back.out(2)" }, 2 * S + 0.5); tl.to(".gc", { opacity: 0.5, duration: 0.3 }, 2 * S + 0.5);
+  [0, 1, 2].forEach((k) => { gsap.set("#p" + k, { x: k ? 1080 : 0 }); if (k) { tl.to("#p" + (k - 1), { x: -1080, duration: 0.4, ease: "expo.inOut" }, k * S - 0.2); tl.to("#p" + k, { x: 0, duration: 0.4, ease: "expo.inOut" }, k * S - 0.2); } });
+  tl.set({}, {}, DUR);
+  window.__timelines["mg-who-what-why"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

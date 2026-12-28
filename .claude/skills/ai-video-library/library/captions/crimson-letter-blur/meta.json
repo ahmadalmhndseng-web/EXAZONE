@@ -1,0 +1,35 @@
+{
+  "id": "cap-crimson-letter-blur",
+  "slug": "crimson-letter-blur",
+  "title": "Letter-Blur Stacked Captions",
+  "style": "kinetic-stack",
+  "motion": "Letter-by-letter blur un-focus across staggered thin/giant/thin lines",
+  "where": "speaker",
+  "theme": "theme-style-crimson-noir",
+  "from": "Crimson Noir",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.75,
+  "palette": [
+    "#ffffff",
+    "#e8152e",
+    "#0a0808"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Main talking-head caption. Thin setup line, one huge word, thin tail; staggered left and right so lines overlap tightly. Sits just below the chin.",
+  "desc": "Main talking-head caption. Thin setup line, one huge word, thin tail; staggered left and right so lines overlap tightly. Sits just below the chin.",
+  "tags": [
+    "captions",
+    "crimson-noir",
+    "kinetic",
+    "kinetic-stack",
+    "typography"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

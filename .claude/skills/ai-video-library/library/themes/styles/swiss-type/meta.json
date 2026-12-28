@@ -1,0 +1,35 @@
+{
+  "id": "theme-style-swiss-type",
+  "group": "styles",
+  "slug": "swiss-type",
+  "title": "Swiss Type",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Faceless opinions, tips and short lists of 10 to 30 seconds where the words are strong enough to stand alone",
+  "desc": "Type is the picture. Three flat grounds, one typeface, words as wide as the frame next to very small ones, and hard cuts on the beat. Words slide in cut along four columns, swell from hairline to black as they are said, and a full stop floods the frame. One colour per video.",
+  "palette": [
+    "#17b457",
+    "#f3f2ed",
+    "#0e0e0e"
+  ],
+  "how": "Link themes/styles/swiss-type/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/swiss-type/THEME.md",
+  "preview": "themes/styles/swiss-type/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "faceless",
+    "typography",
+    "kinetic-type",
+    "minimal",
+    "swiss",
+    "bold",
+    "flat",
+    "one-colour",
+    "light-and-dark",
+    "reusable"
+  ]
+}

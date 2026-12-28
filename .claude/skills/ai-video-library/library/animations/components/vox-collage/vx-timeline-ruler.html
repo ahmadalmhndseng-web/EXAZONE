@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: Year Ruler Timeline Scrubber</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/vox-collage/theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vx-timeline-ruler" data-start="0" data-duration="8.0" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/vox-collage/theme.js"></script>
+<script src="../../../themes/styles/vox-collage/beats.js"></script>
+<script>
+(function () {
+  // at is the second each event is reached. Raise pxPerYear when two events are close together
+  const CONFIG = {
+    duration: 8, from: 1835, to: 1925, pxPerYear: 130, travel: 0.95,
+    kicker: "How noon went indoors", credit: "Ruler to scale",
+    events: [
+      { year: 1840, at: 0, title: ["Great Western Railway", "runs on London time"], note: "Britain, November", img: { src: "../../../themes/styles/vox-collage/assets/clock-tower.webp", cut: "../../../themes/styles/vox-collage/assets/clock-tower-cut.webp", outline: "yellow", x: 540, w: 350 } },
+      { year: 1847, at: 2.3, title: ["Railway Clearing House", "backs Greenwich time"], note: "Britain, September", img: { src: "../../../themes/styles/vox-collage/assets/telegraph-hand.webp", cut: "../../../themes/styles/vox-collage/assets/telegraph-hand-cut.webp", outline: "cobalt", x: 520, w: 640 } },
+      { year: 1883, at: 4.4, title: ["US and Canadian railroads", "switch to time zones"], note: "18 November, at noon", img: { src: "../../../themes/styles/vox-collage/assets/locomotive.webp", cut: "../../../themes/styles/vox-collage/assets/locomotive-cut.webp", outline: "yellow", x: 630, w: 770 } },
+      { year: 1918, at: 6.4, title: ["US Congress writes", "the zones into law"], note: "Standard Time Act, 19 March", img: { src: "../../../themes/styles/vox-collage/assets/alarm-clock.webp", cut: "../../../themes/styles/vox-collage/assets/alarm-clock-cut.webp", outline: "crimson", x: 600, w: 400 } },
+    ],
+  };
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  tl.add(VX.beat.timeline(stage, CONFIG), 0);
+  VX.finish(stage, tl, CONFIG.duration);
+  window.__timelines["vx-timeline-ruler"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

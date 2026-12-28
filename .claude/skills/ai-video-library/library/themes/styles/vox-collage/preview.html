@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: theme preview (16:9)</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vox-collage-preview" data-start="0" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="theme.js"></script>
+<script src="beats.js"></script>
+<script>
+// A tour of the beats in one video. Portrait, stills and quotes are generated and fictional. To start your own, copy starters/vox-explainer-16x9
+const CONFIG = {
+  music: ["../../../music/heist-groove.mp3", 0.35], wipeSound: ["../../../sfx/synth/tape-rip.mp3", 0.35], railAt: 2,
+  scenes: [
+    { beat: "sliceOpener", dur: 4.0, chapter: "Open", config: {
+        sliceAt: 0.75,
+        left: "MOVED", right: "NOON", color: "cobalt",
+        kicker: "The day a railroad", tail: "18 Nov 1883",
+        corner: "Chapter 01 / The sun", credit: "Fictional portrait",
+        portrait: { src: "../../../themes/styles/vox-collage/assets/stationmaster.webp", cut: "../../../themes/styles/vox-collage/assets/stationmaster-cut.webp", x: 401, y: 168, w: 1064 },
+        footage: [{ src: "../../../themes/styles/vox-collage/assets/platform.webp", focus: "50% 44%" }, { src: "../../../themes/styles/vox-collage/assets/street.webp", focus: "50% 58%" }],
+        guides: { v: [592, 1328], h: [468, 642] },
+    } },
+    { beat: "cutoutHero", dur: 3.8, config: {
+        kicker: "Why it mattered",
+        title: [{ text: "ONE TRACK,", x: 92, y: 150, cap: 138, maxW: 700 }, { text: "TWO NOONS", x: 92, y: 316, cap: 138, color: "cobalt", maxW: 700 }],
+        object: { src: "../../../themes/styles/vox-collage/assets/locomotive.webp", cut: "../../../themes/styles/vox-collage/assets/locomotive-cut.webp", outline: "yellow", x: 740, bottom: 116, w: 1000 },
+        dots: { x: 1000, y: 290, w: 620, h: 620, color: "cobalt", size: 22 },
+        guides: { v: [96, 1856], h: [942] },
+        labels: [
+          { text: "SINGLE TRACK", sub: "Trains meet head-on, so\nthe timetable must agree", path: [[822, 806], [600, 700]], align: "right" },
+          { text: "RUNS LATE", sub: "by whose watch?", path: [[1546, 478], [1580, 240]], align: "left" },
+        ],
+    } },
+    { beat: "clipping", dur: 4.6, chapter: "Evidence", wipe: { number: "02", title: "EVIDENCE", sub: "Show the source, then mark it", hold: 0.9 }, config: {
+        zoomAt: 0.85, zoom: 1.5, panY: -190, markAt: 1.75, markEach: 0.42, color: "yellow",
+        masthead: "The Sample Gazette", dateline: ["Vol. XII", "Monday, 19 November 1883", "Two cents"],
+        headline: ["Town Clocks", "Stop at Noon"],
+        lines: ["At the stroke of twelve the jeweller held", "the pendulum still. [For four minutes the]", "[town had no time at all.] Then the wire", "clicked, the pendulum swung, and every", "[clock along the line agreed.] The agent", "wrote the new hour in his book."],
+        source: "The Sample Gazette, 19 Nov 1883, p. 1", note: "Illustrative clipping",
+        filler: ["The change was made without ceremony. A small crowd stood outside the depot, watches in hand, and compared the new hour with the old one.", "Farmers in for market day said they would go on rising with the sun, whatever the railroad printed on its cards.", "The station agent has hung a second dial beside the first, and will take the older one down when passengers stop asking for it."],
+    } },
+    { beat: "quote", dur: 5.0, config: {
+        accent: "crimson", mark: "yellow", kicker: "Transcript / Tape 04",
+        lines: [{ text: "\u201cThe sun told one noon.", at: 0.9, d: 0.8 }, { text: "The wire told [another.]", at: 2.0, d: 0.8 }, { text: "So we hung [two clocks.]\u201d", at: 3.2, d: 0.8 }],
+        name: "STATIONMASTER", role: "Fictional speaker, sample quote",
+        audio: { from: 754, label: "Sample recording" }, seed: 4,
+        portrait: { src: "../../../themes/styles/vox-collage/assets/stationmaster.webp", cut: "../../../themes/styles/vox-collage/assets/stationmaster-cut.webp", outline: "crimson", x: -150, bottom: -28, w: 930 },
+        dots: { x: 60, y: 120, w: 600, h: 600, color: "yellow", size: 22 },
+    } },
+    { beat: "chart", dur: 4.0, chapter: "Numbers", wipe: { number: "03", title: "NUMBERS", sub: "One comparison at a time", hold: 0.9 }, config: {
+        style: "bar", accent: "cobalt",
+        kicker: "Clock time, by the sun", title: ["HOW FAR", "BEHIND", "NEW YORK?"], unit: "Minutes behind\nNew York noon",
+        source: "Worked out from longitude,\n4 minutes for each degree west", max: 200, ticks: [0, 50, 100, 150, 200],
+        data: [{ label: "PHILA.", value: 5 }, { label: "PITTSB.", value: 24 }, { label: "CINCIN.", value: 42 }, { label: "CHICAGO", value: 55 }, { label: "ST LOUIS", value: 65 }, { label: "DENVER", value: 124 }, { label: "SAN FR.", value: 194, hot: true }],
+        callout: { big: "3 H 14 MIN", small: "San Francisco's noon comes last", x: 790, y: 236, w: 480, at: 2.0 },
+    } },
+    { beat: "mapLens", dur: 5.0, config: {
+        kicker: "One country, one moment", title: ["NOON WAS", "LOCAL"], source: "Sun time, from longitude\nOutline: Natural Earth",
+        meridians: [{ lon: -75, label: "75\u00b0W" }, { lon: -90, label: "90\u00b0W" }, { lon: -105, label: "105\u00b0W" }, { lon: -120, label: "120\u00b0W" }],
+        pins: [{ at: [-74.0, 40.7] }, { at: [-87.6, 41.9] }, { at: [-105.0, 39.7] }, { at: [-122.4, 37.8] }, { at: [-90.2, 38.6], color: "sheet" }, { at: [-80.0, 40.4], color: "sheet" }],
+        lens: { size: 400, zoom: 3, offset: [0, 0], stops: [
+          { pin: 0, at: 1.7, big: "NEW YORK 12:00", small: "Sun overhead", w: 440 },
+          { pin: 1, at: 3.7, big: "CHICAGO 11:05", small: "55 minutes to go", w: 420 },
+          { pin: 2, at: 5.3, big: "DENVER 9:56", small: "Still mid-morning", w: 400 },
+        ] },
+    } },
+    { beat: "timeline", dur: 7.2, config: {
+        from: 1835, to: 1925, pxPerYear: 130, travel: 0.95,
+        kicker: "How noon went indoors", credit: "Ruler to scale",
+        events: [
+          { year: 1840, at: 0, title: ["Great Western Railway", "runs on London time"], note: "Britain, November", img: { src: "../../../themes/styles/vox-collage/assets/clock-tower.webp", cut: "../../../themes/styles/vox-collage/assets/clock-tower-cut.webp", outline: "yellow", x: 540, w: 350 } },
+          { year: 1847, at: 2.3, title: ["Railway Clearing House", "backs Greenwich time"], note: "Britain, September", img: { src: "../../../themes/styles/vox-collage/assets/telegraph-hand.webp", cut: "../../../themes/styles/vox-collage/assets/telegraph-hand-cut.webp", outline: "cobalt", x: 520, w: 640 } },
+          { year: 1883, at: 4.4, title: ["US and Canadian railroads", "switch to time zones"], note: "18 November, at noon", img: { src: "../../../themes/styles/vox-collage/assets/locomotive.webp", cut: "../../../themes/styles/vox-collage/assets/locomotive-cut.webp", outline: "yellow", x: 630, w: 770 } },
+          { year: 1918, at: 6.4, title: ["US Congress writes", "the zones into law"], note: "Standard Time Act, 19 March", img: { src: "../../../themes/styles/vox-collage/assets/alarm-clock.webp", cut: "../../../themes/styles/vox-collage/assets/alarm-clock-cut.webp", outline: "crimson", x: 600, w: 400 } },
+        ],
+    } },
+    { beat: "split", dur: 4.2, config: {
+        vs: "VS", color: "cobalt",
+        a: { kicker: "Before 1883", title: "SUN TIME", img: { src: "../../../themes/styles/vox-collage/assets/clock-tower.webp", cut: "../../../themes/styles/vox-collage/assets/clock-tower-cut.webp", outline: "yellow", x: 560, bottom: 428, w: 390 } },
+        b: { kicker: "After 1883", title: "RAILROAD TIME", img: { src: "../../../themes/styles/vox-collage/assets/locomotive.webp", cut: "../../../themes/styles/vox-collage/assets/locomotive-cut.webp", outline: "yellow", x: 215, bottom: 440, w: 520 } },
+        rows: [
+          { label: "Noon is", a: "the sun overhead", b: "a telegraph click", at: 1.1 },
+          { label: "Set by", a: "the town clock", b: "the railroads", at: 1.8 },
+          { label: "How many", a: "one per town", b: "four across the US", at: 2.5 },
+        ],
+    } },
+    { beat: "nextChapter", dur: 4.0, chapter: "Close", wipe: { hold: 0.2 }, config: {
+        kicker: "Next chapter", title: ["WHO OWNS", "MIDNIGHT?"], sub: "How one line in the Pacific splits a day in two",
+        image: "../../../themes/styles/vox-collage/assets/street-halftone.webp", slice: { src: "../../../themes/styles/vox-collage/assets/platform.webp", focus: "50% 44%" }, slotLabel: "Watch next",
+        subscribe: ["SUBSCRIBE", "A new chapter every week"],
+        cut: { src: "../../../themes/styles/vox-collage/assets/alarm-clock.webp", cut: "../../../themes/styles/vox-collage/assets/alarm-clock-cut.webp", outline: "yellow", x: 1628, bottom: 104, w: 190 },
+    } },
+  ],
+};
+window.__timelines["vox-collage-preview"] = VX.compose(document.getElementById("stage"), CONFIG);
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

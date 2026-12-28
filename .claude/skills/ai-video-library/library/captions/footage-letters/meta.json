@@ -1,0 +1,39 @@
+{
+  "id": "cap-footage-letters",
+  "slug": "footage-letters",
+  "title": "Footage Inside Giant Letters, Then Dive Through",
+  "style": "kinetic-stack",
+  "motion": "Words light up as windows onto the footage, then the camera dives through one letter into the full shot",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.7,
+  "palette": [
+    "#000000",
+    "#ffffff"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "The first line of a video, or a chapter change: the words tease the shot, then become it. Use once per video, with four or five short words. Not for running captions.",
+  "desc": "Four giant lowercase words cut out of a black screen show the footage behind them. The last beat zooms through the stem of a letter into the full frame.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "mask",
+    "knockout",
+    "window",
+    "zoom",
+    "opener",
+    "hook",
+    "giant",
+    "transition"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

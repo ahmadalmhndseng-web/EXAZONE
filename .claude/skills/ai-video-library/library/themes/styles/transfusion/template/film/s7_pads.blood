@@ -1,0 +1,77 @@
+/// 18 to 20 s. The drum pattern playing right now, as sixteen rows of pads.
+namespace bloodshot.transfusion
+
+/// The same strings the score is built from.
+pub const KICK: str = "x...x...x...x..."
+pub const CLAP: str = "....x.......x..x"
+pub const HAT: str = "..x...x.x.x...x."
+pub const BASS: str = "1..1..4.1..1.5.4"
+
+priv fn lane(k: u64) -> str {
+    match k { 0 => KICK, 1 => CLAP, 2 => HAT, _ => BASS }
+}
+
+priv fn hit(k: u64, step: u64) -> bool { lane(k).byte(step) != '.' }
+
+priv fn pad_pose(k: u64, step: u64, t: f32) -> bloodshot.Transform3D {
+    let d = t - step.to_f32() * 0.125
+    let down = if hit(k, step) && d > -0.03 { 0.20 * std.f32.exp(-9.0 * std.num.max(d, 0.0)) * part(d, -0.03, 0.03) } else { 0.0 }
+    let lane = (k.to_f32() - 1.5) * 1.16
+    let along = step.to_f32() * 1.12
+    sized(if WIDE { v(along, 0.25 - down, lane) } else { v(lane, 0.25 - down, 4.4 - along) }, 1.0, 1.0, 1.0)
+}
+
+priv fn pads_camera(t: f32, tight: f32) -> bloodshot.Camera3D {
+    if WIDE {
+        let x = 2.6 + t * 5.8
+        let eye = v(x + mixf(1.6, -2.4, tight), mixf(6.6, 3.4, tight), mixf(6.4, 5.0, tight))
+        let aim = v(x, 0.0, mixf(-1.35, -0.2, tight))
+        return look(eye, aim, eye.sub(aim).length(), 4.0)
+    }
+    let z = 4.4 - t * 6.2
+    let eye = v(mixf(-1.6, 2.6, tight), mixf(9.4, 3.0, tight), z + mixf(5.4, 4.6, tight))
+    let aim = v(0.0, 0.0, z - mixf(1.9, 0.6, tight))
+    look(eye, aim, eye.sub(aim).length(), 4.0)
+}
+
+priv fn pads(r: Film, mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32, tight: f32, words: bool) {
+    let dt = stage.shutter_s
+    roll(mut stage, pads_camera(t, tight), pads_camera(t + dt, tight), v(0.030, 0.018, 0.018))
+    for step in 0..16 {
+        for k in 0..4 {
+            let d = t - step.to_f32() * 0.125
+            let live = hit(k, step)
+            let glow = if live && d >= 0.0 { std.f32.exp(-4.5 * d) } else { 0.0 }
+            let mat = if live {
+                bloodshot.Material3D { albedo: v(0.56, 0.012, 0.022), roughness: 0.25, clearcoat: 1.0, coat_roughness: 0.06, emission: v(2.6, 0.035, 0.045).mul(glow) }
+            } else {
+                bloodshot.Material3D { albedo: v(0.050, 0.030, 0.030), roughness: 0.42, clearcoat: 0.6, coat_roughness: 0.15 }
+            }
+            put(mut stage, r.pad, pad_pose(k, step, t), pad_pose(k, step, t + dt), mat)
+        }
+    }
+    stage.scene3d.instance(r.floor, sized(v(0.0, -0.2, -6.0), 1.0, 1.0, 1.0), wet_floor())
+    let z = 4.4 - t * 6.2
+    let x = 2.6 + t * 5.8
+    let (back, back_aim) = if WIDE { (v(x - 3.0, 5.2, -9.5), v(x, 0.0, 0.0)) } else { (v(-4.6, 6.0, z - 5.0), v(0.0, 0.0, z - 1.0)) }
+    let (fill, fill_aim) = if WIDE { (v(x + 5.0, 4.0, 4.6), v(x, 0.0, 0.0)) } else { (v(4.6, 4.0, z + 3.0), v(0.0, 0.0, z)) }
+    stage.scene3d.area_light(r.card, back, back_aim, UP, pick(3.0, 4.4), 2.0, v(250.0, 226.0, 210.0).mul(pick(1.0, 1.5)))
+    stage.scene3d.area_light(r.card, fill, fill_aim, UP, 1.4, 2.4, v(70.0, 30.0, 28.0))
+    if words {
+        shade_top(mut pv, pick(440.0, 330.0), 0.95)
+        slam(r.press, mut stage, "The music is code too.", Line { y: pick(120.0, 74.0) }, t, 0.0)
+        let now = std.num.min((t / 0.125).to_u64(), 15)
+        for k in 0..4 {
+            let y = pick(148.0, 94.0) + k.to_f32() * 30.0
+            let name = match k { 0 => "kick", 1 => "clap", 2 => "hat", _ => "bass" }
+            let size: f32 = 24.0
+            let x = W * 0.5 - 10.5 * r.mono * size
+            code(mut pv, mut stage, "lane${k}", name, x, y, size, ash())
+            code(mut pv, mut stage, "steps${k}", lane(k), x + 5.0 * r.mono * size, y, size, bone())
+            if !PLATE { bloodshot.draw_panel_spec(mut pv, "now${k}", ui.Rect {
+                x: x + (5.0 + now.to_f32()) * r.mono * size, y: y, w: r.mono * size, h: 30.0
+            }, bloodshot.PanelSpec { radius: 3.0, fill: ui.Color.srgb(255u8, 38u8, 44u8, if hit(k, now) { 0.62 } else { 0.22 }) }) }
+        }
+    }
+    grade(mut stage, 0.24)
+}

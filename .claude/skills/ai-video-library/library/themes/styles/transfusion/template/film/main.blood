@@ -1,0 +1,91 @@
+/// Transfusion. 28 seconds about Blood and Bloodshot, made in both.
+namespace bloodshot.transfusion
+
+priv const LENGTH_MS: u64 = 28000
+
+priv fn set_all_type() -> Press needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    fonts()?
+    let press = Press { lines: [], keys: [] }
+    for text in ["A new", "programming", "language", "just dropped.", "Compiles to", "native code.", "And to", "WebAssembly.",
+        "Garbage", "collector?", "Not needed.", "3.6 million", "lines of code.", "Change one.", "No camera.", "No footage."] {
+        set_type(mut press, text, MONA, 60.0, -0.035)?
+    }
+    for text in ["Then they built", "a film studio in it.", "Change the code.", "The film changes."] {
+        set_type(mut press, text, MONA, 46.0, -0.035)?
+    }
+    for text in ["This whole film is", "lines of Blood.", "The music is code too."] { set_type(mut press, text, MONA, 40.0, -0.03)? }
+    for text in ["by the team behind OpenCode", "Memory is checked before it runs.", "to re-check the code.", "the language", "the film studio", "Free. Open source. Very early."] {
+        set_type(mut press, text, MONA, pick(29.0, 28.0), -0.02)?
+    }
+    for text in ["Number from the Blood team", "Unofficial fan film", "github.com/anomalyco"] { set_type(mut press, text, MONA, 22.0, -0.01)? }
+    set_type(mut press, "BLOODSHOT", ANTON, 114.0, 0.0)?
+    press.lines.push(bloodshot.DisplayLine.shape("BLOODSHOT", bloodshot.DisplayFace { slot: ANTON, size_pt: 164.0, squeeze: 0.68, tracking_em: 0.03 })?)
+    press.keys.push("BLOODSHOT lockup")
+    for text in ["3D", "LIGHT", "PHYSICS", "TYPE", "MOTION", "SOUND", "CUTS", "CODE"] { set_type(mut press, text, ANTON, 146.0, 0.0)? }
+    for text in ["0.0 s", "0.1 s", "0.2 s"] { set_type(mut press, text, ANTON, 150.0, 0.0)? }
+    for text in ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ","] { set_type(mut press, text, ANTON, 120.0, 0.0)? }
+    press
+}
+
+priv fn add_file(mut out: Vec<str>, name: str) needs { std.sys.Fs } fails { bloodshot.Error } {
+    let path = "src/examples/studies/transfusion/${name}.blood"
+    let text = try { std.sys.Fs.read_text(path)? } catch { _ => fail bloodshot.Error { kind: bloodshot.ErrorKind.Host, detail: "cannot read ${path}" } }
+    for line in text.lines() { out.push(line.clone()) }
+}
+
+/// This film's own files, read at start so the reveal shows and counts the real thing.
+priv fn read_source() -> Vec<str> needs { std.sys.Fs } fails { bloodshot.Error } {
+    let out: Vec<str> = []
+    for name in ["main", "kit", "cells", "models", "s1_fall", "s2_vessel", "s3_can", "s4_lines", "s5_eye", "s6_studio", "s7_pads", "s8_end", "sound"] {
+        add_file(mut out, name)?
+    }
+    out
+}
+
+impl bloodshot.Painter for Film {
+    fn draw(r: Film, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut ui_v: ui.View<bloodshot.PreviewMsg>) {
+        ui_v.stack("film", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut pv =>
+            let t = bloodshot.secs(sample.t_ns)
+            if t < 4.0 { fall(r, mut stage, t, true) }
+            else if t < 6.0 { vessel(r, mut stage, t - 4.0, true) }
+            else if t < 8.0 { garbage(r, mut stage, t - 6.0, true) }
+            else if t < 10.0 { lines(r, mut pv, mut stage, t - 8.0, true) }
+            else if t < 14.0 { eye(r, mut stage, t - 10.0, true) }
+            else if t < 18.0 { studio(r, mut pv, mut stage, t - 14.0, true) }
+            else if t < 20.0 { pads(r, mut pv, mut stage, t - 18.0, 0.0, true) }
+            else if t < 22.0 { recap(r, mut pv, mut stage, t - 20.0) }
+            else if t < 25.0 { reveal(r, mut pv, mut stage, t - 22.0) }
+            else { end_card(r, mut stage, t - 25.0) }
+        }
+    }
+}
+
+priv fn build(path: str) -> bloodshot.Scene<Film> needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let film = build_film(mut g)?
+    let seq = bloodshot.Seq.new()
+    let names: [str; 10] = ["Fall", "Vessel", "Garbage", "Lines", "Eye", "Studio", "Pads", "Recap", "Reveal", "End"]
+    let starts: [u64; 10] = [0, 4000, 6000, 8000, 10000, 14000, 18000, 20000, 22000, 25000]
+    for i in 0..10 {
+        seq.seek(bloodshot.ms(starts[i]))
+        let _ = seq.beat(names[i])
+    }
+    seq.seek(bloodshot.ms(LENGTH_MS))
+    bloodshot.write_wav_i16(path, soundtrack(bloodshot.ms(LENGTH_MS)))?
+    bloodshot.Scene<Film> {
+        title: "Transfusion", duration_ns: bloodshot.ms(LENGTH_MS), rig: move film, geometry: move g
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(if WIDE { 1920u32 } else { 1080u32 }), height_px: bloodshot.EvenPx(if WIDE { 1080u32 } else { 1920u32 }), fps: bloodshot.Fps(30u32)
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        tl: seq.compile_timeline()?, audio: [bloodshot.AudioClip.single(path)]
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(build("target/transfusion.wav")?) } catch {
+            e => { std.sys.Stdio.eprintln("Transfusion: ${e.detail}"); 1u8 }
+        }
+    }
+}

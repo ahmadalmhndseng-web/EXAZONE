@@ -1,0 +1,40 @@
+{
+  "id": "cap-word-wheel",
+  "slug": "word-wheel",
+  "title": "Words on a Turning Wheel with a Fixed Pointer",
+  "style": "word-pop",
+  "motion": "The sentence sits on a big wheel that clicks round one word at a time, sharp at the pointer and blurred further away",
+  "where": "full",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.6,
+  "posterAt": 1.0,
+  "palette": [
+    "#0d0c10",
+    "#ffffff",
+    "#ff8a3c"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Lists, steps, options and slow punchy sentences in faceless scenes. The voice needs small gaps between words. Not for fast talkers: more than three words a second gets dizzy.",
+  "desc": "Words fan out along a large wheel. The spoken word stops sharp and white at a small orange arrow, and the others turn away in blur.",
+  "tags": [
+    "captions",
+    "word-pop",
+    "wheel",
+    "scroll",
+    "picker",
+    "list",
+    "blur",
+    "faceless",
+    "word-by-word",
+    "focus"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

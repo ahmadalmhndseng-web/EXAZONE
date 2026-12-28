@@ -1,0 +1,34 @@
+{
+  "id": "bg-redline-sunlit-desk",
+  "slug": "redline-sunlit-desk",
+  "title": "Redline Sunlit Desk",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "animated",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Editorial document explainers, news receipts, stock charts, clean minimal quote cards, and talking-head cutaways",
+  "desc": "Self-contained warm stone matte desk surface (#CDC7BD) with layered SVG mineral grain, soft afternoon light shafts, and gently drifting dappled leaf shadows.",
+  "palette": [
+    "#CDC7BD",
+    "#DDD7CE",
+    "#B9B1A5",
+    "#FAF9F5",
+    "#FF3B1F"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "desk",
+    "stone",
+    "sunlight",
+    "shadows",
+    "editorial",
+    "warm",
+    "minimal",
+    "grain",
+    "redline",
+    "svg"
+  ]
+}

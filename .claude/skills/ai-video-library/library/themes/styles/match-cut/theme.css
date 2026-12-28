@@ -1,0 +1,16 @@
+/* Match Cut: photos on black, one circle, one quiet serif line */
+@font-face{font-family:"MC Serif";src:url("../../../assets/fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:block}
+:root{--mc-black:#000;--mc-cream:#fffbf2;--mc-gold:#d9a35c;--mc-line-y:1376px;--mc-line-size:92px}
+html,body{margin:0;background:var(--mc-black)}
+.mc-stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--mc-black)}
+.mc-room{position:absolute;inset:0;overflow:hidden}
+.mc-pic{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+.mc-pic img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;transform-origin:540px 860px;will-change:transform}
+.mc-seam{position:absolute;left:538px;top:0;width:4px;height:1920px;opacity:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.85),transparent)}
+/* the window in the eye: a soft edge that opens fully on the dive */
+.mc-pupil{position:absolute;overflow:hidden;border-radius:50%;background:#000;visibility:hidden;--shade:1;mask:radial-gradient(closest-side,#000 93%,transparent 99.5%)}
+.mc-pupil::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:var(--shade);background:radial-gradient(closest-side,transparent 55%,rgba(0,0,0,.62) 100%)}
+.mc-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 1250px at 540px 920px,transparent 52%,rgba(0,0,0,.42) 100%)}
+.mc-grain{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0;pointer-events:none;mix-blend-mode:overlay}
+.mc-line{position:absolute;left:0;width:1080px;top:var(--mc-line-y);display:flex;justify-content:center;gap:.26em;white-space:nowrap;visibility:hidden;font:italic 400 var(--mc-line-size)/1 "MC Serif",Georgia,serif;color:var(--mc-cream);text-shadow:0 0 34px rgba(0,0,0,.95),0 0 34px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.6)}
+.mc-line span{display:inline-block;opacity:0;will-change:transform,opacity}

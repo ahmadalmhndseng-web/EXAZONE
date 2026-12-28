@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blueprint: One Dot Travels a Wired Process</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/blueprint/theme.css" />
+</head>
+<body>
+<div id="stage" class="bp-stage" data-composition-id="bp-wired-route" data-start="0" data-duration="4.6" data-fps="60" data-width="1080" data-height="1920">
+  <div id="sheet"></div><div id="scene" class="bp-scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/blueprint/bp-kit.js"></script>
+<script src="../../../themes/styles/blueprint/bp-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    title: { lines: [["How", "it", "answers"]] },
+    // icon: chat | pieces | layers | pick | gear. note: up to 24 characters
+    stops: [
+      { icon: "chat", name: "You ask", note: "in plain words" },
+      { icon: "pieces", name: "It splits", note: "words into pieces" },
+      { icon: "layers", name: "It compares", note: "with learned patterns" },
+      { icon: "pick", name: "It picks", note: "the likely next word" },
+    ],
+    loop: true,                                      // the wire runs back to the start
+    run: 1.25, hop: .28, stay: .3,                   // start of the dot, time on a wire, time in a step
+  };
+  const tl = gsap.timeline({ paused: true });
+  BP.sheet(document.getElementById("sheet"));
+  BP.scene.route(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 4.6);
+  window.__timelines["bp-wired-route"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

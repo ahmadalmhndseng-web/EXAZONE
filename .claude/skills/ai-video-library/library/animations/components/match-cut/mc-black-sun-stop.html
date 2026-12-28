@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: Everything stops on a black sun</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="mc-black-sun-stop" data-start="0" data-duration="2.7333" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* Cut the music and the clicks while the black sun is on screen.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 6, p: "../../../assets/round-photos/earth-americas.webp", still: true },
+      { f: 6, p: "../../../assets/round-photos/sun-gold.webp" },
+      { f: 6, p: "../../../assets/round-photos/hourglass-nebula.webp" },
+      { f: 6, p: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 6, p: "../../../assets/round-photos/helix-nebula-teal.webp", still: true },
+      { f: 6, p: "../../../assets/round-photos/supernova-pale.webp" },
+      { f: 6, p: "../../../assets/round-photos/galaxy-pinwheel-glow.webp" },
+      { f: 6, p: "../../../assets/round-photos/galaxy-tilted-pink.webp" },
+      { f: 14, p: "../../../assets/round-photos/total-eclipse.webp" },
+      { f: 5, p: "../../../assets/round-photos/iris-grey-blue.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-green-gold.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-blue.webp", still: true },
+      { f: 5, p: "../../../assets/round-photos/iris-brown.webp", still: true },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mc-black-sun-stop"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

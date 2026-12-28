@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cobalt Grid — Theme Preview</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>.sc { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }</style>
+</head>
+<body>
+<!-- Full-length preview: the reference's scene order and timing, with a fictional presenter and a sample script.
+<div id="stage" class="cg-stage" data-composition-id="cobalt-grid-preview" data-start="0" data-duration="25" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scenes" class="cg-layer"></div>
+  <div id="fx" class="cg-layer"></div>
+  
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="cg-kit.js"></script>
+<script src="cg-art.js"></script>
+<script src="cg-scenes.js"></script>
+<script>
+(function () {
+  const END = 25, S = CG.scene, E = CG.E, tl = gsap.timeline({ paused: true }), host = document.getElementById("scenes");
+  const open = (at) => ({ at, to: 1, dur: .69, ease: E.punch }), lean = (at) => ({ at, to: 1.25, dur: .64, ease: E.push });
+  const H = (t, at, d, o) => Object.assign({ t, k: "h", at, d }, o), s = (t, at, d, o) => Object.assign({ t, in: "slide", at, d }, o), l = (t, at, o) => Object.assign({ t, in: "trail", at }, o);
+  const blue = { f: "blue" }, sky = { f: "sky" };
+  // [ start, scene, config ]; every time inside a config is counted from the start of its scene
+  const SCENES = [
+    [0, "talk", { speaker: "a", poses: [{ at: .85, src: "b" }], start: 1.35, moves: [{ at: .03, to: 1, dur: .65, ease: E.open }, { at: 1.8, to: 1.1, dur: .5, ease: E.push }], lines: [
+      { base: 1108, cx: 540, words: [H("SOLO CREATORS", 0, .23, { f: "flip" })] },
+      { base: 1225, cx: 540, words: [H("SMALL", .87, .14, { size: 112 }), H("AGENCIES", 1, .14, { size: 112 })] }] }],
+    [2.04, "popout", { deco: "ring", people: [{ cast: "reader", x: 112, y: 312, s: 1.3 }, { cast: "partner", x: 486, y: 258, s: 1.34 }], lines: [
+      { base: 1126, left: 234, words: [s("does", 0, .09), s("your", .09, .13), s("team", .22, .13)] },
+      { base: 1234, left: 227, words: [H("NEED", .5, .13, blue), H("MORE", .63, .14, { f: "blue", gap: 16 })] },
+      { base: 1312, right: 848, words: [s("focused", .86, .13), s("hours?", 1, .14, { k: "b", gap: 8 })] }] }],
+    [3.9, "talk", { speaker: "c", poses: [{ at: .47, src: "a" }, { at: 1.5, src: "b" }, { at: 2.37, src: "c" }], start: 1.25, moves: [open(.7), lean(3)], stacks: [
+      { out: 1.5, lines: [
+        { base: 1076, left: 172, words: [l("most", 0), l("weeks", .12, { k: "b" })] },
+        { base: 1190, left: 172, words: [H("SLIP", .47, .17, sky), H("AWAY", .67, .14, { f: "sky", gap: 16 })] },
+        { base: 1257, right: 800, words: [l("on small", .78), l("jobs", 1.02, { k: "b" })] }] },
+      { out: 2.37, lines: [
+        { base: 1061, left: 254, words: [s("so your", 1.5, .2)] },
+        { base: 1170, left: 252, words: [H("BEST", 1.7, .13), H("IDEAS", 1.83, .13, { gap: 14 })] },
+        { base: 1251, right: 868, words: [s("never get", 2, .14), s("made", 2.14, .13, { k: "b", gap: 8 })] }] },
+      { lines: [
+        { base: 1053, left: 330, words: [s("we got", 2.4, .15), s("tired", 2.55, .13)] },
+        { base: 1155, left: 238, words: [H("OF THAT", 2.7, .15), H("TOO", 2.86, .13, { k: "l", gap: 16 })] }] }] }],
+    [7.04, "horizon", { people: [{ cast: "left", x: -76, y: 1030, s: 1.46 }, { cast: "right", x: 612, y: 1010, s: 1.46 }, { cast: "lead", x: 190, y: 872, s: 1.75 }], lines: [
+      { base: 511, left: 124, words: [l("Our", .01, { k: "b", size: 72 }), l("crew", .12, { k: "b", size: 72 })] },
+      { base: 606, left: 121, words: [H("BUILT", .45, .13, { size: 112, f: "flip" }), H("A", .57, .12, { size: 112, f: "flip", gap: 14 }), H("STUDIO", .68, .13, { size: 112, f: "flip", gap: 10 })] },
+      { base: 683, right: 942, words: [l("for", .81), l("founders", .89, { k: "b", gap: 8 })] }] }],
+    [8.61, "talk", { speaker: "a", poses: [{ at: .69, src: "b" }], start: 1.25, moves: [open(.67)], stacks: [
+      { out: .69, lines: [
+        { base: 1061, left: 254, words: [s("you", 0, .1), s("talk,", .1, .14)] },
+        { base: 1170, left: 252, words: [H("WE FILM", .3, .16)] }] },
+      { lines: [
+        { base: 1076, left: 206, words: [l("then we", .69), l("cut it,", .87, { k: "b" })] },
+        { base: 1190, left: 204, words: [H("POST IT", 1.1, .15, sky), H("DAILY", 1.27, .14, { k: "l", size: 104, gap: 18 })] }] }] }],
+    [10.24, "ringed", { lines: [
+      { base: 407, cx: 540, words: [l("so", .01), l("that", .09)] },
+      { base: 500, cx: 548, words: [H("YOUR", .21, .18, { size: 96 }), H("TEAM", .39, .17, { size: 96, gap: 14 })] },
+      { base: 1368, cx: 548, words: [l("can", .63), l("ship", .74)] },
+      { base: 1492, cx: 544, words: [H("A", .8, .18, { size: 144 }), H("REEL", .97, .18, { size: 144, gap: 18 })] },
+      { base: 1561, cx: 540, words: [l("every", 1.17), l("day", 1.32)] }] }],
+    [12.01, "talk", { speaker: "c", poses: [{ at: .3, src: "a" }], moves: [lean(.49)], lines: [
+      { base: 1061, left: 214, words: [s("without", .02, .2)] },
+      { base: 1170, left: 212, words: [H("NEW", .24, .13), H("HIRES", .37, .13, { gap: 14 })] }] }],
+    [12.85, "lensSwap", { swapAt: 1.5, from: { still: false, symbol: "$", lines: [
+      { base: 441, cx: 540, words: [s("an extra", .02, .25)] },
+      { base: 556, cx: 540, words: [H("$20K", .3, .13, blue), H("SAVED", .43, .13, { f: "blue", gap: 18 })] }] }, lines: [
+      { base: 487, cx: 540, words: [H("TEN", 1.66, .12, blue), H("HOURS", 1.78, .12, { f: "blue", gap: 16 })] },
+      { base: 552, cx: 540, words: [s("back a week", 1.9, .16)] }] }],
+    [15.25, "talk", { speaker: "a", poses: [{ at: .7, src: "c" }], start: 1.25, moves: [open(.85)], stacks: [
+      { out: .7, lines: [{ base: 1100, left: 262, words: [s("we", .02, .1), s("only", .12, .13), s("work", .25, .13), s("with", .38, .13)] }] },
+      { lines: [
+        { base: 1086, left: 222, words: [H("FIVE STUDIOS", .7, .17, { size: 108 })] },
+        { base: 1160, right: 858, words: [s("at a", .9, .13), s("time", 1.03, .13, { k: "b", gap: 8 })] }] }] }],
+    [16.78, "popout", { deco: "arcs", card: { top: 865, bottom: 1482, top0: 972, bottom0: 1242, x: 114, w: 852, rise: 145 }, people: [{ cast: "solo", x: 180, y: 640, s: 1.76 }], lines: [
+      { base: 441, cx: 540, words: [s("and you", .02, .16), s("always", .18, .14), s("get", .32, .12)] },
+      { base: 556, cx: 540, words: [l("ONE EDITOR", .72, { k: "h", f: "blue", stagger: 1 / 45 })] }] }],
+    [18.32, "talk", { speaker: "a", poses: [{ at: .53, src: "b" }, { at: 1.28, src: "d" }], moves: [lean(1.08)], stacks: [
+      { out: .53, lines: [
+        { base: 1061, left: 254, words: [s("someone", .02, .16), s("who", .18, .12)] },
+        { base: 1170, left: 252, words: [H("LISTENS", .3, .14)] }] },
+      { lines: [
+        { base: 1076, left: 212, words: [l("and", .53), l("learns", .62, { k: "b" })] },
+        { base: 1190, left: 210, words: [H("YOUR", .8, .14, sky), H("VOICE", .94, .14, { f: "sky", gap: 14 })] },
+        { base: 1257, right: 872, words: [l("word for", 1.12), l("word", 1.34, { k: "b" })] }] }] }],
+    [20.39, "roll", { swapAt: 1.1, from: { still: false, glyph: "$", lines: [
+      { base: 435, left: 318, words: [s("spend", 0, .1), s("it on", .1, .13, { k: "b", size: 117, ls: -.036, gap: 14 })] },
+      { base: 572, cx: 540, words: [H("MORE", .58, .1, { size: 145, f: "blue" }), H("IDEAS", .68, .1, { size: 145, f: "blue", gap: 22 })] }] }, lines: [
+      { base: 434, cx: 540, words: [s("starting", 1.1, .2)] },
+      { base: 567, cx: 540, words: [H("THIS", 1.35, .14, { size: 145, f: "blue" }), H("MONTH", 1.49, .16, { size: 145, f: "blue", gap: 22 })] }] }],
+    [22.39, "iconPop", { speaker: "a", poses: [{ at: 1.15, src: "d" }], start: 1.25, moves: [open(.11)], icon: { at: 1.42, x: 628, y: 1180, w: 138, h: 146 }, stacks: [
+      { out: 1.15, lines: [
+        { base: 1061, left: 276, words: [s("so", .01, .1), s("tap the", .1, .14)] },
+        { base: 1170, left: 274, words: [H("LINK", .28, .13, sky), H("BELOW", .41, .13, { f: "sky", gap: 14 })] },
+        { base: 1251, right: 812, words: [s("and let's", .7, .16), s("talk", .86, .13, { k: "b", gap: 8 })] }] },
+      { lines: [
+        { base: 1056, left: 326, words: [s("book a", 1.15, .16)] },
+        { base: 1161, left: 318, words: [H("CALL", 1.4, .14, sky), H("NOW", 1.54, .14, { f: "sky", gap: 14 })] }] }] }],
+  ];
+  const box = SCENES.map(([at, name, c], i) => {
+    const el = host.appendChild(document.createElement("div")), next = SCENES[i + 1]; el.className = "sc";
+    S[name](el, tl, at, Object.assign({ dur: (next ? next[0] : END) - at }, c)); return el;
+  });
+  SCENES.forEach(([at], i) => { tl.set(box[i], { visibility: "visible" }, at); if (i) tl.set(box[i - 1], { visibility: "hidden" }, at); });
+  CG.blinds(tl, "#fx", 3.9); CG.blinds(tl, "#fx", 12.01);
+  tl.set({}, {}, END);
+  window.__timelines["cobalt-grid-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

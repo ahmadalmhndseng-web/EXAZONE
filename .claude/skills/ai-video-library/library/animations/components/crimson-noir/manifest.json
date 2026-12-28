@@ -1,0 +1,149 @@
+{
+  "pack": "Crimson Noir",
+  "theme": "theme-style-crimson-noir",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "cn-behind-head-giant",
+      "title": "Stretched Glow Word Behind Head",
+      "file": "cn-behind-head-giant.html",
+      "duration": 3.0,
+      "posterAt": 1.5,
+      "whenToUse": "Hero word of a claim. Sits behind the speaker and the head hides its lower quarter. Use 3 to 5 times per reel at most.",
+      "tags": [
+        "depth",
+        "behind-subject",
+        "typography",
+        "glow",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-fade-number",
+      "title": "Fading Giant Number + Dimmed Room",
+      "file": "cn-fade-number.html",
+      "duration": 3.0,
+      "posterAt": 1.5,
+      "whenToUse": "A number that matters. The room drops to a third of its brightness and the digit melts into the speaker at the bottom.",
+      "tags": [
+        "number",
+        "spotlight",
+        "stat",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-curved-screens",
+      "title": "Curved 3D Screen Carousel",
+      "file": "cn-curved-screens.html",
+      "duration": 3.6,
+      "posterAt": 0.75,
+      "whenToUse": "Listing places, clients or career steps. Full white room, one crimson word above, and the camera whips between concave screens.",
+      "tags": [
+        "3d",
+        "carousel",
+        "broll",
+        "white-room",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-object-flythrough",
+      "title": "3D Object Fly-Through",
+      "file": "cn-object-flythrough.html",
+      "duration": 3.4,
+      "posterAt": 0.8,
+      "whenToUse": "A list of three things people chase. Each object spins in, holds while its word lands, then flies through the camera into the next.",
+      "tags": [
+        "3d",
+        "objects",
+        "list",
+        "white-room",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-year-counter",
+      "title": "Hourglass Year Counter",
+      "file": "cn-year-counter.html",
+      "duration": 3.2,
+      "posterAt": 2.1,
+      "whenToUse": "Time running out, postponing, long horizons. Years race with an ease while the sentence lands underneath.",
+      "tags": [
+        "counter",
+        "time",
+        "hourglass",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-full-flash-word",
+      "title": "Full-Frame Crimson Flash Word",
+      "file": "cn-full-flash-word.html",
+      "duration": 2.4,
+      "posterAt": 0.95,
+      "whenToUse": "The single loudest word in the video. One beat of silence, then the whole frame turns crimson for under half a second in the edit. Once per reel.",
+      "tags": [
+        "flash",
+        "impact",
+        "typography",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-mirror-flip-word",
+      "title": "Mirrored Word That Flips Right",
+      "file": "cn-mirror-flip-word.html",
+      "duration": 2.6,
+      "posterAt": 1.35,
+      "whenToUse": "Reversals and contrasts: \"not the reverse\", \"the opposite\". The word arrives mirrored and turns the right way round.",
+      "tags": [
+        "typography",
+        "flip",
+        "contrast",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-follow-card",
+      "title": "Follow Card With Cursor Tap",
+      "file": "cn-follow-card.html",
+      "duration": 3.0,
+      "posterAt": 1.0,
+      "whenToUse": "Call to action on \"follow along\". Dark pill slides up over the chest, a cursor taps Follow and it turns to Following.",
+      "tags": [
+        "cta",
+        "follow",
+        "ui",
+        "outro",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cn-blur-transitions",
+      "title": "Zoom-Through, Whip and Focus Cuts",
+      "file": "cn-blur-transitions.html",
+      "duration": 3.6,
+      "posterAt": 1.94,
+      "whenToUse": "The three cuts of this look: zoom-through for energy, whip pan for lists, focus-blur for a change of mood. 0.2s out, 0.4s in, cut hidden at peak blur.",
+      "tags": [
+        "transition",
+        "zoom",
+        "whip",
+        "blur",
+        "crimson-noir"
+      ],
+      "status": "approved"
+    }
+  ]
+}

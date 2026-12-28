@@ -1,0 +1,475 @@
+{
+  "pack": "Ember Coin",
+  "theme": "theme-style-ember-coin",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "ec-coin-ride-hook",
+      "title": "Coin rides a curve, names rise behind it",
+      "file": "ec-coin-ride-hook.html",
+      "duration": 3.2,
+      "posterAt": 1.0,
+      "status": "approved",
+      "type": "hook",
+      "where": "full",
+      "whenToUse": "Launch openers with one or two names: a coin rolls up a photographed horizon, the name and number rise from behind it, then the camera rides over the top to the second name while the surface changes colour. Needs a photo with one clean curved edge on a plain background. Not for openers that need a face.",
+      "tags": [
+        "launch",
+        "coin",
+        "camera",
+        "parallax",
+        "cutout",
+        "product-name",
+        "version",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-same-price-roll",
+      "title": "Version rolls over, price stays",
+      "file": "ec-same-price-roll.html",
+      "duration": 3.0,
+      "posterAt": 2.3,
+      "status": "approved",
+      "type": "compare",
+      "where": "full",
+      "whenToUse": "Two products or plans where one thing changed and the price did not: only the last digit rolls, the prices never move, and a coin wedges the two slabs apart. Use real prices. Not for a price that went up or down.",
+      "tags": [
+        "pricing",
+        "slab",
+        "digit-roll",
+        "odometer",
+        "plans",
+        "two-up",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-coin-highlighter",
+      "title": "Coin rolls the highlighter over a line",
+      "file": "ec-coin-highlighter.html",
+      "duration": 3.0,
+      "posterAt": 2.1,
+      "status": "approved",
+      "type": "proof",
+      "where": "full",
+      "whenToUse": "Showing the exact line in a report, post or policy: the page slides up, the camera pushes to one line, everything else fades and the coin drags the marker along it. Paste the real words and name the source. Not for a quote you cannot source.",
+      "tags": [
+        "document",
+        "highlighter",
+        "marker",
+        "quote",
+        "report",
+        "zoom",
+        "source",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-dive-through-o",
+      "title": "Dive through the O of a word",
+      "file": "ec-dive-through-o.html",
+      "duration": 2.8,
+      "posterAt": 1.15,
+      "status": "approved",
+      "type": "transition",
+      "where": "full",
+      "whenToUse": "Going from a name into the scene behind it: the coin jumps into the letter O, then the camera flies through the hole into the next shot. The word must contain an O near the middle. Not for words without one.",
+      "tags": [
+        "zoom",
+        "dive",
+        "letter",
+        "camera",
+        "reveal",
+        "wordmark",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-one-becomes-nineteen",
+      "title": "One coin becomes 19, then a stop sign",
+      "file": "ec-one-becomes-nineteen.html",
+      "duration": 3.4,
+      "posterAt": 1.75,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "A surprising head count followed by what they did: one coin splits into 6 and 12 more while the number counts, then all of them collapse and hit as a road sign. The rings hold exactly 19, so use it for 19 or change the ring code. Too loud for a calm beat.",
+      "tags": [
+        "counter",
+        "hexagon",
+        "multiply",
+        "crowd",
+        "stop-sign",
+        "impact",
+        "agents",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-coin-protest",
+      "title": "Coins protest on a hill with a sign",
+      "file": "ec-coin-protest.html",
+      "duration": 3.4,
+      "posterAt": 2.2,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "A group pushing back, arguing or objecting: 19 coins jump on a hilltop under a swinging road sign while ! and ? bubbles pop. Funny tone only; not for real protests or serious news.",
+      "tags": [
+        "crowd",
+        "protest",
+        "argue",
+        "funny",
+        "sign",
+        "bots",
+        "hill",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-rule-retype",
+      "title": "One word of a rule is deleted and retyped",
+      "file": "ec-rule-retype.html",
+      "duration": 3.0,
+      "posterAt": 2.6,
+      "status": "approved",
+      "type": "words",
+      "where": "full",
+      "whenToUse": "One word changes the meaning of a rule, title or promise: the old word is deleted letter by letter and the new one typed in orange. Keep both words under 7 letters. Say so on screen if the rule is shortened.",
+      "tags": [
+        "typing",
+        "delete",
+        "edit",
+        "caret",
+        "policy",
+        "word-swap",
+        "slab",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-headphones-on",
+      "title": "Notes spun away, headphones on",
+      "file": "ec-headphones-on.html",
+      "duration": 3.2,
+      "posterAt": 2.35,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Someone or something did not listen: two notes slap in, the coin spins them off, then headphones drop on and it nods. Comic. Put real quotes on the notes only if you can source them.",
+      "tags": [
+        "ignore",
+        "headphones",
+        "funny",
+        "notes",
+        "torn-paper",
+        "listen",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-coin-padlock",
+      "title": "Chains whip in, the coin is the padlock",
+      "file": "ec-coin-padlock.html",
+      "duration": 2.8,
+      "posterAt": 1.8,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Something is blocked, locked, paused or gated: two chains cross a slab and the coin snaps shut as the lock. The big word fades to grey as it locks. Works as the opposite of the coin slot.",
+      "tags": [
+        "lock",
+        "chain",
+        "blocked",
+        "gated",
+        "security",
+        "slab",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-message-relay",
+      "title": "Coin messages six others",
+      "file": "ec-message-relay.html",
+      "duration": 3.0,
+      "posterAt": 1.45,
+      "status": "approved",
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "One agent, person or app starts messaging others: bubbles run out along dotted lines, one comes back, then more go out. Good for agents, group chats and handoffs. Not for a real product screen.",
+      "tags": [
+        "network",
+        "chat",
+        "messages",
+        "agents",
+        "hub",
+        "nodes",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-hidden-slab",
+      "title": "A hidden slab is dragged out from behind",
+      "file": "ec-hidden-slab.html",
+      "duration": 2.6,
+      "posterAt": 2.0,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "There was a second thing behind the first: the coin grabs an orange slab hidden under the cream one and pulls it into view. Good for secret backups, hidden fees, the real reason.",
+      "tags": [
+        "reveal",
+        "slab",
+        "secret",
+        "hidden",
+        "behind",
+        "pull",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-reel-rewind",
+      "title": "The video rewinds past its own shots",
+      "file": "ec-reel-rewind.html",
+      "duration": 2.8,
+      "posterAt": 1.0,
+      "status": "approved",
+      "type": "transition",
+      "where": "full",
+      "whenToUse": "Undo, go back, or “let me explain” moments: your own earlier frames fly past in reverse under a rewind sign. Export 5 or 6 real frames of the video as images, newest first. Not in the first five seconds, there is nothing to rewind to yet.",
+      "tags": [
+        "rewind",
+        "undo",
+        "flashback",
+        "filmstrip",
+        "whip",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-shield-split",
+      "title": "A shield drops in and splits the slab",
+      "file": "ec-shield-split.html",
+      "duration": 2.8,
+      "posterAt": 1.72,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "A check, reviewer or rule stops something at the last moment: the coin pushes a slab forward, a shield with an eye drops in and the slab breaks in half. Not for a slow or partial stop.",
+      "tags": [
+        "shield",
+        "security",
+        "stop",
+        "break",
+        "impact",
+        "reviewer",
+        "eye",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-bubble-count",
+      "title": "Eighty bubbles counted out one by one",
+      "file": "ec-bubble-count.html",
+      "duration": 3.0,
+      "posterAt": 1.75,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "A big count the viewer should feel, up to about 80: every message is a real bubble that flies out of the coin and lands in a grid, then the grid falls away. The bubble count equals the number. Over 80 use a counter instead.",
+      "tags": [
+        "counter",
+        "messages",
+        "grid",
+        "chat",
+        "volume",
+        "count-up",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-tag-people",
+      "title": "Coin hops along and tags people",
+      "file": "ec-tag-people.html",
+      "duration": 2.7,
+      "posterAt": 1.4,
+      "status": "approved",
+      "type": "people",
+      "where": "full",
+      "whenToUse": "How many people were tagged, invited, affected or picked, up to 7: the coin hops from head to head and each one lights up orange as the number climbs. Not for real faces.",
+      "tags": [
+        "avatars",
+        "tag",
+        "counter",
+        "hop",
+        "team",
+        "mention",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-jigsaw-smash",
+      "title": "Picture smashed into a jigsaw and rebuilt",
+      "file": "ec-jigsaw-smash.html",
+      "duration": 3.2,
+      "posterAt": 0.95,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Hard problem gets solved, or a plan falls apart and comes back: the coin smashes any picture into 36 jigsaw pieces, sits in the middle as a timer, and the pieces fly home. An illustration, so do not pass it off as a real test run.",
+      "tags": [
+        "puzzle",
+        "jigsaw",
+        "shatter",
+        "timer",
+        "pieces",
+        "solve",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-careful-tape",
+      "title": "Hard hat, cones and warning tape",
+      "file": "ec-careful-tape.html",
+      "duration": 3.0,
+      "posterAt": 2.5,
+      "status": "approved",
+      "type": "words",
+      "where": "full",
+      "whenToUse": "Too careful, blocked by safety rules, under construction: a hard hat and cones land on the coin and five tapes with your word wrap the frame. Comic. One short word on the tape.",
+      "tags": [
+        "warning-tape",
+        "cones",
+        "hard-hat",
+        "funny",
+        "safety",
+        "kinetic-type",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-double-ticks",
+      "title": "Every box ticked, then ticked again",
+      "file": "ec-double-ticks.html",
+      "duration": 2.8,
+      "posterAt": 2.35,
+      "status": "approved",
+      "type": "list",
+      "where": "full",
+      "whenToUse": "Double-checking, over-testing, or a very long list done twice: a wave of 30 dark ticks, then a second orange wave on the way back. Not for a list whose items the viewer has to read.",
+      "tags": [
+        "checklist",
+        "ticks",
+        "double-check",
+        "grid",
+        "wave",
+        "testing",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-coin-slot-unlock",
+      "title": "Coin in the slot switches the colour on",
+      "file": "ec-coin-slot-unlock.html",
+      "duration": 3.0,
+      "posterAt": 1.95,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Paid only, unlock, or upgrade beats: the picture and plan names stay grey until the coin drops into the slot. List only plans that really include it.",
+      "tags": [
+        "paywall",
+        "unlock",
+        "plans",
+        "slot",
+        "black-and-white",
+        "colour-reveal",
+        "pricing",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-hundred-dots",
+      "title": "A hundred dots, one per percent",
+      "file": "ec-hundred-dots.html",
+      "duration": 3.0,
+      "posterAt": 2.0,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "Making a percentage real: 100 red dots, a magnifying glass sweeps down and the right number of them turn into orange ticks while the ones it missed keep pulsing. Whole percentages only.",
+      "tags": [
+        "percent",
+        "dots",
+        "magnifying-glass",
+        "accuracy",
+        "waffle-chart",
+        "data-viz",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-two-bars-hop",
+      "title": "Two bars to scale, coin hops up",
+      "file": "ec-two-bars-hop.html",
+      "duration": 2.8,
+      "posterAt": 2.0,
+      "status": "approved",
+      "type": "compare",
+      "where": "full",
+      "whenToUse": "Old against new on one number: both bars start at zero and share a scale, and the coin hops from the grey one to the orange one. Add the source line. Not for more than two bars.",
+      "tags": [
+        "bars",
+        "chart",
+        "benchmark",
+        "old-vs-new",
+        "data-viz",
+        "percent",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-alarm-deadline",
+      "title": "Coin becomes an alarm clock and rings",
+      "file": "ec-alarm-deadline.html",
+      "duration": 3.3,
+      "posterAt": 2.05,
+      "status": "approved",
+      "type": "time",
+      "where": "full",
+      "whenToUse": "Deadlines and time limits: the coin grows into the face of an alarm clock, the hands run to the hour you set, and it rings. Whole hours only.",
+      "tags": [
+        "clock",
+        "alarm",
+        "deadline",
+        "countdown",
+        "hands",
+        "ring",
+        "ember-coin"
+      ]
+    },
+    {
+      "slug": "ec-follow-orbit",
+      "title": "Coins circle the logo, Follow is clicked",
+      "file": "ec-follow-orbit.html",
+      "duration": 3.4,
+      "posterAt": 1.35,
+      "status": "approved",
+      "type": "ending",
+      "where": "full",
+      "whenToUse": "Last beat of a reel with a follow line: twelve small coins circle the profile picture, the handle pops in and a cursor clicks Follow. Swap in the right logo and handle for the channel.",
+      "tags": [
+        "follow",
+        "handle",
+        "cursor",
+        "button",
+        "orbit",
+        "outro",
+        "ember-coin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "bg-studio-vignette-spotlight",
+  "slug": "studio-vignette-spotlight",
+  "title": "Studio Vignette Spotlight",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "static",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "High-contrast kinetic typography, stark red/black CTA slides, minimal product callouts, and dark-to-light reel transitions",
+  "desc": "Pure HTML/CSS/SVG off-center radial studio spotlight fading from soft neutral white (#f1f1f1) through smooth silver-gray falloff to deep charcoal corners (#222222), finished with subtle monochrome micro-grain and CSS variables for hotspot position and tones.",
+  "palette": [
+    "#f1f1f1",
+    "#c8c8c8",
+    "#818181",
+    "#424242",
+    "#222222"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "studio",
+    "spotlight",
+    "vignette",
+    "radial",
+    "gray",
+    "white",
+    "minimal",
+    "kinetic",
+    "light",
+    "clean"
+  ]
+}

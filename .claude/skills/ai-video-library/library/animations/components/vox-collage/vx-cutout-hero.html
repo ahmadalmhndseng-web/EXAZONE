@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: Outlined Cut-Out with Leader-Line Notes</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/vox-collage/theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vx-cutout-hero" data-start="0" data-duration="4.8" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/vox-collage/theme.js"></script>
+<script src="../../../themes/styles/vox-collage/beats.js"></script>
+<script>
+(function () {
+  // path runs from the point on the object to the note. The first point gets the blue square
+  const CONFIG = {
+    duration: 4.8, kicker: "Why it mattered",
+    title: [{ text: "ONE TRACK,", x: 92, y: 150, cap: 138, maxW: 700 }, { text: "TWO NOONS", x: 92, y: 316, cap: 138, color: "cobalt", maxW: 700 }],
+    object: { src: "../../../themes/styles/vox-collage/assets/locomotive.webp", cut: "../../../themes/styles/vox-collage/assets/locomotive-cut.webp", outline: "yellow", x: 740, bottom: 116, w: 1000 },
+    dots: { x: 1000, y: 290, w: 620, h: 620, color: "cobalt", size: 22 },
+    guides: { v: [96, 1856], h: [942] },
+    labels: [
+      { text: "SINGLE TRACK", sub: "Trains meet head-on, so\nthe timetable must agree", path: [[822, 806], [600, 700]], align: "right" },
+      { text: "RUNS LATE", sub: "by whose watch?", path: [[1546, 478], [1580, 240]], align: "left" },
+    ],
+  };
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  tl.add(VX.beat.cutoutHero(stage, CONFIG), 0);
+  VX.finish(stage, tl, CONFIG.duration);
+  window.__timelines["vx-cutout-hero"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

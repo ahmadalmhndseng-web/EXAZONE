@@ -1,0 +1,41 @@
+{
+  "id": "theme-style-stone-gold",
+  "group": "styles",
+  "slug": "stone-gold",
+  "title": "Stone & Gold",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Talking-head reels of 40 to 90 seconds for coaches, founders and educators, where the message is about doubt, value, change or a paid offer, and the video has to look expensive",
+  "desc": "The person talks in their own room, uncut and in their own colours. Every idea they name becomes one real 3D object on a dark, warm stage: doubts are carved stones, the stones become a wall, the wall breaks and turns into gold stairs to a lit chair. Words mix a small sans line, a huge condensed word and one gold script word, with no glow. A dense trailer score sits under the voice.",
+  "palette": [
+    "#0a0807",
+    "#ffc64f",
+    "#ffffff",
+    "#8a5a34",
+    "#6f6a64",
+    "#b4605c"
+  ],
+  "how": "Read THEME.md. The 13 finished 3D shots are in assets/frames and play through stone-gold.js; to change the words on the objects, render them again with template/three (Blender as a Python module, plan several hours).",
+  "spec": "themes/styles/stone-gold/THEME.md",
+  "preview": "themes/styles/stone-gold/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "3d",
+    "blender",
+    "cinematic",
+    "talking-head",
+    "dark",
+    "gold",
+    "stone",
+    "premium",
+    "metaphor",
+    "coach",
+    "founder",
+    "trailer",
+    "spotlight"
+  ]
+}

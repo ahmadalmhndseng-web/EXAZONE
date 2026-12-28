@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cartoon</title>
+<style>
+  @font-face { font-family: Marker; src: url(../../../../assets/fonts/permanent-marker-latin-400.woff2) format("woff2"); font-display: block }
+  html, body { margin: 0; height: 100%; background: #e3ddcf; overflow: hidden }
+  svg { position: absolute; inset: 0; margin: auto; width: 100%; height: 100% }
+  button { position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%); font: 600 16px system-ui; padding: 12px 26px; border: 0; border-radius: 99px; background: #120b06; color: #fff; cursor: pointer }
+  .render button { display: none }
+  pre { position: fixed; inset: 20px; font: 16px/1.5 monospace; color: #b00020; white-space: pre-wrap }
+</style>
+<svg id="paperbg"></svg>
+<svg id="stage"></svg>
+<button>Play</button>
+<audio src="audio.m4a" preload="auto"></audio>
+<script src="engine/poses.js"></script>
+<script src="engine/rig.js"></script>
+<script src="engine/draw.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="engine/director.js"></script>
+<script>
+  const $ = q => document.querySelector(q), au = $('audio'), b = $('button');
+  if (location.hash === '#render') document.body.className = 'render';
+  try {
+    const film = stage($('#paperbg'), $('#stage'));
+    window.INFO = film.info; window.show = film.show;
+    show(0);
+  } catch (e) { document.body.insertAdjacentHTML('beforeend', `<pre>${e.message}</pre>`); throw e; }
+  b.onclick = () => {
+    const t0 = performance.now(), silent = !(au.duration > 0); // extra sounds are only in the rendered video
+    if (!silent) { au.currentTime = 0; au.play(); }
+    b.hidden = true;
+    (function tick() { const n = Math.floor((silent ? (performance.now() - t0) / 1000 : au.currentTime) * FPS); show(n); if (n < INFO.frames && !(!silent && au.ended)) requestAnimationFrame(tick); else b.hidden = false; })();
+  };
+</script>

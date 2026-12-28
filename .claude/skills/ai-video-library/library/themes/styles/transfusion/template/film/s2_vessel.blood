@@ -1,0 +1,42 @@
+/// 4 to 6 s. A ride down a vessel with the cells.
+namespace bloodshot.transfusion
+
+priv fn ride_z(t: f32) -> f32 { -3.0 - 17.0 * t - 3.0 * t * t }
+
+priv fn ride_camera(t: f32) -> bloodshot.Camera3D {
+    let z = ride_z(t)
+    let sway = v(0.42 * std.f32.sin(t * 2.6), 0.32 * std.f32.cos(t * 2.1), 0.0)
+    look(v(sway.x, sway.y, z), v(-sway.x * 0.4, -sway.y * 0.4, z - 8.0), 5.0, 5.6)
+}
+
+priv fn rider(i: u64, t: f32) -> bloodshot.Transform3D {
+    let a = std.f32.TAU * rnd(i, 21) + 0.35 * t * spread(i, 22)
+    let far = 0.62 + 1.12 * std.f32.sqrt(rnd(i, 23))
+    let z = -4.0 - 76.0 * i.to_f32() / 420.0 - 4.5 * t * rnd(i, 24)
+    cell_pose(i, v(std.f32.cos(a) * far, std.f32.sin(a) * far, z), 0.17 + 0.17 * rnd(i, 25), 2.6 * t, 2.2)
+}
+
+priv fn vessel(r: Film, mut stage: bloodshot.Stage, t: f32, words: bool) {
+    let dt = stage.shutter_s
+    roll(mut stage, ride_camera(t), ride_camera(t + dt), v(0.004, 0.001, 0.0015))
+    let z = ride_z(t)
+    for i in 0..420 {
+        let at = rider(i, t)
+        if at.origin.z < z + 1.0 && at.origin.z > z - 30.0 { put(mut stage, r.cell, at, rider(i, t + dt), flesh(rnd(i, 1))) }
+    }
+    stage.scene3d.instance(r.tube, bloodshot.Transform3D { x: v(1.0, 0.0, 0.0), y: v(0.0, 0.0, -1.0), z: v(0.0, 1.0, 0.0), origin: v(0.0, 0.0, 2.0) }, bloodshot.Material3D {
+        albedo: v(0.42, 0.030, 0.036), roughness: 0.38, clearcoat: 1.0, coat_roughness: 0.16, coat_ior: 1.45
+    })
+    stage.scene3d.area_light(r.card, v(-0.9, 1.5, z - 1.4), v(0.4, -0.5, z - 8.0), UP, 0.9, 0.5, v(46.0, 40.0, 37.0))
+    stage.scene3d.area_light(r.card, v(pick(1.0, 0.6), pick(-1.4, -1.6), z - pick(6.5, 3.4)), v(0.0, 0.4, z - 12.0), UP, 0.8, 0.5, v(56.0, 14.0, 12.0).mul(pick(1.0, 0.5)))
+    if words {
+        if t < 1.0 {
+            slam(r.press, mut stage, "Compiles to", Line { y: pick(462.0, 254.0), scale: pick(1.0, 1.25) }, t, 0.0)
+            slam(r.press, mut stage, "native code.", Line { y: pick(526.0, 332.0), scale: pick(1.0, 1.25) }, t, 0.10)
+        } else {
+            slam(r.press, mut stage, "And to", Line { y: pick(462.0, 254.0), scale: pick(1.0, 1.25) }, t, 1.0)
+            slam(r.press, mut stage, "WebAssembly.", Line { y: pick(526.0, 332.0), scale: pick(1.0, 1.25) }, t, 1.10)
+        }
+    }
+    grade(mut stage, 0.34)
+}

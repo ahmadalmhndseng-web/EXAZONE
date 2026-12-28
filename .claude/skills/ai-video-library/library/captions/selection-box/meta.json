@@ -1,0 +1,40 @@
+{
+  "id": "cap-selection-box",
+  "slug": "selection-box",
+  "title": "Cursor Selects and Stretches the Key Phrase",
+  "style": "pill-box",
+  "motion": "A cursor drags a design-tool frame over a dim phrase, the phrase lights up, then a corner pull makes it bigger",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 2.6,
+  "palette": [
+    "#ffffff",
+    "#2f7bff",
+    "#14161c"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Design, product, software and tutorial videos, or any line where you point at one part. One phrase of up to 14 letters. Use it for a highlight, not under every sentence.",
+  "desc": "A blue selection frame with corner handles is dragged across the key phrase by a named cursor, which then stretches the text by its corner.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "cursor",
+    "selection",
+    "design-tool",
+    "frame",
+    "software",
+    "tutorial",
+    "highlight",
+    "ui"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

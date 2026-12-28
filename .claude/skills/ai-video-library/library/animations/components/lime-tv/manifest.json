@@ -1,0 +1,224 @@
+{
+  "pack": "Lime TV",
+  "theme": "theme-style-lime-tv",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "lt-hook-flood",
+      "title": "Stacked Hook Bars → Acid-Lime World Flood",
+      "file": "lt-hook-flood.html",
+      "duration": 3.2,
+      "posterAt": 2.02,
+      "whenToUse": "Opening 0-3s hook over natural talking-head footage: 3 stacked bars build tension, fill word-by-word with acid lime, then expand to flood the full frame into the living halftone world.",
+      "tags": [
+        "hook",
+        "title",
+        "flood",
+        "transition",
+        "lime",
+        "pixel",
+        "talking-head",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-crowd-to-few-pixels",
+      "title": "Crowd Shrinks to 3 Tiles → Pixel Word Assembly",
+      "file": "lt-crowd-to-few-pixels.html",
+      "duration": 3.4,
+      "posterAt": 2.35,
+      "whenToUse": "Exclusivity or narrowing-down beat ('not for everyone, only a few'): a grid of pixel people shrinks to 3 dark tiles that burst into particles and assemble a giant pixel word.",
+      "tags": [
+        "crowd",
+        "pixels",
+        "particles",
+        "exclusivity",
+        "reveal",
+        "lime",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-lanyard-pass-flip",
+      "title": "Swinging 3D Lanyard Pass Flip",
+      "file": "lt-lanyard-pass-flip.html",
+      "duration": 3.4,
+      "posterAt": 0.95,
+      "whenToUse": "Invite-only program, VIP tier, or event reveal: an acid-lime badge drops on a striped lanyard with pendulum swing and metallic sheen, then flips 180 degrees in 3D to a dark back card.",
+      "tags": [
+        "pass",
+        "lanyard",
+        "badge",
+        "3d-flip",
+        "invite",
+        "lime",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-option-picker-locked",
+      "title": "Option Picker — Locked Refusal Shake",
+      "file": "lt-option-picker-locked.html",
+      "duration": 3.2,
+      "posterAt": 1.85,
+      "whenToUse": "Paywall, missing feature, or tier lock beat: a pointer clicks a dark locked option below an available mint row, snapping the padlock shut and shaking the row in refusal.",
+      "tags": [
+        "ui",
+        "picker",
+        "locked",
+        "padlock",
+        "cursor",
+        "shake",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-crt-corridor-flythrough",
+      "title": "3D CRT TV Corridor Fly-Through",
+      "file": "lt-crt-corridor-flythrough.html",
+      "duration": 3.6,
+      "posterAt": 1.45,
+      "whenToUse": "Listing 3 partners, tools, or chapters in ~4-5 seconds: pulls out of one CRT screen into a dusty dark studio and whips past 3 glowing acid-lime retro monitors. Never leave a CRT static.",
+      "tags": [
+        "crt",
+        "tv",
+        "3d",
+        "corridor",
+        "retro",
+        "list",
+        "partners",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-nle-timeline-mute",
+      "title": "4-Track Editor Timeline — One Track Flattens",
+      "file": "lt-nle-timeline-mute.html",
+      "duration": 3.2,
+      "posterAt": 2.35,
+      "whenToUse": "'Built almost everything except X' beat: four scrolling editor lanes record keyframes and audio waves, then one lane flattens out and gets an exception badge.",
+      "tags": [
+        "timeline",
+        "editor",
+        "waveform",
+        "exception",
+        "breakdown",
+        "ui",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-download-to-play-pill",
+      "title": "Download Progress Fill → Play Pill",
+      "file": "lt-download-to-play-pill.html",
+      "duration": 2.8,
+      "posterAt": 1.8,
+      "whenToUse": "Free demo, app launch, or try-it-now beat: a dark stadium DOWNLOAD pill clicks with tactile squash, fills left-to-right with acid lime, and pops into PLAY NOW.",
+      "tags": [
+        "button",
+        "download",
+        "play",
+        "progress",
+        "cta",
+        "ui",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-split-flap-board",
+      "title": "Split-Flap Departure Board → Final Stamp",
+      "file": "lt-split-flap-board.html",
+      "duration": 3.6,
+      "posterAt": 2.65,
+      "whenToUse": "Release date, delay, or countdown punchline: a hanging mechanical flip board rattles through dates before locking onto acid-lime tiles ('NO DATE', 'LIVE NOW', or any 7-char text).",
+      "tags": [
+        "split-flap",
+        "board",
+        "date",
+        "countdown",
+        "mechanical",
+        "pixel",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-queue-barrier",
+      "title": "VIP Queue + Raising Barrier ('YOU' Blocked)",
+      "file": "lt-queue-barrier.html",
+      "duration": 3.4,
+      "posterAt": 1.05,
+      "whenToUse": "Priority access or unfair waitlist beat: dark partner tiles glide through a raising acid-lime toll gate while the viewer's mint 'YOU' tile bumps into the closed bar.",
+      "tags": [
+        "queue",
+        "barrier",
+        "gate",
+        "waitlist",
+        "comparison",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-receipt-stamp",
+      "title": "Printing Receipt + Slammed Stamp",
+      "file": "lt-receipt-stamp.html",
+      "duration": 3.4,
+      "posterAt": 2.45,
+      "whenToUse": "Subscription value, hidden cost, or 'paid but still locked out' beat: a perforated receipt feeds upward in mechanical steps and gets slammed with a tilted black-and-lime stamp.",
+      "tags": [
+        "receipt",
+        "stamp",
+        "pricing",
+        "subscription",
+        "paper",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-roller-shutter-reveal",
+      "title": "Acid-Lime Roller Shutter Transition",
+      "file": "lt-roller-shutter-reveal.html",
+      "duration": 3.0,
+      "posterAt": 0.9,
+      "whenToUse": "Hard scene reset from graphic world back to natural speaker footage (especially before the outro CTA): corrugated acid-lime shutter slams down with bounce, then lifts away.",
+      "tags": [
+        "shutter",
+        "transition",
+        "reveal",
+        "closed",
+        "lime",
+        "lime-tv"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "lt-mint-captions-follow",
+      "title": "Mint Pill Word Captions + Follow Click Bar",
+      "file": "lt-mint-captions-follow.html",
+      "duration": 3.2,
+      "posterAt": 1.85,
+      "whenToUse": "Outro CTA or caption styling reference: mint-cream rounded caption box with word-by-word pop and inverted black/lime keywords, paired with a dark @handle follow bar that clicks into Following.",
+      "tags": [
+        "captions",
+        "follow",
+        "cta",
+        "mint",
+        "pill",
+        "outro",
+        "lime-tv"
+      ],
+      "status": "approved"
+    }
+  ]
+}

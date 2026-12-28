@@ -1,0 +1,126 @@
+{
+  "pack": "Crimson Gaze",
+  "theme": "theme-style-crimson-gaze",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "crg-ghost-word-reveal",
+      "title": "Ghost Serif Word + Blur-In Line",
+      "file": "crg-ghost-word-reveal.html",
+      "duration": 2.8,
+      "posterAt": 1.65,
+      "status": "approved",
+      "whenToUse": "Moody opening hook on dark leather or matte black: a large blurred crimson serif word swells behind a tight white character-by-character blur-in line. Avoid for bright or cheerful topics.",
+      "tags": [
+        "hook",
+        "typography",
+        "dark",
+        "crimson",
+        "serif",
+        "leather",
+        "blur-reveal",
+        "crimson-gaze"
+      ]
+    },
+    {
+      "slug": "crg-parallax-question-pan",
+      "title": "Parallax Question Pan",
+      "file": "crg-parallax-question-pan.html",
+      "duration": 3.0,
+      "posterAt": 1.95,
+      "status": "approved",
+      "whenToUse": "Mystery or curiosity beat ('nobody tells you', 'why everyone misses'): a red word rises then hard-cuts to a giant panning copy across three parallax outlined glyphs (swap glyph in CONFIG).",
+      "tags": [
+        "typography",
+        "parallax",
+        "question-mark",
+        "pan",
+        "dark",
+        "crimson",
+        "curiosity",
+        "crimson-gaze"
+      ]
+    },
+    {
+      "slug": "crg-laser-eye-beam",
+      "title": "Laser Eye Beam + Card Launch",
+      "file": "crg-laser-eye-beam.html",
+      "duration": 3.2,
+      "posterAt": 2.55,
+      "status": "approved",
+      "whenToUse": "Attention/monetization metaphor: vector almond eye opens from a slit, shrinks and rises with directional vertical blur, fires a red cone beam, and launches a blurred card/banknote upward. Pass cardSrc in CONFIG to swap in a product or receipt.",
+      "tags": [
+        "eye",
+        "laser",
+        "beam",
+        "money",
+        "metaphor",
+        "motion-blur",
+        "crimson",
+        "dark",
+        "crimson-gaze"
+      ]
+    },
+    {
+      "slug": "crg-orbiting-red-eyes",
+      "title": "Orbiting Red Eyeballs Reveal",
+      "file": "crg-orbiting-red-eyes.html",
+      "duration": 3.2,
+      "posterAt": 2.25,
+      "status": "approved",
+      "whenToUse": "Surveillance, virality, or 'all eyes on you' beat: six glowing red eyeballs fly inward from the frame edges into an arch around a rising hooded figure as crimson bloom lights the scene. Set subjectSrc to drop in any transparent cutout.",
+      "tags": [
+        "eyes",
+        "orbs",
+        "glow",
+        "silhouette",
+        "crimson",
+        "dark",
+        "leather",
+        "crimson-gaze"
+      ]
+    },
+    {
+      "slug": "crg-invert-geo-flash",
+      "title": "Luminance Invert & Red/Cyan Geo Flash",
+      "file": "crg-invert-geo-flash.html",
+      "duration": 2.8,
+      "posterAt": 1.72,
+      "status": "approved",
+      "whenToUse": "High-energy hard transitions between dark and light scenes: pairs a luminance-preserving negative feColorMatrix flash (keeps reds warm while inverting darks) with a 3-frame inverted spotlight red/cyan geometric strobe.",
+      "tags": [
+        "transition",
+        "flash",
+        "invert",
+        "strobe",
+        "cyan",
+        "crimson",
+        "geometric",
+        "cut",
+        "crimson-gaze"
+      ]
+    },
+    {
+      "slug": "crg-spotlight-kinetic-cta",
+      "title": "Spotlight Pan + Asymmetric CTA",
+      "file": "crg-spotlight-kinetic-cta.html",
+      "duration": 3.4,
+      "posterAt": 3.1,
+      "status": "approved",
+      "whenToUse": "Bright high-contrast payoff or outro: pans an oversized red keyword across a studio radial spotlight framed by outlined 5-spoke corner asterisks, then snaps cleanly through asymmetric kicker + red hero CTA beats.",
+      "tags": [
+        "cta",
+        "outro",
+        "kinetic",
+        "spotlight",
+        "asterisk",
+        "pan",
+        "red",
+        "light",
+        "crimson-gaze"
+      ]
+    }
+  ]
+}

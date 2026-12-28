@@ -1,0 +1,41 @@
+{
+  "id": "cap-sliced-word",
+  "slug": "sliced-word",
+  "title": "Giant Word Sliced Open by a Smaller Line",
+  "style": "kinetic-stack",
+  "motion": "A blade line crosses a giant word, the halves slide apart, a small line reads in the gap, then it snaps shut",
+  "where": "full",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.9,
+  "palette": [
+    "#f1ece1",
+    "#15130f",
+    "#ff4b1f"
+  ],
+  "fonts": [
+    "Anton",
+    "Inter"
+  ],
+  "bestFor": "Punchlines, definitions and section titles: big word first, the twist in the gap. Four to six letters fill the frame. A single moment, not a running caption.",
+  "desc": "A giant condensed word is cut across the middle. Its halves part to show a short second line in orange, then close again.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "slice",
+    "split",
+    "punchline",
+    "title",
+    "condensed",
+    "faceless",
+    "reveal",
+    "bold"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

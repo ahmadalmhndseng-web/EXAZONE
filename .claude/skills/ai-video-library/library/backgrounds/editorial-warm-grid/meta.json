@@ -1,0 +1,36 @@
+{
+  "id": "bg-editorial-warm-grid",
+  "slug": "editorial-warm-grid",
+  "title": "Editorial Warm Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "animated",
+  "aspect": "9:16 (responsive)",
+  "palette": [
+    "#0c0907",
+    "#1f1812",
+    "#261c15",
+    "#c45c1c",
+    "#9bff00"
+  ],
+  "bestFor": "Behind a cut-out speaker, big condensed headlines, numbers and glass panels in the Editorial Grid theme. The floor gives objects a place to stand",
+  "desc": "Warm charcoal room with slow amber haze, a crisp 72px crosshair grid on the back wall, a perspective grid floor drifting toward the viewer with a hint of lime at the horizon, and light film grain. Loops cleanly at 24 seconds.",
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "charcoal",
+    "amber",
+    "warm",
+    "dark",
+    "grid",
+    "crosshair",
+    "floor",
+    "horizon",
+    "3d",
+    "grain",
+    "animated",
+    "editorial"
+  ]
+}

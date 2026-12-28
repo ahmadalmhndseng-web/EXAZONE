@@ -1,0 +1,38 @@
+{
+  "id": "cap-romance-ink-strip",
+  "slug": "romance-ink-strip",
+  "title": "Captions on one ink strip, word by word",
+  "style": "strip-bar",
+  "motion": "Word-by-word cream words expanding on one black ink strip with red keyword pop",
+  "where": "speaker",
+  "theme": "theme-style-romance-comic",
+  "from": "Romance Comic",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.45,
+  "palette": [
+    "#120f0e",
+    "#fbf3e4",
+    "#d93829"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Caption style for this look and a good neutral one for any warm footage: cream words on a black strip that grows as each word is said, key word in red. Sits under the chin, never on the face.",
+  "desc": "Caption style for this look and a good neutral one for any warm footage: cream words on a black strip that grows as each word is said, key word in red. Sits under the chin, never on the face.",
+  "tags": [
+    "captions",
+    "comic",
+    "retro",
+    "romance-comic",
+    "strip",
+    "strip-bar",
+    "talking-head",
+    "word-by-word"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

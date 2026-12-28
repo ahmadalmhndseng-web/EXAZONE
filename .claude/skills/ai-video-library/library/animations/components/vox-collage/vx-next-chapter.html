@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: Next Chapter and End Screen Card</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/vox-collage/theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vx-next-chapter" data-start="0" data-duration="6.0" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/vox-collage/theme.js"></script>
+<script src="../../../themes/styles/vox-collage/beats.js"></script>
+<script>
+(function () {
+  // place YouTube's end-screen video over the picture and the subscribe button over the dashed circle
+  const CONFIG = {
+    duration: 6, kicker: "Next chapter", title: ["WHO OWNS", "MIDNIGHT?"], sub: "How one line in the Pacific splits a day in two",
+    image: "../../../themes/styles/vox-collage/assets/street-halftone.webp", slice: { src: "../../../themes/styles/vox-collage/assets/platform.webp", focus: "50% 44%" }, slotLabel: "Watch next",
+    subscribe: ["SUBSCRIBE", "A new chapter every week"],
+    cut: { src: "../../../themes/styles/vox-collage/assets/alarm-clock.webp", cut: "../../../themes/styles/vox-collage/assets/alarm-clock-cut.webp", outline: "yellow", x: 1628, bottom: 104, w: 190 },
+  };
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  tl.add(VX.beat.nextChapter(stage, CONFIG), 0);
+  VX.finish(stage, tl, CONFIG.duration);
+  window.__timelines["vx-next-chapter"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

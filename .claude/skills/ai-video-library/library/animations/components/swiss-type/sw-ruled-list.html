@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Swiss Type: Numbers Roll Up from Ruled Rows</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/swiss-type/theme.css" />
+</head>
+<body>
+<div id="stage" class="sw-stage" data-composition-id="sw-ruled-list" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/swiss-type/sw-kit.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    color: "#17b457",                                // the one colour of the video
+    // | breaks the line. at = when the point is said (s)
+    items: [{ t: "One big|word", at: -.1 }, { t: "Two fonts|at most", at: .6 }, { t: "Leave|space", at: 1.2 }],
+  };
+  document.documentElement.style.setProperty("--sw-color", CONFIG.color);
+  const tl = gsap.timeline({ paused: true });
+  SW.scene.rows(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 3.0);
+  window.__timelines["sw-ruled-list"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

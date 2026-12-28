@@ -1,0 +1,29 @@
+{
+ "_doc": "Caption style families for library/captions/. Each caption lives in library/captions/<slug>/ with caption.html, meta.json, and poster.jpg.",
+ "types": [
+  {
+   "id": "kinetic-stack",
+   "label": "Kinetic stacks",
+   "hint": "Multi-line mixed-size stacks that build phrase by phrase",
+   "search": "stack kinetic typography glow blur hero"
+  },
+  {
+   "id": "pill-box",
+   "label": "Pills & boxes",
+   "hint": "Words framed in a pill, rounded card, or highlight box",
+   "search": "pill box card badge highlight"
+  },
+  {
+   "id": "strip-bar",
+   "label": "Strips & bars",
+   "hint": "Words landing on a continuous bar or ink strip",
+   "search": "strip bar ribbon band dual-mode"
+  },
+  {
+   "id": "word-pop",
+   "label": "Word-by-word",
+   "hint": "Clean type over footage with a highlighted or popped keyword",
+   "search": "word-by-word clean minimal marker serif pop"
+  }
+ ]
+}

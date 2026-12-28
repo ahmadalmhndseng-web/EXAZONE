@@ -1,0 +1,40 @@
+{
+  "id": "cap-ember-marker-word",
+  "slug": "ember-marker-word",
+  "title": "Thin caption with one marker word",
+  "style": "word-pop",
+  "motion": "Light words pop in sequence with one tilted orange marker punch word",
+  "where": "full",
+  "theme": "theme-style-ember-coin",
+  "from": "Ember Coin",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 0.95,
+  "palette": [
+    "#ffffff",
+    "#f26a21",
+    "#14110f"
+  ],
+  "fonts": [
+    "Inter",
+    "Permanent Marker"
+  ],
+  "bestFor": "The caption style of this theme: light words pop in as they are spoken and one key word lands in orange marker. Put the key word on the word that matters, never two in a line. Set each time from the voice.",
+  "desc": "The caption style of this theme: light words pop in as they are spoken and one key word lands in orange marker. Put the key word on the word that matters, never two in a line. Set each time from the voice.",
+  "tags": [
+    "captions",
+    "ember-coin",
+    "left-aligned",
+    "marker",
+    "permanent-marker",
+    "subtitle",
+    "thin",
+    "word-by-word",
+    "word-pop"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

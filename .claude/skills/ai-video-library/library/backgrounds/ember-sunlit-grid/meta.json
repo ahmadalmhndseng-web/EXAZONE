@@ -1,0 +1,35 @@
+{
+  "id": "bg-ember-sunlit-grid",
+  "slug": "ember-sunlit-grid",
+  "title": "Ember Sunlit Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "static",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Editorial quote cards, serif title slides, talking-head cutaways, hero backdrops, and warm minimalist reels",
+  "desc": "Pure HTML/CSS/SVG burnt-crimson and vermilion sunlit surface with sculpted diagonal light shafts, deep oxblood shadow troughs, a subtle square hairline grid with crisp '+' crosshairs, fine architectural diagonal rays, and monochrome film grain.",
+  "palette": [
+    "#7d1102",
+    "#9d2006",
+    "#c94717",
+    "#e36226",
+    "#f38242",
+    "#fff6f0"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "ember",
+    "orange",
+    "red",
+    "sunlight",
+    "grid",
+    "crosshair",
+    "grain",
+    "minimal",
+    "editorial",
+    "svg"
+  ]
+}

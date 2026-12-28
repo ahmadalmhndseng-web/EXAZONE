@@ -1,0 +1,312 @@
+{
+  "pack": "Teal Dusk",
+  "theme": "theme-style-teal-dusk",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "td-text-hook",
+      "title": "Text Hook With Highlight Sweep",
+      "file": "td-text-hook.html",
+      "duration": 3.0,
+      "posterAt": 1.9,
+      "whenToUse": "First 2 to 3 seconds of a talking head. The hook is readable on frame 0 and the only movement is the highlight landing on the key phrase as it is spoken. Do not open on a graphic instead.",
+      "tags": [
+        "hook",
+        "text",
+        "highlight",
+        "opening",
+        "caption",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-bait-and-fish",
+      "title": "Baited Hook, The Fish Says No",
+      "file": "td-bait-and-fish.html",
+      "duration": 3.2,
+      "posterAt": 1.35,
+      "whenToUse": "A point about pushy or dishonest selling, clickbait or tricks not working. Sits in a tall panel beside the speaker, never over the face.",
+      "tags": [
+        "metaphor",
+        "fish",
+        "hook",
+        "illustration",
+        "side-panel",
+        "sales",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-switches-off",
+      "title": "Switch Card, One Off Per Word",
+      "file": "td-switches-off.html",
+      "duration": 3.2,
+      "posterAt": 1.75,
+      "whenToUse": "Two to four conditions knocked out one by one as they are said (do not want it, do not need it). Slides in from the side behind the speaker.",
+      "tags": [
+        "toggle",
+        "switch",
+        "list",
+        "card",
+        "side-panel",
+        "conditions",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-rise-and-fall",
+      "title": "Curve Climbs, Then Falls To A Tag",
+      "file": "td-rise-and-fall.html",
+      "duration": 3.0,
+      "posterAt": 1.95,
+      "whenToUse": "A win that turns bad (regret, churn, a drop). The line passes behind the head from top left to lower right and the second tag only appears at the bottom, clear of the face.",
+      "tags": [
+        "chart",
+        "curve",
+        "fall",
+        "regret",
+        "behind-subject",
+        "data",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-edge-voice-bars",
+      "title": "Voice Bars From The Screen Edge",
+      "file": "td-edge-voice-bars.html",
+      "duration": 3.2,
+      "posterAt": 1.35,
+      "whenToUse": "Tone of voice, volume or energy. Bars grow in from the right edge behind the speaker, so it does not read as a plain centred waveform.",
+      "tags": [
+        "audio",
+        "voice",
+        "bars",
+        "side",
+        "behind-subject",
+        "energy",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-corner-ribbons",
+      "title": "Ribbons Corner To Corner + Word Pill",
+      "file": "td-corner-ribbons.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "whenToUse": "A soft, abstract idea such as vibe, mood or energy. Fine lines flow from lower left to top right behind the speaker while one word lands in a warm pill.",
+      "tags": [
+        "ribbon",
+        "lines",
+        "flow",
+        "vibe",
+        "behind-subject",
+        "pill",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-call-tiles",
+      "title": "Frame Shrinks Into An Uneven Call",
+      "file": "td-call-tiles.html",
+      "duration": 3.4,
+      "posterAt": 2.5,
+      "whenToUse": "Naming several people or audiences. The speaker's full frame shrinks into a tall tile, others join at different sizes, and a ring jumps to whoever is talking. Swap the drawn faces for real stills.",
+      "tags": [
+        "video-call",
+        "tiles",
+        "people",
+        "layout",
+        "morph",
+        "reactions",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-side-signals",
+      "title": "Signals Calm Down Both Sides + Breath Bar",
+      "file": "td-side-signals.html",
+      "duration": 3.6,
+      "posterAt": 2.4,
+      "whenToUse": "Stress to calm: nerves, focus, recovery. Jagged lines run down both edges and settle into slow waves while a breath bar fills and empties.",
+      "tags": [
+        "nerves",
+        "calm",
+        "breathing",
+        "lines",
+        "both-sides",
+        "behind-subject",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-research-cards",
+      "title": "Prep Cards Tick Off Down The Side",
+      "file": "td-research-cards.html",
+      "duration": 3.2,
+      "posterAt": 2.3,
+      "whenToUse": "Preparation, research or a short checklist. Cards slide in behind the speaker's shoulder, fill and tick. Keep them narrower than the gap beside the head so hair never hides a tick.",
+      "tags": [
+        "checklist",
+        "cards",
+        "list",
+        "side-panel",
+        "progress",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-growing-shop",
+      "title": "Two Shops, One Grows Floor By Floor",
+      "file": "td-growing-shop.html",
+      "duration": 4.0,
+      "posterAt": 2.6,
+      "whenToUse": "Comparing two sides where one should get the attention: them and you, before and after, competitor and us. Full-screen scene, so cut away from the speaker for it. Replaces a plain bar or waveform comparison.",
+      "tags": [
+        "comparison",
+        "illustration",
+        "city",
+        "growth",
+        "full-screen",
+        "building",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-unlock-route",
+      "title": "Route Around The Head Opens A Lock",
+      "file": "td-unlock-route.html",
+      "duration": 3.4,
+      "posterAt": 2.75,
+      "whenToUse": "Something that must happen before something else (discovery before pitch, trust before price). The path arcs behind the head from left to right and the lock opens when the line arrives.",
+      "tags": [
+        "route",
+        "path",
+        "lock",
+        "sequence",
+        "behind-subject",
+        "process",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-sound-to-silence",
+      "title": "Ceiling Bars Fall To One Line",
+      "file": "td-sound-to-silence.html",
+      "duration": 3.4,
+      "posterAt": 1.0,
+      "whenToUse": "A pause, silence or stop. Bars hang from the top edge, drop out from the centre and leave one thin line with a short sentence. Cut the music at the same moment.",
+      "tags": [
+        "silence",
+        "bars",
+        "top",
+        "pause",
+        "audio",
+        "minimal",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-question-replies",
+      "title": "Good Question, Bad Question Replies",
+      "file": "td-question-replies.html",
+      "duration": 3.6,
+      "posterAt": 1.0,
+      "whenToUse": "Two ways to ask the same thing. The good one opens a full answer, the bad one gets one shut-down word. Runs along the bottom, over the chest and clear of the face.",
+      "tags": [
+        "chat",
+        "bubble",
+        "question",
+        "comparison",
+        "bottom",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-inbox-day",
+      "title": "Protected Block, Then The Inbox Floods",
+      "file": "td-inbox-day.html",
+      "duration": 4.0,
+      "posterAt": 2.9,
+      "whenToUse": "Time blocking, priorities, distraction. The day runs down the left beside a tall speaker window; one warm block lands first and envelopes pile up under it with a live count.",
+      "tags": [
+        "calendar",
+        "inbox",
+        "time",
+        "window",
+        "counter",
+        "left-column",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-one-strength",
+      "title": "Average Shape, One Point Stretches Out",
+      "file": "td-one-strength.html",
+      "duration": 3.2,
+      "posterAt": 2.5,
+      "whenToUse": "Focus on one strength instead of being average at everything. Sits under a wide speaker window.",
+      "tags": [
+        "radar",
+        "strength",
+        "focus",
+        "window",
+        "bottom",
+        "data",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-fingerprint-close",
+      "title": "Fingerprint Draws Behind The Speaker",
+      "file": "td-fingerprint-close.html",
+      "duration": 3.2,
+      "posterAt": 2.2,
+      "whenToUse": "Closing line about identity, uniqueness or personal style. The room gives way to a warm ground and the print draws ring by ring. Use once, as the last shot.",
+      "tags": [
+        "outro",
+        "fingerprint",
+        "identity",
+        "behind-subject",
+        "lines",
+        "ending",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "td-years-to-stopwatch",
+      "title": "Year Dial Turns Into A Stopwatch",
+      "file": "td-years-to-stopwatch.html",
+      "duration": 3.2,
+      "posterAt": 0.85,
+      "whenToUse": "Time span or experience claims (years, anniversaries), then a quick countdown. Not for the first second of a reel: lead with the text hook and bring this in afterwards.",
+      "tags": [
+        "dial",
+        "years",
+        "counter",
+        "stopwatch",
+        "time",
+        "bottom",
+        "teal-dusk"
+      ],
+      "status": "approved"
+    }
+  ]
+}

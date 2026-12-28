@@ -1,0 +1,40 @@
+{
+  "id": "cap-chat-bubble",
+  "slug": "chat-bubble",
+  "title": "Message Bubble That Grows as You Speak",
+  "style": "pill-box",
+  "motion": "Typing dots open into a message bubble that widens word by word, then the reply pushes it up",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.6,
+  "posterAt": 2.95,
+  "palette": [
+    "#ffffff",
+    "#5a54f4",
+    "#15141f"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Stories with two voices, objections and answers, customer questions, DMs. White bubble for the other person, colour for the speaker. Up to about 22 letters per bubble.",
+  "desc": "Two message bubbles over the speaker: typing dots, then each bubble widens exactly as its words are spoken.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "chat",
+    "message",
+    "bubble",
+    "dialogue",
+    "story",
+    "reply",
+    "word-by-word",
+    "rounded"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

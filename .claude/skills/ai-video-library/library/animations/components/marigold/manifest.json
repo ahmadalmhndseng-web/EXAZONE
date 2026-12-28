@@ -1,0 +1,179 @@
+{
+  "pack": "Marigold",
+  "theme": "theme-style-marigold",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "mg-viewfinder-switch-off",
+      "title": "Camera viewfinder that switches off",
+      "file": "mg-viewfinder-switch-off.html",
+      "duration": 3.2,
+      "posterAt": 1.0,
+      "status": "approved",
+      "whenToUse": "Hooks about being on camera, filming, content or confidence. The frame collapses to a line on the turn word. Works best when it returns once near the end.",
+      "tags": [
+        "hook",
+        "camera",
+        "viewfinder",
+        "rec",
+        "hud",
+        "overlay",
+        "talking-head",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-aperture-cut",
+      "title": "Lens aperture cut",
+      "file": "mg-aperture-cut.html",
+      "duration": 2.8,
+      "posterAt": 1.18,
+      "status": "approved",
+      "whenToUse": "Scene cut on the word camera, photo, focus or stop. Blades close and open in 0.9 s. Twice per video at most.",
+      "tags": [
+        "transition",
+        "aperture",
+        "iris",
+        "lens",
+        "camera",
+        "cut",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-parcel-field",
+      "title": "Parcel field lights up from the centre",
+      "file": "mg-parcel-field.html",
+      "duration": 3.2,
+      "posterAt": 2.0,
+      "status": "approved",
+      "whenToUse": "Big numbers of sales, orders, products or shipments. Type sits on top, boxes fill the lower half.",
+      "tags": [
+        "money",
+        "sales",
+        "orders",
+        "boxes",
+        "isometric",
+        "ecommerce",
+        "number",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-screens-power-down",
+      "title": "Two screens power off like old TVs",
+      "file": "mg-screens-power-down.html",
+      "duration": 3.2,
+      "posterAt": 1.45,
+      "status": "approved",
+      "whenToUse": "Before X existed, things that ended, or formats and habits being dropped. Put the live footage in the screens.",
+      "tags": [
+        "tv",
+        "crt",
+        "power-off",
+        "screens",
+        "before",
+        "nostalgia",
+        "3d",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-content-machine",
+      "title": "Machine: content in, customers out",
+      "file": "mg-content-machine.html",
+      "duration": 3.6,
+      "posterAt": 2.9,
+      "status": "approved",
+      "whenToUse": "Systems, funnels, automation, lead generation. Swap the falling cards and the figures for other inputs and outputs.",
+      "tags": [
+        "machine",
+        "gears",
+        "funnel",
+        "content",
+        "leads",
+        "automation",
+        "system",
+        "white-room",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-format-frames",
+      "title": "Three frames, one after another, then together",
+      "file": "mg-format-frames.html",
+      "duration": 4.2,
+      "posterAt": 3.7,
+      "status": "approved",
+      "whenToUse": "Listing three options, formats, tools or examples and then summing them up. Put real clips in the frames.",
+      "tags": [
+        "frames",
+        "carousel",
+        "3d",
+        "list",
+        "three",
+        "whip-pan",
+        "white-room",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-layers-underneath",
+      "title": "Layers lift to show what is underneath",
+      "file": "mg-layers-underneath.html",
+      "duration": 3.6,
+      "posterAt": 2.9,
+      "status": "approved",
+      "whenToUse": "The main idea of a video: what sits under the visible things. Use once, on the thesis line.",
+      "tags": [
+        "layers",
+        "3d",
+        "reveal",
+        "exploded",
+        "thesis",
+        "glow",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-post-to-caption",
+      "title": "Words on screen become the caption",
+      "file": "mg-post-to-caption.html",
+      "duration": 3.4,
+      "posterAt": 2.9,
+      "status": "approved",
+      "whenToUse": "Talking about posts, on-screen text or captions. The spoken words appear exactly where the line says they are.",
+      "tags": [
+        "post",
+        "caption",
+        "phone",
+        "social",
+        "copywriting",
+        "white-room",
+        "marigold"
+      ]
+    },
+    {
+      "slug": "mg-who-what-why",
+      "title": "Who, what, why: three glowing diagrams",
+      "file": "mg-who-what-why.html",
+      "duration": 4.5,
+      "posterAt": 1.15,
+      "status": "approved",
+      "whenToUse": "Positioning questions, target audience, problem and reason to choose. Each panel also works alone: crowd target, knot to arrow, chosen tile.",
+      "tags": [
+        "icons",
+        "pictogram",
+        "target",
+        "audience",
+        "problem",
+        "positioning",
+        "diagram",
+        "black",
+        "marigold"
+      ]
+    }
+  ]
+}

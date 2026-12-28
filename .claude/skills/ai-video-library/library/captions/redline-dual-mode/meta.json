@@ -1,0 +1,37 @@
+{
+  "id": "cap-redline-dual-mode",
+  "slug": "redline-dual-mode",
+  "title": "Dual-mode word-synced captions",
+  "style": "strip-bar",
+  "motion": "Word-synced Poppins switching between shadowed white over speaker and ink strip over light cards",
+  "where": "speaker",
+  "theme": "theme-style-redline",
+  "from": "Redline",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.5,
+  "palette": [
+    "#ffffff",
+    "#ff7a62",
+    "#141414"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Word-by-word Poppins captions in two matching modes: clean shadowed white text over the speaker, and an ink-black strip with soft vermilion accent words over light documents.",
+  "desc": "Word-by-word Poppins captions in two matching modes: clean shadowed white text over the speaker, and an ink-black strip with soft vermilion accent words over light documents.",
+  "tags": [
+    "captions",
+    "dual-mode",
+    "poppins",
+    "redline",
+    "strip-bar",
+    "talking-head",
+    "word-by-word"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

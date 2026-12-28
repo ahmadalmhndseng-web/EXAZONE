@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stone &amp; Gold: The stone breaks and light comes through</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/stone-gold/theme.css" />
+</head>
+<body>
+<div id="stage" class="sg-stage" data-composition-id="sg-stone-shatters" data-start="0" data-duration="1.75" data-fps="30" data-width="1080" data-height="1920">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/stone-gold/assets/frames/shatter.js"></script>
+<script src="../../../themes/styles/stone-gold/stone-gold.js"></script>
+<script>
+(function () {
+  /* Change the words and the seconds they are spoken. The shot itself is finished 3D: to change what is carved or printed on the objects, render it again with themes/styles/stone-gold/template/three. All options are at the top of stone-gold.js. */
+  const CONFIG = {
+    duration: 1.75,
+    shots: [
+      {"t": 0, "seq": "shatter"},
+    ],
+    words: [
+
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  SG.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["sg-stone-shatters"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

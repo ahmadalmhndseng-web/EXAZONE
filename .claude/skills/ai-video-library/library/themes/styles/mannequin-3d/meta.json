@@ -1,0 +1,45 @@
+{
+  "id": "theme-style-mannequin-3d",
+  "group": "styles",
+  "slug": "mannequin-3d",
+  "title": "3D Mannequin",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Exercise, stretching, posture, pain-relief and sport reels, where the viewer should see which muscle works and how the body moves",
+  "desc": "A grey faceless 3D body moves slowly in a near-black studio while the working muscle glows in one bright colour. A row of small body-part pictures sits at the top with the active one framed in the same colour, and the name of the move sits below the body.",
+  "palette": [
+    "#0a0e11",
+    "#8b9096",
+    "#ffffff",
+    "#ff4b2e",
+    "#45f0b8",
+    "#9b6bff",
+    "#ff9a2e"
+  ],
+  "how": "Copy preview.html and edit its CONFIG: three moving exercises and eight body-part pictures are included. For any other move, install the mannequin-3d skill (github.com/Aaryan6/skills) and ask your agent for /mannequin-3d <topic>.",
+  "spec": "themes/styles/mannequin-3d/THEME.md",
+  "preview": "themes/styles/mannequin-3d/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "3d",
+    "mannequin",
+    "body",
+    "muscle",
+    "anatomy",
+    "exercise",
+    "gym",
+    "fitness",
+    "workout",
+    "stretch",
+    "posture",
+    "physio",
+    "yoga",
+    "glow",
+    "dark",
+    "faceless"
+  ]
+}

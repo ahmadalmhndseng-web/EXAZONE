@@ -1,0 +1,35 @@
+{
+  "id": "theme-style-saas-launch",
+  "group": "styles",
+  "slug": "saas-launch",
+  "title": "SaaS Launch",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "aspect": "16:9",
+  "bestFor": "Widescreen product launch films, feature announcements, website hero videos and app demos",
+  "desc": "A 1920x1080 launch-film look in flat colour: tight ink-black grotesk on near-white, one solid blue for the words that matter and the big scenes, a product window you fly through, a chunky 3D cursor, and cuts with real motion blur.",
+  "palette": [
+    "#101418",
+    "#F6F8FA",
+    "#0866F5",
+    "#DCE9FF",
+    "#0548B4",
+    "#FFFFFF"
+  ],
+  "how": "Copy starters/saas-launch-16x9 for a whole film, or any sl- component for one scene, and edit the CONFIG block at the top. Set CONFIG.colors to your brand.",
+  "tags": [
+    "saas",
+    "product-launch",
+    "16:9",
+    "widescreen",
+    "flat",
+    "blue",
+    "clean",
+    "app-demo",
+    "kinetic",
+    "reusable"
+  ]
+}

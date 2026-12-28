@@ -1,0 +1,43 @@
+{
+  "id": "theme-style-transfusion",
+  "group": "styles",
+  "slug": "transfusion",
+  "title": "Transfusion",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "aspect": "16:9",
+  "bestFor": "A 20 to 40 second launch-style film with no voice, for a programming language, developer tool, engine, app or any release that needs to look bold",
+  "desc": "One wet red material on near-black carries the whole film. A drop falls, bursts into cells and becomes the name, then every claim gets its own 3D scene: a vessel ride, a crushed bin, a field of code, an eye that finds the title, pads that play the beat. Bone-white words snap in on the beat and there is no voice at all.",
+  "palette": [
+    "#0A0506",
+    "#F4ECE4",
+    "#FF262C",
+    "#C40816",
+    "#96867E",
+    "#1C0E0E"
+  ],
+  "how": "Read THEME.md. The nine finished 3D shots are in assets/frames with no words in them, and transfusion.js puts live HTML words on top, so change any text in the CONFIG. To change the 3D itself, use the full film source in template/ with Bloodshot.",
+  "spec": "themes/styles/transfusion/THEME.md",
+  "preview": "themes/styles/transfusion/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "3d",
+    "16:9",
+    "launch",
+    "product demo",
+    "no voice",
+    "blood",
+    "bloodshot",
+    "red",
+    "dark",
+    "developer",
+    "code",
+    "kinetic",
+    "motion graphics",
+    "cinematic"
+  ]
+}

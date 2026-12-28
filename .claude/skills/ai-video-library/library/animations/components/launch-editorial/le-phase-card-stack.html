@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Launch Editorial: Dark Slate Phase Stack</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/launch-editorial/theme.css" />
+</head>
+<body>
+<div id="stage" class="le-stage" data-composition-id="le-phase-card-stack" data-start="0" data-duration="2.6" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/launch-editorial/le-kit.js"></script>
+<script>
+(function () {
+  // SWAP YOUR FOOTAGE: bg = your b-roll still.
+  // Bare file names load from the theme's assets/ folder; any path with ./ ../ or / is used as is. For live video, put a <video class="le-plate"> in the same slot.
+  const CONFIG = {
+    duration: 2.6,
+    bg: "desk-broll.jpg",
+    phases: [
+      { num: "Phase 1.", name: "Index", icon: "search" },
+      { num: "Phase 2.", name: "Expose", icon: "eye" },
+      { num: "Phase 3.", name: "Velocity", icon: "trend" },
+      { num: "Phase 4.", name: "Stabilize", icon: "badge" },
+    ],
+  };
+
+  const tl = gsap.timeline({ paused: true });
+  LE.phaseStack(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["le-phase-card-stack"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

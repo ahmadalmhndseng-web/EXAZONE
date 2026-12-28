@@ -1,0 +1,30 @@
+/* 3D Mannequin: near-black studio, grey body, one glow colour per move. */
+@font-face { font-family: "MqMontserrat"; src: url("../../../assets/fonts/montserrat-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root { --mq-red: #ff4b2e; --mq-orange: #ff9a2e; --mq-yellow: #ffd23e; --mq-green: #7dff5a; --mq-teal: #45f0b8; --mq-blue: #4aa3ff; --mq-purple: #9b6bff; }
+.mq-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0a0e11; color: #fff; font-family: "MqMontserrat", sans-serif; }
+.mq-picture { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.mq-sheets { display: none; }
+.mq-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,12,.72) 0%, rgba(6,10,12,.38) 20%, rgba(6,10,12,0) 40%), linear-gradient(0deg, rgba(4,7,9,.6) 0%, rgba(4,7,9,0) 34%); }
+
+/* the row of body parts: 824 x 218, the active one sits in the middle inside a glowing frame */
+.mq-menu { position: absolute; left: 128px; top: 224px; width: 824px; height: 218px; }
+.mq-glass, .mq-window { position: absolute; inset: 0; border-radius: 40px; overflow: hidden; }
+.mq-glass { background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018)); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1); }
+.mq-strip { position: absolute; left: 0; top: 0; height: 218px; }
+.mq-tile { position: absolute; top: 0; width: 216px; height: 218px; overflow: hidden; mask-image: linear-gradient(180deg, transparent 2%, #000 20%, #000 78%, transparent 99%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-composite: intersect; }
+.mq-tile img { position: absolute; left: 50%; top: -34px; width: 236px; margin-left: -118px; }
+.mq-tile .mq-off { filter: grayscale(1) brightness(.62) contrast(1.05); }
+.mq-tile .mq-on { opacity: 0; }
+.mq-frame { position: absolute; left: 304px; top: -26px; width: 216px; height: 270px; box-sizing: border-box; border-radius: 30px; border: 4px solid var(--mq); opacity: 0;
+  background: color-mix(in srgb, var(--mq) 9%, transparent);
+  box-shadow: inset 0 0 34px color-mix(in srgb, var(--mq) 30%, transparent), 0 0 70px 14px color-mix(in srgb, var(--mq) 34%, transparent), 0 0 170px 50px color-mix(in srgb, var(--mq) 14%, transparent); }
+
+/* move name, small note, and a pointer that follows a joint */
+.mq-name { position: absolute; left: 90px; right: 90px; top: 1500px; text-align: center; }
+.mq-name b { display: block; font-weight: 700; font-size: 76px; line-height: 1.05; letter-spacing: -.02em; opacity: 0; }
+.mq-name span { display: block; margin-top: 16px; font-weight: 500; font-size: 38px; color: #b9c4cc; opacity: 0; }
+.mq-call { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+.mq-call svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.mq-call line { stroke: #fff; stroke-width: 3; stroke-dasharray: 1; }
+.mq-call circle { fill: #fff; }
+.mq-call p { position: absolute; margin: 0; white-space: nowrap; font-weight: 600; font-size: 42px; line-height: 60px; text-shadow: 0 2px 14px rgba(0,0,0,.7); }

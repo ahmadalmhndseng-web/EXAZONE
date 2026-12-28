@@ -1,0 +1,42 @@
+{
+  "id": "theme-style-match-cut",
+  "group": "styles",
+  "slug": "match-cut",
+  "title": "Match Cut",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "default": false,
+  "bestFor": "Faceless deep-talk, science and wonder reels of 10 to 25 seconds, where one idea links very different things: patterns, scale, time, memory, nature against machines",
+  "desc": "Dozens of real photos, a fraction of a second each, and in every one the round thing sits on the same spot at the same size. A flower becomes a sun, a sun becomes an eye, and the eye of the viewer never has to move. Black around the circle, one quiet serif line under it, a small click on every cut, and one moment where everything stops.",
+  "palette": [
+    "#000000",
+    "#fffbf2",
+    "#d9a35c",
+    "#0b0c0e"
+  ],
+  "how": "Edit the CONFIG block in any component HTML, or link theme.css and match-cut.js and list your own photos. assets/round-photos has 84 photos ready to cut; tools/align.py lines up your own.",
+  "spec": "themes/styles/match-cut/THEME.md",
+  "preview": "themes/styles/match-cut/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "match cut",
+    "match-cut",
+    "rapid cuts",
+    "photo montage",
+    "circle",
+    "round",
+    "real photos",
+    "space",
+    "nature",
+    "eye",
+    "deep talk",
+    "philosophy",
+    "faceless",
+    "black",
+    "serif",
+    "loop"
+  ]
+}

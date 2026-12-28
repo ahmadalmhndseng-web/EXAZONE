@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Quiet serif line, one word at a time</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="quiet-serif-line" data-start="0" data-duration="3.2" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* The caption is CONFIG.lines. The photos are only there to show it over busy pictures.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 16, p: "../../assets/round-photos/ring-nebula.webp" },
+      { f: 16, p: "../../assets/round-photos/helix-nebula-pale.webp", still: true },
+      { f: 16, p: "../../assets/round-photos/hourglass-nebula.webp" },
+      { f: 16, p: "../../assets/round-photos/iris-green-gold.webp", still: true },
+      { f: 32, p: "../../assets/round-photos/iris-grey-blue.webp", still: true },
+    ],
+    lines: [                                            // seconds: in, out, then every word with the moment it is spoken
+      { at: 0.1, out: 1.5, words: [["Look", 0.15], ["at", 0.42], ["it", 0.58], ["long", 0.78], ["enough", 1.02]] },
+      { at: 1.6, out: 3.2, words: [["and", 1.65], ["it", 1.86], ["looks", 2.05], ["back", 2.4]] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["quiet-serif-line"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "id": "cap-echo-trail-box",
+  "slug": "echo-trail-box",
+  "title": "Boxed Word with a Trail of Copies",
+  "style": "pill-box",
+  "motion": "A slanted word box shoots in with a staircase of copies behind it, and the copies snap into the front box",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 2.0,
+  "palette": [
+    "#ff63c1",
+    "#1a0613"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Speed, results, numbers and launch energy. One short word at a time, up to seven letters, on fast voices or on the beat. Pair with a plain caption for the longer sentences.",
+  "desc": "A hot pink slanted box with one heavy word leaves six stepped copies behind as it lands, then they collapse into it.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "echo",
+    "trail",
+    "box",
+    "speed",
+    "slanted",
+    "energy",
+    "one-word",
+    "beat"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

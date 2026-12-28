@@ -1,0 +1,43 @@
+{
+  "id": "cap-marigold-mixed-lockup",
+  "slug": "marigold-mixed-lockup",
+  "title": "Mixed-type caption lockup",
+  "style": "kinetic-stack",
+  "motion": "Staggered mixed-type lockup combining grotesk, condensed caps, and glowing yellow script",
+  "where": "speaker",
+  "theme": "theme-style-marigold",
+  "from": "Marigold",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.4,
+  "palette": [
+    "#ffffff",
+    "#ffd53d",
+    "#141414"
+  ],
+  "fonts": [
+    "Inter",
+    "Oswald",
+    "French Script",
+    "Libre Caslon Condensed"
+  ],
+  "bestFor": "Main caption style over a talking head: small white line, huge condensed word, yellow glowing script. One accent word per phrase. Hold the last word at least 0.4 s, fast speakers need it.",
+  "desc": "Main caption style over a talking head: small white line, huge condensed word, yellow glowing script. One accent word per phrase. Hold the last word at least 0.4 s, fast speakers need it.",
+  "tags": [
+    "captions",
+    "glow",
+    "italic",
+    "kinetic-stack",
+    "lockup",
+    "marigold",
+    "serif",
+    "talking-head",
+    "typography",
+    "yellow"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

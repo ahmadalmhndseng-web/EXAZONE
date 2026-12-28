@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blueprint: Two Stacks Built to the Same Scale</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/blueprint/theme.css" />
+</head>
+<body>
+<div id="stage" class="bp-stage" data-composition-id="bp-measured-stacks" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+  <div id="sheet"></div><div id="scene" class="bp-scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/blueprint/bp-kit.js"></script>
+<script src="../../../themes/styles/blueprint/bp-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    title: { lines: [["Same", "size,"], ["more", "memory"]] },
+    a: { name: "Old chip", value: 24 },
+    b: { name: "New chip", value: 96 },
+    unit: "GB", per: 12,                             // one slab = 12 GB
+    slab: 70, each: .07,
+    mark: "4x more",
+  };
+  const tl = gsap.timeline({ paused: true });
+  BP.sheet(document.getElementById("sheet"));
+  BP.scene.compare(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 3.4);
+  window.__timelines["bp-measured-stacks"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

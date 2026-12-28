@@ -1,0 +1,82 @@
+{
+  "pack": "Tracking Desk",
+  "theme": "theme-style-tracking-desk",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "td-toggle-reject",
+      "title": "Toggle switch that resists and crosses out",
+      "file": "td-toggle-reject.html",
+      "duration": 3.4,
+      "posterAt": 2.35,
+      "status": "approved",
+      "whenToUse": "Myth-busting beats ('people think it has a built-in button, it does not'). Cursor clicks the toggle twice, the knob resists and springs back with a shake, and a strikethrough draws across the subtitle.",
+      "tags": [
+        "toggle",
+        "cursor",
+        "myth-bust",
+        "ui",
+        "card",
+        "strikethrough",
+        "tracking-desk"
+      ]
+    },
+    {
+      "slug": "td-pupil-reticle",
+      "title": "Macro pupil reticle with measurement ruler",
+      "file": "td-pupil-reticle.html",
+      "duration": 3.4,
+      "posterAt": 1.85,
+      "status": "approved",
+      "whenToUse": "One hero eye-tracking or visual-inspection beat per video. Glowing amber reticle locks onto a zoomed-in iris with a rotating scan ring and sliding tick-mark ruler. Do not keep overlaid across the whole reel.",
+      "tags": [
+        "reticle",
+        "eye",
+        "pupil",
+        "ruler",
+        "amber",
+        "glow",
+        "hud",
+        "tracking-desk"
+      ]
+    },
+    {
+      "slug": "td-pixel-compare",
+      "title": "Cursor before/after pixel comparison slider",
+      "file": "td-pixel-compare.html",
+      "duration": 3.4,
+      "posterAt": 1.9,
+      "status": "approved",
+      "whenToUse": "Explaining resolution limits, real vs simulated output, or before/after quality. Cursor grabs the handle and drags the divider smoothly across sharp and pixelated footage with floating comparison chips.",
+      "tags": [
+        "slider",
+        "before-after",
+        "comparison",
+        "pixelated",
+        "cursor",
+        "ui",
+        "tracking-desk"
+      ]
+    },
+    {
+      "slug": "td-follow-pill",
+      "title": "Behind-head headline and expanding Follow pill",
+      "file": "td-follow-pill.html",
+      "duration": 3.4,
+      "posterAt": 2.65,
+      "status": "approved",
+      "whenToUse": "Outro CTA over a talking head with cutout depth. White headline card sits behind the presenter while a dark Follow pill is clicked by the cursor, ripples amber, and widens smoothly into the full CTA.",
+      "tags": [
+        "cta",
+        "follow",
+        "cursor",
+        "ripple",
+        "behind-subject",
+        "outro",
+        "tracking-desk"
+      ]
+    }
+  ]
+}

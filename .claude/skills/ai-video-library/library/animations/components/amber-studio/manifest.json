@@ -1,0 +1,174 @@
+{
+  "pack": "Amber Studio",
+  "theme": "theme-style-amber-studio",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "amber-numbered-pills",
+      "title": "Numbered Glass Pill Stack",
+      "file": "amber-numbered-pills.html",
+      "duration": 3.0,
+      "posterAt": 1.4,
+      "whenToUse": "Introducing 3 fixes, steps, or frameworks beside a speaker with staggered frosted glass pills.",
+      "tags": [
+        "pills",
+        "list",
+        "glass",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-request-orbit",
+      "title": "Orbital Request Ring",
+      "file": "amber-request-orbit.html",
+      "duration": 3.4,
+      "posterAt": 1.6,
+      "whenToUse": "Showing overwhelm, inbound requests, or hub-and-spoke dependencies orbiting a circular PiP speaker.",
+      "tags": [
+        "orbit",
+        "pip",
+        "diagram",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-team-delegation",
+      "title": "Avatar Delegation Pills",
+      "file": "amber-team-delegation.html",
+      "duration": 3.0,
+      "posterAt": 1.4,
+      "whenToUse": "Showing roles, team handoffs, or agent assignments with colored avatar badges and animated checkmarks.",
+      "tags": [
+        "avatars",
+        "team",
+        "pills",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-chat-counter",
+      "title": "Chat Ping Bubbles + Pop Counter",
+      "file": "amber-chat-counter.html",
+      "duration": 3.0,
+      "posterAt": 1.8,
+      "whenToUse": "Visualizing repeated questions, support pings, or friction with an overshoot counter badge.",
+      "tags": [
+        "chat",
+        "counter",
+        "notifications",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-tilted-card-badge",
+      "title": "Tilted Checklist Card + Check Pill",
+      "file": "amber-tilted-card-badge.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "whenToUse": "Revealing an SOP, checklist, document, or deliverable card with animated checkmarks and caption pill.",
+      "tags": [
+        "card",
+        "checklist",
+        "sop",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-ceo-calendar",
+      "title": "5-Day Calendar + Drop-In Hero Block",
+      "file": "amber-ceo-calendar.html",
+      "duration": 3.4,
+      "posterAt": 2.2,
+      "whenToUse": "Time-blocking, weekly schedules, or highlighting a protected focus block next to a top-left PiP speaker.",
+      "tags": [
+        "calendar",
+        "schedule",
+        "pip",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-focus-timer",
+      "title": "Glass Focus Timer Count-Up",
+      "file": "amber-focus-timer.html",
+      "duration": 2.8,
+      "posterAt": 1.7,
+      "whenToUse": "Counting up hours, minutes saved, or sprint blocks in glowing JetBrains Mono with progress bar.",
+      "tags": [
+        "timer",
+        "counter",
+        "glass",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-growth-chart",
+      "title": "SVG Growth Curve + Milestone Pills",
+      "file": "amber-growth-chart.html",
+      "duration": 3.2,
+      "posterAt": 2.0,
+      "whenToUse": "Drawing an upward compounding curve with milestone pills inside a frosted glass panel.",
+      "tags": [
+        "chart",
+        "svg",
+        "growth",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-light-wash",
+      "title": "Diagonal Amber Light-Leak Wash",
+      "file": "amber-light-wash.html",
+      "duration": 2.6,
+      "posterAt": 1.15,
+      "whenToUse": "High-energy 0.75s screen-blend diagonal amber light sweep between two scenes.",
+      "tags": [
+        "transition",
+        "light-leak",
+        "wash",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-summary-outro",
+      "title": "3-Row Summary Outro + CTA",
+      "file": "amber-summary-outro.html",
+      "duration": 3.2,
+      "posterAt": 2.1,
+      "whenToUse": "End-card recap with skewed dual-weight title, three icon rows, and solid amber CTA pill.",
+      "tags": [
+        "outro",
+        "cta",
+        "recap",
+        "amber-studio"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "amber-behind-subject-type",
+      "title": "Depth-Layer Headline Behind Subject",
+      "file": "amber-behind-subject-type.html",
+      "duration": 2.8,
+      "posterAt": 1.7,
+      "whenToUse": "Payoff reveal placing giant glowing headline behind a foreground subject cutout (drop in cutout.webm).",
+      "tags": [
+        "depth",
+        "behind-subject",
+        "payoff",
+        "amber-studio"
+      ],
+      "status": "approved"
+    }
+  ]
+}

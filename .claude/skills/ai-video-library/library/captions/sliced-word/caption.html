@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Giant Word Sliced Open by a Smaller Line</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "AntonR"; src: url("../../assets/fonts/anton-regular.woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f1ece1; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #f1ece1; }
+#word { position: absolute; left: 0; right: 0; top: 560px; height: 620px; }
+.h { position: absolute; left: 0; right: 0; top: 0; height: 620px; text-align: center; font: 400 424px/620px "AntonR", sans-serif; letter-spacing: -.012em; text-transform: uppercase; color: #15130f; white-space: nowrap; }
+#top { clip-path: inset(-20% 0 50% 0); } #bot { clip-path: inset(50% 0 -20% 0); }
+#mid { position: absolute; left: 0; right: 0; top: 810px; height: 120px; display: flex; justify-content: center; align-items: center; gap: .24em; font: 850 96px/1 "InterV", sans-serif; letter-spacing: -.045em; color: var(--accent); }
+#mid span { display: inline-block; opacity: 0; }
+#blade { position: absolute; left: 0; top: 866px; width: 1080px; height: 8px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="sliced-word" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+  <div id="word"><div class="h" id="top"></div><div class="h" id="bot"></div></div>
+  <div id="mid"></div>
+  <div id="blade"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    accent: "#ff4b1f",
+    word: "Focus",
+    line: [["is", 0.98], ["saying", 1.14], ["no", 1.42]],   // [text, when spoken]
+    cut: 0.56, open: 74,                                // when the blade crosses, how far each half moves
+    close: 2.45,
+  };
+  document.documentElement.style.setProperty("--accent", CONFIG.accent);
+  const top = document.getElementById("top"), bot = document.getElementById("bot"), mid = document.getElementById("mid");
+  top.textContent = bot.textContent = CONFIG.word;
+  mid.innerHTML = CONFIG.line.map(([t]) => `<span>${t}</span>`).join("");
+  const { cut, open, close } = CONFIG;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#word", { scale: 1.14 }, { scale: 1, duration: .4, ease: "expo.out" }, 0);
+  tl.fromTo("#blade", { scaleX: 0 }, { scaleX: 1, duration: .16, ease: "power3.in" }, cut);
+  tl.set("#blade", { transformOrigin: "100% 50%" }, cut + .17);
+  tl.to("#blade", { scaleX: 0, duration: .16, ease: "power3.out" }, cut + .18);
+  tl.to(top, { y: -open, x: -16, duration: .42, ease: "expo.out" }, cut + .2);
+  tl.to(bot, { y: open, x: 16, duration: .42, ease: "expo.out" }, cut + .2);
+  mid.querySelectorAll("span").forEach((s, k) =>
+    tl.fromTo(s, { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: .24, ease: "power4.out" }, CONFIG.line[k][1]));
+  tl.to(top, { y: -open - 14, duration: .1, ease: "power2.out" }, close - .1);
+  tl.to(bot, { y: open + 14, duration: .1, ease: "power2.out" }, close - .1);
+  tl.to([top, bot], { y: 0, x: 0, duration: .13, ease: "power4.in" }, close);
+  tl.set(mid, { autoAlpha: 0 }, close + .11);
+  tl.set([top, bot], { color: CONFIG.accent }, close + .13);
+  tl.fromTo("#word", { scale: 1.05 }, { scale: 1, duration: .35, ease: "expo.out", immediateRender: false }, close + .13);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["sliced-word"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

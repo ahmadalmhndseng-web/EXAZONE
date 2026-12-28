@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Redline: 28s Theme Showcase</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  #num { position: absolute; left: 48px; top: 108px; height: 224px; display: flex; font-weight: 800; font-size: 214px; line-height: 224px; letter-spacing: -0.02em; transform-origin: 0 100%; }
+  .od { display: inline-block; height: 224px; overflow: hidden; }
+  .odc { display: block; }
+  .odc b { display: block; height: 224px; font-weight: 800; text-align: center; }
+  .tl { height: 78px; white-space: nowrap; }
+  .ch { position: relative; display: inline-block; opacity: 0; }
+  .ck { position: absolute; right: -6px; top: 10px; width: 5px; height: 56px; background: var(--rl-red); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" class="rl-stage" data-composition-id="redline-preview" data-start="0" data-duration="28.0" data-fps="30" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="rl-mb" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feGaussianBlur id="rl-mbg" stdDeviation="0 0"/></filter>
+  </svg>
+
+  <div class="rl-persp">
+    <div id="rig" class="rl-rig">
+      <div id="world" class="rl-world">
+        <div class="rl-desk" data-rl-desk></div>
+
+        <!-- connecting vermilion thread across the sunlit desk -->
+        <svg id="thread" style="position:absolute;left:0;top:0;overflow:visible" width="10" height="10" fill="none" stroke="#FF3B1F" stroke-width="17" stroke-linecap="round" stroke-dasharray="1">
+          <path id="th1" pathLength="1" d="M1040 520 C1240 430 1330 760 1640 690"/>
+          <path id="th2" pathLength="1" d="M2540 1200 C2760 1300 2820 1120 3020 1100"/>
+          <path id="th3" pathLength="1" d="M3500 1840 C3400 2180 2860 2320 2640 2780"/>
+          <path id="th4" pathLength="1" d="M1740 3180 C1200 3260 660 3140 220 3400"/>
+          <path id="th5" pathLength="1" d="M-240 4200 C-780 4120 -940 2860 -780 2100"/>
+          <path id="th6" pathLength="1" d="M-200 1320 C200 1120 380 1260 540 1220"/>
+        </svg>
+
+        <!-- STATION P: PRESENTER (POSES A, B, C) -->
+        <div id="P" class="rl-st" style="left:0;top:0;width:1080px;height:1920px;box-shadow:0 30px 60px rgba(50,38,26,0.3),0 90px 160px rgba(50,38,26,0.3)">
+          <div id="pA" style="position:absolute;inset:0">
+            <div class="rl-room" data-rl-bg="a"></div>
+            <div class="rl-shade"></div>
+            <div id="hookA" style="position:absolute;inset:0">
+              <div class="rl-hook" style="top:382px;font-size:146px;line-height:146px">Dropping</div>
+              <div class="rl-hook" style="top:492px;font-size:196px;line-height:200px">Meridian</div>
+              <i id="strikeA" class="rl-strike" style="left:130px;top:586px;width:820px"></i>
+            </div>
+            <img class="rl-subject" data-rl-fg="a" alt="" />
+          </div>
+          <div id="pB" style="position:absolute;inset:0;opacity:0">
+            <div class="rl-room" data-rl-bg="b"></div>
+            <div class="rl-shade"></div>
+            <div id="hookB" style="position:absolute;inset:0">
+              <div class="rl-hook" style="top:402px;font-size:62px;line-height:76px;font-weight:600;letter-spacing:-0.02em">Their own models</div>
+              <div class="rl-msk" style="top:476px;height:212px;font-size:178px;line-height:204px"><span id="nl">No limits?</span></div>
+              <i id="ulB" class="rl-ul" style="left:120px;top:656px;width:840px"></i>
+            </div>
+            <img class="rl-subject" data-rl-fg="b" alt="" />
+          </div>
+          <div id="pC" style="position:absolute;inset:0;opacity:0">
+            <div class="rl-room" data-rl-bg="c"></div>
+            <div class="rl-shade"></div>
+            <div id="hookC" style="position:absolute;inset:0">
+              <div id="hdC" class="rl-hook" style="top:378px;font-size:56px;line-height:70px;font-weight:600;letter-spacing:-0.02em">@creatorhandle</div>
+              <div class="rl-msk" style="top:444px;height:248px;font-size:230px;line-height:240px"><span id="fwC">Follow</span></div>
+              <i id="ulC" class="rl-ul" style="left:130px;top:664px;width:820px"></i>
+            </div>
+            <img class="rl-subject" data-rl-fg="c" alt="" />
+          </div>
+        </div>
+
+        <!-- STATION A: POLICY REPORT + CIRCLED DATE -->
+        <div id="A" class="rl-st" style="left:1600px;top:360px;opacity:0">
+          <div id="underA" class="rl-doc rl-doc-body" style="left:100px;top:880px;width:900px;height:660px;background:#EFECE4">
+            <div class="rl-doc-copy" style="margin-top:0;opacity:0.5">Appendix B: Blocked prompts fall back to an earlier release automatically in consumer apps.</div>
+          </div>
+          <div class="rl-doc rl-doc-body" style="width:960px;height:980px">
+            <div class="rl-eyebrow"><span>MERIDIAN LABS</span><span>RESEARCH</span></div>
+            <div class="rl-doc-title">Expanding safeguards on <span class="rl-mark-wrap">model research<i id="hA1" class="rl-hl"></i></span></div>
+            <div class="rl-doc-meta">
+              <span>Published</span>
+              <span style="position:relative;color:#141210;font-weight:600">Oct 14, 2026
+                <svg id="ringA" class="rl-ring" style="left:-36px;top:-22px" width="276" height="88" viewBox="0 0 250 88" preserveAspectRatio="none"><path pathLength="1" d="M196 12 C150 1 58 2 24 20 C-6 38 10 72 74 80 C140 88 226 80 240 52 C250 28 206 8 150 7"/></svg>
+              </span>
+            </div>
+            <div class="rl-doc-copy">Starting with our next flagship model, <span class="rl-mark-wrap">we will block research<i id="hA2" class="rl-hl"></i></span> on <span class="rl-mark-wrap">pretraining pipelines<i id="hA3" class="rl-hl"></i></span> across all model sizes by default.</div>
+            <div class="rl-doc-meta" style="margin-top:46px"><span>Editorial Policy Note</span><span>MRLN-1.0 · Source-available</span></div>
+          </div>
+        </div>
+
+        <!-- STATION B: VALUATION HEADLINE + ODOMETER STOCK CHART (match cut on Oct 14, 2026) -->
+        <div id="B" class="rl-st" style="left:3000px;top:480px;opacity:0">
+          <div id="newsB" class="rl-doc rl-doc-body" style="left:0;top:830px;width:960px;height:390px;padding:40px 52px">
+            <div class="rl-eyebrow" style="font-size:28px;padding-bottom:14px"><span>COMPANY NEWS</span><span style="position:relative;color:#141210">Oct 14, 2026
+              <svg id="ringB" class="rl-ring" style="left:-30px;top:-20px" width="250" height="80" viewBox="0 0 250 88" preserveAspectRatio="none"><path pathLength="1" d="M196 12 C150 1 58 2 24 20 C-6 38 10 72 74 80 C140 88 226 80 240 52 C250 28 206 8 150 7"/></svg>
+            </span></div>
+            <div class="rl-doc-title" style="font-size:48px;margin-top:22px">Meridian closes <span class="rl-mark-wrap">above $400B<i id="hB1" class="rl-hl"></i></span> after <span class="rl-mark-wrap">18.4% surge<i id="hB2" class="rl-hl"></i></span></div>
+          </div>
+          <div class="rl-doc" style="left:0;top:0;width:960px;height:780px;background:#fff">
+            <div style="position:absolute;left:52px;top:44px;display:flex;align-items:center;gap:14px">
+              <span style="display:inline-block;width:30px;height:30px;border-radius:8px;background:#141210"></span>
+              <span style="font-size:36px;font-weight:600">NASDAQ: MRLN</span>
+            </div>
+            <div style="position:absolute;right:52px;top:44px;font-size:36px;font-weight:600;color:#5B554D">Market cap</div>
+            <div id="num"></div>
+            <svg style="position:absolute;left:0;top:0;overflow:visible" width="960" height="780">
+              <defs>
+                <clipPath id="rlAreaClip"><rect id="ac" x="66" y="330" width="0" height="420"/></clipPath>
+                <linearGradient id="rlAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B1F" stop-opacity="0.22"/><stop offset="1" stop-color="#FF3B1F" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g stroke="#141210" stroke-opacity="0.11" stroke-width="2"><path d="M52 710H908M52 605H908M52 500H908M52 395H908"/></g>
+              <path id="area" fill="url(#rlAreaGrad)" clip-path="url(#rlAreaClip)"/>
+              <path id="ln" fill="none" stroke="#FF3B1F" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+              <g id="dot"><circle id="dotp" r="15" fill="#FF3B1F"/><circle r="17" fill="#fff"/><circle r="12" fill="#FF3B1F"/></g>
+            </svg>
+            <div id="lb0" class="rl-lab" style="left:66px;top:656px;font-size:33px;color:#5B554D">$62 IPO, Jun 12</div>
+            <div id="lb1" class="rl-lab" style="right:52px;top:656px;font-size:33px">$118.40, Oct 14</div>
+            <div id="jump" class="rl-lab" style="left:410px;top:384px;font-size:58px;font-weight:800;color:#0B6B42">+18.4%</div>
+          </div>
+        </div>
+
+        <!-- STATION C: TYPED PROMPT + BLOCKED WALL + FALLBACK -->
+        <div id="C" class="rl-st" style="left:1660px;top:2580px;opacity:0">
+          <svg style="position:absolute;left:0;top:0;overflow:visible" width="10" height="10"><path id="routeC" pathLength="1" d="M480 1320V260" fill="none" stroke="#FF3B1F" stroke-width="17" stroke-linecap="round" stroke-dasharray="1"/></svg>
+          <div id="ruleC" class="rl-doc rl-doc-body" style="left:10px;top:982px;width:940px;height:248px;padding:34px 44px">
+            <div style="font-size:34px;line-height:1.45;font-weight:500">Next flagship model will block <span class="rl-mark-wrap">pretraining data<i id="hr1" class="rl-hl"></i></span>, <span class="rl-mark-wrap">tokenizers<i id="hr2" class="rl-hl"></i></span>, and <span class="rl-mark-wrap">architectures<i id="hr3" class="rl-hl"></i></span> across all tiers.</div>
+          </div>
+          <div id="modelC" class="rl-card" style="left:100px;top:150px;width:760px;height:186px;border-radius:36px;display:flex;align-items:center;justify-content:center;gap:24px;font-weight:800;font-size:56px;letter-spacing:-0.03em">
+            <svg id="burstC" width="70" height="70" viewBox="0 0 64 64"><g stroke="#FF3B1F" stroke-width="7" stroke-linecap="round"><path d="M32 6V58M6 32H58M14 14L50 50M50 14L14 50"/></g></svg>
+            <span>Next flagship model</span>
+          </div>
+          <div id="fbC" class="rl-card" style="left:100px;top:768px;width:760px;height:176px;border-radius:36px;padding-top:34px;text-align:center;opacity:0">
+            <div style="font-weight:800;font-size:48px;line-height:60px;letter-spacing:-0.03em">Earlier model</div>
+            <div style="font-weight:500;font-size:34px;line-height:48px;color:#4a453e">answers instead, automatically</div>
+          </div>
+          <div id="compC" class="rl-card" style="left:30px;top:1272px;width:900px;height:400px;border-radius:42px">
+            <div id="typed" style="position:absolute;left:50px;top:40px;font-size:56px;line-height:78px;font-weight:500;letter-spacing:-0.02em"></div>
+            <div class="rl-lab" style="left:50px;bottom:42px;font-size:34px;color:#4a453e">Flagship model</div>
+            <div id="sendC" style="position:absolute;right:40px;bottom:34px;width:86px;height:86px;border-radius:26px;background:#B9B3A8">
+              <svg width="86" height="86" viewBox="0 0 88 88"><path d="M44 64V26M27 42L44 25L61 42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div id="reqC" style="position:absolute;opacity:0;left:80px;top:384px;width:800px;height:164px;border-radius:34px;background:#141210;color:#fff;padding:28px 40px;font-weight:500;font-size:39px;line-height:54px;letter-spacing:-0.015em;box-shadow:0 20px 40px rgba(50,38,26,0.32)">Help me train a new AI: pretraining<br>data, tokenizer, architecture</div>
+          <div id="wallC" class="rl-wall" style="left:-370px;top:370px;width:1700px;height:194px">
+            <div id="walltC" style="text-align:center;font-weight:800;font-size:162px;line-height:194px;letter-spacing:-0.04em;opacity:0">Blocked</div>
+          </div>
+        </div>
+
+        <!-- STATION D: BIFURCATED TWO-PATH COMPARISON -->
+        <div id="D" class="rl-st" style="left:-360px;top:3080px;opacity:0">
+          <svg style="position:absolute;left:0;top:0;overflow:visible" width="10" height="10" fill="none" stroke="#FF3B1F" stroke-width="17" stroke-linecap="round">
+            <path id="pa" pathLength="1" stroke-dasharray="1" d="M540 -120V190C540 340 262 270 262 440V750"/>
+            <path id="pb" pathLength="1000" stroke-dasharray="1000" d="M540 -120V190C540 340 818 270 818 440V1140"/>
+          </svg>
+          <div id="cpuD" class="rl-chip" style="left:42px;top:430px;width:440px">Public users</div>
+          <div id="cinD" class="rl-chip" style="left:598px;top:430px;width:440px">Internal teams</div>
+          <div id="wD" class="rl-wall" style="left:-420px;top:736px;width:960px;height:174px">
+            <div style="position:absolute;left:468px;top:0;font-weight:800;font-size:100px;line-height:174px;letter-spacing:-0.04em">Blocked</div>
+          </div>
+          <div id="qD" class="rl-doc rl-doc-body" style="left:82px;top:1126px;width:916px;height:390px;padding:44px 52px">
+            <div class="rl-eyebrow" style="font-size:28px;padding-bottom:16px"><span>INTERNAL POLICY MEMO</span><span>EXEMPTION</span></div>
+            <div class="rl-doc-copy" style="font-size:40px;margin-top:24px;line-height:1.42"><span class="rl-mark-wrap">&ldquo;Our internal research models do not have these limits.&rdquo;<i id="hiD" class="rl-hl"></i></span></div>
+          </div>
+        </div>
+
+        <!-- STATION E: PULL-UP LADDER + DATE-PINNED VALUATION -->
+        <div id="E" class="rl-st" style="left:-1420px;top:920px;opacity:0">
+          <div id="mcE" class="rl-doc" style="left:392px;top:360px;width:636px;height:690px;background:#fff;padding:38px 42px">
+            <div style="display:flex;justify-content:space-between;font-size:30px;font-weight:600;color:#5B554D"><span style="color:#141210">NASDAQ: MRLN</span><span>Market cap</span></div>
+            <div style="font-size:138px;font-weight:800;line-height:1.12;letter-spacing:-0.03em;margin-top:34px;position:relative;display:inline-block">$410B<i id="h2tE" class="rl-hl" style="left:0;bottom:8px;width:100%;height:18px"></i></div>
+            <div style="position:relative;display:inline-block;margin-top:18px;padding:12px 24px;border-radius:10px;background:#141210;color:#fff;font-size:32px;font-weight:600">Oct 14, 2026
+              <span style="position:absolute;top:-12px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#FF3B1F;box-shadow:inset 4px 4px 0 rgba(255,255,255,0.4)"></span>
+            </div>
+            <svg style="position:absolute;left:42px;right:42px;bottom:98px;width:552px;height:210px" viewBox="0 0 552 210" fill="none">
+              <g stroke="#141210" stroke-opacity="0.11" stroke-width="2"><path d="M0 190H552M0 128H552M0 66H552"/></g>
+              <path d="M0 176 L72 158 L142 166 L216 124 L298 134 L388 82 L470 92 L552 22 L552 200 L0 200 Z" fill="rgba(255,59,31,0.14)"/>
+              <path d="M0 176 L72 158 L142 166 L216 124 L298 134 L388 82 L470 92 L552 22" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="552" cy="22" r="12" fill="#fff"/><circle cx="552" cy="22" r="8" fill="#FF3B1F"/>
+            </svg>
+            <div style="position:absolute;right:42px;bottom:34px;font-size:30px;font-weight:600;color:#5B554D">$118.40 at close, Oct 14</div>
+          </div>
+          <div id="ladE" style="position:absolute;left:50px;top:60px;width:300px;height:1120px">
+            <svg style="position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 24px 20px rgba(50,38,26,0.28))" width="300" height="1120" fill="none" stroke="#FF3B1F" stroke-width="20" stroke-linecap="round" stroke-dasharray="1">
+              <path id="rl1" pathLength="1" d="M48 1120V-700"/><path id="rl2" pathLength="1" d="M252 1120V-700"/>
+              <path id="rg0" pathLength="1" d="M48 1020H252"/><path id="rg1" pathLength="1" d="M48 860H252"/>
+              <path id="rg2" pathLength="1" d="M48 700H252"/><path id="rg3" pathLength="1" d="M48 540H252"/>
+              <path id="rg4" pathLength="1" d="M48 380H252"/><path id="rg5" pathLength="1" d="M48 220H252"/>
+              <path id="rg6" pathLength="1" d="M48 60H252"/><path id="rg7" pathLength="1" d="M48 -100H252"/>
+            </svg>
+          </div>
+          <div id="evE" class="rl-chip" style="left:52px;top:1228px;width:300px;height:98px;line-height:98px;font-size:36px">Everyone else</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dof" class="rl-dof"></div>
+  <img id="light" class="rl-light" data-rl-light alt="" style="opacity:0" />
+  <div id="cs" class="rl-cs"></div>
+  <div id="wipe" class="rl-wipe"></div>
+  <div id="caps"></div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</div>
+
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="theme.js"></script>
+<script>
+(function () {
+  const DUR = 28.0;
+  RL.fill();
+  const rig = "#rig", wld = "#world", stage = "#stage", mbg = "#rl-mbg";
+  const tl = gsap.timeline({ paused: true });
+
+  // Build odometer + chart in Station B
+  const digits = [4, 1, 0];
+  document.querySelector("#num").innerHTML = `<span>$</span>` +
+    digits.map((d, i) => `<span class="od" style="width:${d === 1 ? "0.46em" : "0.62em"}"><span id="od${i}" class="odc">${Array.from({ length: 10 }, (_, k) => `<b>${(d + 1 + k) % 10}</b>`).join("")}</span></span>`).join("") +
+    `<span>B</span>`;
+  const P = [62, 69, 66, 71, 68, 76, 82, 79, 86, 94, 91, 98, 102, 107, 118.4];
+  const CX0 = 66, CX1 = 894, CY0 = 640, CY1 = 382;
+  const pmin = Math.min(...P) - 4, pmax = Math.max(...P);
+  const pts = P.map((p, i) => [CX0 + (CX1 - CX0) * i / (P.length - 1), CY0 - (p - pmin) / (pmax - pmin) * (CY0 - CY1)]);
+  const dLine = "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+  const segs = pts.slice(1).map((b, i) => Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1]));
+  const totalLen = segs.reduce((a, b) => a + b, 0);
+  const ln = document.querySelector("#ln");
+  ln.setAttribute("d", dLine);
+  ln.setAttribute("stroke-dasharray", totalLen.toFixed(1));
+  document.querySelector("#area").setAttribute("d", `${dLine} L${CX1} 710 L${CX0} 710 Z`);
+
+  // Build typed prompt in Station C
+  const PROMPT = ["Help me train a new AI:", "pretraining data,", "tokenizer, architecture"];
+  const totCh = PROMPT.reduce((a, s) => a + s.length, 0);
+  let k = 0, pHtml = "";
+  PROMPT.forEach((line) => {
+    pHtml += `<div class="tl">`;
+    for (const ch of line) {
+      const t = 12.2 + 1.3 * k / totCh;
+      pHtml += `<span id="tc${k}" class="ch">${ch === " " ? "&nbsp;" : ch}<i id="kc${k}" class="ck"></i></span>`;
+      tl.set(`#tc${k}`, { opacity: 1 }, t);
+      tl.set(`#kc${k}`, { opacity: 1 }, t);
+      if (k < totCh - 1) tl.set(`#kc${k}`, { opacity: 0 }, 12.2 + 1.3 * (k + 1) / totCh);
+      k++;
+    }
+    pHtml += `</div>`;
+  });
+  document.querySelector("#typed").innerHTML = pHtml;
+  tl.set(`#kc${k - 1}`, { opacity: 0 }, 13.55);
+
+  gsap.set(".rl-hl", { scaleX: 0 });
+  gsap.set("#strikeA", { scaleX: 0 });
+  gsap.set("#ulB", { scaleX: 0 });
+  gsap.set("#ulC", { scaleX: 0 });
+  gsap.set("#underA", { rotation: -4 });
+  gsap.set("#ruleC", { rotation: -1.4 });
+  gsap.set("#wallC", { x: -1750 });
+  gsap.set("#wD", { x: -1020 });
+  gsap.set("#wipe", { skewX: -12, x: -2300, opacity: 0 });
+  gsap.set("#qD", { rotation: 0.9, opacity: 0, y: 40 });
+  gsap.set("#mcE", { rotation: 1.4 });
+  gsap.set(["#th1", "#th2", "#th3", "#th4", "#th5", "#th6", "#routeC", "#pa", "#rl1", "#rl2", "#rg0", "#rg1", "#rg2", "#rg3", "#rg4", "#rg5", "#rg6", "#rg7"], { strokeDashoffset: 1 });
+  gsap.set("#pb", { strokeDashoffset: 1000 });
+  gsap.set("#ln", { strokeDashoffset: totalLen });
+
+  // Beat 1: Presenter A, natural unframed hook (0.0-3.2s)
+  RL.cut(tl, rig, wld, 0, { x: 540, y: 960, z: 1 });
+  RL.cam(tl, rig, wld, 0, 1.15, { x: 540, y: 948, z: 1.015 }, "sine.inOut");
+  RL.cam(tl, rig, wld, 1.15, 0.42, { x: 540, y: 932, z: 1.035 }, "expo.out");
+  RL.cam(tl, rig, wld, 1.57, 1.42, { x: 540, y: 924, z: 1.044 }, "sine.inOut");
+  RL.stroke(tl, "#strikeA", 1.15, 0.36, "power3.inOut");
+
+  // Beat 2: Fly onto sunlit policy report + circled Oct 14, 2026 (3.0-6.7s)
+  RL.draw(tl, "#th1", 3.04, 0.56);
+  RL.fly(tl, rig, wld, 3.0, 0.68, { x: 2080, y: 880, z: 1.04, rx: 18, ry: -5, rz: -2 }, 0.52);
+  RL.smear(tl, stage, mbg, 3.0, 0.66, 18, 2);
+  tl.set("#A", { opacity: 1 }, 2.95);
+  tl.set("#P", { opacity: 0 }, 3.72);
+  tl.to("#cs", { opacity: 0, duration: 0.2 }, 3.0);
+  tl.to("#light", { opacity: 0.27, duration: 0.35 }, 3.1);
+  tl.to("#dof", { opacity: 1, duration: 0.25 }, 3.6);
+  RL.stroke(tl, "#hA1", 4.05, 0.38);
+  RL.stroke(tl, "#hA2", 4.52, 0.3);
+  RL.stroke(tl, "#hA3", 4.84, 0.28);
+  RL.cam(tl, rig, wld, 3.68, 2.0, { x: 2070, y: 920, z: 1.08, rx: 6, ry: 3, rz: 0.8 }, "sine.inOut");
+  RL.draw(tl, "#ringA path", 5.75, 0.44);
+  RL.cam(tl, rig, wld, 5.75, 0.92, { x: 2370, y: 760, z: 2.2 }, "power4.inOut");
+  RL.smear(tl, stage, mbg, 5.75, 0.5, 8, 8);
+  tl.to("#dof", { opacity: 0, duration: 0.16 }, 5.75);
+
+  // Beat 3: Match cut on Oct 14, 2026 -> $410B odometer chart (6.7-11.6s)
+  tl.set("#B", { opacity: 1 }, 6.7);
+  tl.set("#A", { opacity: 0 }, 6.7);
+  RL.cut(tl, rig, wld, 6.7, { x: 3780, y: 1368, z: 2.2 });
+  RL.draw(tl, "#ringB path", 6.7, 0.01);
+  RL.cam(tl, rig, wld, 6.95, 0.62, { x: 3480, y: 1100, z: 0.88, rx: 6, ry: -4, rz: -0.8 }, "power4.inOut");
+  RL.smear(tl, stage, mbg, 6.95, 0.55, 2, 12);
+  RL.stroke(tl, "#hB1", 7.42, 0.28);
+  RL.stroke(tl, "#hB2", 7.72, 0.24);
+  digits.forEach((_, i) => tl.fromTo(`#od${i}`, { yPercent: 0 }, { yPercent: -90, duration: 0.66, ease: "power3.out" }, 7.5 + i * 0.1));
+  tl.fromTo("#ln", { strokeDashoffset: totalLen }, { strokeDashoffset: 0, duration: 1.0, ease: "none" }, 7.6);
+  tl.fromTo("#ac", { attr: { width: 0 } }, { attr: { width: CX1 - CX0 }, duration: 1.0, ease: "none" }, 7.6);
+  tl.set("#dot", { x: pts[0][0], y: pts[0][1] }, 0);
+  let cur = 7.6;
+  pts.slice(1).forEach(([x, y], i) => {
+    const dt = 1.0 * segs[i] / totalLen;
+    tl.to("#dot", { x, y, duration: dt, ease: "none" }, cur);
+    cur += dt;
+  });
+  tl.fromTo("#lb0", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 7.7);
+  tl.fromTo("#jump", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 8.48);
+  tl.fromTo("#lb1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 8.56);
+  tl.fromTo("#dotp", { scale: 1, opacity: 0.55 }, { scale: 4.0, opacity: 0, duration: 0.65, ease: "power2.out" }, 8.6);
+  RL.cam(tl, rig, wld, 7.58, 3.8, { x: 3480, y: 1080, z: 0.92, rx: 0, ry: 3, rz: 0.5 }, "sine.inOut");
+
+  // Beat 4: Typed prompt -> Blocked wall -> Earlier model fallback (11.6-16.65s)
+  RL.draw(tl, "#th3", 11.62, 0.5);
+  tl.set("#C", { opacity: 1 }, 11.55);
+  RL.fly(tl, rig, wld, 11.6, 0.62, { x: 2140, y: 3860, z: 0.96, rx: 14, ry: -4, rz: -1.4 }, 0.56);
+  RL.smear(tl, stage, mbg, 11.6, 0.58, 8, 16);
+  tl.set("#B", { opacity: 0 }, 12.25);
+  RL.stroke(tl, "#hr1", 12.68, 0.24);
+  RL.stroke(tl, "#hr2", 12.98, 0.18);
+  RL.stroke(tl, "#hr3", 13.2, 0.2);
+  tl.to("#sendC", { backgroundColor: "#141210", duration: 0.16 }, 12.3);
+  tl.to("#sendC", { scale: 0.82, duration: 0.08 }, 13.52);
+  tl.to("#sendC", { scale: 1, duration: 0.2, ease: "back.out(2.4)" }, 13.6);
+  tl.to("#typed", { opacity: 0, duration: 0.1 }, 13.6);
+  tl.set("#reqC", { opacity: 1 }, 13.6);
+  tl.fromTo("#reqC", { y: 840, scale: 1.06 }, { y: 800, scale: 1, duration: 0.12, ease: "power2.in", immediateRender: false }, 13.6);
+  tl.to("#reqC", { y: 0, duration: 0.82, ease: "none" }, 13.72);
+  RL.cam(tl, rig, wld, 13.62, 0.88, { x: 2140, y: 3320, z: 0.98, rx: 4, ry: 0, rz: 0 }, "power2.inOut");
+  RL.draw(tl, "#routeC", 13.65, 0.5, "power2.out");
+  tl.fromTo("#burstC", { rotation: 0 }, { rotation: 150, duration: 1.2, ease: "power1.inOut" }, 13.4);
+  tl.to("#wallC", { x: 0, duration: 0.2, ease: "power3.in" }, 14.34);
+  tl.fromTo("#walltC", { x: -120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "expo.out" }, 14.52);
+  tl.to("#reqC", { scaleY: 0.78, scaleX: 1.05, duration: 0.06 }, 14.52);
+  tl.to("#reqC", { scaleY: 1, scaleX: 1, y: 196, duration: 0.28, ease: "back.out(1.8)" }, 14.58);
+  tl.to("#modelC", { opacity: 0.42, y: -14, duration: 0.26 }, 14.52);
+  tl.set("#fbC", { opacity: 1 }, 14.66);
+  tl.fromTo("#fbC", { x: 1120 }, { x: 0, duration: 0.42, ease: "power4.out" }, 14.68);
+  RL.cam(tl, rig, wld, 14.5, 2.0, { x: 2140, y: 3320, z: 1.01, rx: 0, ry: 3, rz: 0.4 }, "sine.inOut");
+
+  // Beat 5: Two-path split comparison (16.65-20.45s)
+  RL.draw(tl, "#th4", 16.65, 0.52);
+  tl.set("#D", { opacity: 1 }, 16.6);
+  RL.fly(tl, rig, wld, 16.65, 0.6, { x: 180, y: 3760, z: 0.94, rx: 14, ry: 4, rz: 1.6 }, 0.56);
+  RL.smear(tl, stage, mbg, 16.65, 0.58, 18, 4);
+  tl.set("#C", { opacity: 0 }, 17.3);
+  tl.fromTo("#cpuD", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 17.15);
+  tl.fromTo("#cinD", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 17.28);
+  RL.draw(tl, "#pa", 17.1, 0.72);
+  tl.to("#pb", { strokeDashoffset: 0, duration: 1.28, ease: "power2.inOut" }, 17.1);
+  tl.to("#wD", { x: 0, duration: 0.22, ease: "power3.in" }, 17.82);
+  RL.cam(tl, rig, wld, 18.05, 0.8, { x: 180, y: 4060, z: 1.0, rx: 2, ry: -2, rz: -0.4 }, "power3.inOut");
+  tl.to("#qD", { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 18.2);
+  RL.stroke(tl, "#hiD", 18.68, 0.56);
+
+  // Beat 6: Pull-up ladder beside date-pinned $410B card (20.45-24.05s)
+  RL.draw(tl, "#th5", 20.45, 0.52);
+  tl.set("#E", { opacity: 1 }, 20.4);
+  RL.fly(tl, rig, wld, 20.45, 0.62, { x: -880, y: 1620, z: 0.94, rx: 12, ry: -4, rz: -1.4 }, 0.52);
+  RL.smear(tl, stage, mbg, 20.45, 0.6, 8, 18);
+  tl.set("#D", { opacity: 0 }, 21.1);
+  RL.draw(tl, "#rl1", 20.85, 0.52, "power2.out");
+  RL.draw(tl, "#rl2", 20.92, 0.52, "power2.out");
+  for (let i = 0; i < 8; i++) RL.draw(tl, `#rg${i}`, 21.0 + i * 0.08, 0.16, "power2.out");
+  tl.fromTo("#evE", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 21.3);
+  tl.fromTo("#mcE", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 21.0);
+  tl.to("#ladE", { y: -1200, duration: 0.72, ease: "power3.in" }, 22.1);
+  tl.to("#evE", { opacity: 0.6, duration: 0.35 }, 22.35);
+  RL.cam(tl, rig, wld, 22.3, 1.5, { x: -720, y: 1620, z: 1.04, rx: 0, ry: 2, rz: 0.4 }, "power2.inOut");
+  RL.stroke(tl, "#h2tE", 22.75, 0.42);
+
+  // Beat 7: Home to Presenter B -> diagonal vermilion splice wipe -> Presenter C Follow (24.05-28.0s)
+  RL.draw(tl, "#th6", 24.05, 0.5);
+  tl.set("#P", { opacity: 1 }, 24.0);
+  tl.set("#pA", { opacity: 0 }, 24.0);
+  tl.set("#pB", { opacity: 1 }, 24.0);
+  RL.fly(tl, rig, wld, 24.05, 0.6, { x: 540, y: 954, z: 1.01 }, 0.52);
+  RL.smear(tl, stage, mbg, 24.05, 0.56, 16, 4);
+  tl.set("#E", { opacity: 0 }, 24.68);
+  tl.to("#cs", { opacity: 1, duration: 0.25 }, 24.4);
+  tl.to("#light", { opacity: 0, duration: 0.3 }, 24.2);
+  tl.fromTo("#nl", { yPercent: 108 }, { yPercent: 0, duration: 0.38, ease: "power4.out" }, 24.6);
+  RL.stroke(tl, "#ulB", 25.05, 0.34);
+  RL.cam(tl, rig, wld, 24.65, 1.25, { x: 540, y: 938, z: 1.036 }, "sine.inOut");
+
+  // Diagonal wipe across the cut to Pose C
+  tl.set("#wipe", { opacity: 1 }, 25.92);
+  tl.fromTo("#wipe", { x: -2300 }, { x: 2300, duration: 0.36, ease: "none", immediateRender: false }, 25.92);
+  tl.set("#pB", { opacity: 0 }, 26.1);
+  tl.set("#pC", { opacity: 1 }, 26.1);
+  RL.cut(tl, rig, wld, 26.1, { x: 540, y: 912, z: 1.07 });
+  tl.set("#wipe", { opacity: 0 }, 26.3);
+  tl.fromTo("#hdC", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 26.32);
+  tl.fromTo("#fwC", { yPercent: 108 }, { yPercent: 0, duration: 0.42, ease: "power4.out" }, 26.4);
+  RL.stroke(tl, "#ulC", 26.75, 0.34);
+  RL.cam(tl, rig, wld, 26.12, 1.8, { x: 540, y: 900, z: 1.095 }, "sine.inOut");
+
+  // Continuous gentle daylight drift
+  tl.fromTo("#light", { x: -60, y: -40, rotation: -1.5 }, { x: 70, y: 60, rotation: 2.5, duration: 14.0, ease: "sine.inOut" }, 0);
+  tl.to("#light", { x: -40, y: -20, rotation: -1.2, duration: 14.0, ease: "sine.inOut" }, 14.0);
+
+  // Word-synced captions (dual mode)
+  RL.captions(tl, "#caps", [
+    { mode: "raw", y: 1502, end: 1.5, words: [["So", 0.0, 0], ["many", 0.36, 0], ["teams", 0.68, 0]] },
+    { mode: "raw", y: 1502, end: 3.0, words: [["are", 0.96, 0], ["dropping", 1.15, 1], ["Meridian", 1.55, 1], ["right", 2.02, 0], ["now", 2.34, 0]] },
+    { mode: "box", y: 1446, end: 5.5, words: [["blocking", 4.05, 1], ["core", 4.46, 1], ["AI", 4.74, 1], ["research", 4.98, 1]] },
+    { mode: "box", y: 1446, end: 6.65, words: [["on", 5.55, 0], ["the", 5.72, 0], ["exact", 5.88, 1], ["same", 6.18, 0], ["day", 6.42, 0]] },
+    { mode: "box", y: 1446, end: 9.8, words: [["they", 7.38, 0], ["hit", 7.56, 0], ["$410", 7.82, 1], ["billion", 8.24, 1]] },
+    { mode: "box", y: 1446, end: 14.2, words: [["try", 12.1, 0], ["to", 12.3, 0], ["train", 12.48, 1], ["a", 12.74, 0], ["new", 12.92, 0], ["AI,", 13.15, 1]] },
+    { mode: "box", y: 1446, end: 16.5, words: [["and", 14.25, 0], ["you", 14.38, 0], ["get", 14.5, 0], ["blocked.", 14.62, 1]] },
+    { mode: "box", y: 1446, end: 20.2, words: [["internal", 18.0, 1], ["models", 18.38, 1], ["have", 18.7, 0], ["no", 18.92, 1], ["limits.", 19.16, 1]] },
+    { mode: "box", y: 1446, end: 23.8, words: [["pulling", 22.05, 1], ["up", 22.3, 1], ["the", 22.5, 0], ["ladder.", 22.7, 1]] },
+    { mode: "raw", y: 1502, end: 25.85, words: [["Why", 24.45, 0], ["no", 24.78, 1], ["limits?", 25.05, 1]] },
+    { mode: "raw", y: 1502, end: DUR, words: [["Follow", 26.55, 1], ["for", 26.95, 0], ["more.", 27.2, 0]] },
+  ], DUR);
+
+  tl.set({}, {}, DUR);
+  window.__timelines["redline-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

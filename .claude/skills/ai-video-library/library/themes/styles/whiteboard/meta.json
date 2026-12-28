@@ -1,0 +1,42 @@
+{
+  "id": "theme-style-whiteboard",
+  "group": "styles",
+  "slug": "whiteboard",
+  "title": "Whiteboard",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Explaining any topic with a voice-over and no person on screen: how something works, tips in steps, before and after, money, school, health, software",
+  "desc": "A real-looking hand with a marker writes the words and draws the pictures on an off-white board while a voice explains. Black pen lines, a few flat colours, one red word per board, things slid in, crossed out, circled and changed, pen sounds that follow the hand.",
+  "palette": [
+    "#e9eae5",
+    "#0a0a0a",
+    "#d42a36",
+    "#1558b0",
+    "#93c3ec",
+    "#f9cf4a",
+    "#93cf78"
+  ],
+  "how": "Edit the CONFIG block in any component HTML, or install the whiteboard skill (github.com/Aaryan6/skills) and ask your agent for /whiteboard <topic>.",
+  "spec": "themes/styles/whiteboard/THEME.md",
+  "preview": "themes/styles/whiteboard/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "whiteboard",
+    "hand drawing",
+    "hand drawn",
+    "marker",
+    "doodle",
+    "sketch",
+    "explainer",
+    "faceless",
+    "videoscribe",
+    "steps",
+    "education",
+    "voice-over",
+    "any topic"
+  ]
+}

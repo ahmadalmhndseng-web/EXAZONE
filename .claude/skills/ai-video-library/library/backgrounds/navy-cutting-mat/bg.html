@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Navy Cutting Mat</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0b1f40; }
+  #mat, #light, #vig, #grain { position: fixed; inset: 0; pointer-events: none; }
+  #mat { background-repeat: repeat; background-size: 920px 920px; }
+  #light {
+    background:
+      radial-gradient(ellipse at 28% 12%, rgba(170, 205, 255, .24), transparent 55%),
+      radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(2, 8, 24, .62) 108%);
+  }
+  #vig { background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(2, 6, 18, .34) 112%); }
+  #grain {
+    opacity: .10;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.5 -.25'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>");
+  }
+</style>
+</head>
+<body>
+<div id="mat"></div>
+<div id="light"></div>
+<div id="vig"></div>
+<div id="grain"></div>
+<script>
+(function () {
+  const N = 920;
+  const c = document.createElement('canvas');
+  c.width = c.height = N;
+  const x = c.getContext('2d');
+  let seed = 13;
+  const rnd = () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  x.fillStyle = '#0e2854';
+  x.fillRect(0, 0, N, N);
+  // Subtle rubber mottling
+  for (let i = 0; i < 65; i++) {
+    const cx = rnd() * N, cy = rnd() * N, rad = 110 + rnd() * 240, dark = rnd() < 0.5;
+    for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) {
+      const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, rad);
+      g.addColorStop(0, dark ? 'rgba(4,12,30,.045)' : 'rgba(130,175,245,.03)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g;
+      x.fillRect(0, 0, N, N);
+    }
+  }
+  // Fine micro-grain on mat tile
+  const id = x.getImageData(0, 0, N, N), p = id.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const n = (rnd() - 0.5) * 8;
+    p[i] += n; p[i + 1] += n; p[i + 2] += n;
+  }
+  x.putImageData(id, 0, 0);
+  // Architectural cutting-mat grid lines
+  const drawGrid = (col, w, step, off = 0.5) => {
+    x.strokeStyle = col; x.lineWidth = w;
+    for (let v = off; v <= N; v += step) {
+      x.beginPath(); x.moveTo(v, 0); x.lineTo(v, N); x.stroke();
+      x.beginPath(); x.moveTo(0, v); x.lineTo(N, v); x.stroke();
+    }
+  };
+  drawGrid('rgba(205,228,255,.10)', 1.2, 46, 0.5);
+  drawGrid('rgba(215,235,255,.26)', 2, 230, 1);
+  // 45-degree bias guides
+  x.strokeStyle = 'rgba(205,228,255,.09)'; x.lineWidth = 1.5;
+  x.beginPath();
+  x.moveTo(0, N); x.lineTo(N, 0);
+  x.moveTo(0, N * 0.5); x.lineTo(N * 0.5, 0);
+  x.moveTo(N * 0.5, N); x.lineTo(N, N * 0.5);
+  x.stroke();
+  // Ruler numbers + 45 deg marker
+  x.fillStyle = 'rgba(215,235,255,.42)';
+  x.font = '600 15px system-ui, -apple-system, sans-serif';
+  for (let k = 0; k < 4; k++) {
+    const label = String(k * 5 + 5);
+    x.fillText(label, k * 230 + 8, 18);
+    x.fillText(label, 6, k * 230 + 222);
+  }
+  x.fillStyle = 'rgba(255,190,46,.65)';
+  x.font = '700 13px system-ui, -apple-system, sans-serif';
+  x.fillText('45°', 470, 446);
+
+  document.getElementById('mat').style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+})();
+if (parent !== window) window.__cfBeacon = { load: "single" };
+</script>
+</body>
+</html>

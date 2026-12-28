@@ -1,0 +1,204 @@
+{
+  "pack": "Cartoon People",
+  "channels": [
+    "all"
+  ],
+  "items": [
+    {
+      "slug": "cartoon-pointing",
+      "title": "Cartoon friend pointing excitedly",
+      "file": "cartoon-pointing.svg",
+      "status": "testing",
+      "bestFor": "Look at this, an announcement, or pointing at a product, number or label.",
+      "tags": [
+        "point",
+        "excited",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-shrugging",
+      "title": "Cartoon friend shrugging",
+      "file": "cartoon-shrugging.svg",
+      "status": "testing",
+      "bestFor": "Nobody knows, an excuse, or a silly punchline.",
+      "tags": [
+        "shrug",
+        "unsure",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-smug",
+      "title": "Cartoon friend, hands on hips, smug",
+      "file": "cartoon-smug.svg",
+      "status": "testing",
+      "bestFor": "Pride, overconfidence, or showing off.",
+      "tags": [
+        "smug",
+        "proud",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-laughing",
+      "title": "Cartoon friend crying with laughter",
+      "file": "cartoon-laughing.svg",
+      "status": "testing",
+      "bestFor": "Reacting to a joke or a bad take.",
+      "tags": [
+        "laugh",
+        "funny",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-asking",
+      "title": "Cartoon friend asking a question",
+      "file": "cartoon-asking.svg",
+      "status": "testing",
+      "bestFor": "A viewer question or a customer objection.",
+      "tags": [
+        "question",
+        "ask",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-scolding",
+      "title": "Cartoon friend telling someone off",
+      "file": "cartoon-scolding.svg",
+      "status": "testing",
+      "bestFor": "A warning, a common mistake, or a boss moment.",
+      "tags": [
+        "angry",
+        "warning",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-arms-folded",
+      "title": "Cartoon friend with folded arms, not convinced",
+      "file": "cartoon-arms-folded.svg",
+      "status": "testing",
+      "bestFor": "Doubt, waiting, or an unhappy client.",
+      "tags": [
+        "doubt",
+        "suspicious",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-shocked",
+      "title": "Cartoon friend, shocked",
+      "file": "cartoon-shocked.svg",
+      "status": "testing",
+      "bestFor": "Bad news, a surprising price, or a sudden realisation.",
+      "tags": [
+        "shock",
+        "surprise",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-cheering",
+      "title": "Cartoon friend cheering, arms up",
+      "file": "cartoon-cheering.svg",
+      "status": "testing",
+      "bestFor": "A win, a launch or a finished task.",
+      "tags": [
+        "cheer",
+        "win",
+        "celebrate",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-thinking",
+      "title": "Cartoon friend thinking",
+      "file": "cartoon-thinking.svg",
+      "status": "testing",
+      "bestFor": "A choice, a question to the viewer, or working something out.",
+      "tags": [
+        "think",
+        "idea",
+        "question",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-on-phone",
+      "title": "Cartoon friend looking at their hand, phone pose",
+      "file": "cartoon-on-phone.svg",
+      "status": "testing",
+      "bestFor": "Scrolling or reading. Put a phone or any small prop in the raised hand.",
+      "tags": [
+        "phone",
+        "scroll",
+        "hold",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-defeated",
+      "title": "Cartoon friend slumped and tired",
+      "file": "cartoon-defeated.svg",
+      "status": "testing",
+      "bestFor": "Overwork, giving up, or the pain before the solution.",
+      "tags": [
+        "tired",
+        "sad",
+        "burnout",
+        "cartoon",
+        "character",
+        "person",
+        "transparent",
+        "svg"
+      ]
+    }
+  ]
+}

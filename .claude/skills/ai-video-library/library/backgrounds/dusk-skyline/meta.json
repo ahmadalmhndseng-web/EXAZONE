@@ -1,0 +1,33 @@
+{
+  "id": "bg-dusk-skyline",
+  "slug": "dusk-skyline",
+  "title": "Dusk Skyline",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "animated",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Full-screen illustrated scenes, comparisons and title cards in the Teal Dusk theme. The flat street at the bottom gives objects a place to stand",
+  "desc": "Illustrated teal dusk sky with an amber sun, slow clouds, a flat skyline with a few lit windows and an empty dark street along the bottom quarter.",
+  "palette": [
+    "#0B3A40",
+    "#19737A",
+    "#E9A66B",
+    "#FFB357",
+    "#0F474D",
+    "#0A2C31"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "teal",
+    "dusk",
+    "sunset",
+    "city",
+    "skyline",
+    "illustrated",
+    "svg",
+    "animated"
+  ]
+}

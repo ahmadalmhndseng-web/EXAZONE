@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stickman: Same box, one pushes and one adds wheels</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: InterV; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="st-harder-smarter" data-start="0" data-duration="5.4" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="engine.js"></script>
+<script>
+PROP.line = (c) => seg(c, [-900, 3], [900, 3]);
+// CONFIG: the whole scene. Change look (studio, paper, chalk, flat, clean), words, people, actions and props.
+// Every field is explained in https://github.com/Aaryan6/skills/blob/main/stickman/references/scene.md. Units: 720 x 1280, seconds.
+const CONFIG = {
+  colors: {},                  // e.g. { accent: '#2563eb', bg: '#ffffff' } on top of the look
+  fade: 0,
+  shots: [
+    { look: 'paper', len: 5.4, floor: 3000,
+      people: [
+        { id: 'a', x: 90, size: 1.25, y: 640, do: [[0, 'push', { to: 250 }], [3.6, 'tired'], [4.4, 'look', { at: 'b', feel: 'shocked' }]] },
+        { id: 'b', x: 70, size: 1.25, y: 1020, wears: 'cap', do: [[0, 'think'], [1.2, 'idea'], [2.1, 'push', { to: 480, speed: 170 }]] },
+      ],
+      props: [
+        { is: 'line', y: 640 }, { is: 'line', y: 1020 },
+        { is: 'box', y: 640, w: 150, h: 168, text: 'WORK', pushed: { by: 'a', dx: 142, to: 3.6 } },
+        { is: 'box', x: 212, y: 984, w: 150, h: 130, text: 'WORK', color: '#e2412b', pushed: { by: 'b', dx: 142, from: 2.1 } },
+        { is: 'ball', x: 160, y: 1020, r: 18, from: 1.4, pushed: { by: 'b', dx: 90, from: 2.1 } }, { is: 'ball', x: 248, y: 1020, r: 18, from: 1.6, pushed: { by: 'b', dx: 178, from: 2.1 } },
+        { is: 'drops', on: 'a', size: 1.4, from: 1, to: 4.3, sound: false },
+      ],
+      text: [{ text: 'Same work.\n*Different tools.*', y: 220, size: 64 }] }
+  ],
+};
+film(CONFIG);
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d");
+  let now = -1;
+  const draw = (t) => { now = t; render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0);
+  window.__timelines["st-harder-smarter"] = tl;
+  draw(0); document.fonts.load("700 40px InterV").then(() => draw(now));
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "cap-render-pass-accent-word",
+  "slug": "render-pass-accent-word",
+  "title": "Bold Poppins Word-Timed with Orange Keyword",
+  "style": "word-pop",
+  "motion": "Word-by-word upward pop in cream Poppins 800 with crisp orange scale-pop on keywords",
+  "where": "speaker",
+  "theme": "theme-style-render-pass",
+  "from": "Render Pass",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.35,
+  "palette": [
+    "#fff6ec",
+    "#ff7a2b",
+    "#0b0807"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Clean product, tech, and 3D demo reels where captions sit cleanly over a soft bottom vignette without boxes—highlighting one or two key words per line in vibrant orange.",
+  "desc": "Boxless Poppins 800 warm-cream captions with tight tracking over a dark bottom gradient; regular words pop up cleanly while accented keywords snap in with orange and slight overshoot.",
+  "tags": [
+    "captions",
+    "word-pop",
+    "poppins",
+    "orange",
+    "clean",
+    "word-by-word",
+    "talking-head",
+    "render-pass"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

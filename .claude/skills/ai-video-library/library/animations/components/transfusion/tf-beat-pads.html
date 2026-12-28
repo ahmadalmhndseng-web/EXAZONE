@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transfusion: The pads play the beat</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/transfusion/theme.css" />
+</head>
+<body>
+<div id="stage" class="tf-stage" data-composition-id="tf-beat-pads" data-start="0" data-duration="2" data-fps="30" data-width="1920" data-height="1080">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/transfusion/assets/frames/pads.js"></script>
+<script src="../../../themes/styles/transfusion/transfusion.js"></script>
+<script>
+(function () {
+  /* Change the words and their seconds. The 3D shot has no words in it. All options are at the top of themes/styles/transfusion/transfusion.js. */
+  const CONFIG = {
+    duration: 2,
+    shots: [
+      {"t": 0, "seq": "pads", "shade": "top"},
+    ],
+    lines: [
+      {"text": "The music is code too.", "x": 960, "y": 148, "size": 80, "at": 0, "out": 2, "align": 0.5},
+    ],
+    steps: {"x": 658, "y": 188, "at": 0, "out": 2, "beat": 0.125, "rows": [["kick", "x...x...x...x..."], ["clap", "....x.......x..x"], ["hat", "..x...x.x.x...x."], ["bass", "1..1..4.1..1.5.4"]]},
+  };
+  const tl = gsap.timeline({ paused: true });
+  TF.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["tf-beat-pads"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

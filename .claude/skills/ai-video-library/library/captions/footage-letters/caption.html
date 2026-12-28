@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Footage Inside Giant Letters, Then Dive Through</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #000; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#ink { position: absolute; inset: 0; background: #000; mix-blend-mode: multiply; }
+.w { position: absolute; left: 66px; color: #fff; font-family: "InterV", sans-serif; font-weight: 900; line-height: .8; letter-spacing: -.065em; white-space: nowrap; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="footage-letters" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="bg" src="../../themes/styles/romance-comic/assets/presenter-c-full.webp" alt="" />
+  <div id="ink"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    words: [                                            // text, when spoken, size, top edge
+      { t: "look", at: 0, size: 448, y: 270 },
+      { t: "closer", at: 0.4, size: 342, y: 640, dive: 1 },   // dive = the letter the camera goes through (pick one with a straight stem)
+      { t: "right", at: 0.86, size: 426, y: 936 },
+      { t: "here", at: 1.2, size: 436, y: 1280 },
+    ],
+    diveAt: 2.1,
+  };
+  const ink = document.getElementById("ink");
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.16, y: 30 }, { scale: 1, y: 0, duration: CONFIG.duration, ease: "sine.inOut" }, 0);
+  let gate = null;
+  CONFIG.words.forEach((w, i) => {
+    const el = document.createElement("div");
+    el.className = "w";
+    el.style.cssText = `font-size:${w.size}px;top:${w.y}px`;
+    el.innerHTML = [...w.t].map((c) => `<span>${c}</span>`).join("");
+    ink.appendChild(el);
+    if (w.dive !== undefined) gate = { el, ch: el.children[w.dive] };
+    tl.fromTo(el, { opacity: i ? 0 : 1, y: 70 }, { opacity: 1, y: 0, duration: .3, ease: "expo.out" }, w.at);
+  });
+  // The dive is aimed at the middle of the chosen letter, measured once the font is in.
+  const aim = () => `${gate.el.offsetLeft + gate.ch.offsetLeft + gate.ch.offsetWidth * .47}px ${gate.el.offsetTop + gate.el.offsetHeight * .5}px`;
+  tl.set(ink, { transformOrigin: aim }, CONFIG.diveAt - .01);
+  tl.fromTo(ink, { scale: 1 }, { scale: .96, duration: .14, ease: "power2.out", immediateRender: false }, CONFIG.diveAt);
+  tl.to(ink, { scale: 46, duration: .62, ease: "power3.in" }, CONFIG.diveAt + .14);
+  tl.set(ink, { autoAlpha: 0 }, CONFIG.diveAt + .77);
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["footage-letters"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

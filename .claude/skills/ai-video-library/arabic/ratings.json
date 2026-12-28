@@ -1,0 +1,1234 @@
+{
+"cap-amber-skewed-glow": [
+"good",
+""
+],
+"cap-chat-bubble": [
+"good",
+""
+],
+"cap-cobalt-gradient-rise": [
+"good",
+""
+],
+"cap-cobalt-letter-trail": [
+"good",
+""
+],
+"cap-cobalt-slide-stack": [
+"good",
+""
+],
+"cap-crimson-letter-blur": [
+"good",
+""
+],
+"cap-crimson-word-box": [
+"good",
+""
+],
+"cap-documentary-two-font": [
+"good",
+""
+],
+"cap-echo-trail-box": [
+"good",
+""
+],
+"cap-ember-marker-word": [
+"good",
+""
+],
+"cap-footage-letters": [
+"good",
+""
+],
+"cap-launch-gold-hero": [
+"good",
+""
+],
+"cap-lime-mint-pill": [
+"good",
+""
+],
+"cap-marigold-mixed-lockup": [
+"good",
+""
+],
+"cap-mirror-reflection": [
+"good",
+""
+],
+"cap-outline-fill": [
+"good",
+""
+],
+"cap-paper-cutout": [
+"good",
+""
+],
+"cap-parchment-difference-script": [
+"care",
+"one short word in the large script"
+],
+"cap-quiet-serif-line": [
+"good",
+""
+],
+"cap-red-eye-bone-gold": [
+"good",
+""
+],
+"cap-redline-dual-mode": [
+"good",
+""
+],
+"cap-render-pass-accent-word": [
+"good",
+""
+],
+"cap-romance-ink-strip": [
+"good",
+""
+],
+"cap-scribble-circle": [
+"good",
+""
+],
+"cap-selection-box": [
+"good",
+""
+],
+"cap-sliced-word": [
+"good",
+""
+],
+"cap-spaced-word-grid": [
+"good",
+""
+],
+"cap-taped-labels": [
+"care",
+"at most two short words to a tape"
+],
+"cap-teal-cream-amber-pills": [
+"good",
+""
+],
+"cap-tracking-expanding-pill": [
+"good",
+""
+],
+"cap-word-wheel": [
+"care",
+"the arrow points from the left; keep one word to a line"
+],
+"anim-amber-numbered-pills": [
+"good",
+""
+],
+"anim-amber-request-orbit": [
+"good",
+""
+],
+"anim-amber-team-delegation": [
+"good",
+""
+],
+"anim-amber-chat-counter": [
+"good",
+""
+],
+"anim-amber-tilted-card-badge": [
+"good",
+""
+],
+"anim-amber-ceo-calendar": [
+"good",
+""
+],
+"anim-amber-focus-timer": [
+"good",
+""
+],
+"anim-amber-growth-chart": [
+"good",
+""
+],
+"anim-amber-light-wash": [
+"good",
+""
+],
+"anim-amber-summary-outro": [
+"good",
+""
+],
+"anim-amber-behind-subject-type": [
+"good",
+""
+],
+"anim-bp-draw-on-hook": [
+"good",
+""
+],
+"anim-bp-exploded-layers": [
+"good",
+""
+],
+"anim-bp-unit-count": [
+"good",
+""
+],
+"anim-bp-detail-zoom": [
+"good",
+""
+],
+"anim-bp-wired-route": [
+"good",
+""
+],
+"anim-bp-measured-stacks": [
+"good",
+""
+],
+"anim-bp-title-block-end": [
+"care",
+"handwritten line, at most two short words"
+],
+"anim-cartoon-two-talking": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cartoon-shrug-punchline": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cartoon-told-off": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cartoon-laughing-fit": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cartoon-talking-object": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cartoon-presenter-chart": [
+"care",
+"write the same Arabic word in lines and in the cue (@1:word)"
+],
+"anim-cc-bill-sweep-hook": [
+"good",
+""
+],
+"anim-cc-checkmark-drift-title": [
+"good",
+""
+],
+"anim-cc-iris-emoji-reveal": [
+"good",
+""
+],
+"anim-cc-prop-floating-wipe": [
+"good",
+""
+],
+"anim-cc-arc-glow-headline": [
+"care",
+"two lines sit close; keep both short"
+],
+"anim-cc-prop-slide-bullets": [
+"good",
+""
+],
+"anim-cc-red-green-pill-compare": [
+"good",
+""
+],
+"anim-cc-brain-white-pan": [
+"good",
+""
+],
+"anim-cc-macro-zoomout-stack": [
+"good",
+""
+],
+"anim-cc-vertical-whip-diamond": [
+"good",
+""
+],
+"anim-cc-minimal-word-outro": [
+"good",
+""
+],
+"anim-cg-speaker-punch": [
+"good",
+""
+],
+"anim-cg-blinds-cut": [
+"good",
+""
+],
+"anim-cg-card-popout": [
+"good",
+""
+],
+"anim-cg-object-disc": [
+"good",
+""
+],
+"anim-cg-lens-swap": [
+"good",
+""
+],
+"anim-cg-team-horizon": [
+"good",
+""
+],
+"anim-cg-ring-silhouettes": [
+"good",
+""
+],
+"anim-cg-photo-unfold": [
+"good",
+""
+],
+"anim-cg-roll-swap": [
+"good",
+""
+],
+"anim-cg-icon-pop-cta": [
+"good",
+""
+],
+"anim-crg-ghost-word-reveal": [
+"good",
+""
+],
+"anim-crg-parallax-question-pan": [
+"good",
+""
+],
+"anim-crg-laser-eye-beam": [
+"good",
+""
+],
+"anim-crg-orbiting-red-eyes": [
+"good",
+""
+],
+"anim-crg-invert-geo-flash": [
+"good",
+""
+],
+"anim-crg-spotlight-kinetic-cta": [
+"good",
+""
+],
+"anim-cn-behind-head-giant": [
+"good",
+""
+],
+"anim-cn-fade-number": [
+"good",
+""
+],
+"anim-cn-curved-screens": [
+"good",
+""
+],
+"anim-cn-object-flythrough": [
+"good",
+""
+],
+"anim-cn-year-counter": [
+"good",
+""
+],
+"anim-cn-full-flash-word": [
+"good",
+""
+],
+"anim-cn-mirror-flip-word": [
+"good",
+""
+],
+"anim-cn-follow-card": [
+"good",
+""
+],
+"anim-cn-blur-transitions": [
+"good",
+""
+],
+"anim-raw-to-grid-hook": [
+"good",
+""
+],
+"anim-cancel-rows-wave": [
+"good",
+""
+],
+"anim-signal-barrier-block": [
+"good",
+""
+],
+"anim-valuation-odometer-breakout": [
+"care",
+"one very short unit beside the number"
+],
+"anim-training-glass-lockout": [
+"good",
+""
+],
+"anim-paid-tier-blocked": [
+"good",
+""
+],
+"anim-quote-highlighter-drop": [
+"good",
+""
+],
+"anim-split-locked-vs-open": [
+"good",
+""
+],
+"anim-ladder-pullup-summit": [
+"good",
+""
+],
+"anim-radar-next-follow": [
+"good",
+""
+],
+"anim-ec-coin-ride-hook": [
+"good",
+""
+],
+"anim-ec-same-price-roll": [
+"good",
+""
+],
+"anim-ec-coin-highlighter": [
+"good",
+""
+],
+"anim-ec-dive-through-o": [
+"good",
+""
+],
+"anim-ec-one-becomes-nineteen": [
+"good",
+""
+],
+"anim-ec-coin-protest": [
+"good",
+""
+],
+"anim-ec-rule-retype": [
+"good",
+""
+],
+"anim-ec-headphones-on": [
+"good",
+""
+],
+"anim-ec-coin-padlock": [
+"good",
+""
+],
+"anim-ec-message-relay": [
+"good",
+""
+],
+"anim-ec-hidden-slab": [
+"good",
+""
+],
+"anim-ec-reel-rewind": [
+"good",
+""
+],
+"anim-ec-shield-split": [
+"good",
+""
+],
+"anim-ec-bubble-count": [
+"good",
+""
+],
+"anim-ec-tag-people": [
+"good",
+""
+],
+"anim-ec-jigsaw-smash": [
+"good",
+""
+],
+"anim-ec-careful-tape": [
+"good",
+""
+],
+"anim-ec-double-ticks": [
+"good",
+""
+],
+"anim-ec-coin-slot-unlock": [
+"good",
+""
+],
+"anim-ec-hundred-dots": [
+"good",
+""
+],
+"anim-ec-two-bars-hop": [
+"good",
+""
+],
+"anim-ec-alarm-deadline": [
+"good",
+""
+],
+"anim-ec-follow-orbit": [
+"good",
+""
+],
+"anim-le-3d-storefront-backdrop": [
+"good",
+""
+],
+"anim-le-focus-product-card": [
+"good",
+""
+],
+"anim-le-perspective-stat": [
+"good",
+""
+],
+"anim-le-mist-dashboard-rise": [
+"good",
+""
+],
+"anim-le-checklist-proof-stack": [
+"good",
+""
+],
+"anim-le-phase-card-stack": [
+"good",
+""
+],
+"anim-lt-hook-flood": [
+"good",
+""
+],
+"anim-lt-crowd-to-few-pixels": [
+"good",
+""
+],
+"anim-lt-lanyard-pass-flip": [
+"good",
+""
+],
+"anim-lt-option-picker-locked": [
+"good",
+""
+],
+"anim-lt-crt-corridor-flythrough": [
+"good",
+""
+],
+"anim-lt-nle-timeline-mute": [
+"good",
+""
+],
+"anim-lt-download-to-play-pill": [
+"good",
+""
+],
+"anim-lt-split-flap-board": [
+"no",
+"one letter to a tile; use it for numbers only"
+],
+"anim-lt-queue-barrier": [
+"good",
+""
+],
+"anim-lt-receipt-stamp": [
+"good",
+""
+],
+"anim-lt-roller-shutter-reveal": [
+"good",
+""
+],
+"anim-lt-mint-captions-follow": [
+"good",
+""
+],
+"anim-mg-viewfinder-switch-off": [
+"care",
+"headline of one short word"
+],
+"anim-mg-aperture-cut": [
+"care",
+"headline of one short word"
+],
+"anim-mg-parcel-field": [
+"good",
+""
+],
+"anim-mg-screens-power-down": [
+"care",
+"headline of one short word"
+],
+"anim-mg-content-machine": [
+"good",
+""
+],
+"anim-mg-format-frames": [
+"good",
+""
+],
+"anim-mg-layers-underneath": [
+"good",
+""
+],
+"anim-mg-post-to-caption": [
+"good",
+""
+],
+"anim-mg-who-what-why": [
+"good",
+""
+],
+"anim-mc-circle-run": [
+"good",
+""
+],
+"anim-mc-half-and-half": [
+"good",
+""
+],
+"anim-mc-one-colour": [
+"good",
+""
+],
+"anim-mc-small-to-big": [
+"good",
+""
+],
+"anim-mc-black-sun-stop": [
+"good",
+""
+],
+"anim-mc-pupil-pictures": [
+"good",
+""
+],
+"anim-pl-parchment-prop-card": [
+"good",
+""
+],
+"anim-pl-offer-letter-counter": [
+"care",
+"put the Arabic unit in prefix"
+],
+"anim-pl-step-badge-frame": [
+"good",
+""
+],
+"anim-pl-curved-node-connector": [
+"good",
+""
+],
+"anim-pl-money-crown-fan": [
+"good",
+""
+],
+"anim-pl-brain-lightbulb-reveal": [
+"good",
+""
+],
+"anim-pl-options-tile-grid": [
+"good",
+""
+],
+"anim-pl-lime-badge-pop": [
+"good",
+""
+],
+"anim-pl-note-fan-swing": [
+"good",
+""
+],
+"anim-pl-headline-match-cut": [
+"good",
+""
+],
+"anim-pl-light-leak-cut": [
+"good",
+""
+],
+"anim-pl-zoom-blur-step": [
+"good",
+""
+],
+"anim-rl-strike-hook": [
+"good",
+""
+],
+"anim-rl-receipt-highlight": [
+"good",
+""
+],
+"anim-rl-odometer-stock-card": [
+"care",
+"put the Arabic unit in prefix and leave suffix empty"
+],
+"anim-rl-prompt-blocked-wall": [
+"good",
+""
+],
+"anim-rl-split-path-compare": [
+"good",
+""
+],
+"anim-rl-pull-up-ladder": [
+"good",
+""
+],
+"anim-rl-diagonal-red-wipe": [
+"good",
+""
+],
+"anim-rl-behind-head-price": [
+"good",
+""
+],
+"anim-rl-follow-underline": [
+"good",
+""
+],
+"anim-rp-wireframe-tile-resolve": [
+"good",
+""
+],
+"anim-rp-render-pass-wipe": [
+"good",
+""
+],
+"anim-rp-3d-benchmark-bars": [
+"good",
+""
+],
+"anim-rp-3d-cost-cubes": [
+"good",
+""
+],
+"anim-rp-3d-page-wave": [
+"good",
+""
+],
+"anim-rp-swinging-price-tags": [
+"good",
+""
+],
+"anim-rp-day-night-cycle": [
+"good",
+""
+],
+"anim-rp-flat-card-edge-turn": [
+"good",
+""
+],
+"anim-rc-comic-cover-hook": [
+"good",
+""
+],
+"anim-rc-two-panel-rise": [
+"good",
+""
+],
+"anim-rc-speech-balloon": [
+"good",
+""
+],
+"anim-rc-page-pan": [
+"good",
+""
+],
+"anim-rc-report-cuttings": [
+"good",
+""
+],
+"anim-rc-masthead-counter": [
+"good",
+""
+],
+"anim-rc-loose-papers": [
+"good",
+""
+],
+"anim-rc-slammed-box": [
+"good",
+""
+],
+"anim-rc-plug-pull-end": [
+"good",
+""
+],
+"anim-sl-message-pileup": [
+"good",
+""
+],
+"anim-sl-kinetic-headline": [
+"good",
+""
+],
+"anim-sl-logo-intro": [
+"good",
+""
+],
+"anim-sl-app-hero-tilt": [
+"good",
+""
+],
+"anim-sl-cursor-spotlight": [
+"good",
+""
+],
+"anim-sl-prompt-macro": [
+"good",
+""
+],
+"anim-sl-workflow-nodes": [
+"good",
+""
+],
+"anim-sl-bento-grid": [
+"good",
+""
+],
+"anim-sl-stat-slam": [
+"good",
+""
+],
+"anim-sl-before-after": [
+"good",
+""
+],
+"anim-sl-proof-marquee": [
+"good",
+""
+],
+"anim-sl-chevron-wipe": [
+"good",
+""
+],
+"anim-sl-logo-cta": [
+"good",
+""
+],
+"anim-st-too-much": [
+"good",
+""
+],
+"anim-st-one-idea": [
+"good",
+""
+],
+"anim-st-own-way": [
+"good",
+""
+],
+"anim-st-throw-climb": [
+"good",
+""
+],
+"anim-st-together": [
+"good",
+""
+],
+"anim-st-harder-smarter": [
+"good",
+""
+],
+"anim-st-two-talk": [
+"good",
+""
+],
+"anim-sg-spotlight-seat": [
+"care",
+"the card says RESERVED in the picture"
+],
+"anim-sg-days-ticked": [
+"care",
+"big line, one short word"
+],
+"anim-sg-stones-land": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-price-tags-turn": [
+"care",
+"£ is in the picture"
+],
+"anim-sg-light-covered": [
+"good",
+""
+],
+"anim-sg-wall-blocks-shop": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-word-on-the-wall": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-stone-shatters": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-close-the-gap": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-second-seat": [
+"good",
+""
+],
+"anim-sg-price-in-gold": [
+"care",
+"the picture is always £9"
+],
+"anim-sg-wall-becomes-stairs": [
+"no",
+"English words are part of the picture"
+],
+"anim-sg-light-returns": [
+"good",
+""
+],
+"anim-sg-card-flips-to-yours": [
+"care",
+"the card says YOURS in the picture"
+],
+"anim-sw-slam-hook": [
+"good",
+""
+],
+"anim-sw-weight-voice": [
+"good",
+""
+],
+"anim-sw-dot-flood": [
+"good",
+""
+],
+"anim-sw-word-cutter": [
+"good",
+""
+],
+"anim-sw-push-versus": [
+"good",
+""
+],
+"anim-sw-ruled-list": [
+"good",
+""
+],
+"anim-sw-follow-turn": [
+"good",
+""
+],
+"anim-td-text-hook": [
+"good",
+""
+],
+"anim-td-bait-and-fish": [
+"good",
+""
+],
+"anim-td-switches-off": [
+"good",
+""
+],
+"anim-td-rise-and-fall": [
+"good",
+""
+],
+"anim-td-edge-voice-bars": [
+"good",
+""
+],
+"anim-td-corner-ribbons": [
+"good",
+""
+],
+"anim-td-call-tiles": [
+"good",
+""
+],
+"anim-td-side-signals": [
+"good",
+""
+],
+"anim-td-research-cards": [
+"good",
+""
+],
+"anim-td-growing-shop": [
+"good",
+""
+],
+"anim-td-unlock-route": [
+"good",
+""
+],
+"anim-td-sound-to-silence": [
+"good",
+""
+],
+"anim-td-question-replies": [
+"good",
+""
+],
+"anim-td-inbox-day": [
+"good",
+""
+],
+"anim-td-one-strength": [
+"good",
+""
+],
+"anim-td-fingerprint-close": [
+"good",
+""
+],
+"anim-td-years-to-stopwatch": [
+"good",
+""
+],
+"anim-td-toggle-reject": [
+"good",
+""
+],
+"anim-td-pupil-reticle": [
+"good",
+""
+],
+"anim-td-pixel-compare": [
+"good",
+""
+],
+"anim-td-follow-pill": [
+"care",
+"the button takes two short words"
+],
+"anim-tf-drop-bursts": [
+"good",
+""
+],
+"anim-tf-cell-ride": [
+"good",
+""
+],
+"anim-tf-bin-crushed": [
+"good",
+""
+],
+"anim-tf-one-change-wave": [
+"good",
+""
+],
+"anim-tf-eye-wakes": [
+"good",
+""
+],
+"anim-tf-change-the-code": [
+"care",
+"the code beside it stays English"
+],
+"anim-tf-beat-pads": [
+"good",
+""
+],
+"anim-tf-count-the-source": [
+"care",
+"the code beside it stays English"
+],
+"anim-vx-slice-opener": [
+"good",
+""
+],
+"anim-vx-clipping-highlight": [
+"good",
+""
+],
+"anim-vx-data-chart": [
+"good",
+""
+],
+"anim-vx-timeline-ruler": [
+"good",
+""
+],
+"anim-vx-cutout-hero": [
+"good",
+""
+],
+"anim-vx-map-lens": [
+"care",
+"the map is the United States"
+],
+"anim-vx-quote-waveform": [
+"good",
+""
+],
+"anim-vx-split-compare": [
+"good",
+""
+],
+"anim-vx-lower-third-rail": [
+"good",
+""
+],
+"anim-vx-torn-transition": [
+"good",
+""
+],
+"anim-vx-next-chapter": [
+"good",
+""
+],
+"anim-wd-crash-hook": [
+"good",
+""
+],
+"anim-wd-orange-word-card": [
+"good",
+""
+],
+"anim-wd-tape-rewind": [
+"good",
+""
+],
+"anim-wd-one-to-all": [
+"good",
+""
+],
+"anim-wd-orange-wave": [
+"good",
+""
+],
+"anim-wd-orange-sweep": [
+"good",
+""
+],
+"anim-wd-day-to-night": [
+"good",
+""
+],
+"anim-wd-read-the-line": [
+"good",
+""
+],
+"anim-wd-grid-to-one": [
+"good",
+""
+],
+"anim-wd-nine-of-ten": [
+"good",
+""
+],
+"anim-wd-search-then-drop": [
+"good",
+""
+],
+"anim-wd-in-their-words": [
+"good",
+""
+],
+"anim-wd-teacher-tick": [
+"good",
+""
+],
+"anim-wb-title-question": [
+"good",
+""
+],
+"anim-wb-cross-out": [
+"good",
+""
+],
+"anim-wb-this-or-that": [
+"good",
+""
+],
+"anim-wb-bars-grow": [
+"good",
+""
+],
+"anim-wb-checklist": [
+"good",
+""
+],
+"anim-wb-in-out": [
+"good",
+""
+],
+"anim-wb-mood-turn": [
+"care",
+"words inside the thought cloud must be numbers or a drawing"
+],
+"anim-wb-erase-rewrite": [
+"good",
+""
+],
+"anim-wb-find-the-line": [
+"good",
+""
+],
+"bg-dusk-skyline": [
+"good",
+""
+],
+"bg-editorial-warm-grid": [
+"good",
+""
+],
+"bg-ember-sunlit-grid": [
+"good",
+""
+],
+"bg-halftone-sunburst": [
+"good",
+""
+],
+"bg-lime-signal-halftone": [
+"good",
+""
+],
+"bg-navy-cutting-mat": [
+"good",
+""
+],
+"bg-obsidian-mosaic": [
+"good",
+""
+],
+"bg-redline-sunlit-desk": [
+"good",
+""
+],
+"bg-studio-radial-vignette": [
+"good",
+""
+],
+"bg-studio-vignette-spotlight": [
+"good",
+""
+]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cap-spaced-word-grid",
+  "slug": "spaced-word-grid",
+  "title": "Small Words Scattered on an Even Grid",
+  "style": "word-pop",
+  "motion": "Small caps words fade in one at a time, spread from edge to edge in rows above the speaker",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.8,
+  "posterAt": 3.2,
+  "palette": [
+    "#f7f3ea",
+    "#2a231c"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Slow, thoughtful openers, film-style vlogs and quiet stories. Needs empty space above the head and a slow voice. Not for tips or anything people must read quickly.",
+  "desc": "Small caps placed from margin to margin in five airy rows. Each word fades in as it is spoken and the newest one stays brightest.",
+  "tags": [
+    "captions",
+    "word-pop",
+    "cinematic",
+    "minimal",
+    "grid",
+    "small-text",
+    "quiet",
+    "film",
+    "vlog",
+    "spaced"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

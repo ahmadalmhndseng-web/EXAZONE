@@ -1,0 +1,156 @@
+{
+  "pack": "Match Cut",
+  "theme": "theme-style-match-cut",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "mc-circle-run",
+      "title": "Twenty-six photos, one circle",
+      "file": "mc-circle-run.html",
+      "duration": 3.8333,
+      "posterAt": 0.9,
+      "type": "hook",
+      "where": "full",
+      "whenToUse": "The first seconds of a deep or wondering reel, or any \"look closer\" moment. Every photo changes but the circle never moves, so the eye stays locked. Start with 6 to 9 frames so the shape is learnt, then 4. Put a small click on every cut. Not for photos the viewer has to read or recognise one by one.",
+      "tags": [
+        "hook",
+        "opening",
+        "stop scroll",
+        "flicker",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    },
+    {
+      "slug": "mc-half-and-half",
+      "title": "Two halves of one circle",
+      "file": "mc-half-and-half.html",
+      "duration": 3.8,
+      "posterAt": 1.45,
+      "type": "compare",
+      "where": "full",
+      "whenToUse": "\"Put them side by side\", \"they are the same thing\", small against huge. The circle is half one photo and half another, and only one half changes at a time. Pick pairs that share rays, rings or a dark centre. Pan each click to the side that changes. Not for a real before and after, where the two must be told apart.",
+      "tags": [
+        "comparison",
+        "split",
+        "side by side",
+        "look-alike",
+        "versus",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    },
+    {
+      "slug": "mc-one-colour",
+      "title": "The colour drains until you can't tell them apart",
+      "file": "mc-one-colour.html",
+      "duration": 3.0667,
+      "posterAt": 2.35,
+      "type": "object",
+      "where": "full",
+      "whenToUse": "\"It gets hard to tell which is which.\" The photos turn into one shared gold, and a fungus, a star and a church window become the same thing. Use once, on the line that says they are alike, then go back to colour. Not for a whole video: colour is what keeps the fast cut alive.",
+      "tags": [
+        "gold",
+        "monochrome",
+        "duotone",
+        "same",
+        "alike",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    },
+    {
+      "slug": "mc-small-to-big",
+      "title": "From a snowflake to a galaxy",
+      "file": "mc-small-to-big.html",
+      "duration": 3.7,
+      "posterAt": 3.55,
+      "type": "object",
+      "where": "full",
+      "whenToUse": "\"At every size\", \"everywhere you look\", a zoom out without a zoom. The photos are in order of real size, so the run feels like travelling outwards. Lower the pitch of the click as things get bigger. Keep the order honest: a photo out of place breaks it.",
+      "tags": [
+        "scale",
+        "size",
+        "zoom out",
+        "powers of ten",
+        "journey",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    },
+    {
+      "slug": "mc-black-sun-stop",
+      "title": "Everything stops on a black sun",
+      "file": "mc-black-sun-stop.html",
+      "duration": 2.7333,
+      "posterAt": 1.8,
+      "type": "transition",
+      "where": "full",
+      "whenToUse": "The breath before the last line. A fast run hits the eclipse, all sound stops for about ten frames, then the voice comes back on an eye. Use it once per video. It only works after at least a dozen fast cuts, and only if the music really goes silent.",
+      "tags": [
+        "pause",
+        "silence",
+        "stop",
+        "breath",
+        "eclipse",
+        "eye",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    },
+    {
+      "slug": "mc-pupil-pictures",
+      "title": "Pictures inside the pupil, then dive in",
+      "file": "mc-pupil-pictures.html",
+      "duration": 2.9333,
+      "posterAt": 1.5,
+      "type": "ending",
+      "where": "full",
+      "whenToUse": "The last line when it turns on the viewer: thoughts, dreams, memory, \"what if it is you\". The pictures of the video flash inside the pupil, then the last one flies out and fills the frame. Make that one the first picture of the video and it loops with no seam. Not for a video that needs a follow card at the end.",
+      "tags": [
+        "loop",
+        "eye",
+        "pupil",
+        "mind",
+        "thought",
+        "dream",
+        "dive",
+        "outro",
+        "match cut",
+        "photos",
+        "montage",
+        "rapid",
+        "circle",
+        "faceless",
+        "black"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Swiss Type: Full Stop Floods the Frame</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/swiss-type/theme.css" />
+</head>
+<body>
+<div id="stage" class="sw-stage" data-composition-id="sw-dot-flood" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+  <div id="scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/swiss-type/sw-kit.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    color: "#17b457",                                // the one colour of the video
+    lines: ["One idea", "per scene"],
+    next: "Then",                                    // first word of the next scene, or leave out
+    land: .95,                                       // when the full stop lands
+  };
+  document.documentElement.style.setProperty("--sw-color", CONFIG.color);
+  const tl = gsap.timeline({ paused: true });
+  SW.scene.flood(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 3.2);
+  window.__timelines["sw-dot-flood"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

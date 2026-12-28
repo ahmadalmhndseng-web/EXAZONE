@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SaaS Launch: Quote Wall</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/saas-launch/theme.css" />
+</head>
+<body>
+<div id="stage" class="sl-stage" data-composition-id="sl-proof-marquee" data-start="0" data-duration="4.0" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/saas-launch/sl-kit.js"></script>
+<script>
+/* The people, quotes and numbers below are made up. Replace every one with a true one. */
+const CONFIG = {
+  title: "Support teams *get their day back*",
+  quotes: [                         // quote, name, role. Use real ones, with permission.
+    ["We came back from the weekend to an empty inbox.", "Mara Lind", "Head of support, Fernhill"],
+    ["It reads the policy better than I do.", "Jonas Weil", "Operations, Copper & Pine"],
+    ["Customers thank us for replying at 3 am.", "Aiko Mori", "Founder, Paperboat"],
+    ["Set up on Monday. Half the queue was gone by Friday.", "Ruth Adeyemi", "Support lead, Northlane"],
+    ["The refund limit is why finance said yes.", "Carl Voss", "Finance, Tandem Goods"],
+    ["My team only gets the interesting tickets now.", "Elif Kaya", "Customer care, Saltbox"],
+  ],
+  colors: {},                       // your brand: { accent: "#...", deep: "#...", tint: "#...", ink: "#..." }
+};
+
+(function () {
+  const DUR = 4.0, stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  SL.theme(CONFIG.colors);
+  SL.proof(stage, tl, 0, CONFIG, DUR);
+  tl.set({}, {}, DUR);
+  window.__timelines["sl-proof-marquee"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

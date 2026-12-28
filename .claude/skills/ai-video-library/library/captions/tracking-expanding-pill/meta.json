@@ -1,0 +1,38 @@
+{
+  "id": "cap-tracking-expanding-pill",
+  "slug": "tracking-expanding-pill",
+  "title": "Word-by-word expanding caption pill",
+  "style": "pill-box",
+  "motion": "White rounded pill widens smoothly per word as an amber highlighter sweeps behind keywords",
+  "where": "speaker",
+  "theme": "theme-style-tracking-desk",
+  "from": "Tracking Desk",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 2.3,
+  "palette": [
+    "#fdfdfb",
+    "#10151f",
+    "#f5b841"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Main caption style for clean UI and cutting-mat explainers: white rounded card expands word by word as an amber highlighter bar sweeps behind emphasized words. Keep phrases to 3-5 words so the pill stays inside the safe box.",
+  "desc": "Main caption style for clean UI and cutting-mat explainers: white rounded card expands word by word as an amber highlighter bar sweeps behind emphasized words. Keep phrases to 3-5 words so the pill stays inside the safe box.",
+  "tags": [
+    "amber",
+    "captions",
+    "highlighter",
+    "pill",
+    "pill-box",
+    "poppins",
+    "tracking-desk",
+    "word-by-word"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

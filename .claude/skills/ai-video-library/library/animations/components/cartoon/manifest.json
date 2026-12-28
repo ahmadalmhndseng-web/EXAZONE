@@ -1,0 +1,140 @@
+{
+  "pack": "Cartoon",
+  "theme": "theme-style-cartoon",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "cartoon-two-talking",
+      "title": "Two cartoons talking",
+      "file": "cartoon-two-talking.html",
+      "duration": 3.6,
+      "posterAt": 2.75,
+      "status": "testing",
+      "type": "people",
+      "where": "full",
+      "whenToUse": "A quick question and answer between two characters: a setup, an objection, a customer and a seller. Lip-synced to the words you type. Not for a real person's quote.",
+      "tags": [
+        "dialogue",
+        "conversation",
+        "question",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-shrug-punchline",
+      "title": "Shrug on the punchline",
+      "file": "cartoon-shrug-punchline.html",
+      "duration": 3.0,
+      "posterAt": 1.7,
+      "status": "testing",
+      "type": "people",
+      "where": "full",
+      "whenToUse": "One character delivers the surprise with a big shrug while the other stares. Lands a silly answer, an excuse or an honest admission.",
+      "tags": [
+        "shrug",
+        "punchline",
+        "joke",
+        "excuse",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-told-off",
+      "title": "One gets told off",
+      "file": "cartoon-told-off.html",
+      "duration": 3.2,
+      "posterAt": 1.7,
+      "status": "testing",
+      "type": "people",
+      "where": "full",
+      "whenToUse": "One character points and tells the other off, who shrinks. For a common mistake, a warning or a boss moment. Keep it silly, never aimed at the viewer.",
+      "tags": [
+        "scold",
+        "angry",
+        "mistake",
+        "warning",
+        "boss",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-laughing-fit",
+      "title": "Both crack up laughing",
+      "file": "cartoon-laughing-fit.html",
+      "duration": 2.8,
+      "posterAt": 1.6,
+      "status": "testing",
+      "type": "ending",
+      "where": "full",
+      "whenToUse": "Everyone bends over laughing with tears and shaking limbs. Closes a joke or reacts to a bad take. Needs a laugh sound under it. Not after a sad or serious line.",
+      "tags": [
+        "laugh",
+        "tears",
+        "funny",
+        "reaction",
+        "outro",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-talking-object",
+      "title": "An object comes alive and runs",
+      "file": "cartoon-talking-object.html",
+      "duration": 4.6,
+      "posterAt": 4.3,
+      "status": "testing",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Any object gets a face, arms and legs and acts out the problem: here a phone on 1% runs to its charger. Swap the drawing for the thing your topic is about. No people, no words needed.",
+      "tags": [
+        "object",
+        "mascot",
+        "phone",
+        "battery",
+        "creature",
+        "silent",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    },
+    {
+      "slug": "cartoon-presenter-chart",
+      "title": "Presenter with a growing chart",
+      "file": "cartoon-presenter-chart.html",
+      "duration": 5.0,
+      "posterAt": 4.4,
+      "status": "testing",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "A character explains a number while the bars grow on the words. Change the bars, labels and line. Two to three bars; more get too thin in 9:16.",
+      "tags": [
+        "chart",
+        "bars",
+        "presenter",
+        "growth",
+        "stat",
+        "explain",
+        "cartoon",
+        "characters",
+        "faceless",
+        "svg"
+      ]
+    }
+  ]
+}

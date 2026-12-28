@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: The colour drains until you can't tell them apart</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="mc-one-colour" data-start="0" data-duration="3.0667" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* tone 0 is real colour, 1 is the shared gold.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 7, p: "../../../assets/round-photos/sunflower.webp" },
+      { f: 5, l: "../../../assets/round-photos/sunflower.webp", r: "../../../assets/round-photos/sun-bronze.webp" },
+      { f: 5, l: "../../../assets/round-photos/sea-anemone.webp", r: "../../../assets/round-photos/sun-bronze.webp" },
+      { f: 5, l: "../../../assets/round-photos/sea-anemone.webp", r: "../../../assets/round-photos/helix-nebula-pale.webp" },
+      { f: 5, l: "../../../assets/round-photos/enamel-plate.webp", r: "../../../assets/round-photos/helix-nebula-pale.webp", tone: 0.35 },
+      { f: 5, l: "../../../assets/round-photos/enamel-plate.webp", r: "../../../assets/round-photos/earth-africa.webp", tone: 0.7 },
+      { f: 5, l: "../../../assets/round-photos/snowflake-plates.webp", r: "../../../assets/round-photos/earth-africa.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/ringed-fungus.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/supernova-violet.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/stone-rose-window.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/sun-dark-patch.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/urchin-on-stones.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/helix-nebula-gold.webp", tone: 1, still: true },
+      { f: 5, p: "../../../assets/round-photos/painted-dome.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/supernova-pale.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/wild-sunflower.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/dragon-mirror.webp", tone: 1 },
+      { f: 5, p: "../../../assets/round-photos/meteor-crater.webp", tone: 1, still: true },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mc-one-colour"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "id": "cap-taped-labels",
+  "slug": "taped-labels",
+  "title": "Torn Label Strips Slapped On",
+  "style": "strip-bar",
+  "motion": "Tilted torn strips slap down one per phrase with a small camera bump, then drop off for the next line",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.35,
+  "palette": [
+    "#141312",
+    "#f1eadb",
+    "#e2332a"
+  ],
+  "fonts": [
+    "Barlow Condensed"
+  ],
+  "bestFor": "Hooks, rants, myth-busting and list openers that need attitude. Two or three short strips at a time. Best over desaturated footage. Too loud for calm or premium videos.",
+  "desc": "Condensed caps on black and red torn-paper strips, each at its own angle, slapped over black and white footage.",
+  "tags": [
+    "captions",
+    "strip-bar",
+    "strip",
+    "tape",
+    "torn",
+    "paper",
+    "label",
+    "punk",
+    "collage",
+    "hook",
+    "bold"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

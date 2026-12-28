@@ -1,0 +1,3 @@
+/* Whiteboard: words and drawings are made by the engine of the /whiteboard skill; these are the board and ink colours for anything placed next to it. */
+.wb-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--wb-board); color: var(--wb-ink); }
+:root { --wb-board: #e9eae5; --wb-clean: #f8f9fa; --wb-paper: #faf8f1; --wb-ink: #0a0a0a; --wb-red: #d42a36; --wb-blue: #1558b0; --wb-green: #1f8a48; --wb-marker: #fffb6e; --wb-yellow: #f9cf4a; --wb-coral: #f28c74; --wb-sky: #93c3ec; --wb-leaf: #93cf78; }

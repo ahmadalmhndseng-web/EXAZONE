@@ -1,0 +1,37 @@
+{
+  "id": "cap-cobalt-slide-stack",
+  "slug": "cobalt-slide-stack",
+  "title": "Slide Stack Caption",
+  "style": "kinetic-stack",
+  "motion": "Left-slide setup words, rising caps, and hard-cut stack swaps",
+  "where": "speaker",
+  "theme": "theme-style-cobalt-grid",
+  "from": "Cobalt Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 2.8,
+  "posterAt": 0.86,
+  "palette": [
+    "#ffffff",
+    "#d8e4f2",
+    "#0b1a2e"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Quiet white caption for setup lines: small words slide in from the left, caps rise, the tail sits staggered right. Two stacks swap on a hard cut. No blue, so the blue lines keep their weight.",
+  "desc": "Quiet white caption for setup lines: small words slide in from the left, caps rise, the tail sits staggered right. Two stacks swap on a hard cut. No blue, so the blue lines keep their weight.",
+  "tags": [
+    "captions",
+    "cobalt-grid",
+    "kinetic-stack",
+    "staggered",
+    "talking-head",
+    "typography",
+    "word-timed"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

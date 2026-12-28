@@ -1,0 +1,203 @@
+{
+  "pack": "Transfusion",
+  "theme": "theme-style-transfusion",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "tf-drop-bursts",
+      "title": "A drop falls and bursts into cells",
+      "file": "tf-drop-bursts.html",
+      "duration": 2,
+      "posterAt": 1.65,
+      "status": "approved",
+      "type": "hook",
+      "where": "full",
+      "whenToUse": "Opening a launch or a news video. The first line is readable in frame one, the burst lands on second 1, on the first big hit of the music. Best followed by a cut on second 2.",
+      "tags": [
+        "hook",
+        "launch",
+        "drop",
+        "burst",
+        "splash",
+        "particles",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-cell-ride",
+      "title": "Ride through a red vessel",
+      "file": "tf-cell-ride.html",
+      "duration": 2,
+      "posterAt": 0.8,
+      "status": "approved",
+      "type": "words",
+      "where": "full",
+      "whenToUse": "Two short claims, one second each, while the picture races forward. Keep each to two lines in the dark middle.",
+      "tags": [
+        "tunnel",
+        "speed",
+        "claims",
+        "kinetic",
+        "depth",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-bin-crushed",
+      "title": "A drop crushes the bin",
+      "file": "tf-bin-crushed.html",
+      "duration": 2,
+      "posterAt": 1.7,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Name the old way, then flatten it. The bin shakes before the hit on second 1. The only bright scene in the set, so use it to wake the eye between dark ones.",
+      "tags": [
+        "old way",
+        "replace",
+        "crush",
+        "impact",
+        "bin",
+        "humor",
+        "problem",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-one-change-wave",
+      "title": "One line changes, a wave checks the rest",
+      "file": "tf-one-change-wave.html",
+      "duration": 2,
+      "posterAt": 1.7,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "Speed on a big pile of things: code, files, orders, rows. The wave really takes 0.2 seconds of screen time, so the number is shown and not only claimed. Always print the source of your number.",
+      "tags": [
+        "speed",
+        "benchmark",
+        "grid",
+        "wave",
+        "stat",
+        "code",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-eye-wakes",
+      "title": "The eye wakes and finds the name",
+      "file": "tf-eye-wakes.html",
+      "duration": 4,
+      "posterAt": 2.4,
+      "status": "approved",
+      "type": "hook",
+      "where": "full",
+      "whenToUse": "The name reveal. The eye rolls round on second 1, jumps aside on second 2 and looks at the name, then the camera dives into the pupil. Put the music drop on second 2. Up to nine capital letters fit.",
+      "tags": [
+        "reveal",
+        "name",
+        "logo",
+        "eye",
+        "launch",
+        "title",
+        "dive",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-change-the-code",
+      "title": "Change a value, the object changes",
+      "file": "tf-change-the-code.html",
+      "duration": 4,
+      "posterAt": 1.8,
+      "status": "approved",
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "Showing that one setting drives the picture: design tools, 3D, code, prompts. Six edits, one every half second. The object follows these values, so change the labels but keep the order.",
+      "tags": [
+        "code",
+        "settings",
+        "demo",
+        "live",
+        "3d",
+        "material",
+        "gravity",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-beat-pads",
+      "title": "The pads play the beat",
+      "file": "tf-beat-pads.html",
+      "duration": 2,
+      "posterAt": 1.1,
+      "status": "approved",
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "Music, rhythm, automation, anything that runs step by step. The pads light on this exact 16-step pattern at 120 beats per minute, so keep the pattern or the picture and the text will not match.",
+      "tags": [
+        "music",
+        "beat",
+        "sequencer",
+        "pads",
+        "rhythm",
+        "sound",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    },
+    {
+      "slug": "tf-count-the-source",
+      "title": "The code scrolls and is counted",
+      "file": "tf-count-the-source.html",
+      "duration": 2.5,
+      "posterAt": 2.0,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "The proof at the end: show the real thing that made the video and count it. Put your own file in as a list of lines. The number is counted from the list, never typed.",
+      "tags": [
+        "code",
+        "source",
+        "counter",
+        "proof",
+        "scroll",
+        "reveal",
+        "red",
+        "dark",
+        "3d",
+        "16:9",
+        "transfusion"
+      ]
+    }
+  ]
+}

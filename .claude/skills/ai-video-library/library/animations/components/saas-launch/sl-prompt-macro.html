@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SaaS Launch: Prompt Typed in Macro</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/saas-launch/theme.css" />
+</head>
+<body>
+<div id="stage" class="sl-stage" data-composition-id="sl-prompt-macro" data-start="0" data-duration="3.6" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/saas-launch/sl-kit.js"></script>
+<script>
+const CONFIG = {
+  label: "Tell Marlo what to do",
+  placeholder: "Write a rule in plain words",
+  text: "Refund late orders under $50 and tell the customer",
+  tools: [["clip", "Attach"], ["card", "Payments"], ["box", "Orders"]],   // icon, label
+  zoom: 2.7,
+  colors: {},                       // your brand: { accent: "#...", deep: "#...", tint: "#...", ink: "#..." }
+};
+
+(function () {
+  const DUR = 3.6, stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  SL.theme(CONFIG.colors);
+  SL.prompt(stage, tl, 0, { ...CONFIG, beats: { zoom: 0.45, type: 0.7, typed: 2.15, click: 2.65 } }, DUR);
+  tl.set({}, {}, DUR);
+  window.__timelines["sl-prompt-macro"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

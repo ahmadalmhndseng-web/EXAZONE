@@ -1,0 +1,40 @@
+{
+  "id": "cap-paper-cutout",
+  "slug": "paper-cutout",
+  "title": "Scissor-Cut Paper Words with Stop-Motion Jitter",
+  "style": "pill-box",
+  "motion": "Chunky cream words drop in on one shared black cut-out that keeps twitching at eight frames a second",
+  "where": "full",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.9,
+  "palette": [
+    "#f5ead0",
+    "#1d1a17",
+    "#e6ae2e"
+  ],
+  "fonts": [
+    "Bowlby One"
+  ],
+  "bestFor": "Quotes, hot takes and one-line statements in collage, craft or playful videos. Works on flat colour or over footage, since the black cut-out carries its own contrast. Keep it under five words.",
+  "desc": "Uneven cream letters on one black hand-cut paper shape that grows as each word lands, with a stop-motion twitch.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "paper",
+    "cutout",
+    "sticker",
+    "collage",
+    "stop-motion",
+    "quote",
+    "playful",
+    "handmade"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

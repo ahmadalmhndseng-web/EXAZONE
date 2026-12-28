@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transfusion: One line changes, a wave checks the rest</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/transfusion/theme.css" />
+</head>
+<body>
+<div id="stage" class="tf-stage" data-composition-id="tf-one-change-wave" data-start="0" data-duration="2" data-fps="30" data-width="1920" data-height="1080">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/transfusion/assets/frames/lines.js"></script>
+<script src="../../../themes/styles/transfusion/transfusion.js"></script>
+<script>
+(function () {
+  /* Change the words and their seconds. The 3D shot has no words in it. All options are at the top of themes/styles/transfusion/transfusion.js. */
+  const CONFIG = {
+    duration: 2,
+    shots: [
+      {"t": 0, "seq": "lines", "shade": "left"},
+    ],
+    lines: [
+      {"text": "A million", "x": 144, "y": 516, "size": 138, "at": 0, "out": 0.5},
+      {"text": "lines of code.", "x": 144, "y": 660, "size": 138, "at": 0.06, "out": 0.5},
+      {"text": "Change one.", "x": 144, "y": 588, "size": 138, "at": 0.5, "out": 1, "color": "#FF262C"},
+      {"text": "to check it all again.", "x": 148, "y": 680, "size": 56, "at": 1.2, "out": 2},
+      {"text": "Say where the number is from", "x": 148, "y": 748, "size": 44, "at": 1.3, "out": 2},
+    ],
+    clock: {"at": 1, "out": 2, "x": 136, "y": 584, "size": 300, "values": [["0.0 s", 1], ["0.1 s", 1.04], ["0.2 s", 1.12]]},
+  };
+  const tl = gsap.timeline({ paused: true });
+  TF.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["tf-one-change-wave"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

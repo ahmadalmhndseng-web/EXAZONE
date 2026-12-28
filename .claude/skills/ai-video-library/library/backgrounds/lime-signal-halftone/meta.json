@@ -1,0 +1,33 @@
+{
+  "id": "bg-lime-signal-halftone",
+  "slug": "lime-signal-halftone",
+  "title": "Lime Signal Halftone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "animated",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "High-contrast tech explainers, product launches, and punchy talking-head cutouts. Toggle ?mode=dark for the near-black glowing-lime variant. Too energetic behind dense small paragraphs.",
+  "desc": "Living concentric halftone dot field pulsing outward over a softly drifting acid-lime radial gradient (#e6ff52 to #a9cf0d), with a built-in dark signal mode (#0b0e08 with glowing lime dots).",
+  "palette": [
+    "#d3f528",
+    "#0c0f07",
+    "#a9cf0d",
+    "#26300f"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "lime",
+    "halftone",
+    "signal",
+    "dots",
+    "neon",
+    "tech",
+    "animated",
+    "canvas",
+    "dark-mode",
+    "lime-tv"
+  ]
+}

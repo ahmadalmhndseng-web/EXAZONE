@@ -1,0 +1,51 @@
+/* Blueprint: reusable theme tokens & primitives (1080x1920 9:16 stage)
+   One big blue sheet. White lines draw themselves, thin construction lines first, then the heavy outline.
+   Yellow is the pencil: it marks the one thing to look at. Re-skin by changing the --bp-* colours. */
+@font-face { font-family: "BarlowCond"; src: url("../../../assets/fonts/barlow-condensed-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "BarlowCond"; src: url("../../../assets/fonts/barlow-condensed-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "BPMono"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "BPHand"; src: url("../../../assets/fonts/architects-daughter-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+:root {
+  --bp-blue: #14429a;      /* the sheet */
+  --bp-top: #1c52b4;       /* lit faces of solid parts */
+  --bp-left: #123b8a;      /* shaded faces */
+  --bp-right: #0e3078;
+  --bp-line: #eef4ff;      /* every drawn line and all lettering */
+  --bp-pencil: #ffd23f;    /* the mark-up pencil, one use per scene */
+  --bp-desk: #07152f;      /* what the sheet lies on when the camera pulls back */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bp-desk); font-family: "BarlowCond", "Arial Narrow", Arial, sans-serif; color: var(--bp-line); }
+.bp-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bp-desk); }
+.bp-abs, .bp-scene { position: absolute; }
+.bp-scene { width: 1080px; height: 1920px; left: 0; top: 0; }
+
+/* the sheet: 40px squares, a heavier rule every 200px, uneven ink and paper grain (added by BP.sheet) */
+.bp-sheet { position: absolute; inset: 0; background-color: var(--bp-blue); background-image:
+  linear-gradient(rgba(238,244,255,.17) 2px, transparent 2px), linear-gradient(90deg, rgba(238,244,255,.17) 2px, transparent 2px),
+  linear-gradient(rgba(238,244,255,.075) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(238,244,255,.075) 1.5px, transparent 1.5px);
+  background-size: 200px 200px, 200px 200px, 40px 40px, 40px 40px; }
+.bp-ink, .bp-grain { position: absolute; inset: 0; pointer-events: none; }
+.bp-ink { background: radial-gradient(ellipse 60% 42% at 30% 26%, rgba(92,150,255,.20), transparent 70%), radial-gradient(ellipse 70% 46% at 78% 84%, rgba(3,18,66,.34), transparent 72%); }
+.bp-grain { opacity: .5; mix-blend-mode: overlay; }
+
+/* lines */
+.bp-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.bp-l { fill: none; stroke: var(--bp-line); stroke-linejoin: round; stroke-linecap: butt; }
+.bp-out { stroke-width: 6; }
+.bp-det { stroke-width: 3.2; }
+.bp-dim { stroke-width: 2.6; }
+.bp-con { stroke-width: 1.6; opacity: .5; }
+.bp-pen { stroke: var(--bp-pencil); stroke-width: 7; stroke-linecap: round; }
+.bp-top { fill: var(--bp-top); } .bp-left { fill: var(--bp-left); } .bp-right { fill: var(--bp-right); }
+.bp-solid { fill: var(--bp-line); stroke: none; }
+
+/* lettering */
+.bp-title { position: absolute; font-weight: 700; text-transform: uppercase; line-height: .9; letter-spacing: -.005em; }
+.bp-title .ln { display: block; white-space: nowrap; }
+.bp-w { display: inline-block; white-space: pre; }
+.bp-label { position: absolute; font-weight: 700; font-size: 56px; line-height: .96; text-transform: uppercase; white-space: nowrap; }
+.bp-note { position: absolute; font-family: "BPMono", monospace; font-weight: 500; font-size: 28px; line-height: 1.32; letter-spacing: -.02em; }
+.bp-hand { position: absolute; font-family: "BPHand", cursive; color: var(--bp-pencil); font-size: 78px; line-height: 1; white-space: nowrap; }
+.bp-num { position: absolute; font-weight: 700; line-height: .8; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.y { color: var(--bp-pencil); }

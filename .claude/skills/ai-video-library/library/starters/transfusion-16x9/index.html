@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transfusion Launch Film</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../themes/styles/transfusion/theme.css" />
+</head>
+<body>
+<div id="stage" class="tf-stage" data-composition-id="starter-transfusion-16x9" data-start="0" data-duration="28" data-fps="30" data-width="1920" data-height="1080">
+  <audio id="mix" src="../../themes/styles/transfusion/assets/transfusion-score.mp3" data-start="0" data-duration="28" data-track-index="1" data-volume="1"></audio>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/drop.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/vessel.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/bin.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/lines.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/eye.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/studio.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/pads.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/recap.js"></script>
+<script src="../../themes/styles/transfusion/assets/frames/end.js"></script>
+<script src="../../themes/styles/transfusion/assets/source.js"></script>
+<script src="../../themes/styles/transfusion/transfusion.js"></script>
+<script>
+(function () {
+  /* The whole film. Change the words here, the 3D shots behind them stay. BLOOD made of cells is part of the 3D picture in the drop (after frame 57), recap and end shots. All options are at the top of themes/styles/transfusion/transfusion.js. */
+  const CONFIG = {
+    duration: 28,
+    shots: [
+      {"t": 0, "seq": "drop"},
+      {"t": 4, "seq": "vessel"},
+      {"t": 6, "seq": "bin"},
+      {"t": 8, "seq": "lines", "shade": "left"},
+      {"t": 10, "seq": "eye"},
+      {"t": 14, "seq": "studio", "shade": "left", "shadeIn": 2.5},
+      {"t": 18, "seq": "pads", "shade": "top"},
+      {"t": 20, "seq": "recap"},
+      {"t": 22, "seq": null},
+      {"t": 25, "seq": "end"},
+    ],
+    lines: [
+      {"text": "A new", "x": 144, "y": 432, "size": 150, "at": -1, "out": 1},
+      {"text": "programming", "x": 144, "y": 586, "size": 150, "at": -1, "out": 1},
+      {"text": "language", "x": 144, "y": 740, "size": 150, "at": -1, "out": 1},
+      {"text": "just dropped.", "x": 144, "y": 586, "size": 150, "at": 1, "out": 1.92},
+      {"text": "by the team behind OpenCode", "x": 960, "y": 952, "size": 56, "at": 2.5, "out": 3.6, "align": 0.5, "fade": 0.15},
+      {"text": "Compiles to", "x": 960, "y": 508, "size": 150, "at": 4, "out": 5, "align": 0.5},
+      {"text": "native code.", "x": 960, "y": 664, "size": 150, "at": 4.1, "out": 5, "align": 0.5},
+      {"text": "And to", "x": 960, "y": 508, "size": 150, "at": 5, "out": 6, "align": 0.5},
+      {"text": "WebAssembly.", "x": 960, "y": 664, "size": 150, "at": 5.1, "out": 6, "align": 0.5},
+      {"text": "Garbage", "x": 144, "y": 508, "size": 150, "at": 6, "out": 7, "color": "#1C0E0E"},
+      {"text": "collector?", "x": 144, "y": 664, "size": 150, "at": 6.08, "out": 7, "color": "#1C0E0E"},
+      {"text": "Not needed.", "x": 144, "y": 556, "size": 150, "at": 7, "out": 8, "color": "#C40816"},
+      {"text": "Memory is checked before it runs.", "x": 150, "y": 652, "size": 56, "at": 7.2, "out": 8, "color": "#1C0E0E"},
+      {"text": "3.6 million", "x": 144, "y": 516, "size": 138, "at": 8, "out": 8.5},
+      {"text": "lines of code.", "x": 144, "y": 660, "size": 138, "at": 8.06, "out": 8.5},
+      {"text": "Change one.", "x": 144, "y": 588, "size": 138, "at": 8.5, "out": 9, "color": "#FF262C"},
+      {"text": "to re-check the code.", "x": 148, "y": 680, "size": 56, "at": 9.2, "out": 10},
+      {"text": "Number from the Blood team", "x": 148, "y": 748, "size": 44, "at": 9.3, "out": 10},
+      {"text": "Then they built", "x": 960, "y": 524, "size": 81, "at": 10, "out": 11, "align": 0.5},
+      {"text": "a film studio in it.", "x": 960, "y": 620, "size": 81, "at": 10.34, "out": 11, "align": 0.5},
+      {"text": "BLOODSHOT", "x": 1340, "y": 636, "size": 228, "at": 12, "out": 13.55, "font": "a", "align": 0.5, "grow": true},
+      {"text": "Change the code.", "x": 144, "y": 856, "size": 92, "at": 14, "out": 15.5, "fade": 0.08},
+      {"text": "The film changes.", "x": 144, "y": 856, "size": 92, "at": 15.5, "out": 17.45, "fade": 0.1},
+      {"text": "The music is code too.", "x": 960, "y": 148, "size": 80, "at": 18, "out": 20, "align": 0.5},
+      {"text": "3D", "x": 960, "y": 672, "size": 292, "at": 20.0, "out": 20.25, "font": "a", "align": 0.5, "cut": true},
+      {"text": "LIGHT", "x": 960, "y": 672, "size": 292, "at": 20.25, "out": 20.5, "font": "a", "align": 0.5, "cut": true},
+      {"text": "PHYSICS", "x": 960, "y": 672, "size": 292, "at": 20.5, "out": 20.75, "font": "a", "align": 0.5, "cut": true},
+      {"text": "TYPE", "x": 960, "y": 672, "size": 292, "at": 20.75, "out": 21.0, "font": "a", "align": 0.5, "cut": true},
+      {"text": "MOTION", "x": 960, "y": 672, "size": 292, "at": 21.0, "out": 21.25, "font": "a", "align": 0.5, "cut": true},
+      {"text": "SOUND", "x": 960, "y": 672, "size": 292, "at": 21.25, "out": 21.5, "font": "a", "align": 0.5, "cut": true},
+      {"text": "CUTS", "x": 960, "y": 672, "size": 292, "at": 21.5, "out": 21.75, "font": "a", "align": 0.5, "cut": true},
+      {"text": "CODE", "x": 960, "y": 672, "size": 292, "at": 21.75, "out": 22.0, "font": "a", "align": 0.5, "cut": true},
+      {"text": "No camera.", "x": 960, "y": 584, "size": 150, "at": 22, "out": 22.5, "align": 0.5},
+      {"text": "No footage.", "x": 960, "y": 584, "size": 150, "at": 22.5, "out": 23, "align": 0.5},
+      {"text": "the language", "x": 420, "y": 668, "size": 56, "at": 25.3, "out": 27.26, "align": 0.5, "fade": 0.14},
+      {"text": "BLOODSHOT", "x": 1311, "y": 584, "size": 328, "at": 25.5, "out": 27.26, "font": "a", "align": 0.5, "fade": 0.14, "narrow": 0.68},
+      {"text": "the film studio", "x": 1320, "y": 668, "size": 56, "at": 25.7, "out": 27.26, "align": 0.5, "fade": 0.14},
+      {"text": "Free. Open source. Very early.", "x": 960, "y": 848, "size": 56, "at": 25.9, "out": 27.26, "align": 0.5, "fade": 0.14},
+      {"text": "github.com/anomalyco", "x": 960, "y": 916, "size": 44, "at": 26, "out": 27.26, "align": 0.5, "fade": 0.14},
+      {"text": "Unofficial fan film", "x": 960, "y": 980, "size": 44, "at": 26.1, "out": 27.26, "align": 0.5, "fade": 0.14, "color": "#96867E"},
+    ],
+    clock: {"at": 9, "out": 10, "x": 136, "y": 584, "size": 300, "values": [["0.0 s", 9], ["0.1 s", 9.04], ["0.2 s", 9.12]]},
+    knobs: {"x": 144, "y": 256, "at": 14, "out": 18, "rows": [["mesh:", "sphere", "knot", 16.0], ["roughness:", "0.90", "0.06", 14.5], ["metallic:", "0.0", "1.0", 15.0], ["albedo:", "clay", "blood", 15.5], ["count:", "1", "48", 16.5], ["gravity:", "0.0", "9.8", 17.0]]},
+    steps: {"x": 658, "y": 188, "at": 18, "out": 20, "beat": 0.125, "rows": [["kick", "x...x...x...x..."], ["clap", "....x.......x..x"], ["hat", "..x...x.x.x...x."], ["bass", "1..1..4.1..1.5.4"]]},
+    source: {"at": 23, "out": 25, "code": window.TF_SOURCE, "over": "This whole film is", "under": "lines of Blood."},
+  };
+  const tl = gsap.timeline({ paused: true });
+  TF.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["starter-transfusion-16x9"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

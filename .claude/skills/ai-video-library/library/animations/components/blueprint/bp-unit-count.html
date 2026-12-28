@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blueprint: Big Number with a Square for Every Unit</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/blueprint/theme.css" />
+</head>
+<body>
+<div id="stage" class="bp-stage" data-composition-id="bp-unit-count" data-start="0" data-duration="3.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="sheet"></div><div id="scene" class="bp-scene"></div>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/blueprint/bp-kit.js"></script>
+<script src="../../../themes/styles/blueprint/bp-scenes.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    count: 80, cols: 10,
+    label: [["billion", "switches"]],
+    legend: "1 square = 1 billion",
+    countDur: 1.5,
+  };
+  const tl = gsap.timeline({ paused: true });
+  BP.sheet(document.getElementById("sheet"));
+  BP.scene.count(document.getElementById("scene"), tl, 0, CONFIG);
+  tl.set({}, {}, 3.0);
+  window.__timelines["bp-unit-count"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Boxed Word with a Trail of Copies</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "Pop8"; src: url("../../assets/fonts/poppins-latin-800-normal.woff2"); font-weight: 800; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1614; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #1a1614; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: brightness(.84) contrast(1.06) saturate(.85); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(16,10,14,0) 45%, rgba(16,10,14,.5) 75%, rgba(16,10,14,.66)); }
+
+.word { position: absolute; left: 540px; top: 1420px; width: 0; height: 0; }
+.box { position: absolute; left: 0; top: 0; opacity: 0; }
+.box b { display: block; padding: .02em .22em .04em; transform: translate(-50%, -50%) skewX(-10deg); background: var(--box); color: var(--ink); box-shadow: 0 0 0 5px var(--ink); font: 800 200px/1.12 "Pop8", sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="echo-trail-box" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="bg" src="../../themes/styles/render-pass/assets/presenter-b-full.webp" alt="" />
+  <div class="shade"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    box: "#ff63c1", ink: "#1a0613",
+    copies: 6, dx: -32, dy: -25,                        // how many copies, and the step from one to the next
+    hold: .18,                                          // how long the trail stays open
+    words: [["ship", 0.02], ["it", 0.78], ["today", 1.66]],   // [text, when spoken]
+  };
+  const root = document.documentElement.style;
+  root.setProperty("--box", CONFIG.box); root.setProperty("--ink", CONFIG.ink);
+  const { copies: N, dx, dy, hold } = CONFIG;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.02 }, { scale: 1.07, duration: CONFIG.duration, ease: "none" }, 0);
+  CONFIG.words.forEach(([t, at], i) => {
+    const w = document.createElement("div");
+    w.className = "word";
+    w.innerHTML = Array.from({ length: N + 1 }, () => `<div class="box"><b>${t}</b></div>`).join("");
+    document.getElementById("caps").appendChild(w);
+    const next = CONFIG.words[i + 1], shut = at + .2 + hold;
+    [...w.children].forEach((c, k) => {
+      const n = N - k;                                  // n = steps behind the front box
+      tl.set(c, { opacity: 1 }, at);
+      tl.fromTo(c, { x: dx * (N + 5), y: dy * (N + 5) }, { x: dx * n, y: dy * n, duration: .2, ease: "power4.out" }, at);
+      if (n) {
+        tl.to(c, { x: 0, y: 0, duration: .16, ease: "power3.in" }, shut + k * .012);
+        tl.set(c, { opacity: 0 }, shut + .24);
+      }
+    });
+    tl.to(w, { scale: 1.07, duration: .06, ease: "power2.out" }, shut + .17);
+    tl.to(w, { scale: 1, duration: .2, ease: "power3.out" }, shut + .23);
+    if (next) tl.set(w, { autoAlpha: 0 }, next[1]);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["echo-trail-box"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stickman: One coloured person turns against the crowd</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: InterV; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="st-own-way" data-start="0" data-duration="4.4" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="engine.js"></script>
+<script>
+// CONFIG: the whole scene. Change look (studio, paper, chalk, flat, clean), words, people, actions and props.
+// Every field is explained in https://github.com/Aaryan6/skills/blob/main/stickman/references/scene.md. Units: 720 x 1280, seconds.
+const CONFIG = {
+  colors: {},                  // e.g. { accent: '#2563eb', bg: '#ffffff' } on top of the look
+  fade: 0,
+  shots: [
+    { look: 'flat', len: 4.4, floor: 980,
+      people: [...crowd({ n: 40, rows: 4, y0: 660, y1: 930, x0: -900, x1: 700, near: 1.35, far: .85, face: false, do: [[0, 'walk', { by: 620, speed: 120 }]] }), { id: 'me', x: 300, y: 1010, z: 9, size: 1.55, color: '#e23a24', do: [[0, 'walk', { to: 420 }], [.8, 'stand', { feel: 'confused' }], [1.4, 'search'], [2.4, 'walk', { to: -60, how: 'proud', speed: 250 }]] }],
+      text: [{ text: 'Go your\n*own way*', y: 230, size: 70 }] }
+  ],
+};
+film(CONFIG);
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d");
+  let now = -1;
+  const draw = (t) => { now = t; render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0);
+  window.__timelines["st-own-way"] = tl;
+  draw(0); document.fonts.load("700 40px InterV").then(() => draw(now));
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

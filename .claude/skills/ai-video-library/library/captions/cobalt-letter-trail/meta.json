@@ -1,0 +1,39 @@
+{
+  "id": "cap-cobalt-letter-trail",
+  "slug": "cobalt-letter-trail",
+  "title": "Letter Trail Caption",
+  "style": "kinetic-stack",
+  "motion": "Per-letter wave swell off baseline + rising sky-gradient hero caps",
+  "where": "speaker",
+  "theme": "theme-style-cobalt-grid",
+  "from": "Cobalt Grid",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 2.6,
+  "posterAt": 1.5,
+  "palette": [
+    "#62deff",
+    "#1c8ffc",
+    "#ffffff",
+    "#0b1a2e"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Full three-line talking-head caption: letters swell off the baseline one frame apart, hero caps rise in blue, the tail is right-aligned under the hero. Good for a whole sentence in about a second.",
+  "desc": "Full three-line talking-head caption: letters swell off the baseline one frame apart, hero caps rise in blue, the tail is right-aligned under the hero. Good for a whole sentence in about a second.",
+  "tags": [
+    "captions",
+    "cobalt-grid",
+    "gradient",
+    "kinetic",
+    "kinetic-stack",
+    "letters",
+    "talking-head",
+    "typography"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

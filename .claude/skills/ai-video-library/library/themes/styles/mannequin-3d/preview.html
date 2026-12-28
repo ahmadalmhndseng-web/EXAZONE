@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>3D Mannequin: three moves, three muscles</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="mq-stage" data-composition-id="mannequin-3d-preview" data-start="0" data-duration="8.2" data-fps="30" data-width="1080" data-height="1920">
+  <audio id="music" src="../../../music/minimal-focused-pulse.mp3" data-start="0" data-duration="8.2" data-track-index="1" data-volume="0.8"></audio>
+  <audio id="s1" src="../../../sfx/synth/whoosh-out.mp3" data-start="0.35" data-duration="0.69" data-track-index="2" data-volume="0.16"></audio>
+  <audio id="s2" src="../../../sfx/synth/whoosh-out.mp3" data-start="1.95" data-duration="0.69" data-track-index="2" data-volume="0.14"></audio>
+  <audio id="s3" src="../../../sfx/synth/glass-tap.mp3" data-start="3.12" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+  <audio id="s4" src="../../../sfx/synth/whoosh-out.mp3" data-start="3.35" data-duration="0.69" data-track-index="2" data-volume="0.16"></audio>
+  <audio id="s5" src="../../../sfx/synth/whoosh-out.mp3" data-start="4.7" data-duration="0.69" data-track-index="2" data-volume="0.14"></audio>
+  <audio id="s6" src="../../../sfx/synth/glass-tap.mp3" data-start="5.72" data-duration="0.18" data-track-index="3" data-volume="0.22"></audio>
+  <audio id="s7" src="../../../sfx/synth/whoosh-out.mp3" data-start="5.95" data-duration="0.69" data-track-index="2" data-volume="0.16"></audio>
+  <audio id="s8" src="../../../sfx/synth/whoosh-out.mp3" data-start="7.3" data-duration="0.69" data-track-index="2" data-volume="0.14"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="mannequin.js"></script>
+<script>
+(function () {
+  /* Every part of the theme in one short film. Change names, colours, body parts and lengths here.
+     All fields are explained at the top of mannequin.js. */
+  const CONFIG = {
+    parts: ["hams", "abs", "legs", "arms", "glutes", "back", "shoulders", "chest"],
+    shots: [
+      { move: "squat", sec: 3.0, name: "Squat", part: "legs", color: "red",
+        calls: [{ text: "Knees out", from: 1.15, to: 2.4, offset: [120, -150],
+          path: [[27, 634, 1190], [33, 638, 1189], [39, 641, 1189], [43, 642, 1190], [45, 641, 1192], [47, 640, 1195], [49, 637, 1200], [51, 634, 1203], [53, 631, 1206], [55, 628, 1206], [57, 624, 1203]] }] },
+      { move: "curl", sec: 2.6, name: "Biceps curl", part: "arms", color: "teal", down: 72 },
+      { move: "bridge", sec: 2.6, name: "Glute bridge", part: "glutes", color: "purple" },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MQ.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mannequin-3d-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

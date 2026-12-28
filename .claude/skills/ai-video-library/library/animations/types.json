@@ -1,0 +1,671 @@
+{
+ "_doc": "The job each animation does. New animations are sorted by their tags and slug; add a line under items (or set \"type\" / \"where\" in the pack manifest) to correct one. where: speaker = made to sit with a person on screen, full = fills the frame.",
+ "types": [
+  {
+   "id": "hook",
+   "label": "Hooks",
+   "hint": "The first two seconds",
+   "words": [
+    "hook",
+    "opening",
+    "opener",
+    "masthead"
+   ]
+  },
+  {
+   "id": "words",
+   "search": "kinetic typography text type",
+   "label": "Big moving words",
+   "hint": "Kinetic typography for the key word",
+   "words": [
+    "typography",
+    "kinetic",
+    "kinetic-type",
+    "headline",
+    "lettering",
+    "type"
+   ]
+  },
+  {
+   "id": "transition",
+   "search": "cut wipe camera",
+   "label": "Transitions",
+   "hint": "Getting from one scene to the next",
+   "words": [
+    "transition",
+    "wipe",
+    "cut",
+    "whip-pan",
+    "whip",
+    "camera",
+    "punch-in"
+   ]
+  },
+  {
+   "id": "number",
+   "label": "Numbers and charts",
+   "hint": "Counters, stats and graphs",
+   "words": [
+    "number",
+    "stat",
+    "chart",
+    "counter",
+    "bars",
+    "digits",
+    "graph",
+    "percent"
+   ]
+  },
+  {
+   "id": "list",
+   "label": "Lists and steps",
+   "hint": "Three points, phases, checklists",
+   "words": [
+    "list",
+    "steps",
+    "checklist",
+    "phases",
+    "bullets",
+    "framework",
+    "options"
+   ]
+  },
+  {
+   "id": "compare",
+   "search": "versus before after",
+   "label": "Comparisons",
+   "hint": "This one against that one",
+   "words": [
+    "comparison",
+    "before-after",
+    "versus",
+    "split"
+   ]
+  },
+  {
+   "id": "proof",
+   "label": "Proof and documents",
+   "hint": "Reports, receipts and headlines",
+   "words": [
+    "receipt",
+    "report",
+    "newspaper",
+    "quote",
+    "source",
+    "proof",
+    "document"
+   ]
+  },
+  {
+   "id": "screen",
+   "label": "Screens and apps",
+   "hint": "Phones, chats and buttons",
+   "words": [
+    "ui",
+    "dashboard",
+    "chat",
+    "phone",
+    "window",
+    "toggle",
+    "browser",
+    "terminal",
+    "button",
+    "picker"
+   ]
+  },
+  {
+   "id": "object",
+   "label": "Objects and ideas",
+   "hint": "Props that act out the line",
+   "words": [
+    "object",
+    "prop",
+    "metaphor",
+    "3d",
+    "3d-prop",
+    "illustration",
+    "idea",
+    "machine"
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "hint": "Teams, cards and dialogue",
+   "words": [
+    "people",
+    "team",
+    "avatar",
+    "silhouette",
+    "dialogue",
+    "balloon"
+   ]
+  },
+  {
+   "id": "time",
+   "label": "Time and dates",
+   "hint": "Calendars, clocks and years",
+   "words": [
+    "time",
+    "calendar",
+    "clock",
+    "timer",
+    "date",
+    "countdown",
+    "years",
+    "schedule"
+   ]
+  },
+  {
+   "id": "ending",
+   "search": "outro cta end card",
+   "label": "Endings",
+   "hint": "Follow, comment and sign-off",
+   "words": [
+    "outro",
+    "cta",
+    "follow",
+    "end-card",
+    "ending"
+   ]
+  }
+ ],
+ "items": {
+  "amber-numbered-pills": [
+   "list",
+   "speaker"
+  ],
+  "amber-request-orbit": [
+   "object",
+   "full"
+  ],
+  "amber-team-delegation": [
+   "people",
+   "speaker"
+  ],
+  "amber-chat-counter": [
+   "screen",
+   "speaker"
+  ],
+  "amber-tilted-card-badge": [
+   "list",
+   "speaker"
+  ],
+  "amber-ceo-calendar": [
+   "time",
+   "full"
+  ],
+  "amber-focus-timer": [
+   "time",
+   "speaker"
+  ],
+  "amber-growth-chart": [
+   "number",
+   "speaker"
+  ],
+  "amber-light-wash": [
+   "transition",
+   "speaker"
+  ],
+  "amber-summary-outro": [
+   "ending",
+   "full"
+  ],
+  "amber-behind-subject-type": [
+   "words",
+   "speaker"
+  ],
+  "cc-bill-sweep-hook": [
+   "hook",
+   "full"
+  ],
+  "cc-checkmark-drift-title": [
+   "words",
+   "full"
+  ],
+  "cc-iris-emoji-reveal": [
+   "transition",
+   "full"
+  ],
+  "cc-prop-floating-wipe": [
+   "transition",
+   "full"
+  ],
+  "cc-arc-glow-headline": [
+   "words",
+   "full"
+  ],
+  "cc-prop-slide-bullets": [
+   "list",
+   "full"
+  ],
+  "cc-red-green-pill-compare": [
+   "compare",
+   "full"
+  ],
+  "cc-brain-white-pan": [
+   "object",
+   "full"
+  ],
+  "cc-macro-zoomout-stack": [
+   "object",
+   "full"
+  ],
+  "cc-vertical-whip-diamond": [
+   "object",
+   "full"
+  ],
+  "cc-minimal-word-outro": [
+   "ending",
+   "full"
+  ],
+  "cg-speaker-punch": [
+   "transition",
+   "speaker"
+  ],
+  "cg-blinds-cut": [
+   "transition",
+   "speaker"
+  ],
+  "cg-card-popout": [
+   "people",
+   "full"
+  ],
+  "cg-object-disc": [
+   "object",
+   "full"
+  ],
+  "cg-lens-swap": [
+   "object",
+   "full"
+  ],
+  "cg-team-horizon": [
+   "people",
+   "full"
+  ],
+  "cg-ring-silhouettes": [
+   "people",
+   "full"
+  ],
+  "cg-photo-unfold": [
+   "object",
+   "full"
+  ],
+  "cg-roll-swap": [
+   "transition",
+   "full"
+  ],
+  "cg-icon-pop-cta": [
+   "ending",
+   "speaker"
+  ],
+  "crg-ghost-word-reveal": [
+   "hook",
+   "full"
+  ],
+  "crg-parallax-question-pan": [
+   "words",
+   "full"
+  ],
+  "crg-laser-eye-beam": [
+   "object",
+   "full"
+  ],
+  "crg-orbiting-red-eyes": [
+   "object",
+   "full"
+  ],
+  "crg-invert-geo-flash": [
+   "transition",
+   "full"
+  ],
+  "crg-spotlight-kinetic-cta": [
+   "ending",
+   "full"
+  ],
+  "cn-behind-head-giant": [
+   "words",
+   "speaker"
+  ],
+  "cn-fade-number": [
+   "number",
+   "speaker"
+  ],
+  "cn-curved-screens": [
+   "screen",
+   "full"
+  ],
+  "cn-object-flythrough": [
+   "object",
+   "full"
+  ],
+  "cn-year-counter": [
+   "time",
+   "full"
+  ],
+  "cn-full-flash-word": [
+   "words",
+   "full"
+  ],
+  "cn-mirror-flip-word": [
+   "words",
+   "speaker"
+  ],
+  "cn-follow-card": [
+   "ending",
+   "speaker"
+  ],
+  "cn-blur-transitions": [
+   "transition",
+   "full"
+  ],
+  "le-3d-storefront-backdrop": [
+   "hook",
+   "speaker"
+  ],
+  "le-focus-product-card": [
+   "screen",
+   "speaker"
+  ],
+  "le-perspective-stat": [
+   "number",
+   "speaker"
+  ],
+  "le-mist-dashboard-rise": [
+   "screen",
+   "speaker"
+  ],
+  "le-checklist-proof-stack": [
+   "proof",
+   "full"
+  ],
+  "le-phase-card-stack": [
+   "list",
+   "full"
+  ],
+  "lt-hook-flood": [
+   "hook",
+   "speaker"
+  ],
+  "lt-crowd-to-few-pixels": [
+   "words",
+   "speaker"
+  ],
+  "lt-lanyard-pass-flip": [
+   "object",
+   "full"
+  ],
+  "lt-option-picker-locked": [
+   "screen",
+   "speaker"
+  ],
+  "lt-crt-corridor-flythrough": [
+   "transition",
+   "full"
+  ],
+  "lt-nle-timeline-mute": [
+   "screen",
+   "speaker"
+  ],
+  "lt-download-to-play-pill": [
+   "screen",
+   "speaker"
+  ],
+  "lt-split-flap-board": [
+   "time",
+   "speaker"
+  ],
+  "lt-queue-barrier": [
+   "compare",
+   "speaker"
+  ],
+  "lt-receipt-stamp": [
+   "proof",
+   "speaker"
+  ],
+  "lt-roller-shutter-reveal": [
+   "transition",
+   "speaker"
+  ],
+  "lt-mint-captions-follow": [
+   "ending",
+   "speaker"
+  ],
+  "mg-viewfinder-switch-off": [
+   "hook",
+   "speaker"
+  ],
+  "mg-aperture-cut": [
+   "transition",
+   "speaker"
+  ],
+  "mg-parcel-field": [
+   "number",
+   "full"
+  ],
+  "mg-screens-power-down": [
+   "screen",
+   "speaker"
+  ],
+  "mg-content-machine": [
+   "object",
+   "full"
+  ],
+  "mg-format-frames": [
+   "list",
+   "full"
+  ],
+  "mg-layers-underneath": [
+   "object",
+   "full"
+  ],
+  "mg-post-to-caption": [
+   "screen",
+   "speaker"
+  ],
+  "mg-who-what-why": [
+   "list",
+   "full"
+  ],
+  "pl-parchment-prop-card": [
+   "object",
+   "speaker"
+  ],
+  "pl-offer-letter-counter": [
+   "number",
+   "full"
+  ],
+  "pl-step-badge-frame": [
+   "list",
+   "speaker"
+  ],
+  "pl-curved-node-connector": [
+   "people",
+   "full"
+  ],
+  "pl-money-crown-fan": [
+   "object",
+   "speaker"
+  ],
+  "pl-brain-lightbulb-reveal": [
+   "object",
+   "full"
+  ],
+  "pl-options-tile-grid": [
+   "list",
+   "full"
+  ],
+  "pl-lime-badge-pop": [
+   "people",
+   "speaker"
+  ],
+  "pl-note-fan-swing": [
+   "object",
+   "speaker"
+  ],
+  "pl-headline-match-cut": [
+   "proof",
+   "speaker"
+  ],
+  "pl-light-leak-cut": [
+   "transition",
+   "speaker"
+  ],
+  "pl-zoom-blur-step": [
+   "transition",
+   "speaker"
+  ],
+  "rp-wireframe-tile-resolve": [
+   "hook",
+   "speaker"
+  ],
+  "rp-render-pass-wipe": [
+   "compare",
+   "full"
+  ],
+  "rp-3d-benchmark-bars": [
+   "number",
+   "full"
+  ],
+  "rp-3d-cost-cubes": [
+   "compare",
+   "full"
+  ],
+  "rp-3d-page-wave": [
+   "number",
+   "full"
+  ],
+  "rp-swinging-price-tags": [
+   "compare",
+   "speaker"
+  ],
+  "rp-day-night-cycle": [
+   "time",
+   "speaker"
+  ],
+  "rp-flat-card-edge-turn": [
+   "screen",
+   "full"
+  ],
+  "rc-comic-cover-hook": [
+   "hook",
+   "speaker"
+  ],
+  "rc-two-panel-rise": [
+   "people",
+   "speaker"
+  ],
+  "rc-speech-balloon": [
+   "people",
+   "full"
+  ],
+  "rc-page-pan": [
+   "transition",
+   "speaker"
+  ],
+  "rc-report-cuttings": [
+   "proof",
+   "speaker"
+  ],
+  "rc-masthead-counter": [
+   "number",
+   "speaker"
+  ],
+  "rc-loose-papers": [
+   "object",
+   "full"
+  ],
+  "rc-slammed-box": [
+   "words",
+   "full"
+  ],
+  "rc-plug-pull-end": [
+   "ending",
+   "speaker"
+  ],
+  "td-text-hook": [
+   "hook",
+   "speaker"
+  ],
+  "td-bait-and-fish": [
+   "object",
+   "speaker"
+  ],
+  "td-switches-off": [
+   "list",
+   "speaker"
+  ],
+  "td-rise-and-fall": [
+   "number",
+   "speaker"
+  ],
+  "td-edge-voice-bars": [
+   "object",
+   "speaker"
+  ],
+  "td-corner-ribbons": [
+   "object",
+   "speaker"
+  ],
+  "td-call-tiles": [
+   "people",
+   "speaker"
+  ],
+  "td-side-signals": [
+   "object",
+   "speaker"
+  ],
+  "td-research-cards": [
+   "list",
+   "speaker"
+  ],
+  "td-growing-shop": [
+   "compare",
+   "full"
+  ],
+  "td-unlock-route": [
+   "list",
+   "speaker"
+  ],
+  "td-sound-to-silence": [
+   "object",
+   "speaker"
+  ],
+  "td-question-replies": [
+   "compare",
+   "speaker"
+  ],
+  "td-inbox-day": [
+   "time",
+   "speaker"
+  ],
+  "td-one-strength": [
+   "number",
+   "speaker"
+  ],
+  "td-fingerprint-close": [
+   "ending",
+   "speaker"
+  ],
+  "td-years-to-stopwatch": [
+   "time",
+   "speaker"
+  ],
+  "td-toggle-reject": [
+   "screen",
+   "speaker"
+  ],
+  "td-pupil-reticle": [
+   "object",
+   "speaker"
+  ],
+  "td-pixel-compare": [
+   "compare",
+   "speaker"
+  ],
+  "td-follow-pill": [
+   "ending",
+   "speaker"
+  ]
+ }
+}

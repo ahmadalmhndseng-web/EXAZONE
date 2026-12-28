@@ -1,0 +1,187 @@
+{
+  "pack": "Redline",
+  "theme": "theme-style-redline",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "rl-strike-hook",
+      "title": "Behind-head headline with vermilion strike",
+      "file": "rl-strike-hook.html",
+      "duration": 3.0,
+      "posterAt": 1.8,
+      "status": "approved",
+      "type": "hook",
+      "where": "speaker",
+      "whenToUse": "Opening 2 to 3 seconds over natural, unframed speaker footage. Two-line bold headline tucked behind the hair, crossed out by a vermilion marker bar on the turn word.",
+      "tags": [
+        "hook",
+        "behind-subject",
+        "strike",
+        "redline",
+        "vermilion",
+        "natural",
+        "talking-head"
+      ]
+    },
+    {
+      "slug": "rl-receipt-highlight",
+      "title": "Document highlight and circled date",
+      "file": "rl-receipt-highlight.html",
+      "duration": 3.4,
+      "posterAt": 2.5,
+      "status": "approved",
+      "type": "proof",
+      "where": "full",
+      "whenToUse": "Policy posts, reports, articles, or announcements on the sunlit desk. Gently tilts with depth-of-field blur, sweeps vermilion multiply highlights over key lines, and hand-circles the date.",
+      "tags": [
+        "proof",
+        "receipt",
+        "document",
+        "highlight",
+        "date-ring",
+        "editorial",
+        "redline"
+      ]
+    },
+    {
+      "slug": "rl-odometer-stock-card",
+      "title": "Odometer valuation and live line chart",
+      "file": "rl-odometer-stock-card.html",
+      "duration": 3.2,
+      "posterAt": 2.3,
+      "status": "approved",
+      "type": "number",
+      "where": "full",
+      "whenToUse": "Market cap milestones, revenue jumps, or growth stats. Rolling digit reels, live-drawing vermilion chart with clipped fill, pulsing endpoint dot, and a forest-green delta badge reserved for positive gains.",
+      "tags": [
+        "number",
+        "chart",
+        "odometer",
+        "stock",
+        "counter",
+        "redline",
+        "finance"
+      ]
+    },
+    {
+      "slug": "rl-prompt-blocked-wall",
+      "title": "Typed prompt hitting a Blocked wall",
+      "file": "rl-prompt-blocked-wall.html",
+      "duration": 3.6,
+      "posterAt": 2.9,
+      "status": "approved",
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "Explaining AI refusals, filters, or policy blocks. Typing the prompt lights up matching banned terms in a rule clipping above, launches the message upward into a slamming red wall, and slides in a fallback card.",
+      "tags": [
+        "screen",
+        "ui",
+        "prompt",
+        "blocked",
+        "wall",
+        "fallback",
+        "redline"
+      ]
+    },
+    {
+      "slug": "rl-split-path-compare",
+      "title": "Two-path redline split comparison",
+      "file": "rl-split-path-compare.html",
+      "duration": 3.4,
+      "posterAt": 2.4,
+      "status": "approved",
+      "type": "compare",
+      "where": "full",
+      "whenToUse": "Double standards or asymmetric rules. One vermilion line splits into two branches: one hits a solid Blocked wall while the other passes straight through to a highlighted quote card.",
+      "tags": [
+        "compare",
+        "split",
+        "double-standard",
+        "blocked",
+        "redline",
+        "editorial"
+      ]
+    },
+    {
+      "slug": "rl-pull-up-ladder",
+      "title": "Pull-up ladder beside valuation card",
+      "file": "rl-pull-up-ladder.html",
+      "duration": 3.4,
+      "posterAt": 2.2,
+      "status": "approved",
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Metaphors for gatekeeping or raising barriers after winning. Draws a vermilion ladder rung-by-rung beside a date-pinned stat sheet, then yanks the ladder up out of frame above a stranded label.",
+      "tags": [
+        "object",
+        "metaphor",
+        "ladder",
+        "gatekeeping",
+        "redline",
+        "editorial"
+      ]
+    },
+    {
+      "slug": "rl-diagonal-red-wipe",
+      "title": "Diagonal vermilion splice wipe",
+      "file": "rl-diagonal-red-wipe.html",
+      "duration": 2.8,
+      "posterAt": 1.22,
+      "status": "approved",
+      "type": "transition",
+      "where": "speaker",
+      "whenToUse": "Covering a hidden talking-head cut or splice without a jump. A slanted -12deg vermilion panel crosses full-frame in 0.33s while reframing slightly closer on the speaker.",
+      "tags": [
+        "transition",
+        "wipe",
+        "splice-cover",
+        "cut",
+        "vermilion",
+        "redline",
+        "talking-head"
+      ]
+    },
+    {
+      "slug": "rl-behind-head-price",
+      "title": "Behind-head price flipping to stamp",
+      "file": "rl-behind-head-price.html",
+      "duration": 3.0,
+      "posterAt": 2.2,
+      "status": "approved",
+      "type": "words",
+      "where": "speaker",
+      "whenToUse": "Punchy cost or payoff lines over the speaker. Masked giant price or stat rises behind the hair while the small kicker flips into a vermilion verdict pill.",
+      "tags": [
+        "words",
+        "price",
+        "behind-subject",
+        "stamp",
+        "vermilion",
+        "redline",
+        "talking-head"
+      ]
+    },
+    {
+      "slug": "rl-follow-underline",
+      "title": "Behind-head Follow close with underline",
+      "file": "rl-follow-underline.html",
+      "duration": 2.8,
+      "posterAt": 2.0,
+      "status": "approved",
+      "type": "ending",
+      "where": "speaker",
+      "whenToUse": "Clean closing beat over natural speaker footage. Small handle sits above a giant Follow word tucked behind the hair, underlined by a sweeping vermilion stroke.",
+      "tags": [
+        "ending",
+        "cta",
+        "follow",
+        "behind-subject",
+        "underline",
+        "redline",
+        "talking-head"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+/// 14 to 18 s. One line of code changes on every beat, and the picture answers.
+namespace bloodshot.transfusion
+
+/// When each edit lands.
+priv const EDITS: [f32; 6] = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+priv const COPIES: u64 = 48
+
+/// How far edit `k` has taken hold at `t`.
+priv fn edit(k: u64, t: f32) -> f32 { in_out(part(t, EDITS[k], 0.13)) }
+
+priv fn copy_pose(i: u64, t: f32) -> bloodshot.Transform3D {
+    let many = pop(part(t, EDITS[4] + 0.10 * rnd(i, 51), 0.6))
+    let across: u64 = if WIDE { 6 } else { 4 }
+    let col = (i % across).to_f32() - pick(1.5, 2.5)
+    let line = ((i / across) % (24 / across)).to_f32() - pick(2.5, 1.5)
+    let deep = (i / 24).to_f32() - 0.5
+    let home = v(col * 1.18 + 0.12 * spread(i, 52), line * 1.12 + 0.12 * spread(i, 53), deep * 2.2 + 0.2 * spread(i, 54))
+    let d = std.num.max(t - EDITS[5] - 0.18 * rnd(i, 55), 0.0)
+    let at = home.mul(many).add(v(0.0, 0.6 * d - 4.9 * d * d, 0.0))
+    let s = mixf(1.0, 0.44, ui.clamp01(many))
+    let bump = 1.0 + 0.12 * std.f32.exp(-9.0 * std.num.max(t - EDITS[3], 0.0)) * edit(3, t)
+    let size = std.num.max(if i == 0 { s * bump } else { s * ui.clamp01(many * 1.5) }, 0.001)
+    sized(at, size, size, size).rotated_about(
+        v(0.3 + spread(i, 56) * many, 1.0, 0.2 * many).unit()
+        1.1 * t + 3.0 * d * spread(i, 57) + 2.0 * many * rnd(i, 58)
+    )
+}
+
+priv fn studio_camera(t: f32) -> bloodshot.Camera3D {
+    let a = 0.30 * std.f32.sin(0.8 * t - 0.8)
+    let z = mixf(pick(9.6, 6.7) - 0.25 * t, pick(11.2, 8.7) - 0.3 * t, edit(4, t))
+    let level = pick(0.62, -0.05)
+    aside(look(v(std.f32.sin(a) * z, level + 0.33, std.f32.cos(a) * z), v(0.0, level, 0.0), z - 0.6, 6.0), pick(0.0, mixf(-1.45, -0.95, edit(4, t))))
+}
+
+priv fn skin(t: f32) -> bloodshot.Material3D {
+    let clay = v(0.62, 0.56, 0.52)
+    let blood = v(0.70, 0.012, 0.030)
+    bloodshot.Material3D {
+        albedo: clay.lerp(v(0.92, 0.88, 0.85), edit(1, t)).lerp(blood, edit(2, t))
+        roughness: mixf(0.90, 0.06, edit(0, t)), metallic: edit(1, t)
+    }
+}
+
+/// Grey name, bright value, and a red flash when it has just changed.
+priv fn show_knob(r: Film, mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, n: u64, name: str, before: str, after: str, at: f32, t: f32) {
+    let y = pick(112.0, 128.0) + n.to_f32() * 39.0
+    let size: f32 = 27.0
+    let left = pick(44.0, 72.0)
+    let fresh = t >= at
+    let hot = if fresh { std.f32.exp(-3.2 * (t - at)) } else { 0.0 }
+    let value = if fresh { after.clone() } else { before.clone() }
+    let x = left + 11.0 * r.mono * size
+    if hot > 0.02 && !PLATE {
+        let wide = value.len().to_f32() * r.mono * size
+        bloodshot.draw_panel_spec(mut pv, "hot${n}", ui.Rect { x: x - 6.0, y: y - 2.0, w: wide + 12.0, h: 37.0 }, bloodshot.PanelSpec {
+            radius: 6.0, fill: ui.Color.srgb(214u8, 14u8, 30u8, ui.clamp01(hot * 1.3))
+        })
+    }
+    code(mut pv, mut stage, "name${n}", name, left, y, size, ash())
+    code(mut pv, mut stage, "value${n}", value, x, y, size, bone())
+}
+
+priv fn studio(r: Film, mut pv: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, t: f32, words: bool) {
+    let dt = stage.shutter_s
+    stage.scene3d.begin_shutter(framed(studio_camera(t), words), framed(studio_camera(t + dt), words), bloodshot.Trace3D {
+        spp: 48u32, bounces: if t >= EDITS[4] { 3u32 } else { 5u32 }, sample_key: .Some(191u64), denoise_passes: 0u32, firefly_limit: 5.0
+        environment: v(0.030, 0.016, 0.018), zenith: v(0.62, 0.52, 0.50), dome_power: 1.6, exposure: 1.15
+    })
+    let mat = skin(t)
+    let mesh = if t >= EDITS[3] { r.knot } else { r.ball }
+    let count = if t >= EDITS[4] { COPIES } else { 1 }
+    for i in 0..count { put(mut stage, mesh, copy_pose(i, t), copy_pose(i, t + dt), mat) }
+    if t < EDITS[4] {
+        stage.scene3d.instance(r.floor, sized(v(0.0, -1.32, 0.0), 1.0, 1.0, 1.0), wet_floor())
+    }
+    stage.scene3d.area_light(r.card, v(-3.8, 4.6, 4.2), v(0.0, 0.0, 0.0), UP, 1.6, 3.2, v(250.0, 232.0, 216.0))
+    stage.scene3d.area_light(r.card, v(4.2, 1.8, 1.0), v(0.0, 0.0, 0.0), UP, 0.8, 4.4, v(130.0, 34.0, 32.0))
+    stage.scene3d.area_light(r.card, v(1.2, 4.0, -4.4), v(0.0, 0.0, 0.0), UP, 3.6, 0.8, v(170.0, 150.0, 140.0))
+    if words {
+        if WIDE { shade_left(mut pv, 760.0, 0.94 * edit(4, t)) } else { shade_top(mut pv, 500.0, 0.92 * edit(4, t)) }
+        let below = Line { x: pick(270.0, 72.0), y: pick(850.0, 428.0), align: pick(0.5, 0.0) }
+        show_knob(r, mut pv, mut stage, 0, "mesh:", "sphere", "knot", EDITS[3], t)
+        show_knob(r, mut pv, mut stage, 1, "roughness:", "0.90", "0.06", EDITS[0], t)
+        show_knob(r, mut pv, mut stage, 2, "metallic:", "0.0", "1.0", EDITS[1], t)
+        show_knob(r, mut pv, mut stage, 3, "albedo:", "clay", "blood", EDITS[2], t)
+        show_knob(r, mut pv, mut stage, 4, "count:", "1", "48", EDITS[4], t)
+        show_knob(r, mut pv, mut stage, 5, "gravity:", "0.0", "9.8", EDITS[5], t)
+        slam(r.press, mut stage, "Change the code.", Line { alpha: 1.0 - part(t, 1.42, 0.08), ..below }, t, 0.0)
+        slam(r.press, mut stage, "The film changes.", Line { alpha: 1.0 - part(t, 3.35, 0.1), ..below }, t, 1.5)
+    }
+    grade(mut stage, 0.22)
+}

@@ -1,0 +1,154 @@
+{
+  "pack": "Swiss Type",
+  "theme": "theme-style-swiss-type",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "sw-slam-hook",
+      "title": "Two Giant Words, Then One Shrinks",
+      "file": "sw-slam-hook.html",
+      "type": "hook",
+      "where": "full",
+      "duration": 2.6,
+      "posterAt": 1.15,
+      "status": "testing",
+      "whenToUse": "Opening line of two short words, each as wide as the frame. The type is cut along four columns that slide in from above and below, then the first word shrinks and leaves the space empty. Keep each word under six letters.",
+      "tags": [
+        "hook",
+        "opening",
+        "kinetic-type",
+        "typography",
+        "giant type",
+        "slices",
+        "minimal",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-weight-voice",
+      "title": "Words Turn Heavy as They Are Said",
+      "file": "sw-weight-voice.html",
+      "type": "words",
+      "where": "full",
+      "duration": 2.6,
+      "posterAt": 2.2,
+      "status": "testing",
+      "whenToUse": "Put a spoken sentence on screen with nothing but font weight. Every word starts as a hairline, swells to black as it is said and thins out again. The last word stays heavy and takes the colour. Three to five short words.",
+      "tags": [
+        "kinetic-type",
+        "typography",
+        "variable font",
+        "weight",
+        "voice sync",
+        "sentence",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-dot-flood",
+      "title": "Full Stop Floods the Frame",
+      "file": "sw-dot-flood.html",
+      "type": "transition",
+      "where": "full",
+      "duration": 3.2,
+      "posterAt": 1.55,
+      "status": "testing",
+      "whenToUse": "Change scene from inside a sentence. The full stop drops into place, waits a beat and floods the frame with the colour. The next word is already standing on it.",
+      "tags": [
+        "transition",
+        "dot",
+        "full stop",
+        "flood",
+        "circle",
+        "wipe",
+        "typography",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-word-cutter",
+      "title": "Spare Words Drop Out, the Count Falls",
+      "file": "sw-word-cutter.html",
+      "type": "number",
+      "where": "full",
+      "duration": 3.8,
+      "posterAt": 1.35,
+      "status": "testing",
+      "whenToUse": "Show editing, saving or simplifying. A long sentence loses its spare words one at a time while a giant count falls, then what is left is set large. Mark the words to keep with a star.",
+      "tags": [
+        "number",
+        "counter",
+        "edit",
+        "delete",
+        "before-after",
+        "sentence",
+        "typography",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-push-versus",
+      "title": "Wall of One Word Pushed Off by Another",
+      "file": "sw-push-versus.html",
+      "type": "compare",
+      "where": "full",
+      "duration": 2.8,
+      "posterAt": 2.4,
+      "status": "testing",
+      "whenToUse": "Put too much against just enough. One word fills the frame as a sliding wall, then a block of colour pushes it away and the other word grows with three short facts under it.",
+      "tags": [
+        "comparison",
+        "versus",
+        "push",
+        "wall",
+        "typography",
+        "split",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-ruled-list",
+      "title": "Numbers Roll Up from Ruled Rows",
+      "file": "sw-ruled-list.html",
+      "type": "list",
+      "where": "full",
+      "duration": 3.0,
+      "posterAt": 2.7,
+      "status": "testing",
+      "whenToUse": "Three or four points, revealed one by one as they are said. A rule is drawn, a giant number rolls up out of it and the point rises next to it.",
+      "tags": [
+        "list",
+        "steps",
+        "numbers",
+        "rules",
+        "rows",
+        "grid",
+        "typography",
+        "swiss-type"
+      ]
+    },
+    {
+      "slug": "sw-follow-turn",
+      "title": "Follow Turns to Fill the Height",
+      "file": "sw-follow-turn.html",
+      "type": "ending",
+      "where": "full",
+      "duration": 3.0,
+      "posterAt": 1.7,
+      "status": "testing",
+      "whenToUse": "End card made only of type. The word slides in, turns on its side and fills the height of the frame, and the plus is pressed and becomes a tick.",
+      "tags": [
+        "ending",
+        "outro",
+        "cta",
+        "follow",
+        "end-card",
+        "rotate",
+        "typography",
+        "swiss-type"
+      ]
+    }
+  ]
+}

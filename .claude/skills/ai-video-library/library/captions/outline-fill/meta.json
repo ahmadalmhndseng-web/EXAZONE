@@ -1,0 +1,41 @@
+{
+  "id": "cap-outline-fill",
+  "slug": "outline-fill",
+  "title": "Outline Words That Fill with Colour When Spoken",
+  "style": "word-pop",
+  "motion": "The whole sentence waits as thin outlines, and each word fills from left to right as it is spoken",
+  "where": "full",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.72,
+  "palette": [
+    "#0d2f27",
+    "#f6eed9",
+    "#ffd36b",
+    "#ff7d5c"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "Faceless reels, quotes, lyric-style lines and any read-along moment, because viewers see what is coming. Needs a flat ground: the inside of each outline is painted in the ground colour.",
+  "desc": "Four stepped lines of rounded heavy lowercase in outline. Each word fills left to right on the voice, with key words in butter or coral.",
+  "tags": [
+    "captions",
+    "word-pop",
+    "outline",
+    "karaoke",
+    "fill",
+    "lyrics",
+    "read-along",
+    "quote",
+    "faceless",
+    "lowercase"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

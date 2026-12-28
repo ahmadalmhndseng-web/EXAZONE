@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: Halftone Portrait with a Colour Footage Slice</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/vox-collage/theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vx-slice-opener" data-start="0" data-duration="4.6" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/vox-collage/theme.js"></script>
+<script src="../../../themes/styles/vox-collage/beats.js"></script>
+<script>
+(function () {
+  // edit the words, pictures and times here. The stationmaster and both stills are generated and fictional: swap them for your own
+  const CONFIG = {
+    duration: 4.6, sliceAt: 0.75,
+    left: "MOVED", right: "NOON", color: "cobalt",
+    kicker: "The day a railroad", tail: "18 Nov 1883",
+    corner: "Chapter 01 / The sun", credit: "Fictional portrait",
+    portrait: { src: "../../../themes/styles/vox-collage/assets/stationmaster.webp", cut: "../../../themes/styles/vox-collage/assets/stationmaster-cut.webp", x: 401, y: 168, w: 1064 }, // add outline: "yellow" for a scissor-cut edge
+    footage: [{ src: "../../../themes/styles/vox-collage/assets/platform.webp", focus: "50% 44%" }, { src: "../../../themes/styles/vox-collage/assets/street.webp", focus: "50% 58%" }],
+    guides: { v: [592, 1328], h: [468, 642] }, // the strip fills the middle cell, the words use its height
+  };
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  tl.add(VX.beat.sliceOpener(stage, CONFIG), 0);
+  VX.finish(stage, tl, CONFIG.duration);
+  window.__timelines["vx-slice-opener"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

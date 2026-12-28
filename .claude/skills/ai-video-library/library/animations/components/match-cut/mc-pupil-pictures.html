@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: Pictures inside the pupil, then dive in</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="mc-pupil-pictures" data-start="0" data-duration="2.9333" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* pupil is the radius of the black pupil in the photo. The last picture should be the first one of your video, so it loops.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 88, eye: "../../../assets/round-photos/iris-grey-blue.webp", pupil: 128, each: 6, dive: 20, in: [
+        "../../../assets/round-photos/galaxy-pinwheel.webp",
+        "../../../assets/round-photos/city-lights-gold.webp",
+        "../../../assets/round-photos/sea-anemone.webp",
+        "../../../assets/round-photos/earth-africa.webp",
+        "../../../assets/round-photos/sun-gold.webp",
+        "../../../assets/round-photos/snowflake-plates.webp",
+        "../../../assets/round-photos/city-lights-star.webp",
+        "../../../assets/round-photos/galaxy-whirlpool-violet.webp",
+        "../../../assets/round-photos/passion-flower.webp",
+        "../../../assets/round-photos/dandelion.webp"] },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mc-pupil-pictures"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

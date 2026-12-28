@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Whiteboard: a hand draws the explanation</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+html, body { margin: 0; background: #e9eae5; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9eae5; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="whiteboard-preview" data-start="0" data-duration="51.67" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <audio id="score" src="assets/score.mp3" data-start="0" data-duration="51.67" data-track-index="1" data-volume="1"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../animations/components/whiteboard/engine/hands.js"></script><script src="../../../animations/components/whiteboard/engine/core.js"></script><script src="../../../animations/components/whiteboard/engine/people.js"></script><script src="../../../animations/components/whiteboard/engine/things.js"></script><script src="../../../animations/components/whiteboard/engine/stage.js"></script>
+<!-- the words, drawings and their times: explained in the /whiteboard skill, references/board.md -->
+<script src="assets/voice.js"></script><script src="assets/board.js"></script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d"), LEN = 51.67;
+  let now = 0, ready = false;
+  const draw = (t) => { now = t; if (ready) render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: LEN, duration: LEN, ease: "none" }, 0);
+  window.__timelines["whiteboard-preview"] = tl;
+  load().then(() => { ready = true; draw(now); });
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

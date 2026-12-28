@@ -1,0 +1,35 @@
+{
+  "id": "bg-obsidian-mosaic",
+  "slug": "obsidian-mosaic",
+  "title": "Obsidian Mosaic",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "static",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Dark tech explainers, minimalist monochrome reels, app/UI showcases, typography slides, and talking-head backdrops with clean bottom fade for captions",
+  "desc": "Procedural deterministic SVG matte-black mosaic of rounded polyomino tiles (1x1 squares, dominoes, L/T/Z shapes) on a 37px grid with crisp black seams, subtle recessed corner grid, and a smooth vertical lighting envelope fading into pure black at the bottom.",
+  "palette": [
+    "#000000",
+    "#0b0b0b",
+    "#141414",
+    "#1f1f1f",
+    "#2b2b2b",
+    "#383838"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "dark",
+    "black",
+    "obsidian",
+    "monochrome",
+    "mosaic",
+    "tiles",
+    "grid",
+    "geometric",
+    "minimal",
+    "svg"
+  ]
+}

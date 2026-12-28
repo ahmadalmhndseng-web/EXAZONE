@@ -1,0 +1,30 @@
+/* Stone & Gold: real 3D objects on a dark warm stage, mixed-type words, solid gold accent with no halo. 1080x1920 stage. */
+@font-face { font-family: "SgInter"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "SgInterItalic"; src: url("../../../assets/fonts/inter-latin-700-italic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "SgAnton"; src: url("../../../assets/fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "SgScript"; src: url("../../../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "SgCaslon"; src: url("../../../assets/fonts/libre-caslon-condensed-700.woff2") format("woff2"); font-display: block; }
+:root { --sg-gold: #FFC64F; --sg-white: #FFFFFF; --sg-black: #0A0807; --sg-amber: #8A5A34; --sg-stone: #6F6A64; --sg-velvet: #B4605C; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; color: var(--sg-white); font-family: "SgInter", Arial, sans-serif; }
+.sg-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--sg-black); }
+.sg-room, .sg-room canvas, .sg-photo, .sg-fall, .sg-dim, .sg-leak { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.sg-room { transform-origin: 50% 50%; will-change: transform, filter; }
+.sg-photo { background-size: cover; background-position: 50% 40%; transform-origin: 50% 46%; }
+.sg-fall { background: linear-gradient(180deg, transparent 46%, rgba(0,0,0,.50) 88%), radial-gradient(ellipse 80% 70% at 50% 42%, transparent 50%, rgba(0,0,0,.40)); }
+.sg-dim { background: linear-gradient(180deg, transparent 18%, rgba(0,0,0,.78) 38%, rgba(0,0,0,.78) 62%, transparent 82%); opacity: 0; }
+.sg-leak { background: radial-gradient(ellipse 90% 70% at 78% 30%, rgba(255,214,150,.95), rgba(255,150,60,.55) 45%, transparent 78%); mix-blend-mode: screen; opacity: 0; }
+.sg-grain { position: absolute; inset: -260px; opacity: .08; mix-blend-mode: overlay; pointer-events: none; }
+.sg-frames { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* words: small sans line, bold italic for stress, huge condensed caps, script, serif caps. Add y for gold */
+.sg-lock { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.sg-row { display: flex; align-items: baseline; justify-content: center; gap: 18px; white-space: nowrap; }
+.sg-g { font: 600 66px/1.12 "SgInter"; letter-spacing: -.03em; }
+.sg-i { font: 88px/1.08 "SgInterItalic"; letter-spacing: -.04em; }
+.sg-c { font: 250px/1.06 "SgAnton"; letter-spacing: -.012em; }
+.sg-s { font: 200px/.9 "SgScript"; letter-spacing: -.035em; }
+.sg-k { font: 128px/1.04 "SgCaslon"; letter-spacing: -.01em; }
+.sg-row > span { text-shadow: 0 4px 30px rgba(0,0,0,.38); }
+.sg-y { color: var(--sg-gold); }
+.sg-ch { display: inline-block; white-space: pre; will-change: transform, filter, opacity; }

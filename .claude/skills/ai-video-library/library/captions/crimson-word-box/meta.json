@@ -1,0 +1,35 @@
+{
+  "id": "cap-crimson-word-box",
+  "slug": "crimson-word-box",
+  "title": "Boxed Word-by-Word Caption",
+  "style": "pill-box",
+  "motion": "Hard-cut single words flashing inside a solid crimson box",
+  "where": "speaker",
+  "theme": "theme-style-crimson-noir",
+  "from": "Crimson Noir",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 2.8,
+  "posterAt": 1.25,
+  "palette": [
+    "#e8152e",
+    "#ffffff",
+    "#0a0808"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Connective sentences between hero lines: one word at a time in a crimson box, cut hard on each word. Keeps pace without stealing focus.",
+  "desc": "Connective sentences between hero lines: one word at a time in a crimson box, cut hard on each word. Keeps pace without stealing focus.",
+  "tags": [
+    "box",
+    "captions",
+    "crimson-noir",
+    "pill-box",
+    "word-timed"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

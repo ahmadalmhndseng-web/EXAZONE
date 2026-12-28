@@ -1,0 +1,22 @@
+/* Transfusion: wet red 3D on near-black, bone-white type that snaps in letter by letter, code as a prop. 1920x1080 stage. */
+@font-face { font-family: "TfMona"; src: url("../../../assets/fonts/mona-sans-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "TfAnton"; src: url("../../../assets/fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "TfMono"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+:root { --tf-bone: #F4ECE4; --tf-red: #FF262C; --tf-deep: #C40816; --tf-ash: #96867E; --tf-ink: #1C0E0E; --tf-night: #0A0506; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+.tf-stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--tf-night); color: var(--tf-bone); }
+.tf-stage canvas, .tf-shade, .tf-top { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.tf-frames { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tf-shade, .tf-top { opacity: 0; pointer-events: none; }
+.tf-line { position: absolute; left: 0; top: 0; white-space: pre; line-height: 1; transform-origin: 0 0; visibility: hidden; }
+.tf-m { font-family: "TfMona", Arial, sans-serif; font-weight: 700; letter-spacing: -.035em; }
+.tf-a { font-family: "TfAnton", Impact, sans-serif; }
+.tf-line span { display: inline-block; white-space: pre; }
+.tf-mono { position: absolute; font: 500 54px/1.3 "TfMono", Consolas, monospace; white-space: pre; visibility: hidden; }
+.tf-mono b { font-weight: 500; color: var(--tf-ash); }
+.tf-mono i { font-style: normal; border-radius: 12px; padding: 4px 12px; margin-left: -12px; }
+.tf-now { position: absolute; border-radius: 6px; background: var(--tf-red); }
+.tf-source { position: absolute; inset: 0; background: var(--tf-night); overflow: hidden; visibility: hidden; }
+.tf-source p { position: absolute; left: 96px; font: 500 24px/34px "TfMono", Consolas, monospace; white-space: pre; }
+.tf-source .tf-plate { position: absolute; left: 0; right: 0; top: 290px; height: 500px; background: rgba(10,5,6,.88); }

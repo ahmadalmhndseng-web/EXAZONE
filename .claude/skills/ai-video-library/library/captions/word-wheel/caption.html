@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Words on a Turning Wheel with a Fixed Pointer</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0c10; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #0d0c10; }
+.glow { position: absolute; inset: 0; background: radial-gradient(circle 760px at 46% 46%, #26222e, rgba(13,12,16,0)); }
+.spoke { position: absolute; left: -640px; top: 880px; width: 0; height: 0; }
+.spoke b { position: absolute; left: 960px; top: -92px; font: 780 178px/184px "InterV", sans-serif; letter-spacing: -.055em; color: #fff; white-space: nowrap; transform-origin: 0 50%; }
+#arrow { position: absolute; left: 118px; top: 826px; width: 150px; height: 108px; fill: none; stroke: var(--accent); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="word-wheel" data-start="0" data-duration="3.6" data-fps="60" data-width="1080" data-height="1920">
+  <div class="glow"></div>
+  <div id="wheel"></div>
+  <svg id="arrow" viewBox="0 0 150 108"><path d="M12 54 H132 M88 12 L134 54 L88 96"/></svg>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.6,
+    accent: "#ff8a3c",
+    gap: 12.5,                                          // degrees between words
+    words: [["Write", 0], ["it", 0.42], ["once.", 0.68], ["Cut", 1.4], ["it", 1.68], ["in", 1.9], ["half.", 2.14, "accent"]],
+  };
+  document.documentElement.style.setProperty("--accent", CONFIG.accent);
+  // How a word looks by its distance from the pointer.
+  const LOOK = [{ opacity: 1, blur: 0 }, { opacity: .42, blur: 4 }, { opacity: .24, blur: 9 }, { opacity: .1, blur: 14 }, { opacity: 0, blur: 18 }];
+  const look = (d) => LOOK[Math.min(Math.abs(d), LOOK.length - 1)];
+  const tl = gsap.timeline({ paused: true });
+  const spokes = CONFIG.words.map(([t, , accent], i) => {
+    const s = document.createElement("div");
+    s.className = "spoke";
+    s.innerHTML = `<b${accent ? ' style="color:var(--accent)"' : ""}>${t}</b>`;
+    document.getElementById("wheel").appendChild(s);
+    const l = look(i);
+    gsap.set(s, { rotation: i * CONFIG.gap });
+    gsap.set(s.firstChild, { opacity: l.opacity, filter: `blur(${l.blur}px)`, scale: i ? .86 : 1 });
+    return s;
+  });
+  CONFIG.words.forEach(([, at], k) => {
+    if (!k) return;
+    const start = at - .1;
+    spokes.forEach((s, i) => {
+      const l = look(i - k);
+      tl.to(s, { rotation: (i - k) * CONFIG.gap, duration: .22, ease: "back.out(1.5)" }, start);
+      tl.to(s.firstChild, { opacity: l.opacity, filter: `blur(${l.blur}px)`, scale: i === k ? 1 : .86, duration: .2, ease: "power2.out" }, start);
+    });
+    tl.fromTo("#arrow", { x: 0 }, { x: 20, duration: .07, ease: "power2.out", immediateRender: false }, start + .02);
+    tl.to("#arrow", { x: 0, duration: .12, ease: "power2.inOut" }, start + .09);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["word-wheel"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

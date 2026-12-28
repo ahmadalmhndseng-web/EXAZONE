@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vox Collage: Newspaper Clipping Zoom with Highlighter</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/vox-collage/theme.css" />
+</head>
+<body>
+<div id="stage" class="vx-stage" data-composition-id="vx-clipping-highlight" data-start="0" data-duration="5.2" data-fps="30" data-width="1920" data-height="1080"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/vox-collage/theme.js"></script>
+<script src="../../../themes/styles/vox-collage/beats.js"></script>
+<script>
+(function () {
+  // put [square brackets] round the words to highlight, one array item per printed line. Replace the sample text with your real source
+  const CONFIG = {
+    duration: 5.2, zoomAt: 0.85, zoom: 1.5, panY: -190, markAt: 1.75, markEach: 0.42, color: "yellow",
+    masthead: "The Sample Gazette", dateline: ["Vol. XII", "Monday, 19 November 1883", "Two cents"],
+    headline: ["Town Clocks", "Stop at Noon"],
+    lines: ["At the stroke of twelve the jeweller held", "the pendulum still. [For four minutes the]", "[town had no time at all.] Then the wire", "clicked, the pendulum swung, and every", "[clock along the line agreed.] The agent", "wrote the new hour in his book."],
+    source: "The Sample Gazette, 19 Nov 1883, p. 1", note: "Illustrative clipping",
+    filler: ["The change was made without ceremony. A small crowd stood outside the depot, watches in hand, and compared the new hour with the old one.", "Farmers in for market day said they would go on rising with the sun, whatever the railroad printed on its cards.", "The station agent has hung a second dial beside the first, and will take the older one down when passengers stop asking for it."],
+  };
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  tl.add(VX.beat.clipping(stage, CONFIG), 0);
+  VX.finish(stage, tl, CONFIG.duration);
+  window.__timelines["vx-clipping-highlight"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

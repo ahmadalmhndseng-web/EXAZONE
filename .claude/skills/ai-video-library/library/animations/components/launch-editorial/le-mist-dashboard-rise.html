@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Launch Editorial: White-Mist Seller Central Dashboard</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/launch-editorial/theme.css" />
+</head>
+<body>
+<div id="stage" class="le-stage" data-composition-id="le-mist-dashboard-rise" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/launch-editorial/le-kit.js"></script>
+<script>
+(function () {
+  // SWAP YOUR FOOTAGE: bg = full-body speaker frame, bgOpen = later pose of the same shot (both 1080x1920).
+  // Bare file names load from the theme's assets/ folder; any path with ./ ../ or / is used as is. For live video, put a <video class="le-plate"> in the same slot.
+  const CONFIG = {
+    duration: 3.0,
+    bg: "speaker-full.jpg", bgOpen: "speaker-open.jpg",
+    captions: [{ t: "A", at: 0 }, { t: "proper", at: 0.13 }, { t: "relaunch", at: 0.5 }, { t: "reopens", at: 1.07 }, { t: "it.", at: 1.67 }],
+    dashboard: {
+      brand: "amazon", nav: [["Seller", "Central"], ["Launch", "Tracker"], "Performance"], status: "Day 32 / 45 · live",
+      tabs: ["Campaign Overview", "Indexation", "Velocity", "Reviews"],
+      kpis: [
+        { title: ["BSR (Kitchen &", "Dining)"], was: "#52,400", now: "#4,820", delta: "−91%" },
+        { title: ["Indexed Keywords"], was: "29", now: "247", delta: "+218" },
+        { title: ["Organic Reviews"], was: "0", now: "12", delta: "★ 4.7" },
+      ],
+      chart: { title: "BSR Climb · 45-Day Launch Window", sub: "Bestseller rank · lower is better · Gold Launch tier", axis: ["#5K", "#25K", "#50K"], pre: ["PRE-LAUNCH", "stuck at #50k"], launch: "LAUNCH DAY", start: "BSR #52,400", end: "BSR #4,820" },
+      phases: ["INDEX", "EXPOSE", "VELOCITY", "STABILIZE"],
+      foot: ["Day 1", "4 phases", "45 days", "−91% BSR", "Day 45"],
+      table: {
+        title: "Keyword Ranking Tracker", badge: "247 indexed", link: "View all ›", head: ["TARGET KEYWORD", "VOL.", "PRE-LAUNCH", "DAY 32", "Δ POS"],
+        rows: [["pancake maker machine", "24k", "p.4 #8", "p.1 #3", "+97"], ["electric pancake maker", "19k", "not\nindexed", "p.1 #1", "NEW"]],
+      },
+    },
+  };
+
+  const tl = gsap.timeline({ paused: true });
+  LE.dashboardRise(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["le-mist-dashboard-rise"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "id": "cap-scribble-circle",
+  "slug": "scribble-circle",
+  "title": "Hand-Drawn Circle Around the Key Word",
+  "style": "kinetic-stack",
+  "motion": "Tight white words stack up, a serif italic key word lands, then a pen loop is drawn around it",
+  "where": "speaker",
+  "theme": null,
+  "from": "Standalone",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.45,
+  "palette": [
+    "#ffffff",
+    "#ffe14d",
+    "#0b1020"
+  ],
+  "fonts": [
+    "Inter",
+    "Instrument Serif"
+  ],
+  "bestFor": "Talking heads where one word per line carries the point: opinions, contrasts, tips. Give each line one circled word. Not for lines without a clear key word.",
+  "desc": "Tight Inter setup words over a large serif italic key word, with a loose yellow pen loop drawn around it as it is spoken.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "scribble",
+    "circle",
+    "marker",
+    "hand-drawn",
+    "serif",
+    "italic",
+    "keyword",
+    "talking-head"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

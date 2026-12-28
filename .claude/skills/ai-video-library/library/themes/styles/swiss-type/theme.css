@@ -1,0 +1,26 @@
+/* Swiss Type: reusable theme tokens & primitives (1080x1920 9:16 stage)
+   Three flat grounds (paper, ink, one colour), one typeface, very large and very small, nothing in between.
+   Re-skin by changing --sw-color. One colour per video. */
+@font-face { font-family: "InterTightV"; src: url("../../../assets/fonts/inter-tight-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --sw-color: #17b457;     /* the one colour. Also good: #ff5a1f, #ffc400, #ff8fc0, #4d7dff */
+  --sw-paper: #f3f2ed;
+  --sw-ink: #0e0e0e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sw-ink); font-family: "InterTightV", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--sw-ink); }
+.sw-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--sw-paper); }
+.sw-scene { position: absolute; inset: 0; overflow: hidden; }
+.sw-abs { position: absolute; }
+.g-paper { background: var(--sw-paper); color: var(--sw-ink); }
+.g-ink { background: var(--sw-ink); color: var(--sw-paper); }
+.g-color { background: var(--sw-color); color: var(--sw-ink); }
+
+/* type: display is tight and heavy, small text is plain. No sizes in between. */
+.sw-big { position: absolute; font-weight: 800; letter-spacing: -.058em; word-spacing: .07em; line-height: .8; white-space: nowrap; }
+.sw-mid { position: absolute; font-weight: 700; letter-spacing: -.042em; word-spacing: .07em; line-height: .98; font-size: 104px; }
+.sw-small { position: absolute; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; font-size: 42px; }
+.sw-mask { position: absolute; overflow: hidden; }
+.sw-rule { position: absolute; height: 7px; background: currentColor; transform-origin: 0 50%; }
+.sw-dot { display: inline-block; border-radius: 50%; background: var(--sw-color); }
+.c { color: var(--sw-color); }

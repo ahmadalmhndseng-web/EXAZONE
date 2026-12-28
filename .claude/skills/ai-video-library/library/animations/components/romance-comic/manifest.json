@@ -1,0 +1,184 @@
+{
+  "pack": "Romance Comic",
+  "theme": "theme-style-romance-comic",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "rc-comic-cover-hook",
+      "title": "Comic cover hook, hair over the title",
+      "file": "rc-comic-cover-hook.html",
+      "duration": 3.2,
+      "posterAt": 1.6,
+      "whenToUse": "First 2 to 3 seconds of a talking-head reel: the whole topic as a comic masthead from frame 1, with the presenter in front of it. Two short lines, key line in red. Needs a cutout of the presenter for these frames.",
+      "tags": [
+        "hook",
+        "title",
+        "masthead",
+        "halftone",
+        "talking-head",
+        "behind-subject",
+        "starburst",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-two-panel-rise",
+      "title": "Lower panel springs up, hearts and a balloon",
+      "file": "rc-two-panel-rise.html",
+      "duration": 3.4,
+      "posterAt": 2.5,
+      "whenToUse": "The presenter keeps talking in the top panel while a drawing of what they mean springs up below. The main layout for story reels: use it when the line needs both the face and the picture.",
+      "tags": [
+        "split",
+        "panels",
+        "layout",
+        "hearts",
+        "balloon",
+        "talking-head",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-speech-balloon",
+      "title": "Speech balloon grows out of the speaker",
+      "file": "rc-speech-balloon.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "whenToUse": "A joke or a reaction said by a character on screen while the voice says the serious version. One balloon at a time, six words at most, in the empty top third of the drawing. Never put a balloon on a real quote.",
+      "tags": [
+        "balloon",
+        "dialogue",
+        "joke",
+        "reaction",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-page-pan",
+      "title": "Camera slides to the next page with motion blur",
+      "file": "rc-page-pan.html",
+      "duration": 3.0,
+      "posterAt": 0.98,
+      "whenToUse": "Change of scene between chapters: the camera moves right or down across the printed sheet, with real directional blur. Use it for about one cut in three and punch cuts for the rest. Pair it with a paper whoosh 0.2 s before the cut.",
+      "tags": [
+        "transition",
+        "page-turn",
+        "motion-blur",
+        "pan",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-report-cuttings",
+      "title": "Lines cut from a report, marker on the key word",
+      "file": "rc-report-cuttings.html",
+      "duration": 3.4,
+      "posterAt": 2.3,
+      "whenToUse": "Proof beat: the exact words of a report, post or email land as paper cuttings and a red marker runs over the key word as it is said. Use real wording only, and name the source in the box. For a real page, put a cropped screenshot in the cutting instead of text.",
+      "tags": [
+        "receipt",
+        "quote",
+        "source",
+        "highlight",
+        "marker",
+        "paper",
+        "proof",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-masthead-counter",
+      "title": "Number counts up in the masthead",
+      "file": "rc-masthead-counter.html",
+      "duration": 3.0,
+      "posterAt": 2.4,
+      "whenToUse": "A big number said by the presenter. It counts up in red behind their hair and lands on the word. One number per video in this layout, with a one-word unit under it.",
+      "tags": [
+        "counter",
+        "number",
+        "stat",
+        "masthead",
+        "talking-head",
+        "behind-subject",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-loose-papers",
+      "title": "Loose sheets or petals drift past the lens",
+      "file": "rc-loose-papers.html",
+      "duration": 3.2,
+      "posterAt": 1.7,
+      "whenToUse": "Gives a flat drawing depth: small pieces behind, two or three big soft ones close to the lens. Papers for overload, petals for a wedding or a win. Keep the near ones off faces and text.",
+      "tags": [
+        "particles",
+        "depth",
+        "papers",
+        "petals",
+        "overlay",
+        "parallax",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-slammed-box",
+      "title": "Red box stamped over the scene",
+      "file": "rc-slammed-box.html",
+      "duration": 2.6,
+      "posterAt": 1.5,
+      "whenToUse": "A verdict on the drawing: paused, cancelled, sold out, approved. Comes down on the exact word with a dull tap. Two or three words.",
+      "tags": [
+        "stamp",
+        "label",
+        "verdict",
+        "impact",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "rc-plug-pull-end",
+      "title": "Plug pulled, panel goes black, THE END",
+      "file": "rc-plug-pull-end.html",
+      "duration": 3.4,
+      "posterAt": 2.3,
+      "whenToUse": "Closing beat for a story that ends: the hand tugs the plug, the panel dies on the switch sound and THE END lands. The presenter stays lit in the top panel for the last line.",
+      "tags": [
+        "outro",
+        "ending",
+        "blackout",
+        "split",
+        "talking-head",
+        "comic",
+        "retro",
+        "romance-comic"
+      ],
+      "status": "approved"
+    }
+  ]
+}

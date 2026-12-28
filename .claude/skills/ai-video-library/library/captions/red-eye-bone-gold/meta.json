@@ -1,0 +1,39 @@
+{
+  "id": "cap-red-eye-bone-gold",
+  "slug": "red-eye-bone-gold",
+  "title": "Bottom-Left Bone & Warm Gold Heavy Captions",
+  "style": "word-pop",
+  "motion": "Heavy tight-tracked words pop upward with back.out snap across two safe-zone lines",
+  "where": "full",
+  "theme": null,
+  "from": "Editorial",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.2,
+  "posterAt": 1.45,
+  "palette": [
+    "#fff4dd",
+    "#ffd08a",
+    "#ff3921",
+    "#160d0e"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "bestFor": "Faceless investigative, news, and story reels with cards or documents above. Locked to the bottom-left Instagram safe zone (clear of like/comment buttons) over a deep soot floor vignette.",
+  "desc": "Two-line Inter 900 heavy captions locked to the bottom-left safe zone over a soot vignette: Line 1 in bone cream, Line 2 in warm gold, popping in word by word with upward snap.",
+  "tags": [
+    "captions",
+    "word-pop",
+    "heavy",
+    "left-aligned",
+    "safe-zone",
+    "bone",
+    "gold",
+    "documentary"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

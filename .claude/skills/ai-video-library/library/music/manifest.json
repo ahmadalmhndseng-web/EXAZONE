@@ -1,0 +1,615 @@
+{
+  "music/minimal-focused-pulse.mp3": {
+    "id": "mus-minimal-focused-pulse",
+    "slug": "minimal-focused-pulse",
+    "title": "Minimal Focused Pulse",
+    "mood": "quiet-bed",
+    "prompt": "Steadiest 70 s starts at 27.2 s. Hold it 14 dB under the voice at one level, no ducking. Lyria 3.5. Minimal focused pulse, 86 BPM: soft muffled kick, deep smooth sub bass notes, a quiet muted synth pluck pattern, very light shaker, a dark warm pad far in the background. Serious, modern, calm. Instrumental underscore cue, instruments only, 110 seconds long. It plays quietly beneath a person talking, so it must support and never take attention: the same steady calm energy from the first second to the last, constant volume, no intro, no build-ups, no risers, no drops, no breakdowns, no fills that",
+    "tags": [
+      "86bpm",
+      "ai-generated",
+      "bed",
+      "minimal",
+      "pulse",
+      "quiet-bed",
+      "talking-head"
+    ]
+  },
+  "music/soft-confident-groove.mp3": {
+    "id": "mus-soft-confident-groove",
+    "slug": "soft-confident-groove",
+    "title": "Soft Confident Groove",
+    "mood": "quiet-bed",
+    "prompt": "Steadiest 70 s starts at 29.2 s. Hold it 14 dB under the voice at one level, no ducking. Lyria 3.5. Understated confident groove, 92 BPM: dry medium-soft drum kit with round kick, soft snare on two and four, light closed hats, warm rounded electric bass, short muted Rhodes chord chops. Instrumental underscore cue, instruments only, 110 seconds long. It plays quietly beneath a person talking, so it must support and never take attention: the same steady calm energy from the first second to the last, constant volume, no intro, no build-ups, no risers, no drops, no breakdowns, no fills that jump o",
+    "tags": [
+      "92bpm",
+      "ai-generated",
+      "bed",
+      "groove",
+      "quiet-bed",
+      "rhodes",
+      "talking-head"
+    ]
+  },
+  "music/warm-light-guitar-beat.mp3": {
+    "id": "mus-warm-light-guitar-beat",
+    "slug": "warm-light-guitar-beat",
+    "title": "Warm Light Beat with Muted Guitar",
+    "mood": "quiet-bed",
+    "prompt": "Steadiest 70 s starts at 46.2 s. Hold it 14 dB under the voice at one level, no ducking. Lyria 3.5. Warm minimal beat, 90 BPM: soft kick, gentle rimshot and finger snap, round bass guitar, palm-muted clean electric guitar plucks, light shaker. Relaxed, optimistic, self-assured. Instrumental underscore cue, instruments only, 110 seconds long. It plays quietly beneath a person talking, so it must support and never take attention: the same steady calm energy from the first second to the last, constant volume, no intro, no build-ups, no risers, no drops, no breakdowns, no fills that jump out, no l",
+    "tags": [
+      "90bpm",
+      "ai-generated",
+      "bed",
+      "guitar",
+      "quiet-bed",
+      "talking-head",
+      "warm"
+    ]
+  },
+  "music/afro-pop-plucks.mp3": {
+    "id": "mus-afro-pop-plucks",
+    "slug": "afro-pop-plucks",
+    "title": "Laid-Back Afro Pop with Plucks",
+    "mood": "groove",
+    "prompt": "Lyria 3.5. Asked for an upbeat boutique hip hop beat at 104 BPM with 808 bass, finger snaps, marimba and pizzicato hook; came out as light afro pop (102 BPM) with nylon guitar plucks, warm bass and shakers. Alternate mix of the Teal Dusk edit. Full groove from 0:09. Short dropouts at 0:45 to 0:47 and 1:03 to 1:05. Start on the downbeat at 0:14.4.",
+    "tags": [
+      "102bpm",
+      "afro-pop",
+      "ai-generated",
+      "groove",
+      "light",
+      "plucks",
+      "talking-head"
+    ]
+  },
+  "music/funk-pop-slap-bass.mp3": {
+    "id": "mus-funk-pop-slap-bass",
+    "slug": "funk-pop-slap-bass",
+    "title": "Funk Pop Groove with Slap Bass",
+    "mood": "groove",
+    "prompt": "Lyria 3.5. Stylish modern funk-pop, asked for 112 BPM (measures 110): rubbery slap bass riff, punchy kick, claps on two and four, muted wah guitar, short brass stabs, light congas. No vocals, no long build ups, no lead solo. Used as the main track of the Teal Dusk edit. Intro until 0:08, steady groove 0:12 to 1:04, breakdown 0:38 to 0:46. Avoid everything after 1:04: there are vocal shouts and a spoken countdown near 1:12. Start on the downbeat at 0:13.2.",
+    "tags": [
+      "110bpm",
+      "ai-generated",
+      "funk",
+      "groove",
+      "pop",
+      "talking-head",
+      "upbeat"
+    ]
+  },
+  "music/warm-nu-disco-house.mp3": {
+    "id": "mus-warm-nu-disco-house",
+    "slug": "warm-nu-disco-house",
+    "title": "Warm Nu-Disco House",
+    "mood": "electronic",
+    "prompt": "Lyria 3.5. Warm nu-disco house, 120 BPM: four on the floor kick, funky octave bass, clean rhythm guitar, chord stabs, claps and open hats, uplifting and classy. No vocals. Alternate mix of the Teal Dusk edit. Level is even from the first bar, brief breakdown at 0:40. Start on the downbeat at 0:08.1.",
+    "tags": [
+      "120bpm",
+      "ai-generated",
+      "disco",
+      "electronic",
+      "house",
+      "talking-head",
+      "upbeat"
+    ]
+  },
+  "music/studio-groove.mp3": {
+    "id": "mus-studio-groove",
+    "slug": "studio-groove",
+    "title": "Studio Groove",
+    "mood": "groove",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "groove"
+    ]
+  },
+  "music/chillhop-bed.mp3": {
+    "id": "mus-chillhop-bed",
+    "slug": "chillhop-bed",
+    "title": "Chillhop Bed",
+    "mood": "quiet-bed",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "quiet-bed"
+    ]
+  },
+  "music/steady-pulse.mp3": {
+    "id": "mus-steady-pulse",
+    "slug": "steady-pulse",
+    "title": "Steady Pulse",
+    "mood": "pulse",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "pulse"
+    ]
+  },
+  "music/phonk-drive.mp3": {
+    "id": "mus-phonk-drive",
+    "slug": "phonk-drive",
+    "title": "Phonk Drive",
+    "mood": "dark",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "dark",
+      "phonk"
+    ]
+  },
+  "music/electro-house-drop.mp3": {
+    "id": "mus-electro-house-drop",
+    "slug": "electro-house-drop",
+    "title": "Electro House Drop",
+    "mood": "electronic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "electronic",
+      "house"
+    ]
+  },
+  "music/liquid-dnb-drive.mp3": {
+    "id": "mus-liquid-dnb-drive",
+    "slug": "liquid-dnb-drive",
+    "title": "Liquid DnB Drive",
+    "mood": "electronic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "electronic"
+    ]
+  },
+  "music/hard-trap-beat.mp3": {
+    "id": "mus-hard-trap-beat",
+    "slug": "hard-trap-beat",
+    "title": "Hard Trap Beat",
+    "mood": "dark",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "dark"
+    ]
+  },
+  "music/future-house-pulse.mp3": {
+    "id": "mus-future-house-pulse",
+    "slug": "future-house-pulse",
+    "title": "Future House Pulse",
+    "mood": "electronic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "electronic",
+      "house"
+    ]
+  },
+  "music/electro-funk-bounce.mp3": {
+    "id": "mus-electro-funk-bounce",
+    "slug": "electro-funk-bounce",
+    "title": "Electro Funk Bounce",
+    "mood": "groove",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "groove"
+    ]
+  },
+  "music/upbeat-pop-drive.mp3": {
+    "id": "mus-upbeat-pop-drive",
+    "slug": "upbeat-pop-drive",
+    "title": "Upbeat Pop Drive",
+    "mood": "groove",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "groove"
+    ]
+  },
+  "music/hype-beat.mp3": {
+    "id": "mus-hype-beat",
+    "slug": "hype-beat",
+    "title": "Hype Beat",
+    "mood": "cinematic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "cinematic"
+    ]
+  },
+  "music/neo-soul-groove.mp3": {
+    "id": "mus-neo-soul-groove",
+    "slug": "neo-soul-groove",
+    "title": "Neo-Soul Groove",
+    "mood": "quiet-bed",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "quiet-bed"
+    ]
+  },
+  "music/afro-house-rhythm.mp3": {
+    "id": "mus-afro-house-rhythm",
+    "slug": "afro-house-rhythm",
+    "title": "Afro House Rhythm",
+    "mood": "electronic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "electronic",
+      "house"
+    ]
+  },
+  "music/jazzhop-lofi.mp3": {
+    "id": "mus-jazzhop-lofi",
+    "slug": "jazzhop-lofi",
+    "title": "Jazzhop Lo-Fi",
+    "mood": "quiet-bed",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "quiet-bed"
+    ]
+  },
+  "music/sunset-synth.mp3": {
+    "id": "mus-sunset-synth",
+    "slug": "sunset-synth",
+    "title": "Sunset Synth",
+    "mood": "electronic",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "electronic"
+    ]
+  },
+  "music/midnight-dark-beat.mp3": {
+    "id": "mus-midnight-dark-beat",
+    "slug": "midnight-dark-beat",
+    "title": "Midnight Dark Beat",
+    "mood": "dark",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "dark"
+    ]
+  },
+  "music/nightdrive-trap.mp3": {
+    "id": "mus-nightdrive-trap",
+    "slug": "nightdrive-trap",
+    "title": "Nightdrive Trap",
+    "mood": "dark",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "dark"
+    ]
+  },
+  "music/dark-synthwave.mp3": {
+    "id": "mus-dark-synthwave",
+    "slug": "dark-synthwave",
+    "title": "Dark Synthwave",
+    "mood": "dark",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "dark"
+    ]
+  },
+  "music/founder-story-bed.mp3": {
+    "id": "mus-founder-story-bed",
+    "slug": "founder-story-bed",
+    "title": "Founder Story Bed (Beat Switch)",
+    "mood": "cinematic",
+    "prompt": "Approved bed: Brass and 808 track + Triumphant strings track, joined on bar lines. Drop 0:01, brass bridge 0:31, breakdown 0:35, quarter-second silence then beat switch 0:46.5, final hit 1:08.6. Not looped. Not ducked; set about 8 dB under the voice.",
+    "tags": [
+      "808",
+      "ai-generated",
+      "brass",
+      "cinematic",
+      "founder",
+      "hip-hop"
+    ]
+  },
+  "music/upbeat-brass-house.mp3": {
+    "id": "mus-upbeat-brass-house",
+    "slug": "upbeat-brass-house",
+    "title": "Upbeat Brass House",
+    "mood": "groove",
+    "prompt": "Lyria 3.5. 87 BPM soulful chopped strings, warm brass lead. Instrumental, 32 seconds, starts instantly at full energy. Triumphant second half after a beat switch in a cinematic brass-and-808 hip hop founder film. New layer every 6 to 8 seconds, drums vary every bar with fills. Uplifting, proud, expensive. One hard final hit. No vocals, not lofi. Came out as commercial funk-pop with \"Hey\" shouts from 0:16.",
+    "tags": [
+      "ai-generated",
+      "brass",
+      "funk",
+      "groove",
+      "vocal-shouts"
+    ]
+  },
+  "music/triumphant-strings-horns.mp3": {
+    "id": "mus-triumphant-strings-horns",
+    "slug": "triumphant-strings-horns",
+    "title": "Triumphant Strings, Horns & Double-Time Hats",
+    "mood": "cinematic",
+    "prompt": "Lyria 3.5. 87 BPM with double-time hats and marching snares, rising string ostinato, heroic horns. Instrumental, 32 seconds, starts instantly at full energy. Triumphant second half after a beat switch in a cinematic brass-and-808 hip hop founder film. New layer every 6 to 8 seconds, drums vary every bar with fills. Uplifting, proud, expensive. One hard final hit. No vocals, not lofi. Drop at 0:24.36, final hit 0:57.5.",
+    "tags": [
+      "808",
+      "87bpm",
+      "ai-generated",
+      "cinematic",
+      "payoff",
+      "strings",
+      "triumphant"
+    ]
+  },
+  "music/bouncy-electro-pop.mp3": {
+    "id": "mus-bouncy-electro-pop",
+    "slug": "bouncy-electro-pop",
+    "title": "Bouncy Electro-Pop Hip Hop",
+    "mood": "groove",
+    "prompt": "Lyria 3.5. 100 BPM funky live-drum break, stabbing brass, gritty bass guitar. Instrumental, 32 seconds, starts instantly at full energy. Triumphant second half after a beat switch in a cinematic brass-and-808 hip hop founder film. New layer every 6 to 8 seconds, drums vary every bar with fills. Uplifting, proud, expensive. One hard final hit. No vocals, not lofi.",
+    "tags": [
+      "100bpm",
+      "ai-generated",
+      "electro-pop",
+      "groove"
+    ]
+  },
+  "music/halftime-hype-808.mp3": {
+    "id": "mus-halftime-hype-808",
+    "slug": "halftime-hype-808",
+    "title": "Half-Time Hype Beat with 808s",
+    "mood": "cinematic",
+    "prompt": "Lyria 3.5. 100 BPM half-time hype beat, fashion-film hip hop, hard 808 sub, snappy trap hats, dark string stabs.",
+    "tags": [
+      "100bpm",
+      "808",
+      "ai-generated",
+      "cinematic",
+      "hip-hop"
+    ]
+  },
+  "music/brass-808-cinematic.mp3": {
+    "id": "mus-brass-808-cinematic",
+    "slug": "brass-808-cinematic",
+    "title": "Brass & 808 Cinematic Hip Hop",
+    "mood": "cinematic",
+    "prompt": "Lyria 3.5. Cinematic hip hop with hard punchy drums, deep 808s, brass stabs, staccato strings and chopped textures, 96 BPM. Instrumental only, exactly 72 seconds, through-composed for a talking-head founder film: every section must introduce a new instrument, a new rhythm or a new melody. Never loop the same 2 bars for more than 8 seconds. Pickup, full groove at 0:01, new bass at 0:09, one-beat stop at 0:17, beat switch at 0:24, drums out at 0:36, rebuild at 0:40, biggest drop at 0:46, stripped variation at 0:53, uplifting final section at 1:01, single final hit at 1:08. No vocals, not lofi, n",
+    "tags": [
+      "808",
+      "87bpm",
+      "ai-generated",
+      "brass",
+      "cinematic",
+      "hip-hop"
+    ]
+  },
+  "music/french-touch-electro-funk.mp3": {
+    "id": "mus-french-touch-electro-funk",
+    "slug": "french-touch-electro-funk",
+    "title": "French-Touch Electro Funk",
+    "mood": "electronic",
+    "prompt": "Lyria 3.5. Modern French-touch electro funk, slap synth bass, filtered disco strings, 112 BPM. Instrumental only, exactly 72 seconds, through-composed for a talking-head founder film: every section must introduce a new instrument, a new rhythm or a new melody. Never loop the same 2 bars for more than 8 seconds. Pickup, full groove at 0:01, new bass at 0:09, one-beat stop at 0:17, beat switch at 0:24, drums out at 0:36, rebuild at 0:40, biggest drop at 0:46, stripped variation at 0:53, uplifting final section at 1:01, single final hit at 1:08. No vocals, not lofi, not ambient, no acoustic guita",
+    "tags": [
+      "112bpm",
+      "ai-generated",
+      "electro-funk",
+      "electronic"
+    ]
+  },
+  "music/dark-electro-fashion.mp3": {
+    "id": "mus-dark-electro-fashion",
+    "slug": "dark-electro-fashion",
+    "title": "Dark Electro Fashion Film",
+    "mood": "dark",
+    "prompt": "Lyria 3.5. Breakbeat and UK garage inspired fashion-film track, reese bass, glassy plucks. Instrumental only, exactly 72 seconds, through-composed for a talking-head founder film: every section must introduce a new instrument, a new rhythm or a new melody. Never loop the same 2 bars for more than 8 seconds. Pickup, full groove at 0:01, new bass at 0:09, one-beat stop at 0:17, beat switch at 0:24, drums out at 0:36, rebuild at 0:40, biggest drop at 0:46, stripped variation at 0:53, uplifting final section at 1:01, single final hit at 1:08. No vocals, not lofi, not ambient, no acoustic guitar. C",
+    "tags": [
+      "123bpm",
+      "ai-generated",
+      "dark",
+      "electro",
+      "synthwave"
+    ]
+  },
+  "music/dark-pop-trailer.mp3": {
+    "id": "mus-dark-pop-trailer",
+    "slug": "dark-pop-trailer",
+    "title": "Dark Pop-Electronic Trailer Beat",
+    "mood": "dark",
+    "prompt": "Lyria 3.5. Dark pop-electronic trailer beat with big toms, claps, pulsing analog bass, emotional synth melody. Instrumental only, exactly 72 seconds, through-composed for a talking-head founder film: every section must introduce a new instrument, a new rhythm or a new melody. Never loop the same 2 bars for more than 8 seconds. Pickup, full groove at 0:01, new bass at 0:09, one-beat stop at 0:17, beat switch at 0:24, drums out at 0:36, rebuild at 0:40, biggest drop at 0:46, stripped variation at 0:53, uplifting final section at 1:01, single final hit at 1:08. No vocals, not lofi, not ambient, n",
+    "tags": [
+      "105bpm",
+      "ai-generated",
+      "dark",
+      "melodic-techno",
+      "synth"
+    ]
+  },
+  "music/detective-investigation.mp3": {
+    "id": "mus-detective-investigation",
+    "slug": "detective-investigation",
+    "title": "Detective Investigation",
+    "mood": "documentary",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "detective",
+      "documentary"
+    ]
+  },
+  "music/detective-mystery-groove.mp3": {
+    "id": "mus-detective-mystery-groove",
+    "slug": "detective-mystery-groove",
+    "title": "Detective Mystery Groove",
+    "mood": "documentary",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "detective",
+      "documentary"
+    ]
+  },
+  "music/detective-noir.mp3": {
+    "id": "mus-detective-noir",
+    "slug": "detective-noir",
+    "title": "Detective Noir",
+    "mood": "documentary",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "detective",
+      "documentary"
+    ]
+  },
+  "music/launch-pulse.mp3": {
+    "id": "mus-launch-pulse",
+    "slug": "launch-pulse",
+    "title": "Launch Pulse",
+    "mood": "pulse",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "launch",
+      "pulse"
+    ]
+  },
+  "music/news-pulse.mp3": {
+    "id": "mus-news-pulse",
+    "slug": "news-pulse",
+    "title": "News Pulse",
+    "mood": "pulse",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "news",
+      "pulse"
+    ]
+  },
+  "music/sky-pulse.mp3": {
+    "id": "mus-sky-pulse",
+    "slug": "sky-pulse",
+    "title": "Sky Pulse",
+    "mood": "pulse",
+    "prompt": "",
+    "tags": [
+      "ai-generated",
+      "pulse"
+    ]
+  },
+  "music/heist-groove.mp3": {
+    "id": "mus-heist-groove",
+    "slug": "heist-groove",
+    "title": "Heist Groove (Upright Bass & Snaps)",
+    "mood": "documentary",
+    "prompt": "110 BPM, first beat at 0.16 s, one bar is 2.18 s, drop at 17.6 s. Measured from the levels: groove from bar 8 to 23, quiet from bar 24 to 35, full again from bar 39. Made as an option for the Figure Loop reel, not picked. Cut between bars instead of looping. Gemini Lyria prompt: Stylish heist-film groove for a witty short documentary: walking upright bass, finger snaps, brushed drums, short muted brass stabs, a little vibraphone. Sneaky, curious, confident.",
+    "tags": [
+      "110bpm",
+      "ai-generated",
+      "bass",
+      "curious",
+      "documentary",
+      "heist",
+      "instrumental",
+      "jazz",
+      "lyria",
+      "sneaky"
+    ]
+  },
+  "music/hype-hop-piano.mp3": {
+    "id": "mus-hype-hop-piano",
+    "slug": "hype-hop-piano",
+    "title": "Hype Hop (808, Claps & Chopped Piano)",
+    "mood": "cinematic",
+    "prompt": "110 BPM, first beat at 0.08 s, one bar is 2.18 s, drop at 17.5 s. Measured from the levels: groove from bar 8 to 23, quiet from bar 24 to 37. Made as an option for the Figure Loop reel, not picked. Cut between bars instead of looping. Gemini Lyria prompt: Hard-hitting modern hip-hop instrumental for a fast-cut documentary: heavy 808 bass, crisp claps, a short chopped piano riff, a rising string swell before each section. Bold, surprising, high energy.",
+    "tags": [
+      "110bpm",
+      "808",
+      "ai-generated",
+      "cinematic",
+      "documentary",
+      "energy",
+      "hip-hop",
+      "hype",
+      "instrumental",
+      "lyria",
+      "piano"
+    ]
+  },
+  "music/kitchen-groove.mp3": {
+    "id": "mus-kitchen-groove",
+    "slug": "kitchen-groove",
+    "title": "Kitchen Groove (Plates, Glasses & Funk Bass)",
+    "mood": "documentary",
+    "prompt": "110 BPM, first beat at 0.10 s, one bar is 2.18 s, drop at 17.6 s. Measured from the levels: groove from bar 8 to 14 and 16 to 22, quiet from bar 23 to 27, full again from bar 28. Picked for the Figure Loop reel. Cut between bars instead of looping. Gemini Lyria prompt: Playful, groovy beat built from kitchen sounds: plates clinking, glasses tapped as tuned bells, cutlery hats, a pot-lid snare, over a fat funky bass line and tight drums. Clever, cheeky, delightful.",
+    "tags": [
+      "110bpm",
+      "ai-generated",
+      "clever",
+      "documentary",
+      "funk",
+      "groovy",
+      "instrumental",
+      "kitchen",
+      "lyria",
+      "playful"
+    ]
+  },
+  "music/machine-pulse.mp3": {
+    "id": "mus-machine-pulse",
+    "slug": "machine-pulse",
+    "title": "Machine Pulse (Dark Minimal Electronic)",
+    "mood": "dark",
+    "prompt": "110 BPM, first beat at 0.15 s, one bar is 2.18 s, drop at 17.6 s. Measured from the levels: groove from bar 8 to 23, quiet from bar 24 to 30, full again from bar 31. Made as an option for the Figure Loop reel, not picked. Cut between bars instead of looping. Gemini Lyria prompt: Dark minimal electronic pulse for a tech documentary: deep rolling bass, ticking mechanical percussion like robots working in sync, short glitch fills, a slow tense synth chord. Hypnotic, modern, serious.",
+    "tags": [
+      "110bpm",
+      "ai-generated",
+      "dark",
+      "documentary",
+      "electronic",
+      "instrumental",
+      "lyria",
+      "minimal",
+      "tech",
+      "tension"
+    ]
+  },
+  "music/deep-space-drone.mp3": {
+    "id": "mus-deep-space-drone",
+    "slug": "deep-space-drone",
+    "title": "Deep Space Drone",
+    "mood": "quiet-bed",
+    "prompt": "Dark, deep, hypnotic ambient underscore for a slow philosophical spoken-word film about the universe. Instrumental only, no vocals, no choir words. Starts instantly at full tone, no intro fade. Very low warm analog sub drone, a soft slow heartbeat-like pulse at 60 BPM, distant glassy bowed textures and faint shimmering harmonics high above, long reverb, huge empty space. Minor key, tense and full of wonder, restrained. No drums, no melody hook, no piano, no guitar, no drops, no big rises. Steady level throughout so a deep voice can sit on top. Made with Lyria 3.5. Starts at full level, so use it from 1 s in. Hold it about 9 dB under a deep voice and cut it to silence for a third of a second before the last line.",
+    "tags": [
+      "60bpm",
+      "ai-generated",
+      "ambient",
+      "bed",
+      "dark",
+      "deep-talk",
+      "drone",
+      "quiet-bed",
+      "space"
+    ]
+  },
+  "music/dark-trailer-strings.mp3": {
+    "id": "mus-dark-trailer-strings",
+    "slug": "dark-trailer-strings",
+    "title": "Dark Trailer Strings",
+    "mood": "cinematic",
+    "prompt": "Dark cinematic trailer score, 90 BPM, D minor: relentless staccato cello and viola ostinato, ticking clock, deep taiko and sub booms, distorted low synth bass, brass swells underneath. Instrumental only, no vocals, 85 seconds. Thick, layered, modern film-score production with wide low end and many moving layers; dark, serious, high stakes. Not relaxed, not lo-fi, not jazzy, no electric piano, no acoustic guitar. Starts at full intensity from the very first second, no slow intro. Structure: [0:00-0:15] tense, driving, low layers already moving. [0:15-0:44] heavier, more percussion and bass layers stack up, pressure keeps rising. [0:44-0:46] sudden near silence, only a sub tail. [0:46-1:05] returns full and wide, determined. [1:05-1:18] biggest and most triumphant section, chords open up to hopeful. [1:18-1:25] final hit and long ring out. Made with Lyria 3.5. Bars are 2.667 s at 90 BPM and the first clean downbeat is at 13.4 s. Hold it about 10 dB under a voice, let the middle step back about 5 dB while the person speaks and keep the lows full. Cut it on its downbeats so the heavy part, the silence and the big chords land on your own scenes.",
+    "tags": [
+      "90bpm",
+      "ai-generated",
+      "cello",
+      "cinematic",
+      "d minor",
+      "dark",
+      "dense",
+      "high stakes",
+      "strings",
+      "taiko",
+      "talking-head",
+      "trailer"
+    ]
+  }
+}

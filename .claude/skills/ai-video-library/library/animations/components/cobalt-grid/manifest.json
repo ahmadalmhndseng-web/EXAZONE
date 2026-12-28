@@ -1,0 +1,189 @@
+{
+  "pack": "Cobalt Grid",
+  "theme": "theme-style-cobalt-grid",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "cg-speaker-punch",
+      "title": "Speaker Punch In and Out",
+      "file": "cg-speaker-punch.html",
+      "duration": 3.2,
+      "posterAt": 1.75,
+      "status": "approved",
+      "whenToUse": "Camera move for a static talking head. 1.35x pull-out on the first frame, then 1x to 1.25x pushes and punches on phrase changes. The caption layer never scales with it.",
+      "tags": [
+        "camera",
+        "punch-in",
+        "zoom",
+        "talking-head",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-blinds-cut",
+      "title": "White Blinds Cut",
+      "file": "cg-blinds-cut.html",
+      "duration": 3.0,
+      "posterAt": 1.13,
+      "status": "approved",
+      "whenToUse": "Scene change between graphics and the speaker. White vertical bars and a half-strength veil close in 0.15s, hide the cut, then fade in 0.12s. Use two or three per video; plain hard cuts do the rest.",
+      "tags": [
+        "transition",
+        "blinds",
+        "stripes",
+        "cut",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-card-popout",
+      "title": "Pop-Out Card with Ring Sweep",
+      "file": "cg-card-popout.html",
+      "duration": 3.0,
+      "posterAt": 1.7,
+      "status": "approved",
+      "whenToUse": "Introduce who you are talking about. The blue card opens from a slit, cut-out people rise through its top edge, and a thick grey ring sweeps round behind. Pass one person and deco \"arcs\" for a profile card.",
+      "tags": [
+        "card",
+        "cutout",
+        "people",
+        "pop-out",
+        "paper",
+        "ring",
+        "light",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-object-disc",
+      "title": "Object on a Rising Disc",
+      "file": "cg-object-disc.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "status": "approved",
+      "whenToUse": "One prop, one number. The object lifts 134px into place while a blue disc swells behind it; thin arcs carry small diamonds round the corners. Swap the sack for any cut-out product.",
+      "tags": [
+        "object",
+        "disc",
+        "number",
+        "money",
+        "paper",
+        "arcs",
+        "light",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-lens-swap",
+      "title": "Lens Swap: One Object Through Another",
+      "file": "cg-lens-swap.html",
+      "duration": 2.8,
+      "posterAt": 2.0,
+      "status": "approved",
+      "whenToUse": "Replace one prop with the next without a cut. The old one shrinks and fades, the new one drops back from 4.3x while turning to face the camera, and keeps turning slowly. For paired ideas such as amount then frequency.",
+      "tags": [
+        "object",
+        "transition",
+        "3d",
+        "clock",
+        "zoom",
+        "paper",
+        "light",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-team-horizon",
+      "title": "Team on the Horizon",
+      "file": "cg-team-horizon.html",
+      "duration": 3.0,
+      "posterAt": 1.9,
+      "status": "approved",
+      "whenToUse": "Credibility beat on navy: the team rises over a half-sunk blue disc while the claim builds above. Put the most senior person in front and larger.",
+      "tags": [
+        "team",
+        "people",
+        "cutout",
+        "navy",
+        "dark",
+        "captions",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-ring-silhouettes",
+      "title": "Silhouettes in a Ringed Circle",
+      "file": "cg-ring-silhouettes.html",
+      "duration": 3.0,
+      "posterAt": 1.9,
+      "status": "approved",
+      "whenToUse": "Anonymous group shot for \"your team\", \"your customers\", \"your competitors\". The white ring swells from 0.6x while the figures inside shrink back, and the caption splits above and below.",
+      "tags": [
+        "silhouette",
+        "people",
+        "circle",
+        "navy",
+        "dark",
+        "captions",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-photo-unfold",
+      "title": "Photo Unfold on Soft Glyphs",
+      "file": "cg-photo-unfold.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "status": "approved",
+      "whenToUse": "Drop a real photo into the graphic world. It opens sideways from a hairline to a rounded square without scaling the picture, over vignetted paper with two blurred drifting symbols.",
+      "tags": [
+        "photo",
+        "reveal",
+        "mask",
+        "paper",
+        "glyphs",
+        "light",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-roll-swap",
+      "title": "Roll Swap",
+      "file": "cg-roll-swap.html",
+      "duration": 2.8,
+      "posterAt": 0.9,
+      "status": "approved",
+      "whenToUse": "Swap a photo for an icon with momentum: the photo tumbles off to the right and a glossy disc rolls in from the left and settles upright. The ground and grid stay put.",
+      "tags": [
+        "transition",
+        "roll",
+        "icon",
+        "calendar",
+        "disc",
+        "paper",
+        "light",
+        "cobalt-grid"
+      ]
+    },
+    {
+      "slug": "cg-icon-pop-cta",
+      "title": "Icon Pop Call to Action",
+      "file": "cg-icon-pop-cta.html",
+      "duration": 2.4,
+      "posterAt": 1.3,
+      "status": "approved",
+      "whenToUse": "Closing line over the speaker with one white icon popping in under the hero words, slightly ahead of them. One icon per video, on the call to action.",
+      "tags": [
+        "cta",
+        "icon",
+        "captions",
+        "gradient",
+        "talking-head",
+        "outro",
+        "cobalt-grid"
+      ]
+    }
+  ]
+}

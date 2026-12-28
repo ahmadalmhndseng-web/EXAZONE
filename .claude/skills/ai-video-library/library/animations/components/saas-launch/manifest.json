@@ -1,0 +1,282 @@
+{
+  "pack": "SaaS Launch",
+  "theme": "theme-style-saas-launch",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "sl-message-pileup",
+      "title": "Message Pile-Up",
+      "file": "sl-message-pileup.html",
+      "duration": 3.6,
+      "posterAt": 2.6,
+      "type": "hook",
+      "where": "full",
+      "whenToUse": "Opening on the problem: typing dots grow into message bubbles, the pile pushes the camera back and a counter lands on top.",
+      "tags": [
+        "hook",
+        "chat",
+        "messages",
+        "problem",
+        "counter",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-kinetic-headline",
+      "title": "Kinetic Headline",
+      "file": "sl-kinetic-headline.html",
+      "duration": 3.8,
+      "posterAt": 1.4,
+      "type": "words",
+      "where": "full",
+      "whenToUse": "A big question or promise said in two beats: words arrive one by one, the line re-centres around them, an object sits inside the sentence.",
+      "tags": [
+        "headline",
+        "kinetic",
+        "words",
+        "hook",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-logo-intro",
+      "title": "Introducing, Then the Name",
+      "file": "sl-logo-intro.html",
+      "duration": 3.2,
+      "posterAt": 2.7,
+      "type": "words",
+      "where": "full",
+      "whenToUse": "Naming the product on the music drop: a cropped giant word snaps back, the mark flies in on an arc and pulls the name in behind it.",
+      "tags": [
+        "logo",
+        "reveal",
+        "introducing",
+        "brand",
+        "drop",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-app-hero-tilt",
+      "title": "Tilted App Hero",
+      "file": "sl-app-hero-tilt.html",
+      "duration": 4.0,
+      "posterAt": 2.9,
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "First look at the product: a macro of the tilted window prints its rows, then swings flat under the headline while two cards float in.",
+      "tags": [
+        "app",
+        "browser",
+        "3d",
+        "tilt",
+        "hero",
+        "ui",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-cursor-spotlight",
+      "title": "Cursor and Spotlight Zoom",
+      "file": "sl-cursor-spotlight.html",
+      "duration": 3.8,
+      "posterAt": 2.6,
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "Showing the one click that matters: the camera dives to a control, the rest of the window fades back, the cursor presses and the result pops in.",
+      "tags": [
+        "cursor",
+        "spotlight",
+        "zoom",
+        "click",
+        "ui",
+        "demo",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-prompt-macro",
+      "title": "Prompt Typed in Macro",
+      "file": "sl-prompt-macro.html",
+      "duration": 3.6,
+      "posterAt": 1.02,
+      "type": "screen",
+      "where": "full",
+      "whenToUse": "A live prompt demo: the camera rides the caret while the request is typed, then moves to the send button for the click.",
+      "tags": [
+        "prompt",
+        "typing",
+        "ai",
+        "macro",
+        "caret",
+        "terminal",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-workflow-nodes",
+      "title": "Workflow Nodes",
+      "file": "sl-workflow-nodes.html",
+      "duration": 4.0,
+      "posterAt": 3.2,
+      "type": "object",
+      "where": "full",
+      "whenToUse": "Explaining what the product does by itself: the work travels along the wires, each step lights when it is done, then the whole path is shown.",
+      "tags": [
+        "workflow",
+        "nodes",
+        "diagram",
+        "automation",
+        "steps",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-bento-grid",
+      "title": "Bento Feature Grid",
+      "file": "sl-bento-grid.html",
+      "duration": 3.8,
+      "posterAt": 2.9,
+      "type": "list",
+      "where": "full",
+      "whenToUse": "Everything else it does, in one shot: a wall of empty tiles, six of them open into features with small moving pictures.",
+      "tags": [
+        "bento",
+        "features",
+        "grid",
+        "tiles",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-stat-slam",
+      "title": "Stat Slam",
+      "file": "sl-stat-slam.html",
+      "duration": 4.6,
+      "posterAt": 3.8,
+      "type": "number",
+      "where": "full",
+      "whenToUse": "Three proof numbers: each one counts up at full size, the camera whips to the next, then pulls back to show them side by side.",
+      "tags": [
+        "stats",
+        "numbers",
+        "count-up",
+        "metrics",
+        "whip",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-before-after",
+      "title": "Before and After Slider",
+      "file": "sl-before-after.html",
+      "duration": 4.4,
+      "posterAt": 3.4,
+      "type": "compare",
+      "where": "full",
+      "whenToUse": "The old way against the new way: a hand drags the divider across and the messy pile turns into a finished list.",
+      "tags": [
+        "before-after",
+        "compare",
+        "slider",
+        "divider",
+        "cursor",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-proof-marquee",
+      "title": "Quote Wall",
+      "file": "sl-proof-marquee.html",
+      "duration": 4.0,
+      "posterAt": 2.4,
+      "type": "proof",
+      "where": "full",
+      "whenToUse": "Social proof in one glance: two rows of customer quotes rush in, slow to a drift and leave room for the claim above.",
+      "tags": [
+        "quotes",
+        "testimonials",
+        "marquee",
+        "social-proof",
+        "customers",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-chevron-wipe",
+      "title": "Chevron Wipe",
+      "file": "sl-chevron-wipe.html",
+      "duration": 3.0,
+      "posterAt": 1.42,
+      "type": "transition",
+      "where": "full",
+      "whenToUse": "Cutting from a light scene to a dark one, or from a click to its result: three flat bands run ahead of the next scene.",
+      "tags": [
+        "transition",
+        "wipe",
+        "chevron",
+        "scene-change",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "sl-logo-cta",
+      "title": "Logo and Button Outro",
+      "file": "sl-logo-cta.html",
+      "duration": 4.6,
+      "posterAt": 3.4,
+      "type": "ending",
+      "where": "full",
+      "whenToUse": "Closing the film: the mark arrives huge and shrinks into place beside the name, the promise rises, the button is pressed and the address appears.",
+      "tags": [
+        "cta",
+        "outro",
+        "logo",
+        "button",
+        "ending",
+        "saas",
+        "16:9",
+        "saas-launch"
+      ],
+      "status": "approved"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bg-halftone-sunburst",
+  "slug": "halftone-sunburst",
+  "title": "Halftone Sunburst",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "animated",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "Reel covers, comic title cards and big one-line announcements with white or red outlined type on top. Too busy behind small text",
+  "desc": "Teal comic-book paper with a slowly drifting halftone dot screen, soft sun rays from behind the subject and print grain. Colours, dot size and ray centre are CSS variables.",
+  "palette": [
+    "#17808d",
+    "#0a4a55",
+    "#0f5f6b"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "comic",
+    "halftone",
+    "dots",
+    "sunburst",
+    "rays",
+    "teal",
+    "retro",
+    "animated",
+    "cover"
+  ]
+}

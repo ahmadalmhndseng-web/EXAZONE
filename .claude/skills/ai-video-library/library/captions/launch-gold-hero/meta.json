@@ -1,0 +1,39 @@
+{
+  "id": "cap-launch-gold-hero",
+  "slug": "launch-gold-hero",
+  "title": "Small-Big-Small Gold Hero Captions",
+  "style": "kinetic-stack",
+  "motion": "White setup words un-blur in place while one bold gold hero word wipes left-to-right with rise",
+  "where": "speaker",
+  "theme": "theme-style-launch-editorial",
+  "from": "Launch Editorial",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 2.85,
+  "palette": [
+    "#f5b741",
+    "#ffffff",
+    "#121114"
+  ],
+  "fonts": [
+    "Noto Sans"
+  ],
+  "bestFor": "Founder and product launch talking-head reels. Upright mixed-case small words tuck tightly around one warm-gold hero word; never skew, italicise, uppercase, or neon-glow.",
+  "desc": "Upright mixed-case small-big-small editorial captions: white supporting words un-blur softly in place while the single bold metallic-gold hero word wipes open left to right.",
+  "tags": [
+    "captions",
+    "kinetic-stack",
+    "gold",
+    "hero-word",
+    "wipe",
+    "blur",
+    "editorial",
+    "talking-head",
+    "launch-editorial"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "cap-teal-cream-amber-pills",
+  "slug": "teal-cream-amber-pills",
+  "title": "Deep Ink & Amber Gradient Pills",
+  "style": "pill-box",
+  "motion": "Soft rising ink pills alternating with a bold amber-to-coral gradient keyword pill pop",
+  "where": "speaker",
+  "theme": "theme-style-teal-dusk",
+  "from": "Teal Dusk",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 1.85,
+  "palette": [
+    "#0b2e33",
+    "#fbf3e6",
+    "#ffd06e",
+    "#ff8a5c"
+  ],
+  "fonts": [
+    "Geist"
+  ],
+  "bestFor": "Warm conversational talking-head reels: calm Geist 600 cream text on a deep teal-ink pill for normal lines, breaking into one oversized amber-coral gradient pill on the hot punch word.",
+  "desc": "Cream Geist 600 phrases in deep teal-ink rounded pills rising smoothly below the chin, alternating with a 104px hot keyword pill on an amber-to-coral gradient.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "pill",
+    "gradient",
+    "amber",
+    "teal",
+    "geist",
+    "talking-head",
+    "teal-dusk"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

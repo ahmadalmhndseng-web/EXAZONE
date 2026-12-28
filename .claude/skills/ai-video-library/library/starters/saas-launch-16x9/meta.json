@@ -1,0 +1,29 @@
+{
+  "id": "starter-saas-launch-16x9",
+  "slug": "saas-launch-16x9",
+  "title": "SaaS Launch Film",
+  "file": "index.html",
+  "poster": "poster.jpg",
+  "duration": 30,
+  "posterAt": 28.75,
+  "theme": "theme-style-saas-launch",
+  "bestFor": "Launching a product or a big feature with a 30 second widescreen film, on your site, YouTube or X.",
+  "desc": "Eleven scenes, their cuts, a music track and 49 sound effects in one page. Change one CONFIG block (name, colours, app screenshot, features, numbers, quotes, button) and render it.",
+  "palette": [
+    "#101418",
+    "#F6F8FA",
+    "#0866F5",
+    "#DCE9FF",
+    "#0548B4",
+    "#FFFFFF"
+  ],
+  "tags": [
+    "saas",
+    "product-launch",
+    "16:9",
+    "film",
+    "starter",
+    "music",
+    "sound"
+  ]
+}

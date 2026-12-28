@@ -1,0 +1,37 @@
+{
+  "id": "theme-style-blueprint",
+  "group": "styles",
+  "slug": "blueprint",
+  "title": "Blueprint",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Faceless explainers of 20 to 60 seconds about how something works or what is inside it: chips, apps, machines, processes",
+  "desc": "One large blue technical drawing. White lines draw themselves over a faint grid, parts lift apart into named layers and get measured, and a yellow pencil marks the one thing to look at. The camera slides from drawing to drawing on the same sheet, then pulls back to show all of it.",
+  "palette": [
+    "#14429a",
+    "#eef4ff",
+    "#ffd23f",
+    "#1c52b4",
+    "#07152f"
+  ],
+  "how": "Link themes/styles/blueprint/theme.css and edit the CONFIG block in any component HTML.",
+  "spec": "themes/styles/blueprint/THEME.md",
+  "preview": "themes/styles/blueprint/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "faceless",
+    "explainer",
+    "technical-drawing",
+    "line-art",
+    "blue",
+    "grid",
+    "isometric",
+    "how-it-works",
+    "diagram",
+    "reusable"
+  ]
+}

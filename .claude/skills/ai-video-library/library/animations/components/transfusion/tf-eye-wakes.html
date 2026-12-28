@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Transfusion: The eye wakes and finds the name</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/transfusion/theme.css" />
+</head>
+<body>
+<div id="stage" class="tf-stage" data-composition-id="tf-eye-wakes" data-start="0" data-duration="4" data-fps="30" data-width="1920" data-height="1080">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/transfusion/assets/frames/eye.js"></script>
+<script src="../../../themes/styles/transfusion/transfusion.js"></script>
+<script>
+(function () {
+  /* Change the words and their seconds. The 3D shot has no words in it. All options are at the top of themes/styles/transfusion/transfusion.js. */
+  const CONFIG = {
+    duration: 4,
+    shots: [
+      {"t": 0, "seq": "eye"},
+    ],
+    lines: [
+      {"text": "Then we built", "x": 960, "y": 524, "size": 81, "at": 0, "out": 1, "align": 0.5},
+      {"text": "something to see.", "x": 960, "y": 620, "size": 81, "at": 0.34, "out": 1, "align": 0.5},
+      {"text": "YOUR NAME", "x": 1340, "y": 636, "size": 228, "at": 2, "out": 3.55, "font": "a", "align": 0.5, "grow": true},
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  TF.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["tf-eye-wakes"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

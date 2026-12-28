@@ -1,0 +1,16 @@
+{
+  "id": "starter-vox-explainer-16x9",
+  "slug": "vox-explainer-16x9",
+  "title": "Vox Collage Explainer",
+  "file": "index.html",
+  "poster": "poster.jpg",
+  "duration": 38.3,
+  "posterAt": 3.2,
+  "audio": true,
+  "theme": "theme-style-vox-collage",
+  "bestFor": "Narrated YouTube explainers about history, money, science or politics. The sample runs 38 seconds and grows to 8 to 15 minutes by adding scenes.",
+  "desc": "Seven scenes in three chapters on newsprint: a sliced portrait, a cut-out, a dot map, a chart, a newspaper clipping, a year ruler and an end card, with paper-tear chapter changes, music and sound effects. Write the lines in one CONFIG block and add your own voiceover.",
+  "ask": "ask me for my topic, the script or main points, my sources and any pictures or voice recording, and put them in CONFIG. Every quote, clipping and portrait in it now is made up, so leave none of them in. Time each scene to its spoken line",
+  "palette": ["#f1ebe1", "#17150f", "#1b4fd8", "#f4c430", "#cf2338", "#fbf8f1"],
+  "tags": ["explainer", "youtube", "long-form", "documentary", "history", "collage", "voiceover", "chapters", "16:9", "film", "starter", "music", "sound"]
+}

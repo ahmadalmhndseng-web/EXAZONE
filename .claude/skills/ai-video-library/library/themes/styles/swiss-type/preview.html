@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Swiss Type: 22s Theme Showcase</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div id="stage" class="sw-stage" data-composition-id="swiss-type-preview" data-start="0" data-duration="22.0" data-fps="60" data-width="1080" data-height="1920">
+  <audio src="../../../music/warm-nu-disco-house.mp3" data-start="0" data-duration="22" data-media-start="0.14" data-volume="0.5"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="sw-kit.js"></script>
+<script>
+(function () {
+  // Hard cuts, all on a half-second. The ground changes at almost every cut.
+  const END = 22, SCENES = [
+    { fn: "slam", at: 0, cfg: { top: "Say", bottom: "less.", note: "It is easier to read<br>and harder to skip.", second: .42, shrink: 1.35 } },
+    { fn: "weight", at: 2.5, cfg: { words: [{ t: "Make", at: .12 }, { t: "one", at: .5 }, { t: "word", at: .88 }, { t: "heavy", at: 1.3 }] } },
+    { fn: "flood", at: 5, cfg: { lines: ["One idea", "per scene"], next: "Cut" } },
+    { fn: "cut", at: 8, cfg: { text: "We are really very excited to finally be able to tell you all that *the *new *app *is *here", unit: "words", result: ["The new", "app is", "here"], start: .5 } },
+    { fn: "versus", at: 12, cfg: { a: "More", b: "Less", notes: ["1 typeface", "1 colour", "1 idea"], push: .9 } },
+    { fn: "rows", at: 15, cfg: { items: [{ t: "One big|word", at: -.1 }, { t: "Two fonts|at most", at: .75 }, { t: "Leave|space", at: 1.5 }] } },
+    { fn: "follow", at: 18.5, cfg: { word: "Follow", by: "@yourname", note: ["One design", "tip a day"], press: 2 } },
+  ];
+  const stage = document.getElementById("stage"), tl = gsap.timeline({ paused: true });
+  SCENES.forEach((s, i) => {
+    const d = SW.el(stage, "", `z-index:${i}`);
+    SW.scene[s.fn](d, tl, s.at, s.cfg);
+    // opacity, not visibility: pieces inside a scene switch their own visibility on
+    tl.set(d, { opacity: i ? 0 : 1 }, 0);
+    if (i) tl.set(d, { opacity: 1 }, s.at);
+    tl.set(d, { opacity: 0 }, SCENES[i + 1] ? SCENES[i + 1].at : END + 1);
+  });
+
+  // sound: one per move, quiet under the music
+  const S = "../../../sfx/synth/", snd = (f, t, d, v) => { const a = document.createElement("audio"); a.src = S + f + ".mp3"; a.dataset.start = t; a.dataset.duration = d; a.dataset.volume = v; stage.appendChild(a); };
+  snd("whoosh", 0, .6, .22); snd("whoosh", .42, .6, .22); snd("whoosh", 1.45, .6, .2);
+  snd("glass-tap", 5.95, .4, .5); snd("whoosh-big", 6.2, 1, .3);
+  snd("count-ticks", 8.5, 1.4, .25); snd("whoosh", 12.95, .7, .3);
+  [15, 15.75, 16.5].forEach((t) => snd("whoosh", t, .5, .18));
+  snd("whoosh", 18.95, .7, .25); snd("glass-tap", 20.5, .4, .5);
+  tl.set({}, {}, END);
+  window.__timelines["swiss-type-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stickman: five topics, five looks</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: InterV; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="stickman-preview" data-start="0" data-duration="23.60" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <audio id="score" src="assets/score.mp3" data-start="0" data-duration="23.60" data-track-index="1" data-volume="1"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../animations/components/stickman/engine.js"></script>
+<script>
+PROP.pill = (c, o, t, L) => { c.font = `700 22px ${L.font}, Inter, sans-serif`; const w = c.measureText(o.text).width + 40; box(c, -w / 2, -58, w, 58, 12); words(c, L, o.text, 0, -28, 22, L.on(o)); };
+const falls = (at, x, text, k, color) => ({ is: 'pill', text, x, color, pop: false, from: at, up: `${at}:900 ${at + .45}:${k}`, rot: `${at}:${x % 2 ? 14 : -14} ${at + .45}:0`, sound: 'thud', size: 1.35 });
+// CONFIG: the whole scene. Change look (studio, paper, chalk, flat, clean), words, people, actions and props.
+// Every field is explained in https://github.com/Aaryan6/skills/blob/main/stickman/references/scene.md. Units: 720 x 1280, seconds.
+const CONFIG = {
+  colors: {},                  // e.g. { accent: '#2563eb', bg: '#ffffff' } on top of the look
+  fade: 0,
+  shots: [
+    { look: 'paper', len: 4.2, floor: 1000,
+      people: [{ id: 'me', x: 360, size: 1.9, wears: 'cap', do: [[0, 'wave'], [1, 'look', { at: [150, 700], feel: 'confused' }], [1.6, 'look', { at: [600, 640], feel: 'worried' }], [2.2, 'panic']] }],
+      props: [falls(.7, 131, 'EMAIL', 0), falls(1.25, 590, 'SLACK', 0, '#e2412b'), falls(1.7, 124, 'CALLS', 78, '#e2412b'), falls(2.05, 597, 'NEW TOOL', 78), falls(2.35, 133, 'REPORT', 156), falls(2.6, 586, 'MEETING', 156)],
+      camera: { shake: [[1.15, .5], [1.7, .5], [2.15, .6], [2.5, .7], [2.8, .8], [3.05, 1]] },
+      text: [{ text: 'Too much\n*at once*', y: 230, size: 70 }] },
+    { look: 'studio', len: 4.2, floor: 930, light: '0:.35 2.2:.4 2.7:1',
+      people: [{ id: 'me', x: 300, size: 1.8, wears: 'glasses', do: [[0, 'type'], [1.5, 'think', { dir: 'right' }], [2.5, 'idea']] }],
+      props: [{ is: 'chair', x: 288, size: 1.8 }, { is: 'desk', x: 494, size: 1.8, w: 160 }, { is: 'laptop', x: 455, up: 133, size: 1.8 }, { is: 'bubble', on: 'me', text: 'hmm', think: true, fs: 32, from: 1.6, to: 2.4 }, { is: 'bulb', on: 'me', size: 1.7, dy: -8, from: 2.6 }],
+      text: [{ text: 'One good idea', y: 230, size: 70 }] },
+    { look: 'flat', len: 4.4, floor: 980,
+      people: [...crowd({ n: 40, rows: 4, y0: 660, y1: 930, x0: -900, x1: 700, near: 1.35, far: .85, face: false, do: [[0, 'walk', { by: 620, speed: 120 }]] }), { id: 'me', x: 300, y: 1010, z: 9, size: 1.55, color: '#e23a24', do: [[0, 'walk', { to: 420 }], [.8, 'stand', { feel: 'confused' }], [1.4, 'search'], [2.4, 'walk', { to: -60, how: 'proud', speed: 250 }]] }],
+      text: [{ text: 'Go your\n*own way*', y: 230, size: 70 }] },
+    { look: 'chalk', len: 6.2, floor: 980, ground: [[470, 270]],
+      people: [{ id: 'me', x: 150, size: 1.45, do: [[0, 'carry', { to: 320 }], [1.5, 'throw', { dir: 'right' }], [2.4, 'walk', { to: 425 }], [2.95, 'climb', { up: 272, speed: 170 }], [4.6, 'walk', { to: 545 }], [5.3, 'cheer']] }],
+      props: [{ is: 'ladder', x: 425, h: 300 }, { is: 'star', size: 1.3, held: { by: 'me', hand: 'a', to: 1.92, throw: [370, 640], spin: 360, drop: 270 } }],
+      text: [{ text: 'Aim high,\n*then climb*', y: 230, size: 70 }] },
+    { look: 'clean', len: 4.6, floor: 980,
+      people: [{ id: 'a', x: 70, size: 1.6, wears: ['bun', 'dress:#2563eb'], do: [[0, 'walk', { to: 278 }], [1.2, 'highfive', { dir: 'right' }], [2.3, 'cheer']] }, { id: 'b', x: 442, size: 1.6, dir: 'left', wears: ['short', 'tie:#f59e0b'], do: [[0, 'wave', { dir: 'left' }], [1.2, 'highfive', { dir: 'left' }], [2.5, 'dance']] }],
+      props: [{ is: 'star', x: 360, y: 560, size: 1.8, from: 1.55 }, { is: 'heart', x: 180, y: 520, size: 1, from: 1.75 }, { is: 'heart', x: 545, y: 530, size: 1.1, from: 1.95 }],
+      text: [{ text: 'Do it *together*', y: 230, size: 70 }] }
+  ],
+};
+film(CONFIG);
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d");
+  let now = -1;
+  const draw = (t) => { now = t; render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0);
+  window.__timelines["stickman-preview"] = tl;
+  draw(0); document.fonts.load("700 40px InterV").then(() => draw(now));
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

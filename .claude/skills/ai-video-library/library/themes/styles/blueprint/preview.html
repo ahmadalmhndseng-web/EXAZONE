@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blueprint: 27s Theme Showcase</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="theme.css" />
+<style>
+  #rig { position: absolute; inset: 0; transform-origin: 540px 960px; }
+  #world { position: absolute; left: 0; top: 0; }
+  #paper { position: absolute; left: -100px; top: -100px; width: 3680px; height: 6120px; box-shadow: 0 60px 160px rgba(0, 0, 0, .6); }
+  #paper .bp-sheet { background-position: 100px 100px; }
+</style>
+</head>
+<body>
+<div id="stage" class="bp-stage" data-composition-id="blueprint-preview" data-start="0" data-duration="27.0" data-fps="60" data-width="1080" data-height="1920">
+  <div id="rig"><div id="world"><div id="paper"><div id="sheet"></div></div></div></div>
+  <audio src="../../../music/heist-groove.mp3" data-start="0" data-duration="27" data-volume="0.5"></audio>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="bp-kit.js"></script>
+<script src="bp-scenes.js"></script>
+<script>
+(function () {
+  // One large sheet, 3 cells wide and 3 high. The camera slides from cell to cell and pulls back at the end.
+  const STEP = [1200, 2000];
+  const SCENES = [
+    { fn: "hook", cell: [0, 0], at: 0, cfg: { title: { lines: [[{ t: "What's", now: 1 }, { t: "really", now: 1 }], ["inside", "an"], [{ t: "AI", y: 1 }, { t: "chip?", y: 1 }]] }, dim: "52 mm" } },
+    { fn: "explode", cell: [1, 0], at: 3.27, cfg: { fadeIn: false, title: { lines: [["Four", "layers"]] }, focus: 1, layers: [{ part: "lid", name: "Metal lid", note: "spreads the heat" }, { part: "core", name: "Processor", note: "does the maths" }, { part: "memory", name: "Memory", note: "feeds it numbers" }, { part: "board", name: "Base board", note: "carries signals" }] } },
+    { fn: "count", cell: [2, 0], at: 6.54, cfg: { count: 80, cols: 10, label: [["billion", "switches"]], legend: "1 square = 1 billion" } },
+    { fn: "detail", cell: [2, 1], at: 9.82, cfg: { title: { lines: [["Zoom", "in"], ["far", "enough"]] }, state: ["Switch is", "off", "on"], on: 2.1, dur: 4 } },
+    { fn: "route", cell: [1, 1], at: 13.64, cfg: { title: { lines: [["How", "it", "answers"]] }, loop: true, run: 1.05, hop: .28, stay: .28, stops: [{ icon: "chat", name: "You ask", note: "in plain words" }, { icon: "pieces", name: "It splits", note: "words into pieces" }, { icon: "layers", name: "It compares", note: "with learned patterns" }, { icon: "pick", name: "It picks", note: "the likely next word" }] } },
+    { fn: "compare", cell: [0, 1], at: 18.0, cfg: { title: { lines: [["Same", "size,"], ["more", "memory"]] }, a: { name: "Old chip", value: 24 }, b: { name: "New chip", value: 96 }, unit: "GB", per: 12, mark: "4x more" } },
+    { fn: "titleBlock", cell: [2, 2], at: 23.55, cfg: { title: ["Battery"], by: "@yourname", sheet: "1 of 5", cta: "Follow for sheet 2", underline: 720 } },
+  ];
+  const $ = (id) => document.getElementById(id), tl = gsap.timeline({ paused: true });
+  BP.sheet($("sheet"));
+  SCENES.forEach((s) => { const d = BP.el($("world"), "bp-scene", `left:${s.cell[0] * STEP[0]}px;top:${s.cell[1] * STEP[1]}px`); BP.scene[s.fn](d, tl, s.at, s.cfg); });
+  // the name of the whole drawing sits in the two free cells
+  const big = BP.el($("world"), "bp-scene", `left:0;top:${2 * STEP[1]}px;width:2280px`);
+  BP.el(big, "bp-title", "left:80px;top:300px;font-size:560px;line-height:.86", "Inside<br>an AI<br>chip");
+  const sv = BP.svg(big), ch = BP.chip(sv, 1840, 1080, 350);
+  sv.querySelectorAll("path").forEach((p) => p.setAttribute("stroke-dashoffset", 0));
+
+  // camera
+  const at = (c) => ({ x: -c[0] * STEP[0], y: -c[1] * STEP[1] });
+  const MOVE = .8;
+  tl.set("#world", { x: 0, y: 0 }, 0);
+  for (let i = 1; i < 6; i++) {
+    const t = SCENES[i].at - .42;
+    tl.to("#world", { ...at(SCENES[i].cell), duration: MOVE, ease: "expo.inOut" }, t);
+    tl.to("#rig", { scale: .84, duration: MOVE / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, t);
+  }
+  const back = 21.55;
+  tl.to("#world", { x: -1200, y: -2000, duration: 1.1, ease: "expo.inOut" }, back).to("#rig", { scale: .285, duration: 1.1, ease: "expo.inOut" }, back);
+  tl.to("#world", { ...at([2, 2]), duration: .95, ease: "expo.inOut" }, 23.1).to("#rig", { scale: 1, duration: .95, ease: "expo.inOut" }, 23.1);
+
+  // sound: only on moves and marks
+  const S = "../../../sfx/synth/", snd = (f, t, d, v) => { const a = document.createElement("audio"); a.src = S + f + ".mp3"; a.dataset.start = t; a.dataset.duration = d; a.dataset.volume = v; $("stage").appendChild(a); };
+  snd("marker", .15, .6, .3); SCENES.slice(1, 6).forEach((s) => snd("whoosh", s.at - .35, .8, .22));
+  snd("count-ticks", 6.9, 1.5, .25); snd("marker", 10.3, .4, .35); snd("glass-tap", 11.92, .4, .5); snd("marker", 20.0, .6, .35); snd("whoosh-big", 21.6, 1.2, .3); snd("whoosh", 23.2, .8, .22); snd("marker", 24.8, .7, .35);
+  tl.set({}, {}, 27);
+  window.__timelines["blueprint-preview"] = tl;
+})();
+</script>
+<script src="../../../animations/embed.js"></script>
+</body>
+</html>

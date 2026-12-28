@@ -1,0 +1,40 @@
+{
+  "id": "cap-lime-mint-pill",
+  "slug": "lime-mint-pill",
+  "title": "Mint-Cream Word-by-Word Pill Card",
+  "style": "pill-box",
+  "motion": "Muted upcoming words snap up into dark ink while starred keywords pop into an acid-lime badge",
+  "where": "speaker",
+  "theme": "theme-style-lime-tv",
+  "from": "Lime TV",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "duration": 3.4,
+  "posterAt": 2.95,
+  "palette": [
+    "#e2fae6",
+    "#0c0f07",
+    "#d3f528",
+    "#54695b"
+  ],
+  "fonts": [
+    "Poppins"
+  ],
+  "bestFor": "High-readability talking-head captions over bright or busy footage. Upcoming words stay muted inside a mint-cream card and snap dark as spoken, with keywords popping in an olive-and-lime badge.",
+  "desc": "Centered mint-cream rounded caption card where upcoming words wait muted, spoken words snap up 9px into olive-black ink, and starred keywords pop into a dark badge with acid-lime text.",
+  "tags": [
+    "captions",
+    "pill-box",
+    "mint",
+    "lime",
+    "word-by-word",
+    "karaoke",
+    "poppins",
+    "talking-head",
+    "lime-tv"
+  ],
+  "file": "caption.html",
+  "poster": "poster.jpg"
+}

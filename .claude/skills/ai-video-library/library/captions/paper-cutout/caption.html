@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Scissor-Cut Paper Words with Stop-Motion Jitter</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "Bowlby"; src: url("../../assets/fonts/bowlby-one.woff2"); font-weight: 400; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e6ae2e; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #e6ae2e; }
+.grain { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .16; mix-blend-mode: multiply; }
+#cut { position: absolute; inset: 0; filter: drop-shadow(10px 20px 0 rgba(70,42,0,.28)); }
+.layer { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font: 400 200px/.87 "Bowlby", sans-serif; letter-spacing: -.02em; }
+.layer .ln { display: block; white-space: nowrap; }
+.layer .w { display: inline-block; opacity: 0; }
+.layer .c { display: inline-block; }
+.back { color: #1d1a17; }
+.front { color: #f5ead0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="paper-cutout" data-start="0" data-duration="3.2" data-fps="60" data-width="1080" data-height="1920">
+  <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+  <div class="grain"></div>
+  <div id="cut"><div class="layer back" id="back"></div><div class="layer front" id="front"></div></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.2,
+    paper: "#1d1a17",                                   // colour of the cut-out
+    fps: 8,                                             // how often the paper twitches
+    lines: [                                            // text, when spoken, size
+      { t: "Done", at: 0.05, size: 236 },
+      { t: "beats", at: 0.42, size: 206 },
+      { t: "perfect", at: 0.8, size: 204 },
+    ],
+  };
+  // Three slightly different paper edges to flip between. edge = the letters swollen into one shape (blur, then a hard cut), ink = a rough print.
+  document.getElementById("defs").innerHTML = [3, 8, 15].map((s, i) =>
+    `<filter id="edge${i}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="25"/><feComponentTransfer result="shape"><feFuncA type="linear" slope="60" intercept="-1"/></feComponentTransfer><feFlood flood-color="${CONFIG.paper}"/><feComposite in2="shape" operator="in" result="fat"/><feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="2" seed="${s}"/><feDisplacementMap in="fat" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>` +
+    `<filter id="ink${i}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="${s}"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>`).join("");
+  let seed = 11;
+  const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  const markup = CONFIG.lines.map((l, i) => {
+    const chars = [...l.t].map((c) => `<span class="c" style="transform:translateY(${(r() * 9).toFixed(1)}px) rotate(${(r() * 4.5).toFixed(1)}deg) scale(${(1 + r() * .06).toFixed(3)})">${c}</span>`).join("");
+    return `<span class="ln" style="font-size:${l.size}px"><span class="w w${i}">${chars}</span></span>`;
+  }).join("");
+  document.getElementById("back").innerHTML = markup;
+  document.getElementById("front").innerHTML = markup;
+
+  const tl = gsap.timeline({ paused: true });
+  CONFIG.lines.forEach((l, i) => {
+    tl.set(".w" + i, { opacity: 1 }, l.at);
+    tl.fromTo(".w" + i, { scale: 1.5, rotation: i % 2 ? 9 : -9 }, { scale: 1, rotation: i % 2 ? 1.5 : -2, duration: .2, ease: "steps(3)" }, l.at);
+  });
+  for (let k = 0; k < CONFIG.duration * CONFIG.fps; k++) {
+    const at = k / CONFIG.fps;
+    tl.set("#back", { filter: `url(#edge${k % 3})` }, at);
+    tl.set("#front", { filter: `url(#ink${k % 3})` }, at);
+    tl.set("#cut", { rotation: [-3, -2.4, -3.4, -2.7][k % 4], x: [0, 3, -2, 1][k % 4], y: [0, -2, 2, 1][k % 4] }, at);
+  }
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["paper-cutout"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

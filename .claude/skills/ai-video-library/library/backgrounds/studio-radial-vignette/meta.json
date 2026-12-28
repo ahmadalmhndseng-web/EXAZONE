@@ -1,0 +1,30 @@
+{
+  "id": "bg-studio-radial-vignette",
+  "slug": "studio-radial-vignette",
+  "title": "Studio Radial Vignette",
+  "channels": [
+    "all"
+  ],
+  "status": "approved",
+  "kind": "static",
+  "aspect": "9:16 (responsive)",
+  "bestFor": "High-contrast white cyclorama beats, bold black kinetic typography, floating 3D props, and sharp dark-to-light reel transitions",
+  "desc": "Soft bright white studio cyclorama (#F5F5F5 core) rolling off smoothly into a deep neutral vignette (#5E5E5E corners) with subtle SVG optical film grain.",
+  "palette": [
+    "#f5f5f5",
+    "#dcdcdc",
+    "#9a9a9a",
+    "#5e5e5e"
+  ],
+  "file": "bg.html",
+  "poster": "poster.jpg",
+  "tags": [
+    "light",
+    "white",
+    "vignette",
+    "studio",
+    "minimal",
+    "contrast",
+    "svg-grain"
+  ]
+}

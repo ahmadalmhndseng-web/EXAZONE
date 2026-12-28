@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Small Words Scattered on an Even Grid</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #2a231c; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #2a231c; }
+.photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#room { filter: blur(10px) brightness(.62) contrast(1.08) sepia(.18); transform: scale(1.14); }
+#who { filter: brightness(.8) contrast(1.06) sepia(.12); transform-origin: 540px 798px; }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(28,20,12,.34), rgba(28,20,12,.05) 60%, rgba(28,20,12,.4)); }
+.grain { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .2; mix-blend-mode: overlay; }
+#grid { position: absolute; left: 84px; right: 84px; top: 214px; height: 780px; display: flex; flex-direction: column; justify-content: space-between; }
+.row { display: flex; justify-content: space-between; font: 640 46px/1 "InterV", sans-serif; letter-spacing: .01em; text-transform: uppercase; color: #f7f3ea; }
+.row span { opacity: 0; text-shadow: 0 2px 14px rgba(20,12,4,.5); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="spaced-word-grid" data-start="0" data-duration="3.8" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="room" src="../../themes/styles/editorial-grid/assets/presenter-c-room.webp" alt="" />
+  <img class="photo" id="who" src="../../themes/styles/editorial-grid/assets/presenter-c.webp" alt="" />
+  <div class="shade"></div>
+  <div class="grain"></div>
+  <div id="grid"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.8,
+    rest: .72,                                          // how bright a word stays after the next one arrives
+    rows: [                                             // one row per line, two to four words, [text, when spoken]
+      [["nobody", 0.05], ["tells", 0.4], ["you", 0.62]],
+      [["how", 0.84], ["quiet", 1.04]],
+      [["the", 1.36], ["first", 1.5], ["year", 1.76]],
+      [["is", 2.02], ["going", 2.18]],
+      [["to", 2.42], ["feel", 2.62]],
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#who", { y: 262, scale: 1.16 }, { y: 250, scale: 1.2, duration: CONFIG.duration, ease: "none" }, 0);
+  const all = [];
+  CONFIG.rows.forEach((r) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    r.forEach(([t, at]) => { const s = document.createElement("span"); s.textContent = t; row.appendChild(s); all.push({ s, at }); });
+    document.getElementById("grid").appendChild(row);
+  });
+  all.forEach(({ s, at }, i) => {
+    tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: .3, ease: "power2.out" }, at);
+    if (all[i + 1]) tl.to(s, { opacity: CONFIG.rest, duration: .4, ease: "none" }, Math.max(all[i + 1].at, at + .3));
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["spaced-word-grid"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

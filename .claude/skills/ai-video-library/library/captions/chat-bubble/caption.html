@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Message Bubble That Grows as You Speak</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #15141f; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #15141f; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: brightness(.9) contrast(1.04); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(15,14,24,0) 50%, rgba(15,14,24,.5) 78%, rgba(15,14,24,.62)); }
+
+.row { position: absolute; left: 96px; right: 130px; top: 1330px; display: flex; }
+.row.me { justify-content: flex-end; }
+.bub { position: relative; height: 128px; width: 180px; opacity: 0; filter: drop-shadow(0 16px 26px rgba(10,8,30,.32)); transform-origin: 0 100%; }
+.me .bub { transform-origin: 100% 100%; }
+.skin { position: absolute; inset: 0; border-radius: 58px; overflow: hidden; background: #fff; color: #15141f; }
+.me .skin { background: #5a54f4; color: #fff; }
+.tail { position: absolute; left: -12px; bottom: 0; width: 46px; height: 46px; fill: #fff; }
+.me .tail { left: auto; right: -12px; transform: scaleX(-1); fill: #5a54f4; }
+.txt { position: absolute; left: 50px; top: 0; font: 640 66px/124px "InterV", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+.txt span { display: inline-block; margin-right: .24em; opacity: 0; }
+.dots { position: absolute; left: 47px; top: 53px; display: flex; gap: 12px; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; background: currentColor; opacity: .4; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="chat-bubble" data-start="0" data-duration="3.6" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="bg" src="../../themes/styles/tracking-desk/assets/presenter-b-full.webp" alt="" />
+  <div class="shade"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.6,
+    // me = true for the speaker's own bubble · at = when the typing dots appear · words = [text, when spoken]
+    bubbles: [
+      { me: false, at: 0.02, words: [["wait,", 0.42], ["you", 0.66], ["posted", 0.8], ["it?", 1.12]] },
+      { me: true, at: 1.55, words: [["before", 1.9], ["it", 2.2], ["was", 2.34], ["ready.", 2.52]] },
+    ],
+  };
+  const PAD = 50, STEP = 156;
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.02 }, { scale: 1.06, duration: CONFIG.duration, ease: "none" }, 0);
+  const rows = [];
+  CONFIG.bubbles.forEach((b) => {
+    const row = document.createElement("div");
+    row.className = "row" + (b.me ? " me" : "");
+    row.innerHTML = `<div class="bub"><svg class="tail" viewBox="0 0 46 46"><path d="M14 0 C14 24 10 38 0 45 C18 47 34 42 46 30 Z"/></svg>` +
+      `<div class="skin"><div class="dots"><i></i><i></i><i></i></div><div class="txt">${b.words.map(([t]) => `<span>${t}</span>`).join("")}</div></div></div>`;
+    document.getElementById("caps").appendChild(row);
+    const bub = row.querySelector(".bub"), sp = row.querySelectorAll(".txt span");
+    rows.forEach((r, k) => tl.to(r, { y: -STEP * (rows.length - k), duration: .34, ease: "power4.out" }, b.at));
+    rows.push(row);
+    tl.fromTo(bub, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .28, ease: "back.out(1.7)" }, b.at);
+    row.querySelectorAll(".dots i").forEach((d, k) =>
+      tl.fromTo(d, { y: 0 }, { y: -13, duration: .1, ease: "sine.inOut", yoyo: true, repeat: 1 }, b.at + .1 + k * .06));
+    tl.to(row.querySelector(".dots"), { opacity: 0, duration: .06 }, b.words[0][1] - .05);
+    b.words.forEach(([, at], k) => {
+      const s = sp[k];
+      const ar = window.arabicText && arabicText.test(row.textContent), first = sp[0];   // Arabic grows from the right (not in the original library)
+      if (ar && !k) { const x = row.querySelector(".txt"); x.style.left = "auto"; x.style.right = PAD + "px"; }
+      tl.to(bub, { width: () => PAD * 2 + (ar ? first.offsetLeft + first.offsetWidth - s.offsetLeft : s.offsetLeft + s.offsetWidth), duration: .2, ease: "power4.out" }, at - .04);
+      tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .18, ease: "power3.out" }, at);
+    });
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["chat-bubble"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Match Cut: Two halves of one circle</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/match-cut/theme.css" />
+</head>
+<body>
+<div id="stage" class="mc-stage" data-composition-id="mc-half-and-half" data-start="0" data-duration="3.8" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/match-cut/match-cut.js"></script>
+<script>
+(function () {
+  /* One half changes at a time. Repeat a photo on its side in the next shot and it keeps moving through the cut.
+     f = frames on screen at 30 per second. Swap the photos for your own: 1080x1920, the round thing at 540,860 with radius 400
+     (assets/round-photos has 88 of them, themes/styles/match-cut/tools/align.py makes more). */
+  const CONFIG = {
+    shots: [
+      { f: 9, p: "../../../assets/round-photos/sunflower.webp" },
+      { f: 7, l: "../../../assets/round-photos/sunflower.webp", r: "../../../assets/round-photos/sun-bronze.webp" },
+      { f: 7, l: "../../../assets/round-photos/sea-anemone.webp", r: "../../../assets/round-photos/sun-bronze.webp" },
+      { f: 7, l: "../../../assets/round-photos/sea-anemone.webp", r: "../../../assets/round-photos/helix-nebula-pale.webp" },
+      { f: 7, l: "../../../assets/round-photos/iris-green-gold.webp", r: "../../../assets/round-photos/helix-nebula-pale.webp" },
+      { f: 7, l: "../../../assets/round-photos/iris-green-gold.webp", r: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 7, l: "../../../assets/round-photos/red-sea-urchin.webp", r: "../../../assets/round-photos/ring-nebula.webp" },
+      { f: 7, l: "../../../assets/round-photos/red-sea-urchin.webp", r: "../../../assets/round-photos/supernova-violet.webp" },
+      { f: 7, l: "../../../assets/round-photos/coffered-dome.webp", r: "../../../assets/round-photos/supernova-violet.webp" },
+      { f: 7, l: "../../../assets/round-photos/coffered-dome.webp", r: "../../../assets/round-photos/black-hole.webp" },
+      { f: 7, l: "../../../assets/round-photos/orange-gazania.webp", r: "../../../assets/round-photos/black-hole.webp" },
+      { f: 7, l: "../../../assets/round-photos/orange-gazania.webp", r: "../../../assets/round-photos/sun-gold.webp" },
+      { f: 7, l: "../../../assets/round-photos/spiral-stairs.webp", r: "../../../assets/round-photos/sun-gold.webp" },
+      { f: 7, l: "../../../assets/round-photos/spiral-stairs.webp", r: "../../../assets/round-photos/galaxy-whirlpool-red.webp" },
+      { f: 7, l: "../../../assets/round-photos/snowflake-plates.webp", r: "../../../assets/round-photos/galaxy-whirlpool-red.webp" },
+      { f: 7, l: "../../../assets/round-photos/snowflake-plates.webp", r: "../../../assets/round-photos/galaxy-soft-spiral.webp" },
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  MC.mount(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["mc-half-and-half"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

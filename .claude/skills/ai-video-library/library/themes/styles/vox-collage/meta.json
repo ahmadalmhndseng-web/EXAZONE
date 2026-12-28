@@ -1,0 +1,22 @@
+{
+  "id": "theme-style-vox-collage",
+  "group": "styles",
+  "slug": "vox-collage",
+  "title": "Vox Collage",
+  "channels": ["all"],
+  "status": "approved",
+  "default": false,
+  "width": 1920,
+  "height": 1080,
+  "aspect": "16:9",
+  "added": "2026-12-28 00:00",
+  "bestFor": "YouTube explainers of 5 to 15 minutes about history, money, science, politics or design, where a voice carries the story and the screen shows documents, maps, charts and archive footage. 16:9 only",
+  "desc": "An editorial collage look for long-form video. Grainy newsprint, dashed layout guides with cobalt anchor squares, halftone cut-outs with a scissor-cut colour edge, and a sharp strip of colour footage cutting across them. Eleven scenes and a composer that builds a whole video from one CONFIG.",
+  "palette": ["#f1ebe1", "#17150f", "#1b4fd8", "#f4c430", "#cf2338", "#fbf8f1"],
+  "how": "Copy starters/vox-explainer-16x9 and edit its CONFIG, or link theme.css, theme.js and beats.js and call any VX.beat scene.",
+  "spec": "themes/styles/vox-collage/THEME.md",
+  "preview": "themes/styles/vox-collage/preview.html",
+  "sample": "starters/vox-explainer-16x9/index.html",
+  "previews": [],
+  "tags": ["16:9", "long-form", "youtube", "explainer", "documentary", "editorial", "collage", "halftone", "newsprint", "paper", "cobalt", "yellow", "grid", "torn-paper", "charts", "maps", "faceless"]
+}

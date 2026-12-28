@@ -1,0 +1,65 @@
+/* Vox Collage: 16:9 editorial explainer look. Newsprint paper, dashed layout guides, halftone cut-outs with a scissor-cut
+   colour outline, one strip of full-colour footage, condensed caps and tiny monospace notes. 1920x1080 stage. */
+@font-face { font-family: "VxDisplay"; src: url("../../../assets/fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "VxMono"; src: url("../../../assets/fonts/JetBrainsMono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "VxSerif"; src: url("../../../assets/fonts/libre-caslon-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "VxBody"; src: url("../../../assets/fonts/playfair-display-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+:root {
+  --vx-paper: #f1ebe1;      /* newsprint ground */
+  --vx-sheet: #fbf8f1;      /* lighter stock: clippings, cards, torn rims */
+  --vx-ink: #17150f;        /* type, rules, halftone black */
+  --vx-soft: #5b554a;       /* secondary notes, never under 24px */
+  --vx-cobalt: #1b4fd8;     /* the headline and the anchor squares */
+  --vx-yellow: #f4c430;     /* highlighter, warm outline. Never a text colour on paper */
+  --vx-crimson: #cf2338;    /* the problem, the exception, the correction */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+.vx-stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--vx-paper); color: var(--vx-ink); }
+.vx-scene, .vx-world, .vx-abs, .vx-full { position: absolute; }
+.vx-scene, .vx-world, .vx-full { inset: 0; }
+.vx-scene { overflow: hidden; }
+.vx-scene.paper { background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(92,74,44,.12) 100%) 0 0 / 1920px 1080px, var(--vx-paper) url("assets/paper.webp") 0 0 / 1920px 1080px; }
+.vx-scene.paper.flat { background-image: none, url("assets/paper.webp"); }
+.vx-defs { position: absolute; width: 0; height: 0; }
+
+/* guides: 1 dash rhythm for the whole theme */
+.vx-guide { position: absolute; opacity: .78; }
+.vx-guide.v { top: 0; width: 2px; height: 1080px; background: repeating-linear-gradient(180deg, var(--vx-ink) 0 12px, transparent 12px 20px); }
+.vx-guide.h { left: 0; height: 2px; width: 1920px; background: repeating-linear-gradient(90deg, var(--vx-ink) 0 12px, transparent 12px 20px); }
+.vx-guide.faint { opacity: .26; }
+.vx-guide.light { filter: invert(1); }
+.vx-anchor { position: absolute; width: 16px; height: 16px; margin: -7px 0 0 -7px; background: var(--vx-cobalt); }
+
+/* type */
+.vx-type { position: absolute; overflow: hidden; white-space: pre; font: 400 100px/1.505 "VxDisplay", Impact, sans-serif; color: var(--vx-cobalt); }
+.vx-type > span { display: inline-block; }
+.vx-meta { position: absolute; white-space: pre; font: 500 28px/1.4 "VxMono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--vx-ink); }
+.vx-meta.free { letter-spacing: 0; text-transform: none; }
+.vx-serif { font-family: "VxSerif", Georgia, serif; font-weight: 700; }
+.vx-tag { position: absolute; white-space: pre; background: var(--vx-ink); color: var(--vx-sheet); font: 500 26px/1 "VxMono", monospace; letter-spacing: .05em; text-transform: uppercase; padding: 13px 18px 14px; }
+.vx-tag.cobalt { background: var(--vx-cobalt); }
+.vx-tag.crimson { background: var(--vx-crimson); }
+.vx-tag.yellow { background: var(--vx-yellow); color: var(--vx-ink); }
+
+/* highlighter: a rough bar under the words, multiplied into the paper */
+.vx-mark { position: relative; display: inline-block; }
+.vx-mark > i { position: absolute; left: -.16em; right: -.16em; top: .12em; bottom: .02em; background: var(--vx-yellow); mix-blend-mode: multiply; transform-origin: 0 50%;
+  clip-path: polygon(0 14%, 7% 4%, 22% 9%, 41% 2%, 63% 7%, 82% 1%, 99% 8%, 100% 31%, 98.6% 52%, 99.8% 78%, 98% 95%, 77% 91%, 55% 98%, 34% 93%, 15% 100%, 1% 94%, .8% 66%, 1.4% 40%); }
+.vx-mark > b { position: relative; font-weight: inherit; }
+
+/* pictures */
+.vx-cut { position: absolute; }
+.vx-cut .edge, .vx-cut .main { display: block; width: 100%; }
+.vx-cut .edge { position: absolute; left: 0; top: 0; }
+.vx-cut .main { position: relative; }
+.vx-photo { position: absolute; overflow: hidden; background: #26221b; }
+.vx-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vx-dots { position: absolute; background-image: radial-gradient(circle, currentColor 0 34%, transparent 37%); background-size: 20px 20px; }
+.vx-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.vx-scrap { position: absolute; }
+.vx-scrap > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.vx-scrap > .in { position: absolute; inset: 0; }
+
+/* printed-ink wear, over everything. It is paper coloured, so it only shows on ink and pictures */
+.vx-wear { position: absolute; inset: -256px; background: url("assets/wear.webp"); opacity: .4; pointer-events: none; }

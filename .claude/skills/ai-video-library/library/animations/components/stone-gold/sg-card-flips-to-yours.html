@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stone &amp; Gold: The card turns over: yours</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/stone-gold/theme.css" />
+</head>
+<body>
+<div id="stage" class="sg-stage" data-composition-id="sg-card-flips-to-yours" data-start="0" data-duration="3.0" data-fps="30" data-width="1080" data-height="1920">
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/stone-gold/assets/frames/flip.js"></script>
+<script src="../../../themes/styles/stone-gold/stone-gold.js"></script>
+<script>
+(function () {
+  /* Change the words and the seconds they are spoken. The shot itself is finished 3D: to change what is carved or printed on the objects, render it again with themes/styles/stone-gold/template/three. All options are at the top of stone-gold.js. */
+  const CONFIG = {
+    duration: 3.0,
+    shots: [
+      {"t": 0, "seq": "flip"},
+    ],
+    words: [
+      {"at": 0.95, "top": 330, "rows": [[["take the", "g", 1.05]], [["seat", "sy", 1.2]]]},
+      {"at": 1.6, "top": 1600, "rows": [[["link in bio", "i", 1.65]]]}
+    ],
+  };
+  const tl = gsap.timeline({ paused: true });
+  SG.run(document.getElementById("stage"), tl, CONFIG);
+  window.__timelines["sg-card-flips-to-yours"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

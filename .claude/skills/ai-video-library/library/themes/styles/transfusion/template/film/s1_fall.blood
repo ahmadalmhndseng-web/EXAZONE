@@ -1,0 +1,93 @@
+/// 0 to 4 s. A drop falls, bursts into cells, and the cells spell BLOOD.
+namespace bloodshot.transfusion
+
+priv const HIT: f32 = 1.0
+
+priv fn drop_base(t: f32) -> f32 {
+    if t < 0.62 { 1.22 - 0.10 * t } else {
+        let u = ui.clamp01((t - 0.62) / (HIT - 0.62))
+        1.158 * (1.0 - u * u)
+    }
+}
+
+priv fn drop_pose(t: f32) -> bloodshot.Transform3D {
+    let sy = 1.0 + 0.035 * std.f32.sin(t * 9.0) + 0.20 * in_cubic(ui.clamp01((t - 0.62) / 0.38))
+    let s = 1.0 / std.f32.sqrt(sy)
+    sized(v(0.0, drop_base(t), 0.0), s, sy, s)
+}
+
+/// Fast out, then almost hanging in the air.
+priv fn burst_at(i: u64, d: f32) -> bloodshot.V3 {
+    let a = std.f32.TAU * rnd(i, 11)
+    let lean = 0.25 + 0.95 * rnd(i, 12)
+    let speed = 0.6 + 2.6 * rnd(i, 13)
+    let s = 1.05 * (1.0 - std.f32.exp(-4.6 * d)) + 0.16 * d
+    let flat = std.f32.sin(lean) * speed * s
+    v(flat * std.f32.cos(a), 0.18 + std.f32.cos(lean) * speed * s * 1.55 - 0.16 * d * d, flat * std.f32.sin(a) * 1.35)
+}
+
+priv fn seat(r: Film, i: u64) -> bloodshot.V3 {
+    let q = r.word[i]
+    v(q.x, q.y + 2.42, 0.045 * spread(i, 9))
+}
+
+/// Cell `i` at `t`: burst, then a curved flight to its seat in the word.
+priv fn swarm_pose(r: Film, i: u64, t: f32) -> bloodshot.Transform3D {
+    let d = std.num.max(t - HIT, 0.0)
+    let start = 1.86 + 0.30 * rnd(i, 14)
+    let u = in_out(part(t, start, 0.42))
+    let from = burst_at(i, d)
+    let to = seat(r, i)
+    let swing = std.f32.sin(u * 3.1415927) * 0.55
+    let at = from.lerp(to, u).add(v(swing * spread(i, 15), swing * spread(i, 16), swing * 0.9))
+    let big = 0.075 + 0.085 * rnd(i, 17)
+    let bump = 1.0 + 0.35 * std.f32.exp(-9.0 * std.num.max(t - start - 0.42, 0.0)) * u
+    cell_pose(i, at, mixf(big, 0.034, u) * bump, mixf(3.4 * d, 0.5 * t, u), mixf(2.4, 0.5, u))
+}
+
+priv fn fall_camera(t: f32) -> bloodshot.Camera3D {
+    let kick = 0.07 * std.f32.exp(-8.0 * std.num.max(t - HIT, 0.0)) * std.f32.sin(60.0 * (t - HIT)) * (if t > HIT { 1.0 } else { 0.0 })
+    let near = in_out(part(t, 1.85, 0.75))
+    let dive = in_cubic(part(t, 3.40, 0.60))
+    let z = mixf(pick(9.0, 7.2) - 0.35 * t, pick(7.6, 4.15) - pick(0.25, 0.10) * t, near) - pick(7.9, 5.6) * dive
+    let a = 0.24 * (1.0 - ui.clamp01(t / 2.4)) - 0.05 * near
+    let level = pick(2.42, 2.30)
+    let y = mixf(1.75, level, near)
+    aside(look(v(std.f32.sin(a) * z, y + kick, std.f32.cos(a) * z), v(0.0, mixf(pick(2.34, 1.86), level, near) + kick, -4.0 * dive), std.num.max(z, 0.4), 4.0), pick(0.0, -1.62) * (1.0 - in_out(part(t, 1.05, 1.2))))
+}
+
+priv fn wet_floor() -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: v(0.016, 0.006, 0.008), roughness: 0.14, clearcoat: 1.0, coat_roughness: 0.05, coat_ior: 1.6 }
+}
+
+priv fn fall(r: Film, mut stage: bloodshot.Stage, t: f32, words: bool) {
+    let dt = stage.shutter_s
+    roll(mut stage, framed(fall_camera(t), words), framed(fall_camera(t + dt), words), v(0.016, 0.006, 0.008))
+    if t < HIT {
+        put(mut stage, r.drop, drop_pose(t), drop_pose(std.num.min(t + dt, HIT)), bloodshot.Material3D {
+            albedo: v(0.55, 0.006, 0.018), roughness: 0.2, clearcoat: 1.0, coat_roughness: 0.03, coat_ior: 1.5
+        })
+    } else {
+        for i in 0..r.word.len() {
+            put(mut stage, r.cell, swarm_pose(r, i, t), swarm_pose(r, i, t + dt), flesh(rnd(i, 1)))
+        }
+    }
+    stage.scene3d.instance(r.floor, bloodshot.Transform3D {}, wet_floor())
+    let burst = 1.0 + 1.6 * (if t > HIT { std.f32.exp(-7.0 * (t - HIT)) } else { 0.0 })
+    let aim = v(0.0, 1.9, 0.0)
+    stage.scene3d.area_light(r.card, v(-4.4, 6.2, 4.2), aim, UP, 1.7, 4.4, v(230.0, 205.0, 190.0).mul(burst))
+    stage.scene3d.area_light(r.card, v(3.8, 3.2, -2.6), aim, UP, 1.0, 4.2, v(260.0, 28.0, 30.0))
+    stage.scene3d.area_light(r.card, v(3.6, 1.8, 5.0), aim, UP, 1.0, 2.6, v(46.0, 20.0, 18.0).lerp(v(210.0, 150.0, 136.0), in_out(part(t, 2.0, 0.6))))
+    if words {
+        if t < HIT {
+            say(r.press, mut stage, "A new", Line { x: pick(44.0, 72.0), y: pick(118.0, 216.0), align: 0.0, scale: pick(1.0, 1.25) })
+            say(r.press, mut stage, "programming", Line { x: pick(44.0, 72.0), y: pick(180.0, 293.0), align: 0.0, scale: pick(1.0, 1.25) })
+            say(r.press, mut stage, "language", Line { x: pick(44.0, 72.0), y: pick(242.0, 370.0), align: 0.0, scale: pick(1.0, 1.25) })
+        } else if t < 1.92 {
+            slam(r.press, mut stage, "just dropped.", Line { x: pick(270.0, 72.0), y: pick(214.0, 293.0), align: pick(0.5, 0.0), scale: pick(1.0, 1.25) }, t, HIT)
+        } else {
+            slam(r.press, mut stage, "by the team behind OpenCode", Line { y: pick(668.0, 476.0), alpha: 1.0 - part(t, 3.45, 0.15) }, t, 2.5)
+        }
+    }
+    grade(mut stage, 0.22)
+}

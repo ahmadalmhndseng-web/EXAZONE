@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Launch Editorial: 3D Storefront Behind Speaker + Whip Zoom</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<link rel="stylesheet" href="../../../themes/styles/launch-editorial/theme.css" />
+</head>
+<body>
+<div id="stage" class="le-stage" data-composition-id="le-3d-storefront-backdrop" data-start="0" data-duration="2.6" data-fps="30" data-width="1080" data-height="1920"></div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="../../../themes/styles/launch-editorial/le-kit.js"></script>
+<script>
+(function () {
+  // SWAP YOUR FOOTAGE: bg = empty room (or your wide shot), tightFg / wideFg = transparent cutouts of your speaker.
+  // Bare file names load from the theme's assets/ folder; any path with ./ ../ or / is used as is. For live video, put a <video class="le-plate"> in the same slot.
+  const CONFIG = {
+    duration: 2.6,
+    bg: "speaker-bg.jpg", tightFg: "speaker-tight-fg.png", wideFg: "speaker-fg.png", prop: "prop-box.png", logo: "amazon-logo-white.svg",
+    products: [
+      { img: "prod-speaker.png", title: ["Portable Bluetooth Speaker", "Mini IPX6 Waterproof Wireless", "24H Playtime, Deep Bass"], stars: 4, rating: "4.3 (87)", price: ["49", "99"] },
+      { img: "prod-bottle.png", title: ["Insulated Stainless Steel Water", "Bottle, 32 oz, Leakproof,", "Double Wall Vacuum Tumbler"], stars: 4, rating: "4.4 (26)", price: ["24", "99"] },
+      { img: "prod-charger.png", title: ["3-in-1 Wireless Charging Station,", "Fast Charger for iPhone, Apple", "Watch & AirPods"], stars: 4, rating: "4.2 (34)", price: ["29", "99"] },
+    ],
+    words: {
+      behind: [{ t: "the", x: 132, y: 403, s: 90, at: 0.05 }, { t: "day", x: 194, y: 543, s: 229, k: "flat", at: 0 }],
+      front: [{ t: "your", x: 747, y: 1206, s: 91.5, at: 0.31 }, { t: "product", x: 279, y: 1330, s: 180, k: "white", w: 700, at: 0.45 }],
+      wide: [{ t: "goes", x: 370, y: 1102, s: 89.500, at: 0.9 }, { t: "live", x: 376, y: 1273, s: 191, k: "gold", hl: 18, dim: 0.92, at: 0.97 }],
+    },
+  };
+
+  const tl = gsap.timeline({ paused: true });
+  LE.storefrontHook(document.getElementById("stage"), tl, 0, CONFIG);
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["le-3d-storefront-backdrop"] = tl;
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Stickman: the figures are drawn by engine.js; these are for words and panels around them. Pick one look and one accent. */
+@font-face { font-family: "StInter"; src: url("../../../assets/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+.st-stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "StInter", sans-serif; background: var(--st-bg); color: var(--st-ink); }
+.st-studio { --st-bg: #000; --st-ink: #f4f6f6; --st-accent: #f13526; }
+.st-paper { --st-bg: #f4efe6; --st-ink: #161616; --st-accent: #e2412b; }
+.st-chalk { --st-bg: #20302a; --st-ink: #f3f1e7; --st-accent: #ffcf4a; }
+.st-flat { --st-bg: #f7c52f; --st-ink: #161616; --st-accent: #e23a24; }
+.st-clean { --st-bg: #fff; --st-ink: #17181c; --st-accent: #2563eb; }
+.st-line { position: absolute; left: 90px; right: 90px; top: 285px; text-align: center; font-weight: 750; font-size: 105px; line-height: 1.16; letter-spacing: -.02em; }
+.st-line b { color: var(--st-accent); font-weight: inherit; }

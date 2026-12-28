@@ -1,0 +1,214 @@
+{
+  "pack": "Parchment Lime",
+  "theme": "theme-style-parchment-lime",
+  "channels": [
+    "all"
+  ],
+  "components": [
+    {
+      "slug": "pl-parchment-prop-card",
+      "title": "Cash Stack on Lime Disc + Pop-Out Speaker",
+      "file": "pl-parchment-prop-card.html",
+      "duration": 3.0,
+      "posterAt": 1.6,
+      "whenToUse": "Naming a thing (money, product, offer): the real object floats on the lime disc while the speaker breaks out of the top of a rounded card below.",
+      "tags": [
+        "prop",
+        "popout",
+        "lime",
+        "parchment",
+        "cash",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-offer-letter-counter",
+      "title": "Offer Letter Disc + Digit-by-Digit Amount",
+      "file": "pl-offer-letter-counter.html",
+      "duration": 2.8,
+      "posterAt": 1.7,
+      "whenToUse": "Salary, price or contract beat: the speaker window snaps shut onto the Offer Letter collage, then the amount fades in one digit at a time.",
+      "tags": [
+        "counter",
+        "salary",
+        "document",
+        "collage",
+        "digits",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-step-badge-frame",
+      "title": "Step Pill + Pop-Out Window",
+      "file": "pl-step-badge-frame.html",
+      "duration": 3.0,
+      "posterAt": 2.3,
+      "whenToUse": "Numbered sections: the bevelled lime Step pill lands above a rounded window while the speaker’s head breaks its top edge.",
+      "tags": [
+        "steps",
+        "badge",
+        "pill",
+        "popout",
+        "listicle",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-curved-node-connector",
+      "title": "Photo Card → Curved Line → Contact Avatar",
+      "file": "pl-curved-node-connector.html",
+      "duration": 3.0,
+      "posterAt": 2.3,
+      "whenToUse": "Who to ask or where to look: a photo card slides to the corner, a thick arc draws out of it and a contact photo grows at its end.",
+      "tags": [
+        "connector",
+        "diagram",
+        "avatar",
+        "path",
+        "zoom-blur",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-money-crown-fan",
+      "title": "Banknote Halo Behind Head + “pay”",
+      "file": "pl-money-crown-fan.html",
+      "duration": 3.0,
+      "posterAt": 1.75,
+      "whenToUse": "Pay, revenue or “show me the money” beat: banknotes sweep clockwise into a halo behind the speaker’s head as the hero word inverts over the shirt.",
+      "tags": [
+        "fan",
+        "money",
+        "behind-subject",
+        "halo",
+        "difference",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-brain-lightbulb-reveal",
+      "title": "Halftone Brain Split + Bulb Switch-On",
+      "file": "pl-brain-lightbulb-reveal.html",
+      "duration": 3.0,
+      "posterAt": 1.55,
+      "whenToUse": "Insight or “aha” cutaway: a halftone brain slices open with vertical motion blur, an unlit bulb is revealed and switches on with radiating ticks.",
+      "tags": [
+        "brain",
+        "idea",
+        "halftone",
+        "collage",
+        "metaphor",
+        "split",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-options-tile-grid",
+      "title": "Lime Disc + Four Popping Tiles",
+      "file": "pl-options-tile-grid.html",
+      "duration": 2.6,
+      "posterAt": 1.6,
+      "whenToUse": "Options, levers or a 4-part framework: thick white-rimmed blue tiles pop off the lime disc one by one, each landing with a 5% overshoot.",
+      "tags": [
+        "options",
+        "tiles",
+        "grid",
+        "lime",
+        "zoom-blur",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-lime-badge-pop",
+      "title": "Lime Badge Pop: Suited Avatar / Shrug",
+      "file": "pl-lime-badge-pop.html",
+      "duration": 3.0,
+      "posterAt": 0.95,
+      "whenToUse": "A person, role or reaction dropped over the speaker’s chest: the disc snaps open in 5 frames and the character grows from its base, or arrives arms wide and shrugs.",
+      "tags": [
+        "badge",
+        "avatar",
+        "emoji",
+        "reaction",
+        "lime",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-note-fan-swing",
+      "title": "Hand-Fan of ₹500 Notes Swings In",
+      "file": "pl-note-fan-swing.html",
+      "duration": 2.4,
+      "posterAt": 1.35,
+      "whenToUse": "Cash pay-off line: after the hero word, a stack of notes slides in from the left, flicks through and opens into a nine-note hand fan over the chest.",
+      "tags": [
+        "money",
+        "fan",
+        "cash",
+        "script",
+        "swing",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-headline-match-cut",
+      "title": "Headline Match-Cut Strip + Script Word",
+      "file": "pl-headline-match-cut.html",
+      "duration": 2.4,
+      "posterAt": 1.28,
+      "whenToUse": "Proof or “everyone is talking about it” beat: the speaker drops, newspaper lines flicker every 3 frames with the same word locked in place behind the head.",
+      "tags": [
+        "headline",
+        "newspaper",
+        "match-cut",
+        "split",
+        "script",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-light-leak-cut",
+      "title": "Film-Burn Light Leak to B-Roll",
+      "file": "pl-light-leak-cut.html",
+      "duration": 2.4,
+      "posterAt": 0.9,
+      "whenToUse": "Emotional turn (respect, dream, confidence): a warm film burn builds from the lamp, blows out to white and lands on a full-frame portrait.",
+      "tags": [
+        "transition",
+        "light-leak",
+        "film-burn",
+        "b-roll",
+        "difference",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "pl-zoom-blur-step",
+      "title": "Zoom-Blur Mirror Cut into Step 1",
+      "file": "pl-zoom-blur-step.html",
+      "duration": 2.4,
+      "posterAt": 0.62,
+      "whenToUse": "Hard chapter change: the old scene punches forward with radial blur, the new one snaps up from 46% inside a 3x3 mirror tile with the Step pill already on it.",
+      "tags": [
+        "transition",
+        "zoom-blur",
+        "mirror-tile",
+        "steps",
+        "pill",
+        "parchment-lime"
+      ],
+      "status": "approved"
+    }
+  ]
+}

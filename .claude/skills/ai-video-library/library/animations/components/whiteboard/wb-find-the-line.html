@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Whiteboard: One line of a document is highlighted and named</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+html, body { margin: 0; background: #e9eae5; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9eae5; }
+canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="wb-find-the-line" data-start="0" data-duration="5.8" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+<script src="../../../assets/vendor/gsap.min.js"></script>
+<script src="engine/hands.js"></script><script src="engine/core.js"></script><script src="engine/people.js"></script><script src="engine/things.js"></script><script src="engine/stage.js"></script>
+<!-- pictures the engine loads by itself, named here so that a copy of this file brings them along: "engine/assets/pen.webp" "engine/assets/red.webp" "engine/assets/blue.webp" "engine/assets/green.webp" "engine/assets/hl.webp" "engine/assets/metal.webp" "engine/assets/push.webp" "engine/assets/erase.webp" "engine/assets/board-stucco.jpg" "engine/assets/board-clean.jpg" "engine/assets/board-grid.jpg" -->
+<script>
+// CONFIG: words, drawings and times (seconds). *stars* = red. Drawings are names from engine/things.js (robot, phone, mail, clock ...).
+// board: "stucco", "clean" or "grid". pace: drawing speed. Longer texts need a smaller size and a longer length.
+const CONFIG = {
+  board: "stucco", length: 5.8,
+  title: "The fine print",
+  line: "renews by itself",
+  note: "*Set a reminder*",
+};
+
+film({ board: CONFIG.board, pace: CONFIG.pace || 1, end: 0 });
+scene("", [
+  write(CONFIG.title, { id: "title", at: [540, 340], size: 118, for: .9 }),
+  draw([["M0,0 L560,0 L700,140 L700,800 L0,800 Z", { fill: "white" }], "M560,0 L560,140 L700,140", ["M80,110 L450,110 M80,200 L480,200 M80,290 L620,290 M80,560 L620,560 M80,640 L590,640 M80,720 L400,720", { w: .7, color: "grey" }]],
+    { id: "page", at: [540, 890], size: 800, behind: true }),
+  write(CONFIG.line, { id: "line", at: [540, 912], size: 62, max: 600, behind: true, on: 2.05 }),
+  highlight("line"),
+  write(CONFIG.note, { id: "note", at: [540, 1470], size: 104 }),
+], { len: CONFIG.length });
+</script>
+<script>
+(function () {
+  const ctx = document.getElementById("c").getContext("2d"), LEN = CONFIG.length;
+  let now = 0, ready = false;
+  const draw = (t) => { now = t; if (ready) render(ctx, Math.min(DUR - 1 / FPS, t)); };
+  const clock = { get t() { return now; }, set t(v) { draw(v); } };   // a setter, so seeking always redraws
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(clock, { t: 0 }, { t: LEN, duration: LEN, ease: "none" }, 0);
+  window.__timelines["wb-find-the-line"] = tl;
+  load().then(() => { ready = true; draw(now); });
+})();
+</script>
+<script src="../../embed.js"></script>
+</body>
+</html>

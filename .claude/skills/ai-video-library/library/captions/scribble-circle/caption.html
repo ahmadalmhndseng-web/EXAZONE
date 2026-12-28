@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Hand-Drawn Circle Around the Key Word</title>
+<script>window.__timelines = window.__timelines || {};</script>
+<style>
+@font-face { font-family: "InterV"; src: url("../../assets/fonts/inter-latin-var.woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "ISerif"; src: url("../../assets/fonts/instrument-serif-italic.woff2"); font-weight: 400; font-style: italic; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1020; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; isolation: isolate; background: #0b1020; }
+.photo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: brightness(.82) contrast(1.06) saturate(.9); }
+.shade { position: absolute; inset: 0; background: linear-gradient(rgba(8,12,26,.18), rgba(8,12,26,0) 40%, rgba(8,12,26,.62) 72%, rgba(8,12,26,.8)); }
+
+.cap { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; color: #fff; opacity: 0; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.set { font: 760 104px/1 "InterV", sans-serif; letter-spacing: -.055em; }
+.w { display: inline-block; margin: 0 .11em; opacity: 0; }
+.key { position: relative; display: inline-block; margin-top: 12px; font: italic 400 236px/1 "ISerif", serif; letter-spacing: -.03em; }
+.key b { display: inline-block; font-weight: 400; padding: 0 .06em; opacity: 0; }
+.key svg { position: absolute; left: -21%; top: -4%; width: 142%; height: 124%; overflow: visible; }
+.key path { fill: none; stroke: var(--pen); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="scribble-circle" data-start="0" data-duration="3.4" data-fps="60" data-width="1080" data-height="1920">
+  <img class="photo" id="bg" src="../../themes/styles/teal-dusk/assets/presenter-c-full.webp" alt="" />
+  <div class="shade"></div>
+  <div id="caps"></div>
+</div>
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const CONFIG = {
+    duration: 3.4,
+    pen: "#ffe14d",
+    // set = small words [text, when spoken] · key = the circled word · circle = when the pen starts · out = when the line leaves
+    lines: [
+      { set: [["most", 0.05], ["advice", 0.22], ["is", 0.48]], key: ["noise", 0.68], circle: 0.86, out: 1.68 },
+      { set: [["this", 1.74], ["part", 1.94], ["is", 2.14]], key: ["signal", 2.34], circle: 2.52, out: 9 },
+    ],
+  };
+  const PATH = "M352 36 C300 2 118 -4 46 34 C-16 68 8 134 122 150 C236 166 392 150 396 86 C399 32 286 8 164 13 C104 16 66 28 34 50";
+  document.documentElement.style.setProperty("--pen", CONFIG.pen);
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", { scale: 1.02 }, { scale: 1.07, duration: CONFIG.duration, ease: "none" }, 0);
+
+  CONFIG.lines.forEach((l, i) => {
+    const el = document.createElement("div");
+    el.className = "cap";
+    el.innerHTML = `<div class="set">${l.set.map(([t]) => `<span class="w">${t}</span>`).join("")}</div>` +
+      `<div class="key"><b>${l.key[0]}</b><svg viewBox="0 0 400 160" preserveAspectRatio="none"><path pathLength="1" d="${PATH}"/></svg></div>`;
+    document.getElementById("caps").appendChild(el);
+    const pen = el.querySelector("path");
+    tl.set(el, { opacity: 1 }, i ? l.set[0][1] : 0);
+    el.querySelectorAll(".w").forEach((w, k) =>
+      tl.fromTo(w, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: .24, ease: "power4.out" }, l.set[k][1]));
+    tl.fromTo(el.querySelector("b"), { opacity: 0, y: 46, rotation: 4 }, { opacity: 1, y: 0, rotation: 0, duration: .34, ease: "expo.out" }, l.key[1]);
+    tl.set(pen, { opacity: 1 }, l.circle);
+    tl.fromTo(pen, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .52, ease: "power2.inOut" }, l.circle);
+    if (l.out < CONFIG.duration) tl.to(el, { opacity: 0, y: -26, duration: .1, ease: "power2.in" }, l.out - .08);
+  });
+
+  tl.set({}, {}, CONFIG.duration);
+  window.__timelines["scribble-circle"] = tl;
+})();
+</script>
+<script src="../../animations/embed.js"></script>
+</body>
+</html>

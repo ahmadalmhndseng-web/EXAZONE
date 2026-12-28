@@ -1,0 +1,41 @@
+{
+  "id": "theme-style-stickman",
+  "group": "styles",
+  "slug": "stickman",
+  "title": "Stickman",
+  "channels": [
+    "all"
+  ],
+  "status": "testing",
+  "default": false,
+  "bestFor": "Explaining or joking about any topic with stick figures who act it out: metaphors, comparisons, small stories, b-roll for a voiceover",
+  "desc": "Stick figures drawn in code act the idea out: they work, think, push, climb, talk, fall and celebrate, with faces, clothes and props. Five looks from black studio to paper line drawing, one accent colour, few words, large empty space.",
+  "palette": [
+    "#000000",
+    "#f4f6f6",
+    "#f4efe6",
+    "#e2412b",
+    "#f7c52f",
+    "#20302a",
+    "#2563eb"
+  ],
+  "how": "Edit the CONFIG scene in any component HTML, or install the stickman skill (github.com/Aaryan6/skills) and ask your agent for /stickman <topic>.",
+  "spec": "themes/styles/stickman/THEME.md",
+  "preview": "themes/styles/stickman/preview.html",
+  "sample": null,
+  "previews": [],
+  "tags": [
+    "stick figure",
+    "stickman",
+    "explainer",
+    "metaphor",
+    "faceless",
+    "canvas",
+    "drawn",
+    "whiteboard",
+    "chalk",
+    "paper",
+    "crowd",
+    "any topic"
+  ]
+}
