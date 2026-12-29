@@ -67,6 +67,11 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
         L = tl["layers"][-1]
         assert L["type"] == "poem" and L["scenes"] and set("السر المحتوى التصوير".split()) & {q["text"] for q in L["words"]}
         return
+    if styles()[name].get("directing") == "magazine":  # every word on its page; the last page is the end card
+        L = tl["layers"][-1]
+        assert L["type"] == "magazine" and {"person", "footage"} <= ids and L["pages"][-1]["show"] == "end" and L["pages"][0]["show"] == "person"
+        assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(" ".join(q["text"] for q in L["words"]).split())
+        return
     assert {"end-card", "person", "footage"} <= ids
     if styles()[name].get("directing") in ("collage", "brand_motion", "app_pop", "world", "halftone"):  # its scenes carry the words
         shown = " ".join(q["text"] for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world", "halftone") for q in x["words"]).split()

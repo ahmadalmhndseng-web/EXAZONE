@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -102,6 +102,10 @@ for 15 seconds at full size. Same file, style 20; all options at the top of `stu
 `poem` draws a film from nothing for a poem, a song or a story: sixteen places painted with light (an alley of old Baghdad and the same alley today, two neighbours' doors, an empty chair,
 the Tigris, the Ishtar gate, a city at night), few words that light up as they are said, the recording untouched. A place of your own is a piece of GLSL in the brief. About 7 minutes for 40 seconds
 at full size. Same file, style 21; all options at the top of `studio-core/mfs_core/poem_director.py`.
+
+`magazine` is one endless magazine: a camera slides without a cut over pages of paper, night and the brand's colour. Few words become sharp as they are said, thin ones and one huge one; on every page
+stands one thing: the speaker in black and white before a circle, a player that goes off like an old television, a frame that is crossed out, three pillars, or one of 32 solid things drawn in 3D in the
+brand's colour (heart, scale, price tag, clapper, lens, hook ..) that does its act on the word. A voice alone is enough. Same file, style 22; all options at the top of `studio-core/mfs_core/magazine_director.py`.
 
 ## Learn from a reference
 

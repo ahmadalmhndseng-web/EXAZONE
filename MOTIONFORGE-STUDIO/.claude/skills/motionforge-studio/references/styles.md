@@ -1,4 +1,4 @@
-# The 21 styles
+# The 22 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -23,8 +23,9 @@
 | 19 | `halftone` | إعلان وكالة | one speaker who sells: shops, offers with a price, courses, agencies, clinics; sizes or products read out, an address; one or two brand colours; a dull or untidy room, since only the person is kept | no speaker, several people, the place itself must be seen, a tight close-up whose arms are cut off on both sides |
 | 20 | `app3d` | إعلان تطبيق 3D | a real 3D film without a face, for apps, delivery, shops, restaurants, launches; from a voice of 12 to 15 seconds or from music alone; one brand colour | no app or no goods to put on a phone, long or calm explanations, the speaker or the place must be seen |
 | 21 | `poem` | قصيدة مرسومة | a poem, a song, a tale or a feeling, drawn from nothing: old Baghdad and today, the Tigris, Babylon, a home; from a recording that already has its music or a bare voice of 15 to 60 seconds; an institution, a national day, a memory | an offer or a product to sell, a speaker who must be seen, facts and numbers |
+| 22 | `magazine` | مجلة متحركة | one speaker or a voice alone who explains one idea and wants to look expensive: marketing and content advice, agencies, clinics, courses, services, shops; a question that is answered, "three things", a promise; 15 to 40 seconds, one brand colour | several people, the place must be seen, long lists of prices, poems |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -434,3 +435,55 @@ through simple solids), `river.glsl` for layers of drawn silhouettes with water,
 * One light that explains the picture, one thing that moves, one thing that happens at `V.y` (the cue). Colours are light: 0.02 to 0.3 for shade, about 1 for a lit wall, 3 and more for lamps, which then glow by themselves.
 * Leave a calm, darker field for the words. Look at it at five moments before the whole film: `mfs preview` is not needed for that, `poem.frame(layer, second, (1080, 1920), 0.4)` gives one picture.
 * A place that turned out well and is useful to others: move its code to `shared-assets/scenes/name.glsl` and give it a function and a row in `SCENES_`.
+
+# Style 22, `magazine`, in full
+
+One endless magazine. A camera slides over it without a cut, left, down, up, always with real blur, and every page has another ground (paper, night, the brand's colour). A page holds a few words: thin ones, and
+one huge one that becomes sharp as it is said, with the same word enormous and out of focus behind. And it holds one thing to look at, which does something on the word. From the words alone (`--style 22`) it makes a whole
+film; for a film to send, write the pages:
+
+```json
+{
+  "style": "magazine", "language": "ar", "brand": "اسم الشركة", "colors": "#c8102e",
+  "magazine": {"title": "صناعة المحتوى", "sub": "عن الفيديو الناجح"},
+  "scenes": [
+    {"show": "person", "lines": ["ليش الزبون", "*يكول غالي؟"]},
+    {"say": "السعر", "show": "tag", "on_it": "السعر", "lines": ["+السعر مو", "*المشكلة"], "ground": "night"},
+    {"say": "يطلع", "show": "player", "lines": ["!يطلع من", "*الفيديو"], "cue": "الفيديو"},
+    {"say": "ليش", "show": "person", "lines": ["*ليش؟"], "ground": "main"},
+    {"say": "ثلاث", "show": "podium", "lines": ["*3 عناصر"], "items": [{"thing": "bulb", "say": "فكرة", "text": "فكرة"}, {"thing": "clapper", "say": "مونتاج"}, {"thing": "chart", "say": "نتيجة"}]}
+  ],
+  "cta": {"headline": "اسم الشركة", "handle": "الرقم أو الحساب"}
+}
+```
+
+* `say`: the word the page opens with (not on the first page). `start` in seconds instead, for a film without a voice.
+* `lines`: a line with `*` is huge, a word with `+` is bold, with `!` in the brand's colour, the rest is thin. One huge line, 1 or 2 words, and at most two thin lines. Left out: the words as said.
+* `cue`: the word on which the thing acts (left out: on the huge word). `ground`, `move` (`left`, `right`, `up`, `down`), `ghost` (`""` for none): chosen when left out, never the same ground twice in a row.
+
+| `show` | What is seen | Its act at `cue` |
+|---|---|---|
+| `person` | the speaker, cut out, black and white; a circle grows behind them on paper | |
+| `player` | the footage in colour in a player's card | goes off like an old television. Without `cue` it stays |
+| `frame` | the footage in a picture frame, `label` for a small tag | tips over and loses its colour; at `strike` (a word) it is crossed out |
+| `podium` | three pillars, up to three `items` `{"thing" or "asset", "say", "text"}` in reading order | each drops on its pillar when it is said |
+| `picture` | the client's picture: `asset` from `mfs asset` | |
+| `none` | words alone | |
+| `heart` `eye` `scale` `clapper` | | two beats; opens and looks across; tips to the other side; shuts |
+| `tag` `coins` `chart` `clock` | price tag on a thread; two piles; four bars; | turns round; a coin lands; grows; runs |
+| `hook` `lens` `camera` `mic` | hangs from the word; rings; REC; bars of sound | |
+| `bulb` `target` `rocket` `lock` | | is lit; the arrow hits; takes off; springs open |
+| `phone` `laptop` `chat` `play` | a picture on the screen: `asset` | nudges |
+| `gift` `bag` `truck` `pin` `house` | | the lid lifts; ; drives in; drops with rings; |
+| `star` `magnet` `megaphone` `chip` `tooth` `book` | | turns; trembles; calls; |
+
+`on_it` writes a word on a tag, chip, bag, phone, book or truck; `asset` puts a picture there instead.
+
+How to make it good:
+
+1. One thought to a page, 1.2 to 2.2 seconds, 8 to 16 pages. A page under a second cannot be read. If a sentence is long, two pages.
+2. The speaker on the first page, on the question, and on the last sentence; things between. Never two pages of the same thing.
+3. The colour page is a shout: the question, the turn, the end. Two or three in a film.
+4. A thing must mean what is said (a scale for "worth it", a hook for "the first second"). When none fits, take `person` or `none`, not a wrong thing.
+5. Do not switch the client's own shop or product off, or cross it out: those acts say "wrong". Keep them for the problem.
+6. Footage: one speaker, medium close, both shoulders in the picture, light from the front. The voice alone works as well: `mfs new P --voice v.mp3 --style magazine`.

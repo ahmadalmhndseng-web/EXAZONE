@@ -280,7 +280,7 @@ def tube(d=0.7):
     return _balance(_stereo(x * np.clip((d - t) / 0.1, 0, 1), 0.3), (-30, -12, -8, -8, -9, -10, -9, -12, -18))
 
 
-# --- sounds of the halftone style ----------------------------------------------------------------------
+# --- sounds of the halftone and the magazine style ----------------------------------------------------------------------
 
 def data(d=0.46, seed=41):
     """Squares that flicker: a dry comb of very short, very high ticks."""
@@ -300,10 +300,36 @@ def ping(d=0.75):
     return _norm(_stereo(note(1318.5, 0) + 0.85 * note(1760.0, 0.085), 0.5, (0.25, -0.25)), 0.7)
 
 
+def tv_off(d=0.62):
+    """An old television goes off: a tone falls out of the ear's reach, a crackle, and the glass is dark."""
+    t = _t(d)
+    f = 250 + 1080 * np.exp(-t * 16)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 13) + 0.6 * np.sin(2 * np.pi * 58 * t) * np.exp(-t * 11)
+    x += 0.35 * _band(_rng(51).normal(size=len(t)), 2500, 9000) * np.exp(-((t - 0.02) / 0.018) ** 2)
+    return _norm(_stereo(x * np.clip(t / 0.003, 0, 1), 0.2), 0.8)
+
+
+def heartbeat(d=0.75):
+    """Two soft, deep strokes."""
+    t = _t(d)
+    hit = lambda a, g: np.where(t >= a, np.sin(2 * np.pi * (56 * (t - a) + 1.1 * (1 - np.exp(-np.clip(t - a, 0, 9) * 40)))) * np.exp(-np.clip(t - a, 0, 9) * 17) * np.clip((t - a) / 0.006, 0, 1), 0) * g
+    x = hit(0.02, 0.85) + hit(0.29, 1.0)
+    return _norm(_stereo(np.tanh(1.8 * x) + 0.10 * _band(x, 90, 400)), 0.85)
+
+
+def clack(d=0.22):
+    """The two sticks of a clapper."""
+    t, r = _t(d), _rng(53)
+    x = sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t * q) for f, g, q in ((920, 1, 60), (1480, .8, 75), (2370, .55, 95), (410, .6, 45)))
+    x += 0.9 * _band(r.normal(size=len(t)), 1500, 8000) * np.exp(-t * 190)
+    return _norm(_stereo(x * np.clip(t / 0.0008, 0, 1), 0.25), 0.85)
+
+
+MAGAZINE = (tv_off, heartbeat, clack)
 HALFTONE = (data, ping)
 AGENCY = (boom, focus, paper, glass, ink, ball, tube)
 SPACE = (fly_through, swing_in, snap, tumble, soft_air, whip_in, draw_line, open_beam, chain, light_sweep, letters, white_flash, mouse, reverse, shimmer)
-SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE, *AGENCY, *HALFTONE)}
+SFX = {f.__name__: f for f in (whoosh, swish, impact, pop, click, ding, riser, glitch, tick, sub, *SPACE, *AGENCY, *HALFTONE, *MAGAZINE)}
 # Where in the sound the ear hears the event, in seconds. The mixer puts this point on the visual event.
 PEAK = {"whoosh": 0.24, "swish": 0.14, "riser": 1.38, "fly_through": 0.23, "swing_in": 0.2, "soft_air": 0.2, "whip_in": 0.1, "draw_line": 0.1, "open_beam": 0.12,
         "light_sweep": 0.1, "white_flash": 0.18, "reverse": 0.7, "shimmer": 0.1, "focus": 0.13, "paper": 0.1, "ink": 0.6}

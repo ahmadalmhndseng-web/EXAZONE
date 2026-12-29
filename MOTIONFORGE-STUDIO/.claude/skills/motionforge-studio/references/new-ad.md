@@ -75,7 +75,7 @@ $MFS edit P && $MFS preview P
 
 If they changed the text while recording, compare with what `analyze` printed first and correct `script.txt`.
 
-`brief.json` as for style 14, 15, 18, 20 or 21 in `styles.md`, and for a film without footage above all:
+`brief.json` as for style 14, 15, 18, 20, 21 or 22 in `styles.md`, and for a film without footage above all:
 
 ```json
 {"products": [{"asset": "cup"}],
@@ -89,5 +89,5 @@ If they changed the text while recording, compare with what `analyze` printed fi
 * A picture item can name its scene, `"shot": "flat"` (also `arch`, `jump`), and a movement, `"act": "float"` for things, `"hop"` for happy characters. Pale pictures need `flat` or `arch`: on white they vanish.
 * Other shape than vertical: `--aspect 1:1` already with `new`, since the picture under the voice is made there.
 * No voice yet? Do not wait: a draft voice shows the rhythm, if a text-to-speech tool is at hand. Call it a draft, and swap it for theirs before export (a new project with the same brief).
-* The studio has no stock footage. What it has: 21 styles, 16 drawn places (style 21), a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces, a laptop, a clock, a book, an eye), and what the person sends. Say this
+* The studio has no stock footage. What it has: 22 styles, 16 drawn places (style 21), 32 solid 3D things in any brand's colour (style 22), a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces, a laptop, a clock, a book, an eye), and what the person sends. Say this
   if they expect a library, and offer search words for free stock shots (Pexels, Pixabay) that they download and send.

@@ -23,7 +23,7 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
 | `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |
 | film from a voice and its script, no footage | words timed, edit, render and checks | all pass |
-| 21 styles, 4 shapes | full edit, render and checks on real footage | all pass |
+| 22 styles, 4 shapes | full edit, render and checks on real footage | all pass |
 | Speed | 13.1 s vertical video, 1080x1920 | analysis and edit 30 s, preview 15 s, final 33 s, layers 194 s |
 | Speed of style 20 (`app3d`) | 15.9 s vertical film, 1080x1920, 12 pictures blended into each | 14 min |
 | Speed of style 21 (`poem`) | 42.3 s vertical film | preview 2 to 3 min; full size 1.0 s per picture and core, about 6 min |
