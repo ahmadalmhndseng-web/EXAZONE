@@ -365,11 +365,17 @@ def encode_sound(wav, out, limit):
     min(tries)[2].replace(out)
 
 
-def render(project, tl, out, final=False, say=lambda m: None):
+def final_width(canvas, size="hd"):
+    """How wide the final is: `hd` as the film's own frame, `4k` with a short side of 2160. Type and drawings are drawn anew at that size."""
+    w, h = canvas["w"], canvas["h"]
+    return max(w, round(w * 2160 / min(w, h) / 2) * 2) if size == "4k" else w
+
+
+def render(project, tl, out, final=False, say=lambda m: None, size="hd"):
     """Render to an MP4. Returns facts about the file."""
     cfg = project.config
     rc, c = cfg["render"], tl["canvas"]
-    width = c["w"] if final else round(c["w"] * min(1.0, rc["preview_height"] / max(c["w"], c["h"])) / 2) * 2
+    width = final_width(c, size) if final else round(c["w"] * min(1.0, rc["preview_height"] / max(c["w"], c["h"])) / 2) * 2
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     Renderer(project, tl, width).prepare(say=say)
@@ -382,7 +388,7 @@ def render(project, tl, out, final=False, say=lambda m: None):
         k = max(1, min(workers * 2, n // 15))
         edges = [round(i * n / k) for i in range(k + 1)]
         say(f"rendering {n} frames at {width} px wide")
-        crf, preset = (rc["final_crf"], rc["final_preset"]) if final else (rc["preview_crf"], rc["preview_preset"])
+        crf, preset = (rc["final_4k_crf"] if width > c["w"] else rc["final_crf"], rc["final_preset"]) if final else (rc["preview_crf"], rc["preview_preset"])
         with pool:
             jobs = [pool.submit(_chunk, project.root, tl, a, b, width, d / f"{i:04d}.mp4", crf, preset) for i, (a, b) in enumerate(zip(edges, edges[1:]))]
             for j in jobs:

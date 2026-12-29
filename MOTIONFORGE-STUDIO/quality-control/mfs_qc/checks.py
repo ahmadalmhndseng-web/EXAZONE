@@ -270,12 +270,13 @@ def layout(project, tl):
     return out
 
 
-def file(project, tl, path, final=False):
+def file(project, tl, path, final=False, width=None):
     """Checks on the rendered MP4."""
     out, cfg, c, n = [], project.config["audio"], tl["canvas"], tl["duration_frames"]
     i, dur = probe(path), T.seconds(tl)
     bad = []
-    if final and (i["width"], i["height"]) != (c["w"], c["h"]):
+    w = width or c["w"]
+    if final and (i["width"], i["height"]) != (w, round(c["h"] * w / c["w"] / 2) * 2):
         bad.append(f"size is {i['width']}x{i['height']}")
     if i["frames"] != n:
         bad.append(f"{i['frames']} frames instead of {n}")
@@ -311,7 +312,7 @@ def file(project, tl, path, final=False):
     return out
 
 
-def run(project, tl, path, final=False):
-    items = [*sources(project), *file(project, tl, path, final), *layout(project, tl)]
+def run(project, tl, path, final=False, width=None):
+    items = [*sources(project), *file(project, tl, path, final, width), *layout(project, tl)]
     order = {"fail": 0, "warn": 1, "pass": 2}
     return {"ok": not any(i["level"] == "fail" for i in items), "timeline_hash": T.content_hash(tl), "items": sorted(items, key=lambda i: order[i["level"]])}

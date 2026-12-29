@@ -104,9 +104,13 @@ version, so any later change needs a new preview and a new yes.
 
 ```bash
 $MFS approve P --reviewer "<name>" --said "<their words>"
-$MFS export P --no-package                   # the final MP4
+$MFS export P --no-package                   # the final MP4 in 4K (2160x3840 for a reel)
 $MFS save P --to <folder for files you send>/<client>.mfs     # the whole project in one small file
 ```
+
+The final is 4K: type and drawings are drawn anew at that size. It takes about four times as long as the normal size, so run it in the background.
+Library layers must be drawn for it with `--scale 2` before the export (`references/templates.md`). Footage filmed smaller only gets enlarged: say so once.
+`--size hd` gives 1080x1920, when the person wants a smaller file.
 
 Send `renders/<client>-final.mp4` and the `.mfs` file. The machine is temporary, and the `.mfs` file is what lets the work go on:
 in any later conversation the person uploads it with the change they want ("غير الكلمة", "بدل اللون", "سوي نسخة 15 ثانية"), and

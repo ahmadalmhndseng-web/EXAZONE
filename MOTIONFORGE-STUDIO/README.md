@@ -32,7 +32,7 @@ mfs move projects/client1 hero-1 front                        # or behind-subjec
 mfs undo projects/client1
 
 mfs approve projects/client1 --reviewer "Name" --said "approved"
-mfs export projects/client1      # refused unless exactly this version was approved
+mfs export projects/client1      # 4K; refused unless exactly this version was approved (--size hd for 1080x1920)
 
 mfs new projects/post1 --post --brand "..."             # thumbnails and a carousel as a post of their own, without a film
 mfs social projects/post1 > plan.json                   # an empty plan (in the project of a film: its colours, type, pictures, best faces); compose the pictures in it

@@ -1,7 +1,8 @@
 {
   "render": {
     "preview_height": 960, "preview_crf": 24, "preview_preset": "veryfast",
-    "final_crf": 16, "final_preset": "medium", "workers": 0
+    "final_crf": 16, "final_preset": "medium", "workers": 0,
+    "final_size": "4k", "final_4k_crf": 19
   },
   "audio": { "target_lufs": -14.0, "true_peak_db": -1.0, "duck_db": -13.0, "sample_rate": 48000 },
   "matting": { "model": "rvm_mobilenetv3", "working_long_side": 512, "threads": 0 },

@@ -122,15 +122,15 @@ def preview(p, say=quiet):
     return review.open_round(p, tl, out, sheet, report), report
 
 
-def export(p, package=True, say=quiet):
-    """Final MP4 and layered package. Needs an approval of exactly this timeline."""
+def export(p, package=True, say=quiet, size="hd"):
+    """Final MP4, `hd` or `4k`, and layered package. Needs an approval of exactly this timeline."""
     tl = T.Document(p).load()
     ok = review.require_approval(p, tl)
     p.verify_sources()
     out = p.path("renders", f"{p.root.name}-final.mp4")
-    facts = R.render(p, tl, out, final=True, say=say)
+    facts = R.render(p, tl, out, final=True, say=say, size=size)
     say("checking")
-    report = checks.run(p, tl, out, final=True)
+    report = checks.run(p, tl, out, final=True, width=R.final_width(tl["canvas"], size))
     jsonio.save(p.path("renders", "final-report.json"), report)
     if not report["ok"]:
         raise StudioError("The final failed quality control: " + "; ".join(i["message"] for i in report["items"] if i["level"] == "fail"))

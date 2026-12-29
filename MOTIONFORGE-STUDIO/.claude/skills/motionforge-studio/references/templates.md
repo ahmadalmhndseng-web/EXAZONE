@@ -27,7 +27,7 @@ $MFS preview P
 
 `clip` fills the frame, or takes `x`, `y` (its middle) and `w`. It also takes `opacity`, `scale` and `rotation` with keyframes, `from` (seconds to skip
 at its start) and `attach`; its last picture stays until `end`. `--behind-subject` puts it behind the speaker, `$MFS move` and `set` work as for
-any layer. `edit` rebuilds the film and drops it, so add it after the last `edit`. A scene that hides the footage is rendered without `--alpha`, as MP4, and added the same way.
+any layer. `edit` rebuilds the film and drops it, so add it after the last `edit`. For the 4K final, render the approved page once more with `--scale 2` and add it under the same name with `mfs add`: the timeline and its approval stay as they are. A scene that hides the footage is rendered without `--alpha`, as MP4, and added the same way.
 
 Read the `words in it:` line that `render` prints, so that no word of the original stays. Check in the preview that it does not cover the face or sit on the captions; hide the captions under a full-frame scene by cutting the words there.
 

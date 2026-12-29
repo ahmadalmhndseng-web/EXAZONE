@@ -16,6 +16,7 @@ AVL use anim-sw-ruled-list <project> --mirror            # copy it, Arabic on, l
 AVL render <page.html> out.mp4                           # 1080x1920 MP4 with the page's own sound
 AVL render <page.html> look.png --still 1.5              # one frame, to look at
 AVL render <page.html> layer.mov --alpha                 # transparent, for laying over anything (.webm too)
+AVL render <page.html> layer.mov --alpha --scale 2       # the same, drawn twice as large for a 4K film
 AVL render <page.html> out.mp4 --over clip.mp4 --at 3    # over the person's footage, its sound kept
 ```
 

@@ -128,6 +128,7 @@ def main(argv=None):
     c = cmd("export", "Render the approved version: final MP4 and editable package")
     c.add_argument("project")
     c.add_argument("--no-package", action="store_true")
+    c.add_argument("--size", choices=["4k", "hd"], help="4k: short side 2160 (default, set by final_size in config/studio.json); hd: the film's own size, faster and a smaller file")
     c = cmd("social", "Thumbnails and a carousel, as posts of their own or for a finished film: prints what there is, and draws a written plan with --load")
     c.add_argument("project")
     c.add_argument("--load", help="the plan (JSON), with its words written")
@@ -289,7 +290,7 @@ def _run(a):
         e = (review.approve if a.cmd == "approve" else review.request_changes)(p, a.reviewer, a.said)
         print(f"Recorded: {e['decision'].replace('_', ' ')} by {e['reviewer']} ({e['round']})")
     elif a.cmd == "export":
-        facts, rep = P.export(p, not a.no_package, say)
+        facts, rep = P.export(p, not a.no_package, say, a.size or p.config["render"]["final_size"])
         _show(rep)
         print(f"Final: {facts['file']}")
         if "package" in facts:
