@@ -87,6 +87,12 @@ def style_menu(p, which=None, say=quiet):
     return out, menu.make(p, out, which, say)
 
 
+def screen(p, say=quiet):
+    """Hand the tidied speech to the screen tool (style 26)."""
+    from . import screen as S
+    return S.hand_over(p, _analyses(p, say), say)
+
+
 def edit(p, say=quiet):
     """Run the auto-director. Replaces the timeline; the old one stays in the undo history."""
     from .director import direct
@@ -151,4 +157,4 @@ def open_saved(file, root, say=quiet):
     return bundle.unpack(file, root, lambda p, ident: working_copy(p, ident, say))
 
 
-__all__ = ["Project", "analyze", "style_menu", "edit", "change", "preview", "export", "save", "open_saved"]
+__all__ = ["Project", "analyze", "style_menu", "screen", "edit", "change", "preview", "export", "save", "open_saved"]

@@ -1,0 +1,7 @@
+{
+  "id": "screen",
+  "directing": "screen",
+  "label_ar": "مونتاج الشاشة",
+  "description": "The trend 'I gave Claude this clip and said: edit it': a real 3D monitor, laptop or television in a room, and on its screen the film being edited - the speaker cut out, every phrase with a scene of its own drawn for its meaning, the chat with Claude, the timeline filling up, the raw clip beside it - and the camera flies into the screen on the strongest word. For a speaker with one strong idea of 15 to 25 seconds. Made by the screen tool of the skill, not by mfs edit: mfs screen P hands the tidied speech over",
+  "pace": {"max_pause": 0.35, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 4.0}
+}

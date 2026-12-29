@@ -76,6 +76,7 @@ def main(argv=None):
     c.add_argument("project")
     c.add_argument("--only", help="some styles, by number or name: 1,4,viral")
     briefed.append(c)
+    cmd("screen", "Style 26: hand the tidied speech to the screen tool, as one clip with the second of every word").add_argument("project")
     c = cmd("edit", "Build the timeline automatically (keeps the old one in the undo history)")
     c.add_argument("project")
     briefed.append(c)
@@ -271,6 +272,9 @@ def _run(a):
         _brief(p, a)
         out, rows = P.style_menu(p, a.only, say)
         print("\n".join(f"{i}. {n}  {s['label_ar']}" for i, n, s in rows) + f"\nPicture: {out}")
+    elif a.cmd == "screen":
+        out, notes = P.screen(p, say)
+        print("\n".join(notes) + f"\nFolder of the film: {out}")
     elif a.cmd == "edit":
         _brief(p, a)
         _, notes = P.edit(p, say)

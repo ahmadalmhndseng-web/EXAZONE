@@ -60,7 +60,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama` `tower`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama` `tower` `screen`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -118,6 +118,9 @@ the final takes hours without a graphics card, so begin with a short piece. Same
 
 `tower` is nothing but type, light and movement: the words of a poem, a song or a voice pile up on two faces of a block on black, the camera turns to each as it is said, and the last word of every line slams
 over the picture and becomes the roof of the next tower. Same file, style 25; all options at the top of `studio-core/mfs_core/tower_director.py`.
+
+`screen` shows the speaker's film being edited by Claude on a 3D computer in a room. It is made by a tool of its own inside the skill (`screen/`, MIT,
+Node and a browser): `mfs screen P` hands it the tidied speech with the second of every word, and `mfs menu` shows it as number 26. See `references/screen.md` there.
 
 ## Learn from a reference
 

@@ -389,6 +389,8 @@ def direct(project, analyses, say=lambda m: None):
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
     if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey", "diorama", "tower"):
         raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama) or 25 (tower)")
+    if known[name].get("directing") == "screen":
+        raise StudioError("Style 26 (screen) is made by the screen tool, which comes with the skill. Hand it the speech with: mfs screen <project>. For another style: mfs edit <project> --style <number>")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:

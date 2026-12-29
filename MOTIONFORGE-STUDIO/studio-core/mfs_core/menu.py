@@ -12,11 +12,11 @@ from mfs_project.project import Project
 from mfs_render.render import Renderer
 from mfs_type.draw import draw_text
 
-from . import jsonio, paths
+from . import jsonio, paths, screen
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -71,7 +71,11 @@ def blender_here():
 
 def sample(name, width):
     """The picture of a style that comes with the studio, as a frame of 9:16 or 16:9."""
-    px = cv2.imread(str(paths.STYLES / f"{name}.jpg"))[..., ::-1]
+    return fit(cv2.imread(str(paths.STYLES / f"{name}.jpg"))[..., ::-1], width)
+
+
+def fit(px, width):
+    """The middle of a picture as a frame of 9:16 or 16:9."""
     h = round(width * 9 / 16) if width > 500 else round(width * 16 / 9)
     k = max(width / px.shape[1], h / px.shape[0])
     px = cv2.resize(px, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
@@ -83,6 +87,8 @@ def still(root, analyses, name, width):
     if name == "diorama" and not blender_here():  # drawn by a program that is not installed: a picture of what it looks like
         return sample(name, width)
     p = Project(root)  # its own copy: the project on disk is never changed
+    if name == screen.NAME:  # made by the screen tool: its picture, with this footage on the screen
+        return screen.picture(p, analyses, width, MatteStore(p.path("work", "mattes"), p.config["matting"]))
     brief = copy.deepcopy(p.data["brief"])
     brief.pop("cta", None)
     p.data["brief"] = {**brief, "style": name, "max_duration": min(brief.get("max_duration") or SECONDS, SECONDS)}
@@ -103,7 +109,7 @@ def make(p, out, which=None, say=lambda m: None):
     rows = pick(which)
     analyses = [jsonio.load(p.path("analysis", f"{s['id']}.json")) for s in p.data["sources"]]
     wide = p.data["brief"].get("aspect", "9:16") == "16:9"
-    width, cols = (560, 3) if wide else (360, 5 if len(rows) > 16 else 4)
+    width, cols = (560, 3) if wide else (360, 6 if len(rows) > 25 else 5 if len(rows) > 16 else 4)
     talk = next((a for a in analyses if a["speech"]["words"] and a["faces"]), None)
     if talk:  # once for all styles, instead of again for each one's own cuts
         i, video = talk["info"], p.path("work", f"{talk['id']}.mp4")

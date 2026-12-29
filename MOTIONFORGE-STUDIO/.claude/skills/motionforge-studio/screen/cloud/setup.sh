@@ -16,9 +16,10 @@ if [ ! -e "$mods/ffmpeg-static" ] && ff="$(command -v ffmpeg)"; then
   echo "module.exports = '$ff';" > "$mods/ffmpeg-static/index.js"
 fi
 
-# the studio: named in MFS_HOME, or in a folder above this one
+# the studio: named in MFS_HOME, in a folder above this one, or where the packed skill puts it
 studio="${MFS_HOME:-}"; d="$(cd "$here" && pwd -P)"
 while [ -z "$studio" ] && [ "$d" != / ]; do [ -d "$d/MOTIONFORGE-STUDIO" ] && studio="$d/MOTIONFORGE-STUDIO"; d="$(dirname "$d")"; done
+[ -n "$studio" ] || [ ! -d "$HOME/motionforge-studio/studio-core" ] || studio="$HOME/motionforge-studio"
 py="$studio/.venv/bin/python"
 if [ -n "$studio" ] && [ -x "$py" ]; then
   for n in ears person; do

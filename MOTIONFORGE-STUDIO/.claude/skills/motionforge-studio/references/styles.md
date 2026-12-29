@@ -1,4 +1,4 @@
-# The 25 styles
+# The 26 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -27,8 +27,9 @@
 | 23 | `journey` | رحلة الخيط | a song, a voice-over or a recitation of the Quran as a sound file: one 3D flight without a cut, a thread that leads from word to word, every word a solid thing in a place that fits it, that plays out its meaning; the thread draws signs and at the end the client's mark; 15 to 90 seconds | a speaker or a real product must be seen, lists of prices, long sentences that must be read whole |
 | 24 | `diorama` | عوالم مصغّرة | a voice of 6 to 20 seconds that sells or teaches, or an ad for a product without a face: one flight without a visible cut through real-looking miniature sets (shop, street, present, photo studio, inside a telephone), the words solid letters that move on shelves and stairs, the client's product in every place, an end that is the beginning | in a hurry (hours for the final), a speaker who must be seen, more than about 20 seconds, lists of prices, the Quran, Blender cannot be installed |
 | 25 | `tower` | برج الكلمات | a poem with a rhyme, a rap or a song, a strong statement, a hook, a voice-over that is fast and sure of itself; 5 to 60 seconds, from a sound file alone, no picture needed; one strong colour on black | the speaker or a product must be seen, calm or tender words, a slow explanation, lists of prices, the Quran |
+| 26 | `screen` | مونتاج الشاشة | one speaker with one strong idea, told in 15 to 25 seconds: a review, a lesson, an opinion, a story, a client who wants to ride the trend; the viewer watches Claude edit the clip on a computer in a room | no speaker or no speech, more than about 30 seconds, an offer that must stay readable all the time (the film is small on the screen until the camera flies in), the Quran |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, a speaker with one strong idea who wants the trend or something nobody expects → 26, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -636,3 +637,7 @@ below, never the same twice, never still. The face that is turned away goes dark
 * With footage only the voice is used. A reference in this manner gives the moves, never its words, its sound or the name of its maker.
 
 A minute of film takes about a minute in the preview and 3 to 5 at full size on four processors. All shapes work; upright shows it best.
+
+## 26. screen, مونتاج الشاشة
+
+Made by the screen tool in `screen/`, with every scene drawn for its words. The whole way, from the choice to the 4K film: `references/screen.md`.

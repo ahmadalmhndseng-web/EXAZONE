@@ -21,6 +21,9 @@ for f in a.rglob("*"):
         shutil.copy2(f, b / rel)
 (b / "SKILL.md").rename(b / "GUIDE.md")  # a .skill file holds one SKILL.md
 PY
+cp -r "$skill/screen" "$tmp/motionforge-studio/screen"
+(cd "$tmp/motionforge-studio/screen" && rm -rf .claude-plugin README.md node_modules && mv SKILL.md GUIDE.md && sed -i 's/`SKILL\.md`/`GUIDE.md`/g' cloud/CLOUD.md)
+find "$tmp/motionforge-studio" -name __pycache__ -prune -exec rm -rf {} +
 (cd "$studio" && git archive --format=tar HEAD . ':(exclude).claude') | gzip -9 > "$tmp/motionforge-studio/assets/studio.tar.gz"
 rm -f "$out/motionforge-studio.skill"
 (cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio.skill" motionforge-studio)

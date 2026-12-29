@@ -15,7 +15,8 @@ from mfs_core.errors import StudioError
 from .project import Project
 
 FILES = ("project.json", "timeline.json", "approvals.json", "social.json", "sources/*", "assets/*", "analysis/*", "work/history/*", "work/mattes/*",
-         "review/round-*/*.json", "review/round-*/*.jpg", "review/round-*/*.html")
+         "review/round-*/*.json", "review/round-*/*.jpg", "review/round-*/*.html",
+         *(f"screen/film/{q}" for q in ("*.js", "*.json", "*.txt", "*.jpg", "*.png", "*.ttf", "*.otf", "clip.mp4", ".work/prep.json", ".work/voice.wav", ".work/raw/*", ".work/who/*")))
 FOLDERS = ("sources", "assets", "work", "analysis", "renders", "review")
 
 

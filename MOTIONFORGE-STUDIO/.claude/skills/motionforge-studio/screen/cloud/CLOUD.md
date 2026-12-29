@@ -3,6 +3,9 @@
 Read this instead of steps 1, 2, 3 and 7 of `SKILL.md`. The person cannot open the tool's two pages there (they live on the
 session's own computer), so everything they choose in a page is asked in the chat, with pictures. Steps 4, 5 and 6 stay as written.
 
+**From a MotionForge Studio project** (the usual way: the speech is corrected and tidied there): `references/screen.md` of the studio skill,
+whose `scripts/screen.sh` replaces steps 1 and 2 here.
+
 **Speak the person's dialect.** The tool's own texts are Kuwaiti; in the film (`title`, `labels`, `idea`, `did`, `chat`) write the
 dialect of the person or of the speaker. `labels: { up, raw, said, reply, busy }` changes the fixed ones.
 
@@ -40,5 +43,5 @@ and the clip must be the person's own or one they may publish.
 ## What was changed in this copy
 
 From commit 74494d57 of github.com/abdulrahman-kwt/skills (MIT, see `LICENSE`), read in full before it was installed: it sends nothing out,
-its pages answer this computer only. Changed: `engine/prepare.mjs` and `montage.mjs` also use `engine/ears` and `engine/person` when
+its pages answer this computer only. It lives inside the MotionForge Studio skill as style 26. Changed: `engine/prepare.mjs` and `montage.mjs` also use `engine/ears` and `engine/person` when
 `setup.sh` made them, `video --4k` and `--draft`, one label in the example, and this folder. On a Mac everything works as the author wrote it.

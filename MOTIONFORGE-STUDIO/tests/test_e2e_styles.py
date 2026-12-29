@@ -16,8 +16,10 @@ from mfs_type import animate, fonts
 
 BRIEF = {"headline": "سر التسويق", "name": "أحمد علي", "role": "خبير تسويق", "badge": "خصم 50%", "cta": {"headline": "ابدأ اليوم", "button": "راسلنا", "handle": "@demo"}}
 
+EDITED = sorted(n for n, s in styles().items() if s.get("directing") != "screen")  # style 26 is made by a tool of its own: test_screen.py
 
-@pytest.mark.parametrize("name", sorted(styles()))
+
+@pytest.mark.parametrize("name", EDITED)
 def test_style_definition_refers_only_to_things_that_exist(name):
     s = styles()[name]
     assert s["look"] in LOOKS and s["music"]["mood"] in synth.MOODS
@@ -48,7 +50,7 @@ def test_length_limit_ends_after_a_whole_word():
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("name", sorted(styles()))
+@pytest.mark.parametrize("name", EDITED)
 def test_style_edits_renders_and_passes_quality_control(name, tmp_path, monkeypatch):
     p = e2e.fresh(tmp_path, style=name, **BRIEF)
     solid = styles()[name].get("directing") == "diorama"  # Blender makes its pictures, so they are small and rough here
