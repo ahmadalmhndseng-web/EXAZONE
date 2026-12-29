@@ -503,13 +503,15 @@ class Film:
                     continue
                 q = L["words"][i]
                 stuff = q.get("stuff", "gold")
+                lit = W.calm and W.places[st["place"]]["name"] in ("river", "desert", "space", "sea")  # a verse stands out from its ground: gold where it is bright, light where it is dark
+                if W.calm and not lit:
+                    stuff = "gold"
                 f, extra = self.form(q)
                 b = ink(q["text"], font_of(L, q))[3]
                 box = (b[2], b[1], b[0], b[3]) if rtl(q["text"]) else b
                 c = linear(q["color"]) if q.get("color") else self.pal["thread"] if stuff == "gloss" else self.pal["main"] if stuff == "gold" else linear(INKS[stuff])
                 if stuff == "glow":
                     c = c * 1.15
-                lit = W.calm and W.places[st["place"]]["name"] not in ("clouds", "garden", "snow")  # a verse stands out from its ground: gold where it is bright, light where it is dark
                 warm = not W.calm and stuff == "gold" and W.places[st["place"]]["name"] in ("alley", "desert", "room")  # gold does not stand out from bricks, sand and candle light: there it shines
                 if stuff == "gold" and (lit or warm):
                     k = .55 if lit else .22
