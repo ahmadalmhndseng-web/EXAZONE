@@ -90,7 +90,7 @@ def test_words_stand_until_they_are_read():
         assert x0 > -10 and x1 < 1090 and y0 > 60 and y1 < 1500, q["text"]
 
 
-@pytest.mark.parametrize("text,font", [("يسألك؟", "rakkas:400"), ("القيّوم", Q.FONT), ("أَحَدُۢ", Q.FONT), ("ٱلرَّحۡمَٰنِ", Q.FONT)])
+@pytest.mark.parametrize("text,font", [("يسألك؟", "lemonada:700"), ("القيّوم", Q.FONT), ("أَحَدُۢ", Q.FONT), ("ٱلرَّحۡمَٰنِ", Q.FONT)])
 def test_no_mark_of_a_letter_is_lost(text, font):
     a = S.ink(text, font)[0] > 127
     f = S.solid(text, font)[2][..., 0]

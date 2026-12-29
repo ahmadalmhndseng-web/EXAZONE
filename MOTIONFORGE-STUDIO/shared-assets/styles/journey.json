@@ -3,7 +3,7 @@
   "directing": "journey",
   "label_ar": "رحلة الخيط",
   "description": "One flight without a cut for a song, a poem, a voice or a recitation: a thread that glows at its head runs through places in 3D - an alley of old Baghdad, the Tigris at sunset, above the clouds, a garden, roofs at night, Ur, under the sea - and every word stands there as a thing of gold, roses, candles, wood or light the moment it is said. A new place opens out of the next word, the beat goes through the picture. For the Quran: the text of the mushaf itself, a calm ray of light, nature and arches only, no music and no effect",
-  "fonts": {"display": "rakkas:400 / playfair-display:700", "body": "changa:500", "bold": "changa:800"},
+  "fonts": {"display": "lemonada:700 / playfair-display:700", "body": "changa:500", "bold": "changa:800"},
   "palette": {"text": "#ffeccf", "accent": "#d9a13c", "bg": "#120c0a", "thread": "#d8203c", "main": "#d9a13c", "second": "#1f8f86", "ink": "#ffeccf"},
   "look": "none",
   "background_fx": null,

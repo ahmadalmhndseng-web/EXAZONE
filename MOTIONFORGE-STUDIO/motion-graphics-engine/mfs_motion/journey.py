@@ -209,7 +209,7 @@ class Way:
             pi = max([j for j, q in enumerate(places) if q["start"] <= a + .05] or [0])
             name = places[pi]["place"]
             at, hw, hh = _block(json.dumps([[W[i]["text"], W[i].get("row", 0), W[i].get("scale", 1), font_of(L, W[i])] for i in ids], ensure_ascii=False), wide, tall)
-            dist = max(hw / (.83 * th * size[0] / size[1]), hh / (.60 * th), 3.4)
+            dist = max(hw / (.79 * th * size[0] / size[1]), hh / (.60 * th), 3.4)
             if pi != last:
                 y = P.PLACES[name][2]
                 base = y if last is None else base + max(-8., min(8., y - P.PLACES[places[last]["place"]][2]))
@@ -360,7 +360,7 @@ class Way:
                 return None
             shown = ez((t + .10) / .40)
         elif how == "write":
-            n = min(.42, max(.22, (s["b"] - s["a"]) / max(1, len(s["ids"])) + .1))
+            n = min(.30, max(.18, (s["b"] - s["a"]) / max(1, len(s["ids"])) + .1))
             if t < -.04:
                 return None
             shown = cl((t + .04) / n)
@@ -504,7 +504,7 @@ class Film:
                 if stuff == "glow":
                     c = c * 1.15
                 lit = W.calm and W.places[st["place"]]["name"] not in ("clouds", "garden", "snow")  # a verse stands out from its ground: gold where it is bright, light where it is dark
-                if lit and stuff == "gold":
+                if stuff == "gold" and (lit or not W.calm and W.places[st["place"]]["name"] in ("desert", "room")):  # gold does not stand out from sand and candle light
                     c = c * .45 + self.pal["ink"] * .55
                 words.append({"form": f, "extra": extra if m[2] < .5 and m[1] >= 1 else None, "M": m[0], "shown": 1. if W.calm else m[1], "seen": m[1] if W.calm else 1., "gone": m[2], "glow": 3. if lit else beat, "stuff": STUFF[stuff], "ink": tuple(map(float, c)), "ink2": tuple(map(float, self.pal["thread"] if stuff == "book" else self.pal["main"])), "bevel": .035, "box": tuple(map(float, box))})
         dust = []

@@ -267,7 +267,7 @@ def alley(H, z0, z1, y, zs, rng, pal, calm=False):
                 H.add(leaves(at, q, .17, rng), GREEN, LEAF, (0, 0, 1e-6), 1., 0., 0., (x, y, z))
                 rosebush(H, at, q, rng, pal["thread"], .09, .22)
             if i % 2 == (s > 0):
-                lantern(H, w - s * 1.0, y + 3.0, z - L * .4, 1.0, .5, AMBER, 3.)
+                lantern(H, w - s * .8, y + 4.1, z - L * .4, 1.0, .5, AMBER, 3.)
     for i, z in enumerate(np.arange(z0 - 2.4, z1 + 1, -3.4)):
         if calm:
             continue
