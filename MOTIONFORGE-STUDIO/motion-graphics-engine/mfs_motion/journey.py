@@ -345,11 +345,13 @@ class Way:
             k = np.clip((z - .42) / .5, 0, 1) * np.clip((far + 2.5 - z) / 2.5, 0, 1)
             over = self.points[:, 1] - (q["c"][1] - q["hh"] - .34)
             self.points[:, 1] -= k * np.maximum(over, 0)
-        for i, q in enumerate(self.places):  # it never runs into the ground
-            z = self.points[:, 2]
-            on = (z <= q["z0"] if i else z > -1e9) & (z > self.places[i + 1]["z0"] if i + 1 < len(self.places) else z > -1e9)
-            d = self.points[on, 1] - q["y"] - .12
-            self.points[on, 1] = q["y"] + .12 + (d + np.sqrt(d * d + .05)) / 2
+        z = self.points[:, 2]  # it never runs into the ground, and slopes from the height of one place to that of the next
+        floor = np.full(len(z), float(self.places[0]["y"]))
+        for q in self.places[1:]:
+            k = np.clip((q["z0"] + 6.5 - z) / 6.5, 0, 1)
+            floor += (q["y"] - floor) * k * k * (3 - 2 * k)
+        d = self.points[:, 1] - floor - .12
+        self.points[:, 1] = floor + .12 + (d + np.sqrt(d * d + .05)) / 2
         self.s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(self.points, axis=0), axis=1))]
         at = lambda i: self.s[min(i * m, len(self.s) - 1)]
         t, v = [-.4], [at(1) * .6]
