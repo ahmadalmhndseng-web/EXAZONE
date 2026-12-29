@@ -16,6 +16,7 @@
 | Music lower, or none | `mfs set P audio music.gain_db -16`, or `mfs edit P --music none` |
 | Their own song | `mfs add P song.mp3 --as music`, then `edit` |
 | A ready scene, counter or caption from the templates | `references/templates.md`, then `mfs add-layer` with type `clip` |
+| A ring, prints or a grid of pictures, a map, a picture in a word | `mfs effect P map --word "بغداد" --sub "العراق"`: `references/effects.md` |
 | A sound of their own | `mfs add P ding.mp3 --as ding`, then an entry with `"asset": "ding"` in `audio sfx` |
 | Shorter video | `mfs edit P --max-duration 20` |
 | For another platform | `mfs edit P --aspect 4:5` (or 1:1, 16:9) |

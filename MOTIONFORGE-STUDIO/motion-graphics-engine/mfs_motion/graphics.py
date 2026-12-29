@@ -11,7 +11,7 @@ from mfs_type import draw as type_draw
 from mfs_type.draw import color
 from mfs_type.layout import cached, fit_size
 
-from . import agency, ease, space
+from . import agency, ease, inserts, space
 from .ease import progress
 
 
@@ -597,7 +597,7 @@ GRAPHICS = {"shape": (shape, True), "lower_third": (lower_third, True), "progres
             "bars": (bars, True), "badge": (badge, True), "burst": (burst, True), "image": (image, True), "waveform": (waveform, True),
             "cards": (cards, True), "steps": (steps, True), "pill": (pill, True), "call_bar": (call_bar, True), "trend": (trend, True), "neon": (neon, True),
             "particles": (particles, False), "end_card": (end_card, False), "frame": (frame, False), "light_leak": (light_leak, False),
-            "transition": (transition, False), "clip": (clip, False), **space.LAYERS, **agency.LAYERS}
+            "transition": (transition, False), "clip": (clip, False), **space.LAYERS, **agency.LAYERS, **inserts.LAYERS}
 
 
 def draw_layer(cv, L, t, length, ctx, ink=None):

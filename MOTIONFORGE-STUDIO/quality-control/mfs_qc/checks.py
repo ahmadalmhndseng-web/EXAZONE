@@ -12,7 +12,7 @@ from mfs_comp.stack import crop_matrix, fx_at, lit
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
 from mfs_core.media import ffmpeg_log, probe
-from mfs_motion import agency, scenes, space
+from mfs_motion import agency, inserts, scenes, space
 from mfs_render.render import Renderer
 from mfs_roto.refine import matte_report
 from mfs_timeline import timeline as T
@@ -190,6 +190,9 @@ def layout(project, tl):
             texts.append(x)
             for text, box, p, q, tint, ground in agency.words(x, (W, H)):
                 boxes.append(({**x, "text": text, "color": tint, "box": {"color": ground} if ground else None}, x["start"] + p, x["start"] + q, box, text))
+        if x["type"] in inserts.LAYERS and x.get("enabled", True):
+            for text, box, p, q, tint, ground in inserts.words(x, (W, H)):
+                boxes.append(({**x, "text": text, "color": tint, "shadow": True, "box": {"color": ground} if ground else None}, x["start"] + p, x["start"] + q, box, text))
     out += _scenes(project, tl, r)
     for x, a, b, box, words in boxes:
         name, seen = f"'{words}'", _seen(r, x, a, b, box)
@@ -217,6 +220,8 @@ def layout(project, tl):
         zone = behind_box(r, tl, f, box, k, plate, alpha)
         if x["id"] in behind and alpha is not None:
             vis, worst = placement.visibility(x, [alpha], W, H) if x["type"] in ("text", "space_big") else (1, 1)
+            if x["type"] == "map_card":  # its name is above the head, the rest of the card may be behind it
+                vis = worst = 1 - float(np.mean(alpha[max(0, int(box[1] * k)):int(box[3] * k) + 1, max(0, int(box[0] * k)):int(box[2] * k) + 1]))
             if x.get("clear"):  # every frame, entrance and exit included
                 b = x["end"] if any(q.get("fly") for q in x.get("rows", [])) else b  # out of the picture too
                 hit = [g for g, _, al in r.plates(int(np.ceil(a * fps)), min(n, int(b * fps)), force_matte=True)

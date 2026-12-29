@@ -16,6 +16,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
 * **They sent an example to follow**: `references/reference-video.md`.
 * **They want a cover, thumbnail or carousel** ("ثمنيل", "غلاف", "كاروسيل", "كرسل"): section 7. It is content of its own and needs no video.
 * **They want one scene, a counter, a whiteboard or cartoon explanation, a caption look, a sound or music** ("قوالب", "سوي مشهد", "عداد"): `references/templates.md`.
+* **They want pictures around the speaker, a map or a picture inside a word** ("تأثير", "حلقة صور", "خريطة", "شبكة صور"): `references/effects.md`.
 * **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
@@ -76,6 +77,7 @@ $MFS preview P
 For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`) and 25 (`tower`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Where no style covers a moment, take a ready piece from `templates/` and lay it over the film (`references/templates.md`).
+On a spoken word, over any style: a 3D ring of pictures around the speaker, black and white prints, a grid of pictures, a map card, a picture inside a word: `$MFS effect` (`references/effects.md`).
 
 An uploaded song, poem, recitation of the Quran or bare voice without footage: styles 21 and 23; a short voice that sells or teaches: also 24, which needs Blender (`$MFS setup --blender`) and hours for a final film, so show 8 to 10 seconds first. The Quran only ever as style 23 describes: verses out of the checked mushaf, no music, nobody shown, every verse read by a person who knows before the final film.
 

@@ -29,6 +29,7 @@ mfs preview projects/client1     # renders, checks, opens a review round
 mfs layers projects/client1                                   # what is in the video, front to back
 mfs set projects/client1 hero-1 text "كلمات جديدة"             # change anything
 mfs move projects/client1 hero-1 front                        # or behind-subject
+mfs effect projects/client1 map --word "بغداد" --sub "العراق"  # also ring, prints, grid and word: inserts on a spoken word
 mfs undo projects/client1
 
 mfs approve projects/client1 --reviewer "Name" --said "approved"

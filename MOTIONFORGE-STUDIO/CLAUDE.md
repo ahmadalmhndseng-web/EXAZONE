@@ -10,6 +10,6 @@
 * After `mfs preview`, look at `review/round-NN/frames.jpg` yourself, read the captions for recognition errors, then show
   the person the preview and wait.
 * Never write to `sources/` or to the person's original files.
-* `mfs edit` rebuilds the whole timeline. For a small change use `set`, `move`, `add-layer` or `remove-layer`.
+* `mfs edit` rebuilds the whole timeline. For a small change use `set`, `move`, `add-layer`, `effect` or `remove-layer`.
 * After changing code: `.venv/bin/pytest -m "not slow"` (15 s), then the slow tests for what you touched. Do not report
   something as working without having run it.

@@ -117,6 +117,22 @@ def main(argv=None):
     c.add_argument("project")
     c.add_argument("json")
     c.add_argument("--behind-subject", action="store_true")
+    c = cmd("effect", "Put an insert on a spoken word: a ring of pictures around the person, black and white prints, a grid of pictures, a map card, or a picture inside a word")
+    c.add_argument("project")
+    c.add_argument("kind", choices=["ring", "prints", "grid", "map", "word", "remove"])
+    c.add_argument("--word", help="the word or phrase it lands on, as it is said")
+    c.add_argument("--nth", type=int, default=1, help="which time, when the word is said more than once")
+    c.add_argument("--at", type=float, help="a second of the film, in place of --word")
+    c.add_argument("--for", dest="seconds", type=float, help="how long it stays")
+    c.add_argument("--pictures", nargs="+", default=[], metavar="FILE", help="pictures or clips: ring 1 to 10, prints 1 to 4, grid 2 to 5, word one (none: marble), map none, or a map of your own")
+    c.add_argument("--text", help="map: the name of the place; word: what it reads, if not the spoken word")
+    c.add_argument("--sub", help="map: a small line under the name, such as the country")
+    c.add_argument("--labels", nargs="+", default=[], help="grid: a short label for each picture")
+    c.add_argument("--water", choices=["none", "river", "sea"], help="map: what is really there")
+    c.add_argument("--look", choices=["night", "day", "sand"], help="map: its colours")
+    c.add_argument("--colour", nargs="+", help="map: the pin; word: two or more colours of the marble")
+    c.add_argument("--silent", action="store_true", help="without its sounds")
+    c.add_argument("--id", help="remove: which one")
     c = cmd("remove-layer", "Remove a layer")
     c.add_argument("project")
     c.add_argument("layer")
@@ -285,6 +301,17 @@ def _run(a):
               "add-layer": lambda t: T.add_layer(t, json.loads(a.json), a.behind_subject), "remove-layer": lambda t: T.remove_layer(t, a.layer)}[a.cmd]
         note = " ".join(str(v) for k, v in vars(a).items() if k not in ("cmd", "project") and v not in (None, False))[:120]
         print("Changed. Render a new preview to review it." if P.change(p, fn, f"{a.cmd} {note}") else "Nothing to change.")
+    elif a.cmd == "effect":
+        from . import effects
+        if a.kind == "remove":
+            if not a.id:
+                raise StudioError("Which one? Give --id, such as ring-1")
+            P.change(p, effects.remove(a.id), f"effect remove {a.id}")
+            print("Taken away, with its sounds.")
+        else:
+            fn, ident, notes = effects.add(p, a.kind, a.word, a.at, a.nth, a.seconds, a.pictures, a.text, a.sub, a.labels, a.water, a.look, a.colour, not a.silent)
+            P.change(p, fn, f"effect {ident}")
+            print("\n".join(notes) + "\nAdded. Render a new preview to review it.")
     elif a.cmd in ("approve", "changes"):
         from mfs_review import review
         e = (review.approve if a.cmd == "approve" else review.request_changes)(p, a.reviewer, a.said)
