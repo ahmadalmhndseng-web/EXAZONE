@@ -1,0 +1,9 @@
+{
+  "name": "screen-montage",
+  "version": "1.0.0",
+  "description": "مونتاج الشاشة: حط فيديو واحد يتكلم، اختار الكلام اللي يقعد، واختار شاشته (كمبيوتر أو لابتوب أو تلفزيون) وغرفته، وكلود يمنتجه ريل كامل بمشاهد وصوت. كله على جهازك.",
+  "author": { "name": "Abdulrahman", "url": "https://github.com/abdulrahman-kwt" },
+  "homepage": "https://github.com/abdulrahman-kwt/skills",
+  "license": "MIT",
+  "skills": ["./"]
+}

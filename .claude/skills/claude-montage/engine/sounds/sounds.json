@@ -1,0 +1,184 @@
+{
+ "side": [
+  {
+   "file": "whoosh_soft_17.wav",
+   "hit": 0.34
+  },
+  {
+   "file": "whoosh_soft_05.wav",
+   "hit": 0.19
+  },
+  {
+   "file": "whoosh_short.wav",
+   "hit": 0.03
+  }
+ ],
+ "drop": [
+  {
+   "file": "whoosh_fast_10.wav",
+   "hit": 0.27
+  },
+  {
+   "file": "whoosh_fast_02.wav",
+   "hit": 0.16
+  },
+  {
+   "file": "whoosh_deep_20.wav",
+   "hit": 0.14
+  }
+ ],
+ "circle": [
+  {
+   "file": "whoosh_deep_12.wav",
+   "hit": 0.17
+  },
+  {
+   "file": "whoosh_deep_16.wav",
+   "hit": 0.25
+  },
+  {
+   "file": "whoosh_soft_13.wav",
+   "hit": 0.16
+  }
+ ],
+ "open": [
+  {
+   "file": "whoosh_air_07.wav",
+   "hit": 0.22
+  },
+  {
+   "file": "whoosh_air_19.wav",
+   "hit": 0.35
+  }
+ ],
+ "pop": [
+  {
+   "file": "pop.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "pop_soft.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "interface_open_001.wav",
+   "hit": 0.02
+  }
+ ],
+ "land": [
+  {
+   "file": "impact_soft_heavy_002.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "impact_soft_heavy_000.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "low_thud.wav",
+   "hit": 0.0
+  }
+ ],
+ "slam": [
+  {
+   "file": "impact_punch_heavy_000.wav",
+   "hit": 0.02
+  },
+  {
+   "file": "impact_punch_heavy_003.wav",
+   "hit": 0.02
+  }
+ ],
+ "tick": [
+  {
+   "file": "impact_wood_light_000.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "impact_wood_light_001.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "impact_wood_light_002.wav",
+   "hit": 0.0
+  }
+ ],
+ "count": [
+  {
+   "file": "soft_tick.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "soft_tick_2.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "soft_tick_3.wav",
+   "hit": 0.0
+  }
+ ],
+ "draw": [
+  {
+   "file": "interface_scratch_004.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "interface_scratch_005.wav",
+   "hit": 0.0
+  }
+ ],
+ "crumble": [
+  {
+   "file": "downlifter_02.wav",
+   "hit": 0.01
+  }
+ ],
+ "burst": [
+  {
+   "file": "impact_glass_light_000.wav",
+   "hit": 0.0
+  },
+  {
+   "file": "impact_glass_light_003.wav",
+   "hit": 0.0
+  }
+ ],
+ "zoomin": [
+  {
+   "file": "whoosh_deep_08.wav",
+   "hit": 0.23
+  }
+ ],
+ "zoomout": [
+  {
+   "file": "reverse_swell_03.wav",
+   "hit": 0.68
+  },
+  {
+   "file": "whoosh_rev.wav",
+   "hit": 0.2
+  }
+ ],
+ "first": [
+  {
+   "file": "bass_drop.wav",
+   "hit": 0.0
+  }
+ ],
+ "done": [
+  {
+   "file": "interface_confirmation_002.wav",
+   "hit": 0.0
+  }
+ ],
+ "speaker": [
+  {
+   "file": "whoosh_soft_09.wav",
+   "hit": 0.19
+  },
+  {
+   "file": "whoosh_air_2.wav",
+   "hit": 0.31
+  }
+ ]
+}
