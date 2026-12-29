@@ -17,6 +17,28 @@ LOOKS = {  # contrast, saturation, warmth, lift (matte blacks), shadows tint, hi
 }
 
 
+def one_colour(rgb8, hue, below=36, above=7, sat=.5, least=.012):
+    """0..1: where a picture has the strong colour `hue` (0-360) on one large thing, such as a red book: what stays in colour while the rest goes grey.
+    `below` and `above` are how far its hue may go to either side (skin lies above red). Areas under half of `least` of the picture, such as lips, stay grey;
+    a pale patch where light falls on the thing goes with it."""
+    def near(px, low):
+        q = cv2.cvtColor(px.astype(np.float32) / 255, cv2.COLOR_RGB2HSV)
+        off = (q[..., 0] - hue + 180) % 360 - 180
+        return np.clip((below + 6 - np.maximum(-off, 0)) / 6, 0, 1) * np.clip((above + 6 - np.maximum(off, 0)) / 6, 0, 1) * np.clip((q[..., 1] - low) / .1, 0, 1) * np.clip((q[..., 2] - .2) / .1, 0, 1)
+
+    h, w = rgb8.shape[:2]
+    k, box = 360 / max(h, w), lambda n: np.ones((n, n), np.uint8)
+    small = cv2.GaussianBlur(cv2.resize(rgb8, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), (0, 0), .8)
+    strong = cv2.morphologyEx((near(small, sat) > .5).astype(np.uint8), cv2.MORPH_OPEN, box(3))
+    whole = cv2.morphologyEx((near(small, .1) > .5).astype(np.uint8), cv2.MORPH_OPEN, box(3)) | strong
+    n, ids = cv2.connectedComponents(cv2.morphologyEx(whole, cv2.MORPH_CLOSE, box(7)))
+    sizes = np.bincount(ids[strong > 0], minlength=n)
+    sizes[0] = 0
+    big = np.clip((sizes / strong.size / least - .45) / .55, 0, 1).astype(np.float32)[ids]  # it comes and goes softly as the thing enters the picture
+    area = cv2.resize(cv2.GaussianBlur(cv2.dilate(big, box(5)), (0, 0), 1.2), (w, h), interpolation=cv2.INTER_LINEAR)
+    return area * near(rgb8, .05)
+
+
 class Grader:
     def __init__(self, look, w, h):
         g = dict(LOOKS[look]) if isinstance(look, str) else dict(look or {})
@@ -34,6 +56,7 @@ class Grader:
         sat = g.get("sat", 1.0)
         luma = np.array([0.2126, 0.7152, 0.0722], np.float32)
         self.mat = None if sat == 1.0 else (np.eye(3, dtype=np.float32) * sat + (1 - sat) * np.tile(luma, (3, 1))).astype(np.float32)
+        self.keep = g.get("keep")
         self.vig = None
         if g.get("vignette"):
             yy, xx = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]
@@ -49,7 +72,10 @@ class Grader:
         """uint8 RGB -> float32 RGB 0..1"""
         x = cv2.LUT(rgb8, self.lut)
         if self.mat is not None:
-            x = cv2.transform(x, self.mat)
+            full, x = x, cv2.transform(x, self.mat)
+            if self.keep:
+                m = one_colour(rgb8, **self.keep)[..., None]
+                x += (full - x) * m
         if self.vig is not None:
             x *= self.vig
         if self.grain:

@@ -168,3 +168,17 @@ def test_stored_placement_shows_exactly_what_was_measured(spec, text):
     stored = {"text": text, "font": spec, "line_height": 1.0, **{k: p[k] for k in ("size", "x", "y", "width")}}
     vis, worst = placement.visibility(stored, [person], 1080, 1920)
     assert abs(vis - p["visible"]) < 0.002 and abs(worst - p["worst_word"]) < 0.002
+
+
+def test_a_grey_film_keeps_one_strong_colour_on_a_large_thing():
+    from mfs_comp.grade import Grader, one_colour
+    px = np.full((960, 540, 3), 120, np.uint8)
+    px[600:900, 100:350] = (205, 30, 65)     # a red book
+    px[640:700, 120:200] = (225, 150, 170)   # light falling on it
+    px[300:320, 240:280] = (200, 45, 70)     # lips
+    px[100:300, 0:200] = (205, 150, 125)     # skin
+    m = one_colour(px, 350)
+    assert m[800, 300] > .9 and m[670, 160] > .5 and m[310, 260] < .05 and m[200, 100] < .05
+    out = Grader({"sat": 0, "keep": {"hue": 350}}, 540, 960)(px)
+    assert np.ptp(out[800, 300]) > .4 and np.ptp(out[310, 260]) < .05 and np.ptp(out[200, 100]) < .02
+    assert np.ptp(Grader("mono", 540, 960)(px), axis=2).max() < .02

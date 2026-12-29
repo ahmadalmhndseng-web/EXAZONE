@@ -13,7 +13,7 @@
 
 | Type | Main settings |
 |---|---|
-| `video` | `look`: clean cinematic vivid warm luxury cool film neon mono editorial none. `background_fx`: `darken`, `blur`, `sat`, each with optional `keyframes` |
+| `video` | `look`: clean cinematic vivid warm luxury cool film neon mono editorial none, or its values: `{"contrast": .25, "sat": 0, "vignette": .22, "keep": {"hue": 350}}` is black and white in which one large thing of that hue, such as a red book, stays in colour. `background_fx`: `darken`, `blur`, `sat`, each with optional `keyframes` |
 | `subject` | `matte`: `smooth` `choke` `feather` `stabilize` `black` `white`. `isolation`: `fine` cuts out with the stronger model and checks the edge against the empty room (slow; for a new, light background). `shapes`, `outline` (`width`, `color`), `shadow` |
 | `text` | `text font size x y width color gradient stroke shadow glow box unit(word, letter) anim_in anim_out stagger` |
 | `captions` | `groups[].words[].{w,s,e}`, `highlight` (`mode`: color pop box fill), `reveal`: group or word |
