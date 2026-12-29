@@ -24,7 +24,7 @@ def out_elastic(t):
     return 2 ** (-9 * t) * math.sin((t * 9 - 0.75) * 2 * math.pi / 3) + 1
 
 
-def glide(t): return in_out_cubic(t ** 0.62)  # a heavy camera: starts softly, is fast early, and comes to rest for a long time
+def glide(t): return in_out_cubic(max(t, 0) ** 0.62)  # a heavy camera: starts softly, is fast early, and comes to rest for a long time
 def hold(t): return 0.0 if t < 1 else 1.0
 
 

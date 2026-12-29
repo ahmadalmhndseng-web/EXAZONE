@@ -1,4 +1,4 @@
-# The 24 styles
+# The 25 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -26,8 +26,9 @@
 | 22 | `magazine` | مجلة متحركة | one speaker or a voice alone who explains one idea and wants to look expensive: marketing and content advice, agencies, clinics, courses, services, shops; a question that is answered, "three things", a promise; 15 to 40 seconds, one brand colour | several people, the place must be seen, long lists of prices, poems |
 | 23 | `journey` | رحلة الخيط | a song, a voice-over or a recitation of the Quran as a sound file: one 3D flight without a cut, a thread that leads from word to word, every word a solid thing in a place that fits it, that plays out its meaning; the thread draws signs and at the end the client's mark; 15 to 90 seconds | a speaker or a real product must be seen, lists of prices, long sentences that must be read whole |
 | 24 | `diorama` | عوالم مصغّرة | a voice of 6 to 20 seconds that sells or teaches, or an ad for a product without a face: one flight without a visible cut through real-looking miniature sets (shop, street, present, photo studio, inside a telephone), the words solid letters that move on shelves and stairs, the client's product in every place, an end that is the beginning | in a hurry (hours for the final), a speaker who must be seen, more than about 20 seconds, lists of prices, the Quran, Blender cannot be installed |
+| 25 | `tower` | برج الكلمات | a poem with a rhyme, a rap or a song, a strong statement, a hook, a voice-over that is fast and sure of itself; 5 to 60 seconds, from a sound file alone, no picture needed; one strong colour on black | the speaker or a product must be seen, calm or tender words, a slow explanation, lists of prices, the Quran |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -597,3 +598,41 @@ into the telephone that stands there, a place of stairs behind its screen, and o
 
 Rules: two seconds or more in a place (1.35 is the least); one act in a group; at most four rows in the shop, three in the other places; words above the zone that apps cover are arranged by the studio. Upright shows it best.
 A reference in this manner gives the idea, never its sets, figures, music or text: this style has its own.
+
+# Style 25, `tower`, in full
+
+Nothing but words, black, white and one colour that glows. The words of a line pile up on the two faces of a block, close to the edge both share. The camera turns to each word the moment it is said: close by, far off, from above, from
+below, never the same twice, never still. The face that is turned away goes dark. The last word of the line slams over the whole picture with a shake, is repeated in outline while the voice rests, and lies back as the roof of the next tower.
+
+```json
+{
+  "style": "tower", "language": "ar", "colors": "#ff0910",
+  "tower": {
+    "lines": ["كل كلمة *تقال* بصدق تبني مدينة", {"text": "سعره *غالي^* وغيره يرخص~ من_أول يوم", "say": "سعره غالي وغيره يرخص من أول يوم"}],
+    "refrain": "كلمة"
+  },
+  "cta": {"headline": "ابدأ اليوم", "handle": "@name"}
+}
+```
+
+| In `lines` | Means |
+|---|---|
+| a line | one tower; its **last word** is the slam, so end it on the rhyme or the point |
+| `*word*` | in colour, larger: one or two in a line, the words that carry the feeling |
+| `عن_قيمة` | two words on one row: small words that lean on the next, or that are said too fast to be read alone |
+| `غالي^` | stands tall |
+| `يرخص~` | loses size and sinks |
+
+1. `mfs new P --voice song.mp3 --style tower`, `mfs analyze P`. Poems and dialect are recognised badly: show the person what was heard, ask for the right words, correct with `mfs transcript P --script words.txt`. A wrong word is worse than none.
+2. `mfs edit P` finds the lines by itself (it prefers pauses, whole sentences and endings that come back, which is the rhyme). Read them in the notes and write `lines` yourself where the sense asks for it: this is what makes the film good.
+3. `mfs preview P`; look at every word: whole, readable, on its second. The notes name rows that pass too quickly.
+
+* **Music before the voice** (more than two seconds): one word beats alone on the hits of the music, the one that comes back most often. `refrain` names another, `"no"` leaves the light alone.
+* `sound`: `whole` leaves a recording that has its music untouched, `voice` puts music and hits under a bare voice. The studio hears which it is. The glow breathes with the loudness.
+* With `cta` the headline is the last slam and the handle stands under it; the asset `logo` (best a PNG without a ground) stands above. Without them the light goes and the last word stays grey.
+* `colors`: `#key words and glow, #light of the type, #ground`. One strong colour is the style; do not make it colourful.
+* `"echo": false` for a text whose last words should not be repeated, such as the name of somebody who died.
+* Never with verses of the Quran: words are slammed, repeated and laid flat here. The studio refuses; use style 23.
+* With footage only the voice is used. A reference in this manner gives the moves, never its words, its sound or the name of its maker.
+
+A minute of film takes about a minute in the preview and 3 to 5 at full size on four processors. All shapes work; upright shows it best.

@@ -1,0 +1,61 @@
+{
+  "id": "tower",
+  "directing": "tower",
+  "label_ar": "برج الكلمات",
+  "description": "Nothing but type, light and movement: the words of a poem, a song or a fast voice pile up on the two faces of a block on black, and the camera turns to each of them the moment it is said, close by, far off, over the edge. Key words glow in one strong colour. The last word of every line slams over the whole picture, repeats in outline while the voice rests, then lies back and becomes the roof of the next tower. Made for rhymes, strong statements and hooks; one colour, black and white",
+  "fonts": {
+    "display": "tajawal:900 / montserrat:900",
+    "body": "tajawal:700",
+    "bold": "tajawal:800"
+  },
+  "palette": {
+    "text": "#fffbf7",
+    "accent": "#ff0910",
+    "bg": "#000000",
+    "ground": "#000000",
+    "key": "#ff0910",
+    "ink": "#fffbf7"
+  },
+  "look": "none",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.45,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0,
+    "max_shot": 99,
+    "shot": 4.0
+  },
+  "scenes": {
+    "shortest": 2.0,
+    "longest": 8.0
+  },
+  "hero": {
+    "anim_in": "fade",
+    "anim_out": "fade",
+    "stagger": 0.05,
+    "count": 6,
+    "style": {}
+  },
+  "captions": {
+    "max_words": 3,
+    "anim_in": "fade",
+    "style": {}
+  },
+  "graphics": [],
+  "transition": {
+    "kinds": [
+      "fade"
+    ]
+  },
+  "sfx": {
+    "hero": null,
+    "cut": "impact",
+    "caption": null
+  },
+  "music": {
+    "mood": "cinematic",
+    "gain_db": -15,
+    "duck_db": -6
+  }
+}

@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama` `tower`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -114,6 +114,9 @@ Same file, style 23; all options at the top of `studio-core/mfs_core/journey_dir
 `diorama` is shot by Blender (`mfs setup --blender`, about 430 MB to load, 1.3 GB on disk in `.blender/`): one flight without a visible cut through miniature sets with real light, a shop at night, its street front, a present, a photo studio, the place
 behind the screen of a telephone, and back to the first picture. The words are solid letters that move on shelves and stairs the moment they are said, and the client's product comes back in every place. For 6 to 20 seconds;
 the final takes hours without a graphics card, so begin with a short piece. Same file, style 24; all options at the top of `studio-core/mfs_core/diorama_director.py`.
+
+`tower` is nothing but type, light and movement: the words of a poem, a song or a voice pile up on two faces of a block on black, the camera turns to each as it is said, and the last word of every line slams
+over the picture and becomes the roof of the next tower. Same file, style 25; all options at the top of `studio-core/mfs_core/tower_director.py`.
 
 ## Learn from a reference
 

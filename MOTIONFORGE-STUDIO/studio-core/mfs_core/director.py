@@ -22,6 +22,7 @@ brief (every field optional):
   In the "magazine" style also: colors, brand, magazine {"title", "sub"}, scenes [{"say", "show", "lines", ..}, ..] (see magazine_director).
   In the "poem" style also: colors, poem {"scenes", "lines", "sound", "hits"} (see poem_director).
   In the "journey" style also: colors, journey {"places", "lines", "verses", "sound", "hits"} (see journey_director).
+  In the "tower" style also: colors, tower {"lines", "refrain", "sound", "echo"} (see tower_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
@@ -386,8 +387,8 @@ def direct(project, analyses, say=lambda m: None):
     name = brief.get("style") or ("brand_motion" if project.blank else choose_style(analyses, brief))
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
-    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey", "diorama"):
-        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey) or 24 (diorama)")
+    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey", "diorama", "tower"):
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama) or 25 (tower)")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:
@@ -444,6 +445,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "diorama":
         from . import diorama_director
         return diorama_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "tower":
+        from . import tower_director
+        return tower_director.direct(project, analyses, st, name, size, m, notes, say)
     if st.get("directing") == "magazine":
         from . import magazine_director
         return magazine_director.direct(project, analyses, st, name, size, m, notes, say)

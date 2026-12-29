@@ -7,6 +7,7 @@ import numpy as np
 import skia
 
 from mfs_isolation.matting import MatteStore
+from mfs_motion import app3d
 from mfs_project.project import Project
 from mfs_render.render import Renderer
 from mfs_type.draw import draw_text
@@ -15,7 +16,7 @@ from . import jsonio, paths
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -45,13 +46,14 @@ def pick(which):
 def best_moment(tl):
     """The second at which most of the big type is on screen; the first of them if there are several."""
     end = tl["duration_frames"] / tl["canvas"]["fps"]
-    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama")]
+    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama", "tower")]
     if paper and paper[-1]["type"] == "diorama":  # the sentence it opens with
         L = paper[-1]
         return L["start"] + max(q["t"] for q in L["words"] if (q["place"], q["group"]) == min((v["place"], v["group"]) for v in L["words"])) + .3
     if paper:  # the scene with the most words up at once, once they have landed
         up = lambda x, t: sum(q["t"] + 0.45 <= t <= q.get("end", 99) for q in x["words"]) + 0.5 * (x["kind"] in ("speaker", "reveal", "arch", "turn", "window") or x.get("figure") == "person")
-        return max((x["start"] + t for x in paper for t in np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
+        stand = lambda x: [app3d.at_rest(x, q) for q in x["words"]] if x["type"] == "app3d" else np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)  # its camera flies on between two words
+        return max((x["start"] + t for x in paper for t in stand(x)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
     big = [x for x in tl["layers"] if x["id"].startswith("hero")]
     times = [max(x["start"], x["end"] - 0.4) for x in big]
     if not times:
@@ -85,6 +87,8 @@ def still(root, analyses, name, width):
     brief.pop("cta", None)
     p.data["brief"] = {**brief, "style": name, "max_duration": min(brief.get("max_duration") or SECONDS, SECONDS)}
     tl, _ = direct(p, analyses)
+    if titles := brief.get("clean"):  # titles burned into the footage are off here as well
+        tl["layers"][0]["clean"] = titles
     tl["layers"] = [x for x in tl["layers"] if x["type"] not in ("light_leak", "transition", "fx")]  # they pass; a still would catch one half-way
     r = Renderer(p, tl, width)
     f = min(int(best_moment(tl) * r.fps), tl["duration_frames"] - 1)
@@ -99,7 +103,7 @@ def make(p, out, which=None, say=lambda m: None):
     rows = pick(which)
     analyses = [jsonio.load(p.path("analysis", f"{s['id']}.json")) for s in p.data["sources"]]
     wide = p.data["brief"].get("aspect", "9:16") == "16:9"
-    width, cols = (560, 3) if wide else (360, 4)
+    width, cols = (560, 3) if wide else (360, 5 if len(rows) > 16 else 4)
     talk = next((a for a in analyses if a["speech"]["words"] and a["faces"]), None)
     if talk:  # once for all styles, instead of again for each one's own cuts
         i, video = talk["info"], p.path("work", f"{talk['id']}.mp4")
@@ -123,5 +127,7 @@ def make(p, out, which=None, say=lambda m: None):
         draw_text(surface.getCanvas(), {"text": f"{i}. {st['label_ar']}", "font": "ibm-plex-sans-arabic:700", "size": 38, "x": x + w / 2,
                                         "y": y + h + BAND / 2, "color": INK, "anim_in": "none", "anim_out": "none", "dir": "rtl"}, 1, 9)
     surface.flushAndSubmit()
-    cv2.imwrite(str(out), px[..., 2::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    out.parent.mkdir(parents=True, exist_ok=True)  # imwrite says nothing when there is no folder
+    if not cv2.imwrite(str(out), px[..., 2::-1], [cv2.IMWRITE_JPEG_QUALITY, 90]):
+        raise StudioError(f"The picture could not be written to {out}")
     return rows
