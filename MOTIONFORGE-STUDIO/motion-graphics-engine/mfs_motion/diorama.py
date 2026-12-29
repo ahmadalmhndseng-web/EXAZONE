@@ -31,7 +31,7 @@ ACTS = ("bounce", "fall", "leave", "shiver")
 PHONE = {"studio": ((6, .9, .35), 1.), "shop": ((1.5, -.7, .84), .25)}  # where the telephone stands through whose screen one gets into "screen", and how large that set is in it
 HOME = ((0, -8.4, 3.35), (0, 1, 3.2))  # the picture a film begins and ends with
 SPAN = {"shop": 1.7, "street": 1.4, "gift": 1.5, "studio": 1.5, "screen": 1.5}  # seconds a place needs at least
-QUALITY = {"preview": (24, .05), "final": (40, .03)}  # rays for a point at most, and the noise that may be left
+QUALITY = {"preview": (24, .05), "final": (16, .05)}  # rays for a point at most, and the noise that may be left
 # (x, y, z, size, widest, what it stands on) of the rows of words in a place, by their number
 ROWS = {
     "shop": {1: [(0, .7, 3.62, 1.2, 3.5, 0)], 2: [(0, .7, 3.62, 1.1, 3.4, 0), (-.52, -1.1, .82, 1., 2.3, 0)], 3: [(.05, .7, 3.62, 1., 3.3, 0), (-.1, .7, 2.3, .95, 3.2, 0), (-.52, -1.1, .82, 1., 2.3, 0)],

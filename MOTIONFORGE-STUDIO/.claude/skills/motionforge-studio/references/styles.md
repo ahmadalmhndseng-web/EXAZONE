@@ -591,7 +591,7 @@ into the telephone that stands there, a place of stairs behind its screen, and o
 `colors`: letters, main, second, gold. Without `places` and `lines` the studio chooses the way from the length and shows every word that was heard clearly.
 
 1. Once on a new machine: `$MFS setup --blender` (about 430 MB to load, 1.3 GB on disk; `$MFS doctor` tells whether it is there).
-2. `$MFS edit P --style 24`, then read the notes: what stands where, which words are hardly seen, and how long the pictures will take. Say that time before you begin.
+2. `$MFS edit P --style 24`, then read the notes: what stands where, which words are hardly seen, and how long the pictures will take. Say that time before you begin. On four processors 10 seconds take about an hour in the preview and 4 to 5 hours at full size (about 2 with `quick`).
 3. **Show 8 to 10 seconds first**, never a whole film unasked. Pictures already made are kept, by leg of the way and width: a change of one word makes only its own leg again. So settle words, way and colours in the small preview.
 4. `$MFS preview P`. Look at every place, at every way between two places, and beside each other at the first and the last picture.
 

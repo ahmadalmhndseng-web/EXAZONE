@@ -29,6 +29,8 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Mushaf text of style 23 | all 6236 verses, the letters compared with a second, separate source | no difference |
 | Finding verses in what was heard (`journey`) | 60 random passages with a third of the words damaged; other speech | 60 of 60 found; other speech is taken for no verse |
 | Speed of style 21 (`poem`) | 42.3 s vertical film | preview 2 to 3 min; full size 1.0 s per picture and core, about 6 min |
+| Speed of style 24 (`diorama`) | one picture on 4 processors, without a graphics card | preview (540 wide) 13 s, full size 52 s: 10 s of film at 30 pictures a second take about 1 and 4.3 hours |
+| Fewer rays at full size, style 24 | 16 against 40 rays, four pictures | 43 to 47 dB PSNR, no difference seen in close-ups; 52 s instead of 89 s |
 
 Each word-timing figure comes from one short clip, and the start offset was calibrated on those same clips, so expect
 somewhat larger errors on real recordings with noise or music.

@@ -256,7 +256,7 @@ def direct(project, analyses, st, name, size, music, notes, say):
     if "logo" in assets and "street" not in ring:
         notes.append("The logo is on the sign over the shop, which this way does not pass. Name street in diorama.places, or put the name in the cta")
     n = tl["duration_frames"]
-    notes.append(f"Blender makes {n} pictures. On 4 processors without a graphics card that is about {n * 13 / 60:.0f} minutes for the preview and {n * 50 / 3600:.1f} hours for the final at 1080 ({n * 22 / 3600:.1f} with diorama.quick)")
+    notes.append(f"Blender makes {n} pictures. On 4 processors without a graphics card that is about {n * 13 / 60:.0f} minutes for the preview and {n * 52 / 3600:.1f} hours for the final at 1080 ({n * 24 / 3600:.1f} with diorama.quick)")
     if not project.blank:
         notes.append("This style is built from nothing: the footage gives its voice and is not seen")
     for key in ("place", "badge", "name", "chat", "footer", "headline"):
