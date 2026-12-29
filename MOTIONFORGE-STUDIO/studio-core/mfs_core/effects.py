@@ -1,18 +1,20 @@
 """Put one of the inserts of mfs_motion/inserts.py on a spoken word: finds the moment, makes room around the person, adds the sounds."""
+import copy
 import re
 from pathlib import Path
 
 import numpy as np
 
-from mfs_motion.inserts import LAYERS
+from mfs_motion.inserts import LAYERS as INSERTS
 from mfs_roto.refine import CLEAN_EDGE
 from mfs_timeline import timeline as T
 
 from . import director, jsonio
 from .errors import StudioError
 
-KINDS = {"ring": 3.2, "prints": 2.5, "grid": 2.7, "map": 2.4, "word": 1.7}  # seconds each one lasts
-PICTURES = {"ring": (1, 10), "prints": (1, 4), "grid": (2, 5), "map": (0, 1), "word": (0, 1)}
+LAYERS = (*INSERTS, "duo")
+KINDS = {"proof": 3.0, "ring": 3.2, "prints": 2.5, "grid": 2.7, "map": 2.4, "word": 1.7}  # seconds each one lasts
+PICTURES = {"proof": (1, 1), "ring": (1, 10), "prints": (1, 4), "grid": (2, 5), "map": (0, 1), "word": (0, 1)}
 CLIPS = (".mp4", ".mov", ".webm", ".mkv", ".m4v")
 FONT = "cairo:900 / montserrat:900"
 
@@ -61,6 +63,20 @@ def _pictures(p, files):
             if not ok:
                 raise StudioError(f"'{f}' cannot be read as a picture. Save it as JPG or PNG first")
         out.append({"asset": name, **({"clip": True} if clip else {})})
+    return out
+
+
+def areas(texts):
+    """[[x, y, w, h]] from "x,y,w,h", as parts of a picture."""
+    out = []
+    for q in texts:
+        try:
+            v = [float(k) for k in q.split(",")]
+        except ValueError:
+            v = []
+        if len(v) != 4 or min(v) < 0 or max(v) > 1 or v[2] <= 0 or v[3] <= 0:
+            raise StudioError(f"'{q}' is not an area: write x,y,width,height as parts of the picture, such as .08,.42,.80,.07")
+        out.append(v)
     return out
 
 
@@ -154,7 +170,61 @@ def place(kind, size, head, cap, count, whole=None):
     return {"band": [top, end], "u": round(k, 3)}
 
 
-def add(p, kind, word=None, at=None, nth=1, seconds=None, pictures=(), text=None, sub=None, labels=(), water=None, look=None, colours=None, sound=True):
+def _busy(tl, t0, t1, notes):
+    """Stops when another insert is on screen, and tells what else is."""
+    others = [x for x in tl["layers"] if x.get("enabled", True) and x["type"] not in ("video", "subject", "captions", "fx", "progress_bar", "light_leak", "particles", "frame", "transition") and x["start"] < t1 - .05 and x["end"] > t0 + .05]
+    if busy := [x["id"] for x in others if x["type"] in LAYERS]:
+        raise StudioError(f"{busy[0]} is on screen at that moment. One insert at a time: choose another word, or take it away with: mfs effect P remove --id {busy[0]}")
+    if others:
+        notes.append(f"On screen at the same time: {', '.join(x['id'] for x in others[:4])}. Look at the preview, and take one of them away where they get in each other's way")
+
+
+def _proof(p, tl, A, size, t0, end, seconds, pictures, labels, mark, hide, colours, sound, notes):
+    """A real screenshot over the speaker, who moves down for it; a highlighter runs over the lines that count."""
+    from mfs_comp import duo
+
+    from . import duo_director
+    item = {**_pictures(p, pictures)[0], "proof": True, **({"mark": list(mark)} if mark else {}), **({"hide": list(hide)} if hide else {}), **({"label": labels[0]} if labels else {})}
+    if item.get("clip"):
+        raise StudioError("A proof is a screenshot (JPG or PNG), not a clip")
+    fps, st = tl["canvas"]["fps"], director.styles().get(str(tl.get("style")), {})
+    card = next((x["start"] for x in tl["layers"] if x["type"] == "end_card" and x.get("enabled", True)), end)
+    t1 = min(card, t0 + (seconds or max(KINDS["proof"], 1.8 + .6 * len(mark))))
+    if t1 - t0 < 1.5:
+        raise StudioError(f"Only {t1 - t0:.1f}s are left there; a proof needs at least 1.5s to be read")
+    _busy(tl, t0, t1, notes)
+    drawn = [x for x in tl["layers"] if x["type"] in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama", "tower", "tale") and x["start"] < t1 and x["end"] > t0]
+    faces = [] if drawn else duo_director.faces(tl, A, t0, t1)
+    pal, cols = st.get("palette", {}), [c.strip() for c in str(p.data["brief"].get("colors") or "").split(",") if re.fullmatch(r"#[0-9a-fA-F]{6}", c.strip())]
+    main, accent = (list(colours or cols) + [None, None])[:2]
+    said = director.words_on_timeline(tl["segments"], A, fps)
+    look = {"colors": {"main": main or pal.get("main") or "#1b2a4a", "accent": accent or pal.get("accent", "#ffd21f")}, "font": st.get("fonts", {}).get("display", FONT), "small": st.get("fonts", {}).get("body", FONT),
+            "rtl": sum(director.is_arabic(w["w"]) for w in said) * 2 >= len(said)}
+    ident = next(n for i in range(1, 999) if not any(x["id"] == (n := f"proof-{i}") for x in tl["layers"]))
+    L = duo_director.layers(tl, A, [(t0, t1, "split" if faces else "product", item)], look, card, fps)[0]
+    L = {**L, "id": ident, "face": faces}
+    if not faces:
+        notes.append("Nobody is in the picture there, so the card fills it for a moment")
+    if not mark:
+        notes.append("Nothing is marked. Look at the picture and give the line that counts: --mark x,y,w,h as parts of it, such as .08,.42,.80,.07")
+
+    def change(t):
+        t = copy.deepcopy(t)
+        lay = t["layers"]
+        i = next((i for i, x in enumerate(lay) if x["type"] in ("captions", "end_card")), len(lay))
+        lay.insert(i, L)
+        for cap in [x for x in lay if x["type"] == "captions" and x.get("groups")]:
+            most = max(len(g["words"]) for g in cap["groups"])
+            duo_director.regroup(cap, duo_director.changes([x for x in lay if x["type"] == "duo"]), most, only=(t0, L["end"]))
+            duo_director.lift_captions(cap, L, size, ident)
+        if sound:
+            t["audio"]["sfx"] = sorted([*t["audio"].get("sfx", []), *({**e, "for": ident} for e in duo_director.sounds([L]))], key=lambda e: e["t"])
+        return t
+    notes.insert(0, f"{ident}: {t0:.2f}s to {t1:.2f}s")
+    return change, ident, notes
+
+
+def add(p, kind, word=None, at=None, nth=1, seconds=None, pictures=(), text=None, sub=None, labels=(), water=None, look=None, colours=None, sound=True, mark=(), hide=()):
     """Returns (function that changes the timeline, id, notes)."""
     tl = T.Document(p).load()
     fps, size, end = tl["canvas"]["fps"], (tl["canvas"]["w"], tl["canvas"]["h"]), T.seconds(tl)
@@ -170,6 +240,10 @@ def add(p, kind, word=None, at=None, nth=1, seconds=None, pictures=(), text=None
     lo, hi = PICTURES[kind]
     if not lo <= len(pictures) <= hi:
         raise StudioError(f"'{kind}' takes {lo} to {hi} pictures or clips, not {len(pictures)}" if lo else f"'{kind}' takes at most one picture")
+    if (mark or hide) and kind != "proof":
+        raise StudioError("--mark and --hide belong to a proof")
+    if kind == "proof":
+        return _proof(p, tl, A, size, t0, end, seconds, pictures, labels, mark, hide, colours, sound, notes)
     faces = director._face_boxes(tl["segments"], A, fps, size, t0, min(end, t0 + (seconds or KINDS[kind])))
     t1 = min(end, t0 + (seconds or KINDS[kind]))
     if faces and not seconds and (c := _until(tl, A, size, t0, t1)) < t1:
@@ -223,11 +297,7 @@ def add(p, kind, word=None, at=None, nth=1, seconds=None, pictures=(), text=None
         front = [{**base, "type": "photo_word", "text": name, "font": font, "size": round(s, 1), "x": W / 2, "y": round(min(a + (y1 - y0) / 2 + .02 * H, b - (y1 - y0) / 2), 1), **spot,
                   **(items[0] if items else {"colors": colours or [accent, "#ffffff", _blend(accent, "#000000", .6)]})}]
         hits = [("snap", 0, -13)]
-    others = [x for x in tl["layers"] if x.get("enabled", True) and x["type"] not in ("video", "subject", "captions", "fx", "progress_bar", "light_leak", "particles", "frame", "transition") and x["start"] < t1 - .05 and x["end"] > t0 + .05]
-    if busy := [x["id"] for x in others if x["type"] in LAYERS]:
-        raise StudioError(f"{busy[0]} is on screen at that moment. One insert at a time: choose another word, or take it away with: mfs effect P remove --id {busy[0]}")
-    if others:
-        notes.append(f"On screen at the same time: {', '.join(x['id'] for x in others[:4])}. Look at the preview, and take one of them away where they get in each other's way")
+    _busy(tl, t0, t1, notes)
     if back and not faces:
         notes.append("Nobody was found in the picture there, so it stands in the middle, in front")
 
@@ -262,5 +332,6 @@ def remove(ident):
         if not gone:
             have = sorted({re.sub(r'-(back|front)$', '', x['id']) for x in t['layers'] if x['type'] in LAYERS})
             raise StudioError(f"No insert '{ident}'. There are: {', '.join(have) or 'none'}")
-        return {**t, "layers": [x for x in t["layers"] if x not in gone], "audio": {**t["audio"], "sfx": [e for e in t["audio"].get("sfx", []) if e.get("for") != ident]}}
+        layers = [x if x["type"] != "captions" else {**x, "groups": [{k: v for k, v in g.items() if k not in ("x", "y", "for")} if g.get("for") == ident else g for g in x["groups"]]} for x in t["layers"] if x not in gone]
+        return {**t, "layers": layers, "audio": {**t["audio"], "sfx": [e for e in t["audio"].get("sfx", []) if e.get("for") != ident]}}
     return change

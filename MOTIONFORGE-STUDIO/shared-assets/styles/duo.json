@@ -1,0 +1,70 @@
+{
+  "id": "duo",
+  "label_ar": "المتحدث والمنتج",
+  "description": "The speaker and the goods share the screen: when something is named the client's own clip or picture comes down on its word and the speaker moves aside, under it, or into a small card, or lets it fill the picture for a moment, and then comes back. Captions stand on the goods and never on the person. Real screenshots of what customers wrote come as a card with a highlighter over the line that counts. For restaurants, shops, clinics, property, tools: one speaker with 3 to 8 clips or pictures of what is spoken about",
+  "directing": "duo",
+  "behind": "clear",
+  "fonts": {
+    "display": "cairo:900 / montserrat:900",
+    "body": "tajawal:800 / montserrat:800"
+  },
+  "palette": {
+    "text": "#ffffff",
+    "accent": "#ffd21f",
+    "accent2": "#ffffff",
+    "main": "#1b2a4a",
+    "bg": "#11141b"
+  },
+  "look": "clean",
+  "background_fx": null,
+  "pace": {
+    "max_pause": 0.3,
+    "punch": 0.05,
+    "alt_zoom": 1.14,
+    "push": 0.03,
+    "max_shot": 4.0,
+    "shot": 2.0
+  },
+  "hero": {
+    "anim_in": "slam",
+    "anim_out": "fade",
+    "stagger": 0.08,
+    "count": 0,
+    "style": {
+      "color": "#ffffff",
+      "shadow": {
+        "blur": 0.18,
+        "dy": 0.05,
+        "color": "#000000b0"
+      }
+    }
+  },
+  "captions": {
+    "size": 0.058,
+    "max_words": 4,
+    "anim_in": "pop",
+    "reveal": "group",
+    "highlight": {
+      "mode": "color",
+      "color": "#ffd21f"
+    },
+    "style": {
+      "box": {
+        "color": "#11141bf2",
+        "pad": 0.45,
+        "radius": 0.28
+      }
+    }
+  },
+  "graphics": [],
+  "transition": null,
+  "sfx": {
+    "hero": "impact",
+    "cut": null,
+    "caption": null
+  },
+  "music": {
+    "mood": "corporate",
+    "gain_db": -11
+  }
+}

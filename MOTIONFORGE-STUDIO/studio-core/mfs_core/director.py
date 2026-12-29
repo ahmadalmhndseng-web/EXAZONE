@@ -23,6 +23,7 @@ brief (every field optional):
   In the "poem" style also: colors, poem {"scenes", "lines", "sound", "hits"} (see poem_director).
   In the "journey" style also: colors, journey {"places", "lines", "verses", "sound", "hits"} (see journey_director).
   In the "tower" style also: colors, tower {"lines", "refrain", "sound", "echo"} (see tower_director).
+  In the "duo" style also: colors, pictures [{"asset" or "big", "say", "layout", "label", "for", "from", "fit", "proof", "mark", "hide"}, ..] (see duo_director).
   In the "tale" style also: colors, pictures, tale {"hero", "scenes", "lines", "question", "answer", "steps", "sound"} (see tale_director).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
@@ -285,7 +286,7 @@ def add_heroes(project, tl, moments, st, analyses, cap, optional, say):
     w, h = tl["canvas"]["w"], tl["canvas"]["h"]
     H, fps = st["hero"], tl["canvas"]["fps"]
     r = Renderer(project, tl, 270 if w < h else 480)
-    clear = project.data["brief"].get("behind", "overlap") == "clear"
+    clear = project.data["brief"].get("behind", st.get("behind", "overlap")) == "clear"
     back, front, notes = [], [], []
     for i, (text, a, b) in enumerate(moments):
         for s in tl["segments"]:  # matte only what the moment shows
@@ -515,9 +516,13 @@ def direct(project, analyses, say=lambda m: None):
                        "bg": st["palette"]["bg"], "bg2": st["palette"]["accent"] + "26", "color": st["palette"]["text"], "accent": st["palette"]["accent"],
                        "button_text": ink_on(st["palette"]["accent"], st["palette"])})
     layers += [x for x in g_front if x["type"] == "particles"]
-    tl["layers"] = layers
+    tl["layers"], aside = layers, None
+    if st.get("directing") == "duo":
+        from . import duo_director
+        aside = duo_director.add(project, tl, analyses, st, brief, words, body_end, notes)
+        layers = tl["layers"]
 
-    fx, s = [], st["sfx"]
+    fx, s = duo_director.sounds(aside) if aside else [], st["sfx"]
     if s["hero"]:
         fx += [{"t": x["start"], "name": s["hero"], "gain_db": -9} for x in layers if x["id"].startswith("hero-")]
     if s["cut"]:

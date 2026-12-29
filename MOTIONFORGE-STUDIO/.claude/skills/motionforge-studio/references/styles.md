@@ -1,4 +1,4 @@
-# The 27 styles
+# The 28 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -29,8 +29,9 @@
 | 25 | `tower` | برج الكلمات | a poem with a rhyme, a rap or a song, a strong statement, a hook, a voice-over that is fast and sure of itself; 5 to 60 seconds, from a sound file alone, no picture needed; one strong colour on black | the speaker or a product must be seen, calm or tender words, a slow explanation, lists of prices, the Quran |
 | 26 | `screen` | مونتاج الشاشة | one speaker with one strong idea, told in 15 to 25 seconds: a review, a lesson, an opinion, a story, a client who wants to ride the trend; the viewer watches Claude edit the clip on a computer in a room | no speaker or no speech, more than about 30 seconds, an offer that must stay readable all the time (the film is small on the screen until the camera flies in), the Quran |
 | 27 | `tale` | حكاية مرسومة | something explained simply (a question, one example, the answer), an ad in which the product itself speaks (a tooth, a cup, a phone), clinics, food, schools, children, warm stories; from a voice of 8 to 90 seconds, no picture needed; two brand colours | the real product, place or speaker must be seen, luxury, a hard and fast sale, mourning, the Quran |
+| 28 | `duo` | المتحدث والمنتج | one speaker who talks about something that can be shown: a dish, a shop, a clinic, a flat, a car, an app; with 3 to 8 clips or pictures of it. The product comes on its word, over the speaker, instead of the speaker, or behind a small picture of them; comments of real customers with a highlighter; 15 to 60 seconds | nothing to show (only words then), no speaker, a feeling or a poem |
 
-Recommend from what is said and seen: something to explain, or a product that could tell it itself → 27, one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, a speaker with one strong idea who wants the trend or something nobody expects → 26, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: a speaker with clips or pictures of the product or the place → 28, something to explain, or a product that could tell it itself → 27, one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, a speaker with one strong idea who wants the trend or something nobody expects → 26, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -688,3 +689,40 @@ is painted beside it on its word, a broad brush turns the page, and the words ar
 * A song or a recording with music stays as it is (`sound`: `whole`). Never with verses of the Quran: use style 23.
 
 15 seconds take about half a minute in the preview. All shapes work; in a wide picture the words stand beside the figure.
+
+# Style 28, `duo`, in full
+
+The speaker and what they speak about share the screen. When something is named, the client's own clip or picture comes down on its word and the speaker moves aside; the captions stand on the goods, never on the person.
+
+| `layout` | What is seen | For |
+|---|---|---|
+| `split` | the goods above, the speaker below (side by side in a wide film) | most of the time |
+| `product` | the goods fill the picture, the speaker is only heard | the best shot of the dish, the room, the car; up to 3.5 seconds, then the speaker comes back by themselves |
+| `inset` | the goods fill the picture, the speaker in a small card in the corner | a long look, a screen recording, a tour |
+
+Between them the speaker is full, as filmed. That is a rest for the eye: keep one or two.
+
+```json
+{
+  "style": "duo", "headline": "أطيب برغر بالمنصور", "colors": "#7a1f1f,#ffd21f",
+  "pictures": [
+    {"asset": "burger", "say": "البرغر", "label": "برغر أنكس"},
+    {"asset": "grill", "say": "على الفحم", "layout": "product"},
+    {"asset": "shop", "say": "المكان", "layout": "inset", "from": 2.5},
+    {"big": "7,000", "sub": "دينار", "say": "السعر"},
+    {"asset": "review", "say": "الزبائن", "proof": true, "mark": [[0.1, 0.42, 0.8, 0.08]], "hide": [[0.1, 0.02, 0.8, 0.08]]}
+  ],
+  "cta": {"headline": "اسم المطعم", "button": "اطلب هسه", "handle": "07..."}
+}
+```
+
+1. `mfs tidy` first, then `mfs add P burger.mp4 --as burger` for each file. Look at every clip: which second is the best (`from`), and is it upright or wide.
+2. Write `pictures` with the exact word (`mfs transcript P`), then `mfs edit P`. Without `say` they are spread evenly; without `layout` the studio alternates them.
+3. The report says when each comes and how much of the speech the speaker is seen. `mfs preview P`, look at every change.
+
+* `headline` stands on the first goods, so that the film is understood without sound. Bring the best picture first, within the first second.
+* `label` is a name or a price on the picture, two or three words. `big` with `sub` is type in place of a picture: a price, a size, a number that was really said.
+* A picture without a background (PNG) stands on the brand's colour; a wide one is shown whole over a blurred copy, or filled with `"fit": "fill"`. A photograph always moves a little, a clip plays.
+* `colors`: the ground first, then the line, the labels and the marked word.
+* No clips and no pictures? Ask for 3 to 8, filmed upright with the telephone: one of the whole thing, one close, one with a hand that uses it, one of the place. Without them only words stand there, and another style is better.
+* `proof` is explained in `effects.md`; it also goes on films of other styles.

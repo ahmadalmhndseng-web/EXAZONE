@@ -16,7 +16,7 @@ from . import jsonio, paths, screen
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen tale".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen tale duo".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -54,6 +54,9 @@ def best_moment(tl):
         up = lambda x, t: sum(q["t"] + 0.45 <= t <= q.get("end", 99) for q in x["words"]) + 0.5 * (x["kind"] in ("speaker", "reveal", "arch", "turn", "window") or x.get("figure") == "person")
         stand = lambda x: [app3d.at_rest(x, q) for q in x["words"]] if x["type"] == "app3d" else np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)  # its camera flies on between two words
         return max((x["start"] + t for x in paper for t in stand(x)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
+    if aside := next((x for x in tl["layers"] if x.get("type") == "duo"), None):  # the speaker beside the goods
+        at = next((q["t"] for q in aside["shots"] if q["layout"] == "split"), aside["shots"][0]["t"])
+        return min(aside["start"] + at + 1.05, aside["end"] - .45)
     big = [x for x in tl["layers"] if x["id"].startswith("hero")]
     times = [max(x["start"], x["end"] - 0.4) for x in big]
     if not times:
@@ -91,7 +94,9 @@ def still(root, analyses, name, width):
         return screen.picture(p, analyses, width, MatteStore(p.path("work", "mattes"), p.config["matting"]))
     brief = copy.deepcopy(p.data["brief"])
     brief.pop("cta", None)
-    p.data["brief"] = {**brief, "style": name, "max_duration": min(brief.get("max_duration") or SECONDS, SECONDS)}
+    if brief.get("pictures") and name != "duo":  # its entries may be type alone
+        brief["pictures"] = [q for q in brief["pictures"] if not isinstance(q, dict) or q.get("asset")]
+    p.data["brief"] = {**brief, "style": name, "sample": True, "max_duration": min(brief.get("max_duration") or SECONDS, SECONDS)}
     tl, _ = direct(p, analyses)
     if titles := brief.get("clean"):  # titles burned into the footage are off here as well
         tl["layers"][0]["clean"] = titles

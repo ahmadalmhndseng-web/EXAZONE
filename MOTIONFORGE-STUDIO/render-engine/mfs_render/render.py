@@ -46,7 +46,7 @@ class Renderer:
         self.back, self.front = ([x for x in xs if not scenes.of(x)] for xs in (self.back, self.front))
         self.order = [x["id"] for x in tl["layers"]]
         self.source_px = (None, None, None)
-        self.effects = [x for x in self.front if x["type"] == "fx"]
+        self.effects = [x for x in self.front if x["type"] in effects.TYPES]
         self.grader = grade.Grader(self.video.get("look", "clean"), self.w, self.h)
         self.canvas_back, self.canvas_front = (stack.Canvas(self.w, self.h, c["w"]) for _ in range(2))
         self.ctx = {"w": c["w"], "h": c["h"], "fps": self.fps, "asset": self._asset, "footage": self._footage, "clip": self._clip_at}
@@ -190,7 +190,7 @@ class Renderer:
         ids = [x["id"] for x in self.front]
         for e in self.effects:
             if above is None or above not in ids or ids.index(e["id"]) > ids.index(above):
-                pic = effects.apply(pic, e, t, self.fps, alpha)
+                pic = effects.apply(pic, e, t, self.fps, alpha, self.ctx)
         return pic
 
     # --- frames ---
@@ -247,25 +247,25 @@ class Renderer:
             live = [e for e in self.effects if e["start"] <= t < e["end"] and e in above]
             if on and not live:
                 pic = self.scene(on, f)
-                if (px := self.canvas_front.draw([x for x in above if x["type"] != "fx"], t, self.ctx, view)) is not None:
+                if (px := self.canvas_front.draw([x for x in above if x["type"] not in effects.TYPES], t, self.ctx, view)) is not None:
                     pic = stack.over(pic, px)
                 yield np.rint(np.clip(pic, 0, 1) * 255).astype(np.uint8)
                 continue
             back = self.canvas_back.draw(self.back, t, self.ctx, view)
             if not live:
-                front = self.canvas_front.draw([x for x in self.front if x["type"] != "fx"], t, self.ctx, view)
+                front = self.canvas_front.draw([x for x in self.front if x["type"] not in effects.TYPES], t, self.ctx, view)
                 yield np.rint(stack.compose(plate, alpha, back, front, video, self.subject, self.scale) * 255).astype(np.uint8)
                 continue
             pic, todo = self.scene(on, f) if on else stack.compose(plate, alpha, back, None, video, self.subject, self.scale), []
             for x in [*above, None]:  # an effect changes everything stacked below it
-                if x is not None and x["type"] != "fx":
+                if x is not None and x["type"] not in effects.TYPES:
                     todo.append(x)
                     continue
                 if (px := self.canvas_front.draw(todo, t, self.ctx, view)) is not None:
                     pic = stack.over(pic, px)
                 todo = []
                 if x is not None:
-                    pic = effects.apply(pic, x, t, self.fps, alpha)
+                    pic = effects.apply(pic, x, t, self.fps, alpha, self.ctx)
             yield np.rint(np.clip(pic, 0, 1) * 255).astype(np.uint8)
 
     def still(self, frame):
@@ -420,7 +420,7 @@ def export_package(project, tl, say=lambda m: None):
         r.prepare(everything=True, say=say)
     order = [("plate", "plate")]
     for x in tl["layers"][1:]:
-        if x.get("enabled", True) and x["type"] != "fx":  # effects are already in the layers they change
+        if x.get("enabled", True) and x["type"] not in effects.TYPES:  # effects are already in the layers they change
             if scenes.of(x):  # its words are a layer of their own
                 order += [(x["id"], x["id"]), *([(f"{x['id']} words", None)] if x["words"] and scenes.of(x) is not diorama else [])]
             else:

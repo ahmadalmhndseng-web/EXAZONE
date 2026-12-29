@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 27 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "فيديو شرح", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 28 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "فيديو شرح", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
 ---
 
 # MotionForge Studio
@@ -60,7 +60,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 27 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 28 styles on their own footage in
 about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the tidied speech (the hook, the new order, what went out, length before and after), the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
@@ -76,14 +76,20 @@ $MFS preview P
 ```
 
 `--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
-For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`), 25 (`tower`) and 27 (`tale`) read their sections in `references/styles.md`: they need a brief file to be at their best.
+For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`), 25 (`tower`), 27 (`tale`) and 28 (`duo`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Style 26 (`screen`, مونتاج الشاشة) is not made with `edit` and `preview`: once they chose it, follow `references/screen.md`.
 
 Where no style covers a moment, take a ready piece from `templates/` and lay it over the film (`references/templates.md`).
-On a spoken word, over any style: a 3D ring of pictures around the speaker, black and white prints, a grid of pictures, a map card, a picture inside a word: `$MFS effect` (`references/effects.md`).
+On a spoken word, over any style: a 3D ring of pictures around the speaker, black and white prints, a grid of pictures, a map card, a picture inside a word, or a proof: a real customer's comment as a card with a highlighter over the line that counts: `$MFS effect` (`references/effects.md`).
 
 An uploaded song, poem, recitation of the Quran or bare voice without footage: styles 21 and 23; a short voice that sells or teaches: also 24, which needs Blender (`$MFS setup --blender`) and hours for a final film, so show 8 to 10 seconds first. The Quran only ever as style 23 describes: verses out of the checked mushaf, no music, nobody shown, every verse read by a person who knows before the final film.
+
+Three rules for every film with a speaker, whatever the style:
+
+* the speaker is on screen for at least half of it, and a picture that hides them stays 3.5 seconds at most;
+* the first two seconds say what it is about to somebody with the sound off: a headline of 2 to 5 words and the thing itself; and what the hook promises is answered before the end;
+* a clip or picture comes on the word that names it, not before, and each one once if there are enough of them.
 
 Prices, phone numbers, offers and addresses come from the footage or the person. If one is missing, leave it out and say so.
 

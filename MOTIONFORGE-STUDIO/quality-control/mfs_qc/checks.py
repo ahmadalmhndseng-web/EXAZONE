@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from mfs_comp import effects, placement
+from mfs_comp import duo, effects, placement
 from mfs_comp.stack import crop_matrix, fx_at, lit
 from mfs_core import jsonio
 from mfs_core.errors import SourceTampered
@@ -193,6 +193,9 @@ def layout(project, tl):
         if x["type"] in inserts.LAYERS and x.get("enabled", True):
             for text, box, p, q, tint, ground in inserts.words(x, (W, H)):
                 boxes.append(({**x, "text": text, "color": tint, "shadow": True, "box": {"color": ground} if ground else None}, x["start"] + p, x["start"] + q, box, text))
+        if x["type"] == "duo" and x.get("enabled", True):
+            for text, box, p, q, tint, ground in duo.words(x, (W, H)):
+                boxes.append(({**x, "text": text, "color": tint, "box": {"color": ground}}, x["start"] + p, x["start"] + q, box, text))
     out += _scenes(project, tl, r)
     for x, a, b, box, words in boxes:
         name, seen = f"'{words}'", _seen(r, x, a, b, box)
@@ -255,6 +258,10 @@ def layout(project, tl):
                 m, _ = crop_matrix(seg, src - seg["in"], info["width"], info["height"], W, H)
                 fx, fy, fw, fh = face["box"]
                 q = [fx * m[0, 0] + m[0, 2], fy * m[1, 1] + m[1, 2], (fx + fw) * m[0, 0] + m[0, 2], (fy + fh) * m[1, 1] + m[1, 2]]
+                if aside := next((v for v in tl["layers"] if v["type"] == "duo" and v.get("enabled", True) and v["start"] <= f / fps < v["end"]), None):
+                    q = duo.seen(aside, f / fps - aside["start"], (W, H), q)  # the speaker has moved aside, or is only heard
+                    if q is None:
+                        continue
                 ov = max(0, min(box[2], q[2]) - max(box[0], q[0])) * max(0, min(box[3], q[3]) - max(box[1], q[1]))
                 if ov > 0.12 * (q[2] - q[0]) * (q[3] - q[1]):
                     out.append(item("face covered", "warn", f"'{words}' covers the face at {f / fps:.1f}s"))

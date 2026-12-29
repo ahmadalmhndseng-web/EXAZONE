@@ -22,6 +22,8 @@
 | For another platform | `mfs edit P --aspect 4:5` (or 1:1, 16:9) |
 | Another cover or slide | change the words in `social.json` (copy it first), `mfs social P --load` it, `--only thumbnails` or `carousel` for one part |
 | A page of style 27: another place, thing, gesture or figure | `tale.scenes` in `P/project.json` under `brief`, then `$MFS edit P`; for one value `$MFS set P film scenes.2.place shop` |
+| A picture of style 28: another word, layout, length or label | `pictures` in `P/project.json` under `brief`, then `$MFS edit P`; for one value `$MFS set P aside-1 shots.0.layout inset` |
+| A customer's comment, with the line marked | `mfs effect P proof --word "الزبائن" --pictures chat.jpg --mark .1,.4,.8,.08 --hide .1,.02,.8,.08`: `references/effects.md` |
 | A change in style 26 (the screen) | `references/screen.md`: the scenes are in `film.js` |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 

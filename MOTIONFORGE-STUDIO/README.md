@@ -29,7 +29,7 @@ mfs preview projects/client1     # renders, checks, opens a review round
 mfs layers projects/client1                                   # what is in the video, front to back
 mfs set projects/client1 hero-1 text "كلمات جديدة"             # change anything
 mfs move projects/client1 hero-1 front                        # or behind-subject
-mfs effect projects/client1 map --word "بغداد" --sub "العراق"  # also ring, prints, grid and word: inserts on a spoken word
+mfs effect projects/client1 map --word "بغداد" --sub "العراق"  # also ring, prints, grid, word and proof: inserts on a spoken word
 mfs undo projects/client1
 
 mfs approve projects/client1 --reviewer "Name" --said "approved"
@@ -60,7 +60,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama` `tower` `screen` `tale`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama` `tower` `screen` `tale` `duo`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -117,6 +117,9 @@ behind the screen of a telephone, and back to the first picture. The words are s
 the final takes hours without a graphics card, so begin with a short piece. Same file, style 24; all options at the top of `studio-core/mfs_core/diorama_director.py`.
 
 `tale` is a hand-drawn picture book: a figure or a thing with a face tells it with the client's voice in painted places, what is named is painted beside it, and a brush turns the pages. Style 27; all options at the top of `studio-core/mfs_core/tale_director.py`.
+
+`duo` lets the speaker and the goods share the screen: the client's clips and pictures come down on the word that names them, over the speaker, instead of the speaker for up to 3.5 seconds, or behind a small card with the speaker. Style 28; all options at the top of
+`studio-core/mfs_core/duo_director.py`. Its proof card, a real screenshot with a highlighter over the line that counts, goes on any film: `mfs effect P proof`.
 
 `tower` is nothing but type, light and movement: the words of a poem, a song or a voice pile up on two faces of a block on black, the camera turns to each as it is said, and the last word of every line slams
 over the picture and becomes the roof of the next tower. Same file, style 25; all options at the top of `studio-core/mfs_core/tower_director.py`.

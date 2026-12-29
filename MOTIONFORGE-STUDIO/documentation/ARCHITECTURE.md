@@ -98,6 +98,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   process of its own and is not committed. `diorama_shoot.py`, `diorama_sets.py` and `diorama_kit.py` run inside it, so whoever passes them on should do so under terms the GPL allows.
 * The painted look of style 27 (paint, crayon and trembling lines, a mouth from letters, a page turned by a brush) and the check for a still picture follow ideas of
   [video-explainer](https://github.com/petergyang/video-explainer) by Peter Yang, MIT licence; figures, things, places and code are the studio's own.
+* The layouts of style 28 (full, split, product, small card), its pace, and the line marked on a cited source follow ideas of
+  [video-short](https://github.com/petergyang/video-short) by Peter Yang, MIT licence; nothing of its code is here.
 * The computer in `shared-assets/styles/screen.jpg` (menu picture of style 26) and in films of that style is "LG moniter" by Mohamed Ahmed on Sketchfab, CC BY 4.0, changed;
   the laptop and the television are listed in `CREDITS.md` of the skill's `screen/`. Films that show one name it in the caption.
 * The shadow a person casts on type behind them is not part of the exported layers.
