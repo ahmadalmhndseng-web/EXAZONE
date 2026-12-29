@@ -479,6 +479,10 @@ film; for a film to send, write the pages:
 
 `on_it` writes a word on a tag, chip, bag, phone, book or truck; `asset` puts a picture there instead, `scene` a drawn place on a phone's or laptop's screen (`river`, `city`, `alley` and the other places of style 21, never `own`). `strike` (a word) crosses any thing out, such as the price tag on "how much?".
 
+The brand: `colors` takes the main colour, out of the logo. `magazine` also takes `paper`, `night` and `ink` as #rrggbb, so that the light and the dark pages are the brand's as well
+(white and purple: `"paper": "#f6f3fd", "night": "#170934", "ink": "#1d0c42"`). `mfs add P logo.jpg --as logo`: a logo that fills its picture with the main colour stands free on the last page, one of
+another colour becomes a tile, one with a transparent or white ground gets a white disc.
+
 How to make it good:
 
 1. One thought to a page, 1.2 to 2.2 seconds, 8 to 16 pages. A page under a second cannot be read. If a sentence is long, two pages.

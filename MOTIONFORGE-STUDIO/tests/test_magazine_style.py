@@ -244,3 +244,39 @@ def test_a_drawn_place_plays_where_there_is_no_footage_and_things_stay_whole():
 def test_a_whole_phrase_is_found_before_the_same_first_word():
     ws = spoken("مو لأن سعرك غالي لأن ما شاف القيمه")
     assert D._said(ws, "لأن ما")[0] == ws[4]["s"] and D._said(ws, "لأن")[0] == ws[1]["s"] and D._said(ws, "قمر") is None
+
+
+def test_latin_words_keep_their_direction_on_an_arabic_page():
+    row = lambda text: [(w, "big") for w in text.split()]
+    assert D.reading(row("North studio"), True) == [1, 0] and D.reading(row("North studio"), False) == [0, 1]
+    assert D.reading(row("ويه North studio هسه"), True) == [0, 2, 1, 3] and D.reading(row("3 أشياء"), True) == [0, 1]
+
+
+@pytest.mark.parametrize("colour", ["#7c3aec", "#c8102e", "#0a8f5a"])
+def test_a_thing_has_the_colour_of_the_brand(colour):
+    px = props3d.draw("heart", 200, colour, 0, 0, 0)[125, 100, :3].astype(int)
+    assert np.abs(px - [int(colour[i:i + 2], 16) for i in (1, 3, 5)]).max() < 26
+
+
+def test_a_logo_on_its_own_colour_stands_free_and_elsewhere_is_a_tile(tmp_path):
+    import cv2
+    px = np.full((300, 300, 3), (236, 58, 124), np.uint8)
+    cv2.circle(px, (150, 150), 80, (255, 255, 255), -1)
+    cv2.imwrite(str(tmp_path / "a.png"), px)
+    cv2.imwrite(str(tmp_path / "white.png"), np.full((300, 300, 3), 255, np.uint8))
+    assert S.own_ground(tmp_path / "a.png") == "#7c3aec" and S.own_ground(tmp_path / "white.png") is None
+    im = skia.Image.fromarray(np.dstack([px[..., ::-1], np.full(px.shape[:2], 255, np.uint8)]).copy(), skia.kRGBA_8888_ColorType)
+    for how in ("bare", "tile", "disc"):
+        L = film([page(0, "main", "end", mark={"asset": "logo", "as": how, "x": 0, "y": 0, "r": 200, "t": .1})])
+        a = S.frame(L, 1.5, SIZE, U, image=lambda _: im).astype(int)
+        h, w = a.shape[:2]
+        assert a[h // 2, w // 2].min() > 240 and np.abs(a[h // 2 - int(195 * U), w // 2 - int(195 * U)] - a[h // 2 - int(195 * U), 3]).max() < 60
+
+
+def test_the_brief_sets_the_paper_and_the_night():
+    st = styles()["magazine"]
+    pal = D.colours(st, {"colors": "#7c3aec", "magazine": {"paper": "#f6f3fd", "night": "#170934", "ink": "#1d0c42"}})
+    assert pal["paper"] == "#f6f3fd" and pal["ink"] == "#1d0c42" and contrast(_rgb("#ffffff"), _rgb(pal["night"])) > 7
+    for wrong in ({"paper": "white"}, {"paper": "#222222"}, {"night": "#eeeeee"}):
+        with pytest.raises(StudioError):
+            D.colours(st, {"magazine": wrong})

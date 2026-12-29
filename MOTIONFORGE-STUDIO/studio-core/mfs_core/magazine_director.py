@@ -64,14 +64,22 @@ OPEN = 0.20  # the camera leaves for a page this long before its first word
 def colours(st, brief):
     """The brand's colour for whole pages, a shade of it that is read on paper, and the type that is read on it."""
     from mfs_qc.checks import _rgb, contrast
+    read_ = lambda a, b: contrast(_rgb(a), _rgb(b))
     asked = brief.get("colors") or []
     asked = [c.strip() for c in asked.split(",") if c.strip()] if isinstance(asked, str) else list(asked)
     for c in asked:
         if len(c) != 7 or c[0] != "#" or any(x not in "0123456789abcdefABCDEF" for x in c[1:]):
             raise StudioError(f"'{c}' is not a colour. Write colors as #rrggbb: the colour of the pages first, then that of the huge words")
-    pal = st["palette"]
+    pal, look = dict(st["palette"]), brief.get("magazine") or {}
+    for k in ("paper", "night", "ink"):
+        c = look.get(k)
+        if c and (len(c) != 7 or c[0] != "#" or any(x not in "0123456789abcdefABCDEF" for x in c[1:])):
+            raise StudioError(f"'{c}' is not a colour. Write magazine.{k} as #rrggbb")
+        pal[k] = c or pal[k]
+    if read_(pal["ink"], pal["paper"]) < 7 or read_("#ffffff", pal["night"]) < 7:
+        raise StudioError("Type cannot be read on these pages: magazine.paper has to be light, magazine.night and magazine.ink dark")
     main = asked[0] if asked else pal["main"]
-    read = lambda a, b: contrast(_rgb(a), _rgb(b))
+    read = read_
     on = "#ffffff" if read("#ffffff", main) >= 3.0 else pal["ink"]
     if on == "#ffffff":
         while read(main, "#ffffff") < 4.6:
@@ -121,6 +129,19 @@ def _auto(rows):
     return out
 
 
+def reading(row, rtl):
+    """The words of a line in the order in which they stand from its beginning: Latin words between Arabic ones keep their own direction."""
+    order, k = list(range(len(row))), 0
+    latin = [bool(re.search(r"[A-Za-z]", w)) for w, _ in row]
+    while rtl and k < len(row):
+        n = k
+        while n < len(row) and latin[n]:
+            n += 1
+        order[k:n] = reversed(order[k:n])
+        k = max(n, k + 1)
+    return order
+
+
 def set_type(rows, times, F, S, ground, alone, n, foot=None):
     """Words of page n in their places. rows: [[(word, tone)], ..]; times: one second for each word."""
     x, top, wide, bottom = M.spots(S)["type"]
@@ -168,11 +189,12 @@ def set_type(rows, times, F, S, ground, alone, n, foot=None):
         base = y - up
         full = sum(q[0] for q in m) + 0.25 * size * (len(row) - 1)
         at = x + full / 2 if rtl else x - full / 2
-        for (w, tone), q in zip(row, m):
+        for i in reading(row, rtl):
+            (w, tone), q = row[i], m[i]
             mid = at - q[0] / 2 if rtl else at + q[0] / 2
-            out.append({"text": w, "page": n, "font": font(tone), "size": round(size, 1), "x": round(mid, 1), "y": round(base + q[1], 1), "t": round(times[k], 3), "tone": tone})
+            out.append({"text": w, "page": n, "font": font(tone), "size": round(size, 1), "x": round(mid, 1), "y": round(base + q[1], 1), "t": round(times[k + i], 3), "tone": tone})
             at += (-1 if rtl else 1) * (q[0] + 0.25 * size)
-            k += 1
+        k += len(row)
         y = base + down + (gaps[r] if r < len(gaps) else 0)
     return out
 
@@ -439,8 +461,11 @@ def direct(project, analyses, st, name, size, music, notes, say):
 
     if cta:
         a = snap(body_end)
-        g = "main" if used != "main" and not files.get("logo") else TURN[used]
-        L["pages"].append(offer(cta, brief, F, S, a, end, g, "logo" in files, rtl, len(L["pages"]), L["words"], ding))
+        g, sign = "main" if used != "main" and not files.get("logo") else TURN[used], "disc" if files.get("logo") else None
+        if sign and (own := M.own_ground(project.path(files["logo"]["file"]))):  # a sign that fills its picture: on a page of its own colour it stands free, elsewhere it is a tile
+            bare = used != "main" and max(abs(int(own[k:k + 2], 16) - int(pal["main"][k:k + 2], 16)) for k in (1, 3, 5)) < 26
+            g, sign = ("main", "bare") if bare else (g, "tile")
+        L["pages"].append(offer(cta, brief, F, S, a, end, g, sign, rtl, len(L["pages"]), L["words"], ding))
         L["pages"][-1]["move"] = "left" if rtl else "right"
         ding(a + 0.24, "soft_air", -15)
         ding(a + 0.30, "boom", -13)
@@ -521,7 +546,7 @@ def offer(cta, brief, F, S, a, end, ground, logo, rtl, n, words, ding):
     if cta.get("note"):
         rows.append([(w, "thin") for w in cta["note"].replace("|", " ").split()])
     p = {"t": a, "ground": ground, "show": "end"}
-    R = (150 if not wide else 125) if logo else 0
+    R = {"disc": 150, "tile": 170, "bare": 225}[logo] * (1 if not wide else 0.83) if logo else 0
     pill = 150 if cta.get("handle") else 0
     F2 = {**S, "hh": S["hh"]}
     times = [a + 0.50 + 0.10 * i for i in range(sum(map(len, rows)))]
@@ -540,7 +565,7 @@ def offer(cta, brief, F, S, a, end, ground, logo, rtl, n, words, ding):
     total = tall + (2 * R + 60 if R else 0) + (pill + 80 if pill else 0)
     y = -total / 2 - 0.03 * hh
     if R:
-        p["mark"] = {"asset": "logo", "x": 0, "y": round(y + R, 1), "r": R, "t": round(a + 0.30, 3)}
+        p["mark"] = {"asset": "logo", "as": logo, "x": 0, "y": round(y + R, 1), "r": R, "t": round(a + 0.30, 3)}
         ding(a + 0.36, "pop", -13)
         y += 2 * R + 60
     for q in made:

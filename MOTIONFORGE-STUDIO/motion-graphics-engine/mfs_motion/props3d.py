@@ -202,7 +202,8 @@ class Studio:
         self.c.disable(3042)
         tex = self.decal(decal) if decal is not None else self.none
         tex.use(0)
-        for u, v in (("px", float(n)), ("T", float(T)), ("k", float(k)), ("hot", hot), ("V", tuple(map(float, V))), ("D", 0), ("decal", float(decal is not None))):
+        # the light of the studio pales a strong colour: it goes in as what comes out as the brand's own
+        for u, v in (("px", float(n)), ("T", float(T)), ("k", float(k)), ("hot", tuple(-math.log(1 - min(v, .93)) / 1.50 for v in hot)), ("V", tuple(map(float, V))), ("D", 0), ("decal", float(decal is not None))):
             if u in p:
                 p[u].value = v
         p["Q"].write(rotation(*turn).T.astype("f4").tobytes())

@@ -112,6 +112,33 @@ def ground(kind, tint, main, w, h, cone, sx, sy):
     return skia.Image.fromarray(np.dstack([(px * 255 + .5).astype(np.uint8), np.full((h, w), 255, np.uint8)]), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
 
 
+# --- the client's sign -------------------------------------------------------------------------------------------
+
+def own_ground(path):
+    """The colour a logo's picture is filled with up to its edges, or None when it is cut out or stands on white."""
+    px = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    if px is None or px.ndim < 3 or px.shape[2] == 4 and px[..., 3].min() < 250:
+        return None
+    n = max(2, min(px.shape[:2]) // 60)
+    rim = np.concatenate([q[..., :3].reshape(-1, 3) for q in (px[:n], px[-n:], px[:, :n], px[:, -n:])]).astype(int)
+    c = np.median(rim, 0)
+    if (np.abs(rim - c).max(1) < 14).mean() < .97 or c.min() > 240:
+        return None
+    return "#%02x%02x%02x" % tuple(int(v) for v in c[::-1])
+
+
+@functools.lru_cache(4)
+def _bare(im):
+    """A sign without the ground of its picture, cropped to itself."""
+    px = im.toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32)
+    far = np.abs(px[..., :3] - np.median(px[[0, -1]][..., :3].reshape(-1, 3), 0)).max(2)
+    a = np.clip((far - 10) / 34, 0, 1)
+    ys, xs = np.nonzero(a > .5)
+    px[..., 3] = 255 * a
+    px = np.ascontiguousarray(px[ys.min():ys.max() + 1, xs.min():xs.max() + 1].astype(np.uint8))
+    return skia.Image.fromarray(px, skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType).withDefaultMipmaps()
+
+
 # --- type ------------------------------------------------------------------------------------------------------
 
 @functools.lru_cache(512)
@@ -684,10 +711,21 @@ class Page:
         if (m := p.get("mark")) and self.t > m["t"]:
             e = P(self.t, m["t"], .55, "out_back")
             with at(c, m["x"], m["y"], max(.02, e), -30 * (1 - e)):
-                R = m["r"]
-                c.drawCircle(0, 12, R, blurred("#000000", .30, 22))
-                c.drawCircle(0, 0, R, paint("#ffffff" if g != "paper" or m.get("asset") else pal["main"]))
-                if m.get("asset"):
+                R, how = m["r"], m.get("as", "disc")
+                if how != "disc":
+                    im = self.image(m["asset"])
+                    im = _bare(im) if how == "bare" else im
+                    z = 2 * R / max(im.width(), im.height())
+                    w, h = im.width() * z / 2, im.height() * z / 2
+                    box = rect(-w, -h, w, h)
+                    if how == "tile":  # like an app's icon
+                        c.drawRoundRect(box.makeOffset(0, 12), .44 * R, .44 * R, blurred("#000000", .30, 22))
+                        c.clipRRect(skia.RRect.MakeRectXY(box, .44 * R, .44 * R), True)
+                    put(c, im, box)
+                else:
+                    c.drawCircle(0, 12, R, blurred("#000000", .30, 22))
+                    c.drawCircle(0, 0, R, paint("#ffffff" if g != "paper" or m.get("asset") else pal["main"]))
+                if how == "disc" and m.get("asset"):
                     im = self.image(m["asset"])
                     z = 1.50 * R / math.hypot(im.width(), im.height()) * 1.12
                     put(c, im, rect(-im.width() * z / 2, -im.height() * z / 2, im.width() * z / 2, im.height() * z / 2))
