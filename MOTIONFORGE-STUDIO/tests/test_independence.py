@@ -6,7 +6,7 @@ import sys
 from mfs_core import paths
 
 # templates/ is a library of web pages with tools of its own that the skill carries; no studio code uses it
-CODE = [p for p in paths.ROOT.glob("*/**/*.py") if not {".venv", ".cache", "build", "templates"} & set(p.parts)]
+CODE = [p for p in paths.ROOT.glob("*/**/*.py") if not {".venv", ".blender", ".cache", "build", "templates"} & set(p.parts)]
 
 
 def test_no_reference_to_motionforge_ai():
@@ -17,6 +17,7 @@ def test_no_reference_to_motionforge_ai():
 
 def test_imports_come_only_from_the_studio_its_dependencies_or_python():
     allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "moderngl", "ai_edge_litert", "sherpa_onnx", "soundfile",
+               "bpy", "bmesh", "mathutils",  # Blender, on request, in an environment and a process of its own
                "pytest", "edge_tts", "media", "e2e", "test_type_motion", "test_collage_style"}
     for p in CODE:
         if p.is_relative_to(paths.ROOT / "projects"):  # one-off scripts of a film, such as models built in Blender, are not the studio

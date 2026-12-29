@@ -386,8 +386,8 @@ def direct(project, analyses, say=lambda m: None):
     name = brief.get("style") or ("brand_motion" if project.blank else choose_style(analyses, brief))
     if name not in known:
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
-    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey"):
-        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine) or 23 (journey)")
+    if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey", "diorama"):
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey) or 24 (diorama)")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):
         raise StudioError("behind must be overlap or clear")
     if brief.get("aspect", "9:16") not in ASPECT:
@@ -441,6 +441,9 @@ def direct(project, analyses, say=lambda m: None):
     if st.get("directing") == "journey":
         from . import journey_director
         return journey_director.direct(project, analyses, st, name, size, m, notes, say)
+    if st.get("directing") == "diorama":
+        from . import diorama_director
+        return diorama_director.direct(project, analyses, st, name, size, m, notes, say)
     if st.get("directing") == "magazine":
         from . import magazine_director
         return magazine_director.direct(project, analyses, st, name, size, m, notes, say)

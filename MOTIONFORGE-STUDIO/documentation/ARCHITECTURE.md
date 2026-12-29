@@ -94,5 +94,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
 * Matting targets **people**. Products and objects need a roto shape.
 * RobustVideoMatting is GPL-3.0: fine for making videos, but redistributing the studio with that model
   carries GPL obligations. It is downloaded, not committed.
+* Blender (`bpy`, style 24) is GPL-3.0 as well: fine for making videos, which are yours. It is installed on request into `.blender/`, runs as a
+  process of its own and is not committed. `diorama_shoot.py`, `diorama_sets.py` and `diorama_kit.py` run inside it, so whoever passes them on should do so under terms the GPL allows.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

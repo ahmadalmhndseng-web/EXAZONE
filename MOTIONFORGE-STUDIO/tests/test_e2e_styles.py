@@ -1,3 +1,5 @@
+import shutil
+
 import numpy as np
 import pytest
 
@@ -47,9 +49,27 @@ def test_length_limit_ends_after_a_whole_word():
 
 @pytest.mark.slow
 @pytest.mark.parametrize("name", sorted(styles()))
-def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
+def test_style_edits_renders_and_passes_quality_control(name, tmp_path, monkeypatch):
     p = e2e.fresh(tmp_path, style=name, **BRIEF)
-    p.data["settings"] = {"render": {"workers": 2, "preview_height": 640}}
+    solid = styles()[name].get("directing") == "diorama"  # Blender makes its pictures, so they are small and rough here
+    if solid:
+        from mfs_core.menu import blender_here
+        from mfs_motion import diorama
+        if not blender_here():
+            pytest.skip("Blender is not installed (mfs setup --blender)")
+        monkeypatch.setitem(diorama.QUALITY, "preview", (4, .3))
+        shoot = diorama.shoot
+
+        def some(J, frames, w, h, quality, *a, **k):  # every twelfth picture from Blender, for the rest the one before it
+            real = {n: max(j["first"], n - n % 12) for j in J for n in frames if j["first"] <= n <= j["last"]}
+            made = shoot(J, sorted(set(real.values())), w, h, quality, *a, **k)
+            for j in J:
+                for n, r in real.items():
+                    if j["first"] <= n <= j["last"] and not diorama._made(j, n, w):
+                        shutil.copy(diorama._made(j, r, w), j["folder"] / str(w) / f"{n:05d}.jpg")
+            return made
+        monkeypatch.setattr(diorama, "shoot", some)
+    p.data["settings"] = {"render": {"workers": 2, "preview_height": 240 if solid else 640}}
     p.save()
     tl, _ = pipeline.edit(p)
     _, report = pipeline.preview(p)
@@ -70,6 +90,11 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path):
     if styles()[name].get("directing") == "journey":  # every word stands in a drawn place; the footage only gives its voice
         L = tl["layers"][-1]
         assert L["type"] == "journey" and L["places"] and not L.get("calm") and L["words"][-1]["text"] == "@demo"
+        assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= {q["text"] for q in L["words"]}
+        return
+    if solid:  # every word stands in a place, the last ones are the client's
+        L = tl["layers"][-1]
+        assert L["type"] == "diorama" and L["places"][0]["place"] == L["places"][-1]["place"] == "shop" and [w["text"] for w in L["words"]][-2:] == ["ابدأ اليوم", "@demo"]
         assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= {q["text"] for q in L["words"]}
         return
     if styles()[name].get("directing") == "magazine":  # every word on its page; the last page is the end card

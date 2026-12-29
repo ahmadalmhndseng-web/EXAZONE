@@ -11,11 +11,11 @@ from mfs_project.project import Project
 from mfs_render.render import Renderer
 from mfs_type.draw import draw_text
 
-from . import jsonio
+from . import jsonio, paths
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -45,7 +45,10 @@ def pick(which):
 def best_moment(tl):
     """The second at which most of the big type is on screen; the first of them if there are several."""
     end = tl["duration_frames"] / tl["canvas"]["fps"]
-    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey")]
+    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama")]
+    if paper and paper[-1]["type"] == "diorama":  # the sentence it opens with
+        L = paper[-1]
+        return L["start"] + max(q["t"] for q in L["words"] if (q["place"], q["group"]) == min((v["place"], v["group"]) for v in L["words"])) + .3
     if paper:  # the scene with the most words up at once, once they have landed
         up = lambda x, t: sum(q["t"] + 0.45 <= t <= q.get("end", 99) for q in x["words"]) + 0.5 * (x["kind"] in ("speaker", "reveal", "arch", "turn", "window") or x.get("figure") == "person")
         return max((x["start"] + t for x in paper for t in np.linspace(0.5, max(0.6, x["end"] - x["start"] - 0.35), 16)), key=lambda t: (max(up(x, t - x["start"]) for x in paper if x["start"] <= t < x["end"]), -t))
@@ -56,7 +59,27 @@ def best_moment(tl):
     return max(times, key=lambda t: (sum(x["start"] + 0.35 <= t <= x["end"] - 0.3 for x in big), -t))
 
 
+def blender_here():
+    from mfs_motion import diorama
+    try:
+        return bool(diorama.blender())
+    except StudioError:
+        return False
+
+
+def sample(name, width):
+    """The picture of a style that comes with the studio, as a frame of 9:16 or 16:9."""
+    px = cv2.imread(str(paths.STYLES / f"{name}.jpg"))[..., ::-1]
+    h = round(width * 9 / 16) if width > 500 else round(width * 16 / 9)
+    k = max(width / px.shape[1], h / px.shape[0])
+    px = cv2.resize(px, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    y, x = (px.shape[0] - h) // 2, (px.shape[1] - width) // 2
+    return px[y:y + h, x:x + width].copy()
+
+
 def still(root, analyses, name, width):
+    if name == "diorama" and not blender_here():  # drawn by a program that is not installed: a picture of what it looks like
+        return sample(name, width)
     p = Project(root)  # its own copy: the project on disk is never changed
     brief = copy.deepcopy(p.data["brief"])
     brief.pop("cta", None)

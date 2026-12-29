@@ -51,7 +51,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="mfs", description="MotionForge Studio: automatic editing with human review")
     sub = ap.add_subparsers(dest="cmd", required=True)
     cmd = lambda n, h: sub.add_parser(n, help=h, description=h)
-    cmd("setup", "Download and verify the models")
+    c = cmd("setup", "Download and verify the models")
+    c.add_argument("--blender", action="store_true", help="also install Blender, which draws style 24 (about 430 MB)")
     cmd("doctor", "Check that everything the studio needs is present")
     cmd("styles", "List the editing styles")
     c = cmd("study", "Take a reference video apart: every frame laid out, shots, transitions, camera, colours, words, sound")
@@ -154,6 +155,9 @@ def _run(a):
                 had = models.is_installed(n)
                 models.get(n)
                 print(f"{n}: {'present' if had else 'installed'} ({m['use']}, {m['license']})")
+        if a.blender:
+            from . import blender
+            print(f"blender {blender.install(say)}: installed, a program of its own (3D sets of style 24, GPL-3.0)")
         return 0
     if a.cmd == "doctor":
         return _doctor()
@@ -335,6 +339,11 @@ def _doctor():
         c.release()
     except (ImportError, StudioError) as e:  # every other style works without it
         print(f"note    3D drawing is not available, so styles 20 (app3d), 21 (poem), 22 (magazine) and 23 (journey) cannot be made here: {e}")
+    from . import blender
+    if v := blender.version():
+        row("Blender", True, f"{v}, for style 24")
+    else:
+        print("note    Blender is not installed, so style 24 (diorama) cannot be made here. To install it: mfs setup --blender")
     for n in models.REGISTRY:
         if n != "whisper-base":
             row(f"model {n}", models.is_installed(n), "" if models.is_installed(n) else "run: mfs setup")

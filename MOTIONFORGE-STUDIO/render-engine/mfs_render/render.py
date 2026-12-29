@@ -16,7 +16,7 @@ from mfs_comp import agency_fx, effects, grade, stack
 from mfs_core import jsonio
 from mfs_core.errors import StudioError
 from mfs_core.media import ClipReader, FrameReader, FrameWriter, ffmpeg, probe, read_audio
-from mfs_motion import agency, collage, collage_scenes, scenes
+from mfs_motion import agency, collage, collage_scenes, diorama, scenes
 from mfs_isolation.matting import FineStore, MatteStore, matte_size
 from mfs_project.project import Project
 from mfs_roto import clean
@@ -111,9 +111,14 @@ class Renderer:
     def scene(self, x, f, words=True):
         """Scene x at timeline frame f, as float RGB. The footage of that frame must have been read last."""
         t, (S, image, size) = max(f / self.fps - x["start"], 0.0), self._draws(x)
+        if S is diorama:  # shot by Blender before, and kept; its words are bodies in the picture
+            return S.picture(x, f - round(x["start"] * self.fps), self.fps, *self._shot(x)).astype(np.float32) / 255
         before = self._last(x["id"], words) if S.needs_before(x, t) else None
         px = S.frame(x, t, size, self.scale, S.person(x, self.source_px, self.scale, size), image, words, before, seed=f)
         return px[:self.h, :self.w].astype(np.float32) / 255
+
+    def _shot(self, x):
+        return self.w, self.h, self.p.path("work", "diorama"), {n: str(self.p.path(self.p.data["assets"][n]["file"])) for n in diorama.assets(x)}
 
     def needs_matte(self, seg):
         if not self.subject:
@@ -134,6 +139,9 @@ class Renderer:
             if everything or self.needs_matte(s):
                 new += self.store.ensure(s["source"], self.p.path("work", f"{s['source']}.mp4"), self.info(s["source"]), s["in"], s["out"], say)
             self._clean(s["source"])
+        for x in self.scenes:
+            if scenes.of(x) is diorama:
+                diorama.prepare(x, self.fps, *self._shot(x), say)
         return new
 
     @functools.lru_cache(maxsize=8)
@@ -408,7 +416,7 @@ def export_package(project, tl, say=lambda m: None):
     for x in tl["layers"][1:]:
         if x.get("enabled", True) and x["type"] != "fx":  # effects are already in the layers they change
             if scenes.of(x):  # its words are a layer of their own
-                order += [(x["id"], x["id"]), *([(f"{x['id']} words", None)] if x["words"] else [])]
+                order += [(x["id"], x["id"]), *([(f"{x['id']} words", None)] if x["words"] and scenes.of(x) is not diorama else [])]
             else:
                 order.append(("subject", "subject") if x["type"] == "subject" else (x["id"], x["id"]))
     pool, _ = _pool(project.config)

@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey` `diorama`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -110,6 +110,10 @@ brand's colour (heart, scale, price tag, clapper, lens, hook ..) that does its a
 `journey` turns a song, a voice or a recitation of the Quran into one 3D flight without a cut: a thread leads the camera through thirteen places (an alley of Baghdad, the Tigris, clouds, a garden, the sea ..) and every
 word stands there as a solid thing of gold, flowers, wax, ice, stone. It opens on the face of the first word, words play out their meaning (a heavy one falls, a broken one goes in two), and the thread draws signs above them and the client's logo at the end. Verses come from a checked mushaf in `shared-assets/quran`, never from speech recognition, and are shown calmly, without music or effects.
 Same file, style 23; all options at the top of `studio-core/mfs_core/journey_director.py`.
+
+`diorama` is shot by Blender (`mfs setup --blender`, about 430 MB to load, 1.3 GB on disk in `.blender/`): one flight without a visible cut through miniature sets with real light, a shop at night, its street front, a present, a photo studio, the place
+behind the screen of a telephone, and back to the first picture. The words are solid letters that move on shelves and stairs the moment they are said, and the client's product comes back in every place. For 6 to 20 seconds;
+the final takes hours without a graphics card, so begin with a short piece. Same file, style 24; all options at the top of `studio-core/mfs_core/diorama_director.py`.
 
 ## Learn from a reference
 

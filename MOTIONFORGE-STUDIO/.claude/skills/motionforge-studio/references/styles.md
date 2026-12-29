@@ -1,4 +1,4 @@
-# The 23 styles
+# The 24 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -25,8 +25,9 @@
 | 21 | `poem` | قصيدة مرسومة | a poem, a song, a tale or a feeling, drawn from nothing: old Baghdad and today, the Tigris, Babylon, a home; from a recording that already has its music or a bare voice of 15 to 60 seconds; an institution, a national day, a memory | an offer or a product to sell, a speaker who must be seen, facts and numbers |
 | 22 | `magazine` | مجلة متحركة | one speaker or a voice alone who explains one idea and wants to look expensive: marketing and content advice, agencies, clinics, courses, services, shops; a question that is answered, "three things", a promise; 15 to 40 seconds, one brand colour | several people, the place must be seen, long lists of prices, poems |
 | 23 | `journey` | رحلة الخيط | a song, a voice-over or a recitation of the Quran as a sound file: one 3D flight without a cut, a thread that leads from word to word, every word a solid thing in a place that fits it, that plays out its meaning; the thread draws signs and at the end the client's mark; 15 to 90 seconds | a speaker or a real product must be seen, lists of prices, long sentences that must be read whole |
+| 24 | `diorama` | عوالم مصغّرة | a voice of 6 to 20 seconds that sells or teaches, or an ad for a product without a face: one flight without a visible cut through real-looking miniature sets (shop, street, present, photo studio, inside a telephone), the words solid letters that move on shelves and stairs, the client's product in every place, an end that is the beginning | in a hurry (hours for the final), a speaker who must be seen, more than about 20 seconds, lists of prices, the Quran, Blender cannot be installed |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -555,3 +556,44 @@ It has its own way, chosen by itself when verses are recognised; `"verses": "112
 * Only the reading of Hafs is there. For a recitation in another reading (Warsh, Qalun …) say that this cannot be done rightly yet.
 
 A preview of 30 seconds takes about 5 minutes on four cores, the full size about 15 to 20. 3D drawing must work (`mfs doctor`). Vertical shows it best; 4:5, 1:1 and 16:9 work as well.
+
+# Style 24, `diorama`, in full
+
+A flight through miniature sets that Blender shoots with real light, shadow, glass and depth of focus. One place lies inside the next: out of the shop to the street, over a present that opens, into its light, a photo studio,
+into the telephone that stands there, a place of stairs behind its screen, and out of another telephone back into the first shop.
+
+| `place` | What is seen | Goes on to |
+|---|---|---|
+| `shop` | a shop at night: shelves for up to four rows of words, a counter, a telephone; every film begins here | `street`, `screen`, `studio` |
+| `street` | the front of the shop, its window lit, the client's sign over it, wet stones | `gift`, `studio` |
+| `gift` | a present whose lid flies up in gold light on its last word | `studio` |
+| `studio` | a flash, lamps, a camera, a plinth for the coin or the product; the last word on a block before a large telephone | `screen` |
+| `screen` | stairs in the main colour, a clock that runs, a lit way out | `shop` |
+
+* **The words** are solid letters, cream with sides in the main colour, one key word of a group in the main or second colour. Each rises, drops or hops into place part by part on the moment it is said, and stands on a shelf, a ledge, a stair.
+  `act`: `bounce`, `fall` (tips over and lands flat, with a blow), `leave`, `shiver`. The studio takes `fall` for "غالي", "ثقيل" and their like by itself.
+* **What comes back.** A gold coin that wanes from place to place, a quiet countdown, full again at the end. With the asset `product` (`mfs add P bottle.png --as product`, best a PNG without background) it is the client's product: another
+  thing in every place, itself at the start and the end. A small shopping bag with a face, the customer, comes along (`"bag": false` takes it out).
+* **The end is the beginning**, so that it runs round and round and is watched twice. With a `cta` it ends on the client's name instead.
+* The asset `logo` is the sign over the shop; it is only seen when the way passes `street`.
+
+```json
+{
+  "style": "diorama", "language": "ar", "colors": "#fff4e6,#8a2ee6,#ee2a7b,#f0b548",
+  "diorama": {
+    "places": ["shop", {"place": "street", "say": "مو لأن"}, "studio", {"place": "screen", "at": 7.3}],
+    "lines": ["ليش الزبون|يكول|غالي؟", {"text": "مو لأن|سعرك غالي", "act": "fall", "on": "غالي"}, "صورت|ونشرت", "وبثانيتين|طلع"],
+    "quick": false
+  }
+}
+```
+
+`colors`: letters, main, second, gold. Without `places` and `lines` the studio chooses the way from the length and shows every word that was heard clearly.
+
+1. Once on a new machine: `$MFS setup --blender` (about 430 MB to load, 1.3 GB on disk; `$MFS doctor` tells whether it is there).
+2. `$MFS edit P --style 24`, then read the notes: what stands where, which words are hardly seen, and how long the pictures will take. Say that time before you begin.
+3. **Show 8 to 10 seconds first**, never a whole film unasked. Pictures already made are kept, by leg of the way and width: a change of one word makes only its own leg again. So settle words, way and colours in the small preview.
+4. `$MFS preview P`. Look at every place, at every way between two places, and beside each other at the first and the last picture.
+
+Rules: two seconds or more in a place (1.35 is the least); one act in a group; at most four rows in the shop, three in the other places; words above the zone that apps cover are arranged by the studio. Upright shows it best.
+A reference in this manner gives the idea, never its sets, figures, music or text: this style has its own.
