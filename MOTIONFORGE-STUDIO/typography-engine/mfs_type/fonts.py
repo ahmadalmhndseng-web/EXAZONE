@@ -21,6 +21,8 @@ def is_arabic_char(c):
 
 
 def _ttf(woff2):
+    if woff2.suffix == ".ttf":  # the font of the Quran is kept as its makers sign it
+        return woff2
     data = woff2.read_bytes()
     out = paths.CACHE / "fonts" / f"{woff2.parent.name}-{woff2.stem}-{hashlib.sha256(data).hexdigest()[:12]}.ttf"
     if not out.exists():
@@ -68,7 +70,7 @@ def families():
     out = {}
     for d in sorted(p for p in paths.FONTS.iterdir() if p.is_dir()):
         w = {"arabic": [], "latin": []}
-        for f in d.glob("*.woff2"):
+        for f in [*d.glob("*.woff2"), *d.glob("*.ttf")]:
             script, weight = f.stem.split("-")
             w[script].append(int(weight))
         out[d.name] = {k: sorted(v) for k, v in w.items() if v}
@@ -78,7 +80,7 @@ def families():
 @functools.lru_cache(maxsize=None)
 def face(family, script, weight):
     d = paths.FONTS / family
-    have = {int(m[1]): f for f in d.glob(f"{script}-*.woff2") if (m := re.fullmatch(rf"{script}-(\d+)", f.stem))} if d.is_dir() else {}
+    have = {int(m[1]): f for f in [*d.glob(f"{script}-*.woff2"), *d.glob(f"{script}-*.ttf")] if (m := re.fullmatch(rf"{script}-(\d+)", f.stem))} if d.is_dir() else {}
     if not have:
         return None
     return _face(_ttf(have[min(have, key=lambda w: abs(w - weight))]))

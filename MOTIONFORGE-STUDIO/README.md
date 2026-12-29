@@ -59,7 +59,7 @@ follow the beat if the music has a steady one.
 
 ## Styles
 
-`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine`.
+`viral` `cinematic` `podcast` `luxury` `corporate` `product_ad` `educational` `documentary` `minimal` `neon_tech` `retro` `scene` `collage` `brand_motion` `app_pop` `space` `agency` `world` `halftone` `app3d` `poem` `magazine` `journey`.
 Each is one JSON file in `shared-assets/styles/`; copy one to make a new style. Without `--style` the studio chooses.
 
 `scene` puts type and products inside the scene, and the words decide what happens:
@@ -106,6 +106,10 @@ at full size. Same file, style 21; all options at the top of `studio-core/mfs_co
 `magazine` is one endless magazine: a camera slides without a cut over pages of paper, night and the brand's colour. Few words become sharp as they are said, thin ones and one huge one; on every page
 stands one thing: the speaker in black and white before a circle, a player that goes off like an old television, a frame that is crossed out, three pillars, or one of 32 solid things drawn in 3D in the
 brand's colour (heart, scale, price tag, clapper, lens, hook ..) that does its act on the word. A voice alone is enough. Same file, style 22; all options at the top of `studio-core/mfs_core/magazine_director.py`.
+
+`journey` turns a song, a voice or a recitation of the Quran into one 3D flight without a cut: a thread leads the camera through thirteen places (an alley of Baghdad, the Tigris, clouds, a garden, the sea ..) and every
+word stands there as a solid thing of gold, flowers, wax, ice, stone. Verses come from a checked mushaf in `shared-assets/quran`, never from speech recognition, and are shown calmly, without music or effects.
+Same file, style 23; all options at the top of `studio-core/mfs_core/journey_director.py`.
 
 ## Learn from a reference
 

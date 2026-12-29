@@ -1,0 +1,18 @@
+{
+  "id": "journey",
+  "directing": "journey",
+  "label_ar": "رحلة الخيط",
+  "description": "One flight without a cut for a song, a poem, a voice or a recitation: a thread that glows at its head runs through places in 3D - an alley of old Baghdad, the Tigris at sunset, above the clouds, a garden, roofs at night, Ur, under the sea - and every word stands there as a thing of gold, roses, candles, wood or light the moment it is said. A new place opens out of the next word, the beat goes through the picture. For the Quran: the text of the mushaf itself, a calm ray of light, nature and arches only, no music and no effect",
+  "fonts": {"display": "rakkas:400 / playfair-display:700", "body": "changa:500", "bold": "changa:800"},
+  "palette": {"text": "#ffeccf", "accent": "#d9a13c", "bg": "#120c0a", "thread": "#d8203c", "main": "#d9a13c", "second": "#1f8f86", "ink": "#ffeccf"},
+  "look": "none",
+  "background_fx": null,
+  "pace": {"max_pause": 0.6, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 4.0},
+  "scenes": {"shortest": 3.0, "longest": 8.0},
+  "hero": {"anim_in": "fade", "anim_out": "fade", "stagger": 0.05, "count": 6, "style": {}},
+  "captions": {"max_words": 3, "anim_in": "fade", "style": {}},
+  "graphics": [],
+  "transition": {"kinds": ["fade"]},
+  "sfx": {"hero": null, "cut": "whoosh", "caption": null},
+  "music": {"mood": "cinematic", "gain_db": -15, "duck_db": -6}
+}

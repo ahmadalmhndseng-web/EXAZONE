@@ -6,7 +6,7 @@ tracks. Read `templates/SKILL.md` (`GUIDE.md` in the packed skill) for finding a
 
 ## When
 
-* The 22 styles of `mfs menu` stay the way to choose a look for footage. Take a piece from here for the one moment they do not cover:
+* The 23 styles of `mfs menu` stay the way to choose a look for footage. Take a piece from here for the one moment they do not cover:
   a counter, a comparison, a list, a whiteboard or cartoon explanation, a different caption, an ending.
 * A film with no footage can be built from one theme: whole scenes, one after the other.
 * When someone asks for a scene, a counter or a caption by itself, make just that.

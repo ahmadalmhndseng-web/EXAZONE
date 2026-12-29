@@ -20,7 +20,7 @@ TEXT_REQ = {"text": ("text", "font", "size", "x", "y"), "captions": ("groups", "
             "end_card": ("headline", "font", "bg", "color", "accent"), "frame": ("color",), "light_leak": ("colors",),
             "cards": ("items", "w", "rx", "ry", "x", "y"), "steps": ("items", "font", "size", "x", "y", "color"), "pill": ("text", "font", "size", "x", "y"),
             "call_bar": ("title", "font", "w", "x", "y"), "trend": ("points", "colors", "w", "h", "x", "y"), "neon": ("text", "font", "size", "x", "y", "colors"),
-            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "motion": ("kind", "colors", "font", "small", "words"), "pop": ("kind", "colors", "font", "small", "words"), "world": ("kind", "colors", "font", "small", "words"), "halftone": ("kind", "colors", "font", "small", "words"), "dot": ("kind", "colors", "font", "small", "words"), "app3d": ("kind", "colors", "font", "small", "words"), "poem": ("kind", "colors", "font", "small", "words", "scenes"), "magazine": ("kind", "colors", "font", "small", "words", "pages"), "transition": (), "video": (), "subject": (), **NEEDS, **agency.NEEDS}
+            "fx": ("kind",), "collage": ("kind", "colors", "font", "small", "words"), "motion": ("kind", "colors", "font", "small", "words"), "pop": ("kind", "colors", "font", "small", "words"), "world": ("kind", "colors", "font", "small", "words"), "halftone": ("kind", "colors", "font", "small", "words"), "dot": ("kind", "colors", "font", "small", "words"), "app3d": ("kind", "colors", "font", "small", "words"), "poem": ("kind", "colors", "font", "small", "words", "scenes"), "magazine": ("kind", "colors", "font", "small", "words", "pages"), "journey": ("kind", "colors", "font", "small", "words", "places"), "transition": (), "video": (), "subject": (), **NEEDS, **agency.NEEDS}
 
 
 def new(width, height, fps, style):
@@ -101,7 +101,7 @@ def validate(tl, sources=None, assets=None):
         if k not in ("video", "subject") and not (0 <= x.get("start", -1) < x.get("end", -1) <= end + 6e-4):  # times are stored to the millisecond, frames are not
             bad.append(f"layer {x['id']}: time {x.get('start')}-{x.get('end')} is outside 0-{end:.2f}")
         S = None
-        if k in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine") and not miss:
+        if k in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey") and not miss:
             from mfs_motion import scenes
             S = scenes.of(x)
             bad += [f"layer {x['id']}: {m}" for m in S.problems(x)]

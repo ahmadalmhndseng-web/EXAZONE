@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem) or 22 (magazine): mfs edit")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine) or 23 (journey): mfs edit")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -92,7 +92,7 @@ def edit(p, say=quiet):
     from .director import direct
     tl, notes = direct(p, _analyses(p, say), say)
     b = p.data["brief"] or {}
-    if tl["segments"] and tl["style"] != "poem" and not b.get("order") and b.get("pauses") != "keep" and any(a["speech"]["words"] for a in _analyses(p, say)):
+    if tl["segments"] and tl["style"] not in ("poem", "journey") and not b.get("order") and b.get("pauses") != "keep" and any(a["speech"]["words"] for a in _analyses(p, say)):
         notes.append("What is said is in the order it was filmed, with every repetition: mfs tidy puts it in order")
     if titles := (p.data["brief"] or {}).get("clean"):  # titles burned into the footage, to be taken off
         tl["layers"][0]["clean"] = titles

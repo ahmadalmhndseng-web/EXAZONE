@@ -134,4 +134,6 @@ def test_keyframes_and_curves():
 
 def test_fonts_ship_with_their_licence():
     for d in paths.FONTS.iterdir():
-        assert "SIL Open Font License" in (d / "LICENSE").read_text()
+        said = (d / "LICENSE").read_text()
+        # the letters of the mushaf have terms of their own: free to use and to pass on, never changed or sold, so the file is kept as it came
+        assert ("rights to Use, Copy, Distribute" in said and (d / "arabic-400.ttf").exists()) if d.name == "kfgqpc-hafs" else "SIL Open Font License" in said

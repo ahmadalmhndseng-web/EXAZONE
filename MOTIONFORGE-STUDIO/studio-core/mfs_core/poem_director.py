@@ -60,20 +60,20 @@ _KEYS = {k: {_root(w) for w in v.split()} for k, v in SIGHTS.items()}
 ENDS = ("ه", "ها", "ي", "ك", "نا", "هم", "كم", "ين", "ات", "ان", "s")
 
 
-def _names(w, k):
+def _names(w, k, keys=_KEYS):
     """Whether a spoken word is one of the words of a sight, also with و, ب, ل before it or an ending of whose it is."""
     r = _root(w)
     for v in (r, r[1:] if len(r) > 3 and r[0] in "وبل" else ""):
-        if v in _KEYS[k] or any(v.endswith(e) and len(v) - len(e) > 2 and v[:-len(e)] in _KEYS[k] for e in ENDS):
+        if v in keys[k] or any(v.endswith(e) and len(v) - len(e) > 2 and v[:-len(e)] in keys[k] for e in ENDS):
             return True
     return False
 
 
-def sight(words):
-    """(scene, word) that these words point to, or None. A sight named by more words wins; the order of SIGHTS decides between equals."""
+def sight(words, keys=_KEYS):
+    """(scene, word) that these words point to, or None. A sight named by more words wins; the order of the sights decides between equals."""
     best = None
-    for k in SIGHTS:
-        got = [w for w in words if _names(w["w"], k)]
+    for k in keys:
+        got = [w for w in words if _names(w["w"], k, keys)]
         if got and (best is None or len(got) > best[2]):
             best = (k, got[0], len(got))
     return best and best[:2]

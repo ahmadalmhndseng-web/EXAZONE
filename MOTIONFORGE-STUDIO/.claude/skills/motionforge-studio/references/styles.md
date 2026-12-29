@@ -1,4 +1,4 @@
-# The 22 styles
+# The 23 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -24,8 +24,9 @@
 | 20 | `app3d` | إعلان تطبيق 3D | a real 3D film without a face, for apps, delivery, shops, restaurants, launches; from a voice of 12 to 15 seconds or from music alone; one brand colour | no app or no goods to put on a phone, long or calm explanations, the speaker or the place must be seen |
 | 21 | `poem` | قصيدة مرسومة | a poem, a song, a tale or a feeling, drawn from nothing: old Baghdad and today, the Tigris, Babylon, a home; from a recording that already has its music or a bare voice of 15 to 60 seconds; an institution, a national day, a memory | an offer or a product to sell, a speaker who must be seen, facts and numbers |
 | 22 | `magazine` | مجلة متحركة | one speaker or a voice alone who explains one idea and wants to look expensive: marketing and content advice, agencies, clinics, courses, services, shops; a question that is answered, "three things", a promise; 15 to 40 seconds, one brand colour | several people, the place must be seen, long lists of prices, poems |
+| 23 | `journey` | رحلة الخيط | a song, a voice-over or a recitation of the Quran as a sound file: one 3D flight without a cut, a thread that leads from word to word, every word a solid thing in a place that fits it; 15 to 90 seconds | a speaker or a real product must be seen, lists of prices, long sentences that must be read whole |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -491,3 +492,57 @@ How to make it good:
 4. A thing must mean what is said (a scale for "worth it", a hook for "the first second"). When none fits, take `person` or `none`, not a wrong thing.
 5. Do not switch the client's own shop or product off, or cross it out: those acts say "wrong". Keep them for the problem.
 6. Footage: one speaker, medium close, both shoulders in the picture, light from the front. The voice alone works as well: `mfs new P --voice v.mp3 --style magazine`.
+
+# Style 23, `journey`, in full
+
+One flight without a cut. A thread in the brand's colour, with a spark at its head, runs from the first word to the last; the camera follows it through places built in 3D, and every word stands there as a solid thing:
+Arabic letters joined as they should be, in a material that fits what the word means. The last words of a place open into the next one. A song's beats pulse in the thread and the light.
+
+| `place` | What is seen | | `place` | What is seen |
+|---|---|---|---|---|
+| `alley` | an old Baghdad alley with lattice bays, lanterns, flags | | `sea` | under the water: corals, fish, light from above |
+| `river` | the Tigris at sunset, palms, boats | | `snow` | a frozen lake between white mountains |
+| `clouds` | above the clouds, balloons | | `space` | planets, a ring, stones that float |
+| `garden` | a rose garden with arches and a fountain | | `arches` | a hall of pointed arches with lamps |
+| `city` | between the roofs of a city at night | | `street` | a street in the rain at night, signs of light |
+| `desert` | dunes and the ziggurat of Ur | | `room` | a great table: books, candles, tea |
+| `heart` | a tunnel of hearts that beats | | | |
+
+Materials (`stuff`): `gold` `flower` `wax` (with lit candles) `glow` `gloss` `wood` `stone` `ice` `book` `tile`. `flower` and `wax` need a large word that stands alone.
+
+```json
+{
+  "style": "journey", "language": "ar", "colors": "#c81e3c,#ffc24a",
+  "journey": {
+    "places": ["alley", {"place": "river", "say": "دجلة"}, {"place": "garden", "at": 14.2}],
+    "lines": ["من بغداد|للقلب", {"text": "ورد", "at": 14.4, "stuff": "flower"}, {"text": "يا ليل", "say": "يا ليل"}]
+  }
+}
+```
+
+## A song, a poem or a voice
+
+1. `mfs new P --voice song.mp3 --style journey`, `mfs analyze P`. Sung and dialect words are recognised badly. Show the person what was heard and ask for the right words, or correct them with
+   `mfs transcript P --script words.txt`. Until then only words heard with certainty are shown. A wrong word in somebody's song is worse than none.
+2. Choose a place for what each passage says (3 to 8 seconds each, no place twice in a row) and the words that carry it: one to four stand together, `|` begins a row. Without a brief the studio does both by itself: a good
+   first look; then correct the places and materials that miss the meaning.
+3. `mfs edit P`, read the notes (what stands where and when), `mfs preview P`, look at every group of words and at every crossing.
+
+* `sound`: the studio hears whether the file has music. `whole` leaves it untouched, `voice` puts a bed and soft sounds under a bare voice.
+* Passages without words: the camera flies on slowly after the thread. `hits` names seconds for the beats yourself.
+* `colors`: `#thread,#gold of the words,#second,#light of the type`. `cta` adds a name at the end.
+* Songs belong to their makers: ask once whether there is permission, and name them in the post.
+
+## The Quran
+
+It has its own way, chosen by itself when verses are recognised; `"verses": "112:1-4"` names them.
+
+* **The text never comes from speech recognition.** What is heard only finds the place; every letter shown is from the mushaf in `shared-assets/quran` (Uthmani script, Hafs, King Fahd complex; compared letter by letter with a second
+  source). Never type, correct, shorten or split a verse, and never put one in `lines`. If the verses are not found or the passage is doubtful, ask for surah and verses.
+* A quiet ray of light instead of the thread. Words light up as they are recited, whole, and fade whole. No music, no effects, no beats; the recitation stays as it is. Only nature and arches; no people, no picture of what a verse means.
+* No advert, price or offer on a film with verses. The reciter's name belongs in the post, and the recording needs permission.
+* The times come from recognising a recitation with long vowels, and are the weakest part: check in the preview that each word lights up as it is recited; correct with `mfs transcript`, or `mfs set P <layer> words.N.t <second>`.
+* Before approval a person who knows the Quran reads every verse in the preview: text, order, marks, signs. Say so when you send it, and do not export without that yes.
+* Only the reading of Hafs is there. For a recitation in another reading (Warsh, Qalun …) say that this cannot be done rightly yet.
+
+A preview of 30 seconds takes about 5 minutes on four cores, the full size about 15 to 20. 3D drawing must work (`mfs doctor`). Vertical shows it best; 4:5, 1:1 and 16:9 work as well.
