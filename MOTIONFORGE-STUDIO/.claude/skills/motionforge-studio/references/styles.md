@@ -464,7 +464,7 @@ film; for a film to send, write the pages:
 | `show` | What is seen | Its act at `cue` |
 |---|---|---|
 | `person` | the speaker, cut out, black and white; a circle grows behind them on paper | |
-| `player` | the footage in colour in a player's card | goes off like an old television. Without `cue` it stays |
+| `player` | the footage in colour in a player's card | goes off like an old television. Without `cue` it stays. Without footage a drawn place plays there: `scene` (`river` when left out) |
 | `frame` | the footage in a picture frame, `label` for a small tag | tips over and loses its colour; at `strike` (a word) it is crossed out |
 | `podium` | three pillars, up to three `items` `{"thing" or "asset", "say", "text"}` in reading order | each drops on its pillar when it is said |
 | `picture` | the client's picture: `asset` from `mfs asset` | |
@@ -477,7 +477,7 @@ film; for a film to send, write the pages:
 | `gift` `bag` `truck` `pin` `house` | | the lid lifts; ; drives in; drops with rings; |
 | `star` `magnet` `megaphone` `chip` `tooth` `book` | | turns; trembles; calls; |
 
-`on_it` writes a word on a tag, chip, bag, phone, book or truck; `asset` puts a picture there instead.
+`on_it` writes a word on a tag, chip, bag, phone, book or truck; `asset` puts a picture there instead, `scene` a drawn place on a phone's or laptop's screen (`river`, `city`, `alley` and the other places of style 21, never `own`). `strike` (a word) crosses any thing out, such as the price tag on "how much?".
 
 How to make it good:
 

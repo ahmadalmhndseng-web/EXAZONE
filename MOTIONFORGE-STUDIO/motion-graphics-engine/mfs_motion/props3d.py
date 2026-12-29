@@ -62,10 +62,10 @@ vec2 map(vec3 p){ vec2 q=vec2(p.x*1.06,p.y*.94); float d=ht(q/1.62+vec2(0,.56))*
  hit(cap(p,c+vec3(.42,0,0),vec3(.26,.66,0),.09,.075),0.); hit(cap(p,c+vec3(-.42,0,0),vec3(-.56,.20,0),.088,.012),0.); hit(cap(p,vec3(-.565,.08,0),vec3(-.36,-.13,0),.035,.008),0.);
  hit(tor(p-vec3(.26,.80,0),.135,.052),0.); hit(cap(p,vec3(.26,.93,0),vec3(.26,2.,0),.011),2.); return r; }""" + PLAIN, (-14, 0, 0), (12, 0), "سنارة"),
     "clapper": ("""vec2 map(vec3 p){ vec2 r=vec2(1e9,0); hit(box(p-vec3(0,-.24,0),vec3(.97,.60,.05),.025),20.); hit(box(p-vec3(0,.45,0),vec3(.97,.095,.06),.02),21.);
- vec3 q=p-vec3(-.9,.555,0); q.xy=rot(-.52*(1.-k))*q.xy; hit(box(q-vec3(.9,.10,0),vec3(.97,.095,.06),.02),22.); hit(cylz(p-vec3(-.88,.5,.05),.055,.04,.01),4.); return r; }
+ vec3 q=p-vec3(-.9,.555,0); q.xy=rot(.20*(1.-k))*q.xy; hit(box(q-vec3(.9,.10,0),vec3(.97,.095,.06),.02),22.); hit(cylz(p-vec3(-.88,.5,.05),.055,.04,.01),4.); return r; }
 void look(int id,vec3 p,vec3 n,inout Mat a){ if(id==20&&n.z>.5){ vec2 q=p.xy-vec2(0,-.24); float w=.013,l=min(abs(q.y-.30)-w,abs(q.y+.06)-w); l=min(l,abs(q.y+.42)-w); l=max(l,abs(q.x)-.84);
   float v=min(abs(q.x+.30)-w,abs(q.x-.26)-w); v=max(v,abs(q.y+.24)-.18); if(min(l,v)<0.) a.c=PALE; vec2 b=q-vec2(.56,-.24); if(box2(b,vec2(.22,.115),.02)<0.) a.c=hot; if(tri2(b,.11)<0.) a.c=PALE; }
- if(id>20){ vec2 q=p.xy; if(id==22){ q-=vec2(-.9,.555); q=rot(-.52*(1.-k))*q; q.x-=.9; } float f=fract((q.x+(id==22?-1.:1.)*q.y*.9)*2.15); if(f>.5) a.c=PALE; a.gloss=.3; } }""", (-16, 4, -3), (10, 1.5), "كلاكيت"),
+ if(id>20){ vec2 q=p.xy; if(id==22){ q-=vec2(-.9,.555); q=rot(.20*(1.-k))*q; q.x-=.9; } float f=fract((q.x+(id==22?-1.:1.)*q.y*.9)*2.15); if(f>.5) a.c=PALE; a.gloss=.3; } }""", (-16, 4, -3), (10, 1.5), "كلاكيت"),
     "mic": ("""vec2 map(vec3 p){ p=p*1.12-vec3(0,.10,0); vec2 r=vec2(1e9,0); vec3 h=p-vec3(0,.58,0); float e=box(h,vec3(.40,.44,.40),.33); hit(e,20.);
  hit(max(e-.022,abs(h.y+.02)-.026),4.); hit(max(e-.022,abs(h.x)-.026),4.); hit(cyl(p-vec3(0,.12,0),.37,.045,.02),4.); hit(cyl(p-vec3(0,.045,0),.352,.03,.01),0.);
  float R=mix(.26,.345,clamp((p.y+.85)/.87,0.,1.)); hit(ext(length(p.xz)-R,p.y+.42,.43,.03)*.96,1.); hit(cylz(p-vec3(0,-.25,.32),.055,.05,.02),0.);
@@ -217,4 +217,6 @@ def studio(): return Studio()
 def draw(name, n, hot, yaw=0.0, pitch=0.0, roll=0.0, k=0.0, T=0.0, V=(0, 0, 0), decal=None):
     """One picture, n x n, RGBA uint8 premultiplied. yaw, pitch, roll are added to the way the thing stands."""
     y, p, r = THINGS[name][1]
-    return studio().draw(name, n, (y + yaw, p + pitch, r + roll), k, T, linear(hot), V, decal)
+    s = studio()
+    with s.c:  # a film can also draw places of style 21, in a context of their own
+        return s.draw(name, n, (y + yaw, p + pitch, r + roll), k, T, linear(hot), V, decal)

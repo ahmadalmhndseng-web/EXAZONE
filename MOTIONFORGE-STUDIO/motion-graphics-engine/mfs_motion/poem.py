@@ -580,7 +580,8 @@ def film(L, size, unit, image):
 def frame(L, t, size, unit=1.0, who=None, image=None, words=True, before=None, seed=0):
     F = film(L, size, unit, image)
     F.hidden = frozenset() if words is True else frozenset(range(len(L["words"]))) if words is False else frozenset(words)
-    px = F.picture(t, seed)
+    with F.c:  # style 22 draws its things in a context of its own
+        px = F.picture(t, seed)
     h, w = (int(round(v * unit)) for v in size[::-1])
     return px if px.shape[:2] == (h, w) else np.pad(px, ((0, max(0, h - len(px))), (0, max(0, w - px.shape[1])), (0, 0)), "edge")
 

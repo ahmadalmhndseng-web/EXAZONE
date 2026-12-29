@@ -227,3 +227,20 @@ def test_its_sounds():
         assert x.shape[1] == 2 and .5 < np.abs(x).max() <= 1 and np.abs(x[-200:]).max() < .05 and f.__name__ in synth.SFX
     spec = lambda x: np.abs(np.fft.rfft(x.mean(1), 1 << 16))
     assert np.argmax(spec(synth.heartbeat())) * synth.SR / (1 << 16) < 90
+
+
+def test_a_drawn_place_plays_where_there_is_no_footage_and_things_stay_whole():
+    before = props3d.draw("clapper", 200, "#c8102e", k=1.0)
+    L = film([page(show="player", scene="river", ground="night", cue=2.0), page(3, "paper", "tag", strike=4.2, on_it="السعر"), page(5, "night", "phone", scene="city")])
+    assert S.problems(L) == [] and "unknown scene" in " ".join(S.problems(film([page(show="player", scene="moon")])))
+    a, b, off = (S.frame(L, t, SIZE, U).astype(int) for t in (.5, 1.8, 2.9))
+    assert a[130:200, 40:120].std() > 25 and 0 < np.abs(a - b)[130:200, 40:120].mean() and off[130:200, 40:120].std() < 12
+    assert np.array_equal(before, props3d.draw("clapper", 200, "#c8102e", k=1.0))  # two drawing engines do not touch each other
+    x, y = (S.frame(L, t, SIZE, U).astype(int) for t in (4.15, 4.7))
+    dark = lambda px: (px[150:240].max(2) < 60).mean()
+    assert dark(y) > dark(x) + .01 and S.frame(L, 6, SIZE, U)[130:220, 60:100].std() > 20
+
+
+def test_a_whole_phrase_is_found_before_the_same_first_word():
+    ws = spoken("مو لأن سعرك غالي لأن ما شاف القيمه")
+    assert D._said(ws, "لأن ما")[0] == ws[4]["s"] and D._said(ws, "لأن")[0] == ws[1]["s"] and D._said(ws, "قمر") is None

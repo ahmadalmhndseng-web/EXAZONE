@@ -4,13 +4,13 @@ Every page has its ground (paper, night, main: never the same twice in a row), f
 everything, and one thing to look at ("show"):
 
   person   the speaker, cut out and in black and white, before a circle that grows, melting into the ground at the bottom
-  player   the footage in colour in a player's card; at "cue" it goes off like an old television
+  player   the footage in colour in a player's card; at "cue" it goes off like an old television. Without footage: a drawn place of poem.SCENES_ ("scene")
   frame    the footage in a picture frame that tips over at "cue", loses its colour and, at "strike", is crossed out
   podium   three pillars that rise, with "items" [{"thing", "t"}] that drop on them
   picture  the client's own picture ("asset")
   end      the client's mark, and how to reach them ("mark", "pill")
   none     words alone
-  or the name of a solid thing of props3d.THINGS (heart, hook, clapper, scale, tag ..), which does its act at "cue"
+  or the name of a solid thing of props3d.THINGS (heart, hook, clapper, scale, tag ..), which does its act at "cue" and can be crossed out at "strike"
 
 Units: positions from the middle of the page, 1080 units on its short side. Times are seconds from the start of the layer.
 """
@@ -25,7 +25,7 @@ from scipy.interpolate import PchipInterpolator
 from mfs_type.layout import cached
 
 from . import brand_scenes as B
-from . import halftone, props3d, world
+from . import halftone, poem, props3d, world
 from .brand_scenes import at, blurred, paint, put, rect
 from .collage import _mix
 from .collage_scenes import sized, word_box
@@ -232,6 +232,14 @@ def _cut(L, who, unit, size):
     return who["made"]["cut"]
 
 
+@functools.lru_cache(24)
+def _place(scene, t, n):
+    """A drawn place of style 21 as a square video, for a film that has no footage."""
+    pal = {"ink": "#ffffff", "main": "#ffffff", "second": "#ffffff", "neon": "#ffffff"}
+    px = poem.frame({"kind": "film", "start": 0.0, "end": 12.0, "colors": pal, "font": "", "bold": "", "small": "", "words": [], "scenes": [{"scene": scene, "start": 0.0}]}, t, (1080, 1080), n / 1080, words=False)
+    return np.dstack([px, np.full(px.shape[:2], 255, np.uint8)])
+
+
 def _plate(L, who, unit):
     """The part of the footage that the player and the frame show, in colour: a square."""
     if "plate" not in who["made"]:
@@ -417,9 +425,16 @@ class Page:
     def _shadow(self, r, a=0.32, dy=26, soft=30, rad=40):
         self.c.drawRoundRect(r.makeOffset(0, dy), rad, rad, blurred("#140a08", a, soft))
 
+    def _video(self):
+        """What plays in the player and in the frame."""
+        if self.p.get("scene"):
+            px = _place(self.p["scene"], round(1.5 + self.u, 3), max(64, round(600 * min(1, self.unit * 1.3))))
+            return skia.Image.fromarray(px, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType).withDefaultMipmaps()
+        return _plate(self.L, self.who, self.unit) if self.who else None
+
     def player(self):
         c, p, pal = self.c, self.p, self.pal
-        im = _plate(self.L, self.who, self.unit) if self.who else None
+        im = self._video()
         if im is None:
             return
         x, y, n = self.spot["stand"]
@@ -464,7 +479,7 @@ class Page:
 
     def frame(self):
         c, p, pal = self.c, self.p, self.pal
-        im = _plate(self.L, self.who, self.unit) if self.who else None
+        im = self._video()
         if im is None:
             return
         x, y, n = self.spot["stand"]
@@ -534,6 +549,8 @@ class Page:
     def _on_it(self, p, tint):
         if p.get("asset"):
             return _face(self.image(p["asset"]))
+        if p.get("scene"):
+            return _place(p["scene"], 2.0, 512)
         return _decal(p["on_it"], self.L["font"], tint) if p.get("on_it") else None
 
     def thing(self, name):
@@ -548,6 +565,11 @@ class Page:
         elif name in ("scale", "chart", "gift", "bag", "truck", "house", "coins", "laptop") and not self.dark:
             c.drawOval(rect(x - .36 * n, y + .33 * n, x + .36 * n, y + .43 * n), blurred("#000000", 0.30, 24))
         self._draw(name, x, y, n, d, u, far, self._on_it(p, pal["on"] if self._hot(name) == pal["main"] else pal["main"]) if name != "phone" or not p.get("on_it") else self._on_it(p, pal["ink"]))
+        if p.get("strike") is not None and self.t > p["strike"]:  # crossed out: a stroke with a light edge, seen on the thing and beside it
+            g = P(self.t, p["strike"], 0.30, "in_out_cubic")
+            x0, dx, dy = x + .43 * n, -.86 * n * g, -.42 * n * g
+            for tint, w in (("#ffffff", 44), (pal["ink"], 26)):
+                c.drawLine(x0, y + .27 * n, x0 + dx, y + .27 * n + dy, stroke(tint, 1, w))
         if name == "camera":  # it is recording
             q = _path("REC", self.L["font"], 40)
             X, Y = self.S["hw"] - 170 if not self.S["wide"] else x + .36 * n, min(y + .56 * n, .80 * self.S["hh"])
@@ -636,7 +658,7 @@ class Page:
                 z = m * .9 / max(im.width(), im.height())
                 put(c, im, rect(x + .84 * (slot_ - 1) / props3d.HALF * n / 2 - im.width() * z / 2, top + fall - im.height() * z, x + .84 * (slot_ - 1) / props3d.HALF * n / 2 + im.width() * z / 2, top + fall))
             else:
-                self._draw(q["thing"], x + .84 * (slot_ - 1) / props3d.HALF * n / 2, home + fall, m, d - .5, max(0, d), clamp(d / 3), self._on_it(q, self.pal["on"]))
+                self._draw(q["thing"], x + .84 * (slot_ - 1) / props3d.HALF * n / 2, home + fall, m, d - (.1 if q["thing"] == "chart" else .5), max(0, d), clamp(d / 3), self._on_it(q, self.pal["on"]))
 
     # --- the client's own things
     def picture(self):
@@ -761,6 +783,8 @@ def problems(L):
             out.append(f"pages.{i}: unknown show '{p.get('show')}' (use {', '.join(shows)})")
         if p.get("move", "left") not in MOVES:
             out.append(f"pages.{i}: unknown move '{p['move']}' (use {', '.join(MOVES)})")
+        if p.get("scene") and p["scene"] not in poem.SCENES_:
+            out.append(f"pages.{i}: unknown scene '{p['scene']}' (use {', '.join(n for n in poem.SCENES_ if n != 'own')})")
         if p.get("show") == "picture" and not p.get("asset"):
             out.append(f"pages.{i}: a picture needs an asset")
         if p.get("show") == "podium":
@@ -776,7 +800,7 @@ def problems(L):
             out.append(f"words.{i}: there is no page {q['page']}")
     if needs_matte(L) and not L.get("box"):
         out.append("does not say which part of the footage to cut out (box)")
-    if any(p.get("show") in ("player", "frame") for p in L["pages"]) and not L.get("view"):
+    if any(p.get("show") in ("player", "frame") and not p.get("scene") for p in L["pages"]) and not L.get("view"):
         out.append("does not say which part of the footage to show (view)")
     return out
 

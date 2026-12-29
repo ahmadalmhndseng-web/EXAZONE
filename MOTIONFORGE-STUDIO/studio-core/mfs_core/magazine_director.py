@@ -8,9 +8,10 @@ The words alone make a film: a page for everything that is read together, thin w
     ground  paper | night | main (the brand's colour); never the same twice in a row
     lines   a line with * is huge; a word with + is bold, with ! in the brand's colour; "" for a page without words
     cue     the word at which the thing does its act: the clapper shuts, the bulb is lit, the player goes off, the frame tips over
-    strike  frame: the word at which the picture is crossed out             label   frame: a small tag, such as "4K"
+    strike  frame, or a thing: the word at which it is crossed out          label   frame: a small tag, such as "4K"
     items   podium: up to three {"thing" or "asset", "say": word, "text": word on the pillar}
     asset   the client's picture: for "picture", or on the screen of a phone or laptop, on a bag, a book, a chip, a truck
+    scene   a drawn place of style 21 (river, city, alley ..) as the video of a player or a frame, or on the screen of a phone
     on_it   a word on a tag, a chip, a bag, a phone, a book or a truck
     ghost   the huge blurred word behind the page; "" for none              move    left | right | up | down: where the camera goes
   magazine {"title", "sub"}   the head of the paper pages; "head": false for none
@@ -127,6 +128,8 @@ def set_type(rows, times, F, S, ground, alone, n, foot=None):
         x, top, wide, bottom = (0, -0.62 * S["hh"], min(900, 1.7 * S["hw"]) if not S["wide"] else 1.6 * S["hw"], 0.55 * S["hh"])
     elif ground != "paper" and S["hh"] > 700:
         top += 0.055 * S["hh"]
+    elif rows[0][0][1] == "big" and not S["wide"]:  # a huge first line keeps clear of the line over it
+        top += 0.035 * S["hh"]
     font = lambda tone: F["display"] if tone in ("big", "bold", "hot") else F["body"]
     rtl = any(direction(w) == "rtl" for r in rows for w, _ in r)
 
@@ -174,6 +177,17 @@ def set_type(rows, times, F, S, ground, alone, n, foot=None):
     return out
 
 
+def _said(words, phrase):
+    """(start, end) of a phrase: where all of it is said, else where it begins."""
+    keys = [D.norm(k) for k in phrase.split()]
+    ws = [D.norm(w["w"]) for w in words]
+    for same in (lambda k, w: k == w, lambda k, w: len(k) > 2 and k in w):
+        for i in range(len(ws) - len(keys) + 1):
+            if keys and all(same(k, w) for k, w in zip(keys, ws[i:])):
+                return words[i]["s"], words[i + len(keys) - 1]["e"]
+    return _find(words, phrase, 0)
+
+
 def scripted(words, brief, end):
     """The pages of the brief with the time each opens."""
     rows, k = [], 0
@@ -185,6 +199,8 @@ def scripted(words, brief, end):
             raise StudioError(f"Page {n + 1} of the brief: ground must be {', '.join(M.GROUNDS)}")
         if q.get("move") and q["move"] not in M.MOVES:
             raise StudioError(f"Page {n + 1} of the brief: move must be {', '.join(M.MOVES)}")
+        if q.get("scene") and (q["scene"] == "own" or q["scene"] not in M.poem.SCENES_):
+            raise StudioError(f"Page {n + 1} of the brief: unknown scene '{q['scene']}'. Use one of: {', '.join(s for s in M.poem.SCENES_ if s != 'own')}")
         if show == "picture" and not q.get("asset"):
             raise StudioError(f"Page {n + 1} of the brief (picture) needs 'asset'")
         if show == "podium" and not q.get("items"):
@@ -195,7 +211,7 @@ def scripted(words, brief, end):
                 a = float(q["start"])
                 k = next((i for i, w in enumerate(words) if w["s"] >= a), len(words))
             else:
-                hit = _find(words[k + 1:], q.get("say") or "", 0) if q.get("say") else None
+                hit = _said(words[k + 1:], q.get("say") or "") if q.get("say") else None
                 if not hit:
                     raise StudioError(f"Page {n + 1} of the brief opens with '{q.get('say', '')}', which is not said after page {n}. Said: {' '.join(w['w'] for w in words[k:])}")
                 k = next(i for i, w in enumerate(words) if w["s"] == hit[0])
@@ -215,13 +231,13 @@ def scripted(words, brief, end):
         p["times"] = [t for r in said for t in r["times"]]
         for key in ("cue", "strike"):
             if isinstance(p.get(key), str):
-                hit = _find(mine, p[key], 0)
+                hit = _said(mine, p[key])
                 if not hit:
                     raise StudioError(f"'{p[key]}' ({key}) is not said on the page that opens with '{q_ if (q_ := p.get('say')) else 'the first words'}'. Said there: {' '.join(w['w'] for w in mine)}")
                 p[key] = hit[0]
         items = []
         for m, x in enumerate(p.get("items") or []):
-            hit = _find(mine, x["say"], 0) if x.get("say") else None
+            hit = _said(mine, x["say"]) if x.get("say") else None
             if "asset" not in x and x.get("thing") not in props3d.THINGS:
                 raise StudioError(f"A thing on the podium is one of: {', '.join(t for t in props3d.THINGS if t != 'pillars')}; or an asset")
             items.append({**{k_: v for k_, v in x.items() if k_ != "say"}, "t": round((hit[0] - 0.28) if hit else p["a"] + 0.55 + 0.28 * m, 3)})
@@ -386,7 +402,9 @@ def direct(project, analyses, st, name, size, music, notes, say):
             p["circle"] = True
         if show == "podium":
             p["items"] = r["items"]
-        for key in ("asset", "label", "on_it"):
+        if blank and show in ("player", "frame") and not r.get("scene"):
+            r["scene"] = "river"  # no footage: something worth filming plays there
+        for key in ("asset", "label", "on_it", "scene"):
             if r.get(key):
                 p[key] = r[key]
         cue = r.get("cue")
@@ -395,10 +413,12 @@ def direct(project, analyses, st, name, size, music, notes, say):
             cue = big[0] if big else a + 0.5
         if cue is not None and show not in ("person", "none", "picture", "podium"):
             p["cue"] = round(max(cue, a + (0.45 if n else 0.25)), 3)
-        if show == "frame" and r.get("strike") is not None:
+        if show in ("frame", *props3d.THINGS) and r.get("strike") is not None:
             p["strike"] = round(r["strike"], 3)
         if r["type"]:
             ts = [min(max(t - EARLY, a + (0.16 if n else 0.0)), b - 0.25) for t in r["times"]]
+            if n == 0:
+                ts[0] = -0.3  # the first picture already has a word
             for i in range(1, len(ts)):  # never two words at once: the eye follows them one by one
                 ts[i] = max(ts[i], min(ts[i - 1] + 0.05, b - 0.2))
             made = set_type(r["type"], ts, F, S, g, show == "none", n)
@@ -482,7 +502,7 @@ def _sounds(show, p, a, b, g):
            "target": [(cue and cue + 0.13, "impact", -13)], "rocket": [(cue, "fly_through", -12)], "pin": [(a + 0.55, "ball", -11)], "chat": [(cue, "pop", -11)], "star": [(cue, "shimmer", -19)], "chart": [(cue and cue + 0.1, "letters", -17)],
            "lens": [(a + 0.35, "focus", -13)], "camera": [(a + 0.35, "focus", -14)], "gift": [(cue, "pop", -12)], "magnet": [(cue, "snap", -14)], "megaphone": [(cue, "ping", -16)], "laptop": [(a + 0.2, "swing_in", -18)],
            "phone": [(cue, "ping", -16)], "bag": [(cue, "pop", -14)], "play": [(cue, "mouse", -9)], "clock": [(cue, "tick", -12), (cue and cue + 0.5, "tick", -12)], "mic": [(cue, "pop", -16)]}.get(show, [])
-    if show == "frame" and p.get("strike") is not None:
+    if p.get("strike") is not None:
         out = [*out, (p["strike"] + 0.1, "draw_line", -12)]
     if show == "podium":
         out = [(a + 0.45, "boom", -14), *((q["t"] + 0.30, "ball", -11) for q in p.get("items", []))]
