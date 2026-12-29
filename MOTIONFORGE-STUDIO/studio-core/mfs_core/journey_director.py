@@ -2,17 +2,22 @@
 
 The brief's "journey" (every field optional):
   places    where it goes, in order: "river" or {"place", "say": "word it begins on" or "at": second}. The first begins at 0
-  lines     the words, group by group: "من بغداد|للقلب" (| begins a new row) or {"text", "say": the same words as they are heard, "at": second or one for every word, "stuff": what they are made of}.
+  lines     the words, group by group: "من بغداد|للقلب" (| begins a new row) or {"text", "say": the same words as they are heard, "at": second or one for every word, "stuff": what they are made of,
+            "act": what a word plays out, "on": that word (the last one without it), "sign": what the thread draws above them; "no" for none}.
             Without it every word that was heard clearly is shown
   verses    "112", "112:1-4", "2:255": the recording is a recitation of these verses. Without it a recitation is recognised by itself; "no": it is none
   title     false: a recitation does not end with the name of its surah
   sound     "whole": the recording already has its music and is left as it is; "voice": it is a bare voice and gets music. Heard by itself when not given
+  hook      false: it does not open from close by on the first word
+  lively    false: no word plays out its meaning and the thread draws nothing. Without it both follow from what is said (see mfs_motion.journey_acts)
   hits      seconds on which the picture beats, instead of those heard in the music
-Also: colors "#thread[,#gold[,#second[,#ink]]]", cta {"headline", "handle"}, length.
+Also: colors "#thread[,#gold[,#second[,#ink]]]", cta {"headline", "handle"}, length, and the asset "logo": the thread draws it at the end and it fills with its own colours.
 
-The Quran is shown from the mushaf in shared-assets/quran, never from what was recognised, and gets no music, no effect and no beat.
+The Quran is shown from the mushaf in shared-assets/quran, never from what was recognised, and gets no music, no effect, no beat, no hook, no acts and no signs.
 """
+import cv2
 from mfs_motion import journey as Y
+from mfs_motion import journey_acts as X
 from mfs_motion import journey_places as P
 from mfs_roto.refine import CLEAN_EDGE
 from mfs_timeline import timeline as T
@@ -41,6 +46,24 @@ MADE = {
     "gloss": "قلب حب عشق غرام حبيب روح دم love heart", "tile": "قبه جامع شناشيل عراق بغداد iraq baghdad", "gold": "ذهب شمس ملك غالي فلوس دولار gold sun money",
 }
 MADE_KEYS = {k: {O._root(w) for w in v.split()} for k, v in MADE.items()}
+ACTS = {  # what a word plays out; the first that fits wins
+    "snap": "صوره صور صورت تصوير يصور كاميرا photo camera picture", "rain": "مطر دمع دمعه دموع بكي يبكي بكاء rain tears cry", "bloom": "ورد ورده زهر ربيع بستان عطر ضحكه فرح flower spring joy",
+    "beat": "قلب قلوب حب احب عشق غرام نبض حبيب روح love heart", "burn": "نار احترق شوق اشتاق لهيب حماس fire burn", "break": "انكسر كسر مكسور فراق وداع خيانه ضاع break broken goodbye lost",
+    "heavy": "غالي ثقيل ثقل جبل كبير قوي قوه ضربه قدر heavy expensive strong power", "stop": "توقف يتوقف اوقف وكف يوكف انتظر stop wait", "run": "سرعه سريع ثانيه ثواني ثانيتين دقيقه ركض يركض fast quick second seconds run",
+    "fly": "يطير طير طيور اطير سما سماء حلم احلام حريه نشر نشرت سافر fly sky dream free", "wave": "بحر موج نهر شط دجله الفرات رقص يرقص اغنيه لحن sea wave river dance song", "spin": "يدور تدور دنيا يلف ترجع يرجع ترجعلي دوره spin world return",
+    "grow": "يكبر كبر زاد يزيد زياده نجاح ينجح قيمه ارباح مبيعات يبيع نتيجه نتائج grow more sales value success result", "shake": "خوف خايف برد يرجف زلزال غضب عصبي صدمه cold fear angry shock",
+    "fall": "طاح يطيح وقع سقط تعب تعبان fall tired", "shine": "ذهب نور ضوء شمس نجوم نجمه قمر جمال جميل حلو حلوه تاج عراق gold light shine beautiful star",
+}
+ACT_KEYS = {k: {O._root(w) for w in v.split()} for k, v in ACTS.items()}
+DRAWN = {  # what the thread draws
+    "camera": "صوره صور صورت تصوير كاميرا photo camera picture", "scissors": "مونتاج مقص قص edit cut", "bulb": "فكره افكار ابداع idea", "play": "فيديو فيديوهات فلم مقطع ريل ريلز video film reel", "eye": "شاف يشوف شوف نشوف عين عيون نظره see eye look",
+    "coin": "سعر اسعار فلوس دولار بيش رخيص مال price money dollar", "clock": "وقت ساعه ثانيه ثواني ثانيتين شوكت زمن موعد time clock hour second", "arrow": "يكبر زياده نجاح ينجح يبيع مبيعات ارباح grow sales success", "tick": "نتيجه نتائج صح اكيد تمام ضمان sure result",
+    "heart": "قلب قلوب حب احب عشق غرام حبيب love heart", "moon": "ليل ليالي قمر سهر night moon", "sun": "شمس صبح نهار sun morning", "star": "نجمه نجوم حلم احلام star dream", "boat": "سفينه مركب مشحوف وداع boat ship", "wave": "بحر موج نهر شط دجله الفرات sea wave river",
+    "palm": "نخل نخله عراق بغداد بصره palm iraq baghdad", "bird": "طير طيور يطير حريه سلام bird fly free peace", "house": "بيت دار اهل home house family", "door": "باب door", "crown": "ملك تاج افضل احسن king best", "rose": "ورد ورده زهر عطر ربيع rose flower",
+    "cloud": "مطر غيم غيوم rain cloud", "book": "كتاب قصه حرف قصيده كلمه book story letter", "phone": "اتصل رقم تلفون راسلنا واتساب call phone", "tea": "شاي جاي كهوه tea coffee", "question": "ليش شنو شلون منو سؤال why what how question",
+}
+DRAWN_KEYS = {k: {O._root(w) for w in v.split()} for k, v in DRAWN.items()}
+HEARD = {"burst": ("boom", -14), "heavy": ("impact", -13), "stop": ("snap", -13), "beat": ("heartbeat", -18), "grow": ("shimmer", -23), "run": ("swish", -16), "fly": ("soft_air", -18), "snap": ("click", -10), "break": ("glass", -17), "shine": ("shimmer", -23), "bloom": ("pop", -19), "spin": ("swing_in", -19)}
 CALM_WAY = "arches river clouds garden space sea snow desert".split()
 
 
@@ -166,9 +189,42 @@ def set_lines(asked, words, notes):
                 ts[0] = max(after, first - .3)
         for i in range(1, len(ts)):
             ts[i] = ts[i - 1] + .3 if ts[i] is None else max(ts[i], ts[i - 1] + .04)
-        out.append([{"w": w, "s": t, "e": t + .3, "row": r, "stuff": q.get("stuff")} for (w, r), t in zip(flat, ts)])
+        on = next((i for i, (w, _) in enumerate(flat) if q.get("on") and D.norm(w) == D.norm(q["on"])), len(flat) - 1)
+        for k, known in (("act", X.ACTS), ("sign", X.SIGNS)):
+            if q.get(k) not in (None, False, "no", *known):
+                raise StudioError(f"Unknown {k} '{q[k]}' in journey.lines. Available: {', '.join(known)}, no")
+        out.append([{"w": w, "s": t, "e": t + .3, "row": r, "stuff": q.get("stuff"), **{k: q[k] if i == on or q[k] in (False, "no") else None for k in ("act", "sign") if k in q}} for i, ((w, r), t) in enumerate(zip(flat, ts))])
         after = ts[-1]
     return out
+
+
+def liven(groups, W, end):
+    """Gives words their acts (in W) and returns the signs the thread draws: one act in a group, no sign twice, and time to see each."""
+    signs, used, last, before = [], set(), -9., None
+    for g, q in enumerate(groups):
+        mine = [w for w in W if w["group"] == g]
+        asked = [(w.get("act"), m) for w, m in zip(q, mine) if "act" in w]
+        if asked:
+            for a, m in asked:
+                if a and a != "no":
+                    m["act"] = a
+        else:
+            hit = O.sight([{"w": w["w"], "m": m} for w, m in zip(q, mine) if "act" not in m], ACT_KEYS)
+            if hit and hit[0] != before:
+                hit[1]["m"]["act"] = before = hit[0]
+                if hit[0] == "heavy" and len(mine) > 1:
+                    hit[1]["m"]["scale"] = 1.3
+        nxt = groups[g + 1][0]["s"] if g + 1 < len(groups) else end
+        asked = [(w["sign"], m) for w, m in zip(q, mine) if "sign" in w]
+        if asked:
+            hit = next(((k, {"m": m}) for k, m in asked if k and k != "no"), None)
+        else:
+            hit = O.sight([{"w": w["w"], "m": m} for w, m in zip(q, mine)], {k: v for k, v in DRAWN_KEYS.items() if k not in used}) if g and q[0]["s"] - last > 2.4 and len(q) < 5 else None
+        if hit and (asked or nxt - hit[1]["m"]["t"] > .9):
+            t = max(0., hit[1]["m"]["t"] - .08)
+            used.add(hit[0]); last = q[0]["s"]
+            signs.append({"group": g, "form": hit[0], "t": round(t, 3), "d": round(max(.45, min(1.0, (nxt - t) * .62)), 3)})
+    return signs
 
 
 def verse_groups(said, most=5):
@@ -228,7 +284,17 @@ def direct(project, analyses, st, name, size, music, notes, say):
     whole = True if holy else way["sound"] == "whole" if way.get("sound") else O.has_music(x, 44100, analyses[0]["speech"]["words"]) if x is not None else False
     touch = [q.strip() for v in (cta.get("headline"), cta.get("handle")) for q in str(v or "").split("|") if q.strip()][:3]
     title = holy and way.get("title") is not False
-    end = max(said + (0. if whole and not holy else 1.0 if holy or touch else 2.0) + (2.2 if touch else 0) + (2.6 if title else 0), float(brief.get("length") or 0))
+    mark = None
+    if "logo" in assets and not holy:
+        px = cv2.imread(str(project.path(assets["logo"]["file"])), cv2.IMREAD_UNCHANGED)
+        mark = None if px is None else X.read_mark(cv2.cvtColor(px, cv2.COLOR_BGRA2RGBA if px.ndim == 3 and px.shape[2] == 4 else cv2.COLOR_BGR2RGBA if px.ndim == 3 else cv2.COLOR_GRAY2RGBA))
+        touch = touch or [q for q in [str(brief.get("brand") or "").strip()] if q]
+        if mark is None:
+            notes.append("The logo is a photograph or cannot be read, so the thread does not draw it. Give a PNG of the sign itself")
+        elif not touch:
+            mark = None
+            notes.append('The logo needs the name under it: give cta {"headline"}')
+    end = max(said + (0. if whole and not holy else 1.0 if holy or touch else 2.0) + (3.4 if mark else 2.2 if touch else 0) + (2.6 if title else 0), float(brief.get("length") or 0))
     segs[-1]["hold"] = max(0, round(end * fps) - segs[-1]["start"] - T.length(segs[-1]))
     tl["segments"] = segs
     tl["duration_frames"] = segs[-1]["start"] + T.length(segs[-1])
@@ -289,14 +355,26 @@ def direct(project, analyses, st, name, size, music, notes, say):
             W.append({"text": w, "t": round(t + .12 * i, 3), "group": g, "row": r, "stuff": "gold", "scale": .55 if r else 1, "font": "amiri:700"})
         g += 1
     if touch:
-        t = max(t + 1.5, end - 2.1)
+        t = max(t + 1.5, end - (2.4 if mark else 2.1))
         for i, q in enumerate(touch):
             W.append({"text": q, "t": round(t + .2 * i, 3), "group": g, "row": i, "stuff": "glow" if i == 0 else "gold", "scale": 1 if i == 0 else .5, **({"font": F["bold"]} if i else {})})
+    signs = []
+    if not holy:
+        if way.get("hook") is not False and W[0]["t"] < 4 and W[0]["t"] == min(w["t"] for w in W):
+            W[0]["act"] = "burst"
+            if W[0]["t"] > .2:  # nothing is said yet: the word stands there from the first picture and lights up when it is
+                W[0]["from"] = 0.
+        if way.get("lively") is not False:
+            signs = liven(groups, W, W[-len(touch)]["t"] if touch else end)
+        if mark:
+            signs.append({"group": W[-1]["group"], "form": "mark", "asset": "logo", "ratio": round(mark["ratio"], 4), "tall": 2.5, "t": round(max(W[-len(touch) - 1]["t"] + .5, W[-len(touch)]["t"] - 1.0), 3), "d": 1.0})
     for q in W:
         q["end"] = round(end, 3)
     L = {"id": "film", "type": "journey", "kind": "film", "start": 0.0, "end": end, "font": F["display"], "small": F["body"], "colors": colours(st, brief), "words": W, "places": places, "fade": .8 if holy else .5}
     if holy:
         L["calm"] = True
+    else:
+        L |= {"hook": W[0].get("act") == "burst", **({"signs": signs} if signs else {})}
     beat = [float(v) for v in way["hits"]] if way.get("hits") and not holy else []
     if not beat:
         for t, v in hs:
@@ -316,6 +394,10 @@ def direct(project, analyses, st, name, size, music, notes, say):
     else:
         tl["audio"]["music"] = music
         tl["audio"]["sfx"] = [{"t": round(max(0., q["start"] - .55), 3), "name": "whoosh", "gain_db": -18} for q in places[1:]]
+        tl["audio"]["sfx"] += [{"t": q.get("from", q["t"]), "name": HEARD[q["act"]][0], "gain_db": HEARD[q["act"]][1]} for q in W if q.get("act") in HEARD]
+        tl["audio"]["sfx"] += [{"t": q["t"], "name": "draw_line", "gain_db": -20 if q["form"] != "mark" else -16} for q in signs]
+        tl["audio"]["sfx"] += [{"t": round(q["t"] + q["d"], 3), "name": "ding", "gain_db": -15} for q in signs if q["form"] == "mark"]
+        tl["audio"]["sfx"].sort(key=lambda q: q["t"])
     if holy:
         tl["audio"]["sfx"] = []
         notes[:] = [n for n in notes if not n.startswith(("Synthesised", "Your music"))]
@@ -324,6 +406,10 @@ def direct(project, analyses, st, name, size, music, notes, say):
     for i, q in enumerate(places):
         z = places[i + 1]["start"] if i + 1 < len(places) else end + 1
         notes.append(f"{q['start']:5.1f}s {q['place']} ({P.PLACES[q['place']][7]}): " + " / ".join(" ".join(w["text"] for w in W if w["group"] == k) for k in sorted({w["group"] for w in W}) if q["start"] - .05 <= next(w["t"] for w in W if w["group"] == k) < z - .05))
+    if acts := [f"{w['text']} ({w['act']})" for w in W if w.get("act")]:
+        notes.append("Words that play out their meaning: " + ", ".join(acts))
+    if signs:
+        notes.append("The thread draws: " + ", ".join(f"{q['t']:.1f}s {q['form']}" for q in signs))
     if not holy:
         notes.append("A song and its words belong to those who made them: ask whether there is permission to use it, and name them in the post")
     else:

@@ -13,6 +13,7 @@ from mfs_core import quran as Q
 from mfs_core.director import styles
 from mfs_core.errors import StudioError
 from mfs_motion import journey as S
+from mfs_motion import journey_acts as X
 from mfs_motion import journey_places as P
 from mfs_motion import scenes
 from mfs_project.project import Project
@@ -201,6 +202,7 @@ def test_a_recitation_is_calm_and_has_no_music(tmp_path):
     p, a = recording(tmp_path, spoken("بسم الله الرحمن الرحيم | " + IKHLAS, step=.8), {})
     tl, notes = direct(p, a)
     L = tl["layers"][-1]
+    assert not {"hook", "signs"} & set(L) and not any("act" in q for q in L["words"])
     assert L["calm"] and "hits" not in L and tl["audio"]["sfx"] == [] and tl["audio"]["music"]["asset"] == "voice" and tl["audio"]["music"]["gain_db"] == 0 and tl["audio"]["voice"] == {"enabled": False}
     assert {q["place"] for q in L["places"]} <= set(P.CALM) and S.problems(L) == []
     holy = [q["text"] for q in L["words"] if q.get("font") == Q.FONT and q["text"][0] != "\u06dd"]
@@ -237,6 +239,111 @@ def test_lines_places_and_mistakes_of_the_brief(tmp_path):
             direct(p, a, journey=way)
     with pytest.raises(StudioError, match="not a colour"):
         direct(p, a, journey={}, colors="red")
+
+
+# --- words that play out their meaning, what the thread draws, the hook and the mark ------------------------------------
+
+def logo(ground=(40, 60, 200), parts=((255, 255, 255), (20, 20, 40))):
+    px = np.zeros((300, 300, 4), np.uint8)
+    px[:] = (*ground, 255) if ground else 0
+    cv2.circle(px, (150, 110), 60, (*parts[0], 255), -1)
+    cv2.rectangle(px, (60, 200), (240, 250), (*parts[1], 255), -1)
+    return px
+
+
+@pytest.mark.parametrize("act", X.ACTS)
+def test_an_act_ends_where_the_word_can_be_read(act):
+    box = (-.8, -.2, .8, .7)
+    assert X.move(act, -.5, box, True) is None  # not there before its time
+    for t in (.26, .6, 1.4):
+        M, warp, sweep = X.move(act, t, box, True)
+        p = np.array([M @ [x, y, 0, 1] for x in (-.8, .8) for y in (-.2, .7)])[:, :3]
+        q = np.array([[x, y, 0] for x in (-.8, .8) for y in (-.2, .7)])
+        assert np.abs(p - q).max() < (.3 if act not in ("spin", "fly") or t > .5 else 3), (act, t)
+        assert abs(warp[0]) < .15 and abs(warp[2]) < .3
+    L = film((("ليل", "نور"),), act=None)
+    L["words"][1]["act"] = act
+    assert S.problems(L) == []
+    a = S.frame(L, L["words"][1]["t"] + .4, SIZE, U).astype(int)
+    b = S.frame({**L, "words": [L["words"][0], {k: v for k, v in L["words"][1].items() if k != "act"}]}, L["words"][1]["t"] + .4, SIZE, U).astype(int)
+    assert np.abs(a - b).max() > 40
+
+
+def test_every_sign_can_be_drawn():
+    for name in X.SIGNS:
+        s, hw, hh = X.sign(name)
+        V, I, long, pens = X.tube(s, .05)
+        assert .15 < hw < .9 and .1 < hh < .7 and long > 1 and np.isfinite(V).all() and I.max() < len(V), name
+        assert np.allclose(X.pen(pens, 0)[:2], s[0][0]) and np.allclose(X.pen(pens, long + 1)[:2], s[-1][-1])
+    for d in (S and D.DRAWN, D.ACTS):
+        assert set(d) <= set(X.SIGNS if d is D.DRAWN else X.ACTS)
+
+
+def test_a_sign_stands_above_the_words_and_is_drawn_bit_by_bit():
+    L = film((("ليل", "نور"),))
+    M = {**L, "signs": [{"group": 0, "form": "heart", "t": .4, "d": 1.}]}
+    st = S.way(M, SIZE).stops[0]
+    top = max(y + S.ink(q["text"], L["font"])[3][3] * z for q, (_, y, z) in zip(L["words"], st["at"]))
+    assert st["sign"]["y"] - st["sign"]["k"] * X.sign("heart")[2] > top
+    F = S.Film(M, 64, 112, SIZE)
+    upto = [F.state(T)["lines"][1][2] for T in (.6, .9, 1.6)]
+    assert upto[0] < upto[1] < upto[2]
+    F.close()
+
+
+def test_the_mark_keeps_its_own_colours():
+    m = X.read_mark(logo())
+    assert m["tile"] == (40, 60, 200) and m["ratio"] == 1 and {c for _, c in m["parts"]} == {(255, 255, 255), (20, 20, 40)}
+    m = X.read_mark(logo(None))
+    assert m["tile"] is None and len(m["parts"]) == 2 and m["ratio"] < 1.3
+    assert X.read_mark(np.random.default_rng(1).integers(0, 255, (200, 200, 3), np.uint8)) is None  # a photograph is no sign
+    L = {**film((("Mfs",),), ("city",), each=4.), "signs": [{"group": 0, "form": "mark", "asset": "logo", "ratio": 1., "tall": 2.4, "t": .4, "d": .8}]}
+    assert S.problems(L) == [] and S.assets(L) == ["logo"]
+    px = S.frame(L, 3.6, SIZE, .3, image=lambda name: logo()).astype(int)
+    blue = (px[..., 2] > 150) & (px[..., 2] > px[..., 0] + 60)
+    white = px.min(2) > 215
+    assert blue.mean() > .04 and white.mean() > .005
+
+
+def test_the_hook_opens_close_by():
+    L = film((("ليش", "الزبون", "نور"), ("بعد",)))
+    L["words"] = [{**q, "row": 0} for q in L["words"]]
+    H = {**L, "hook": True, "words": [{**L["words"][0], "act": "burst", "from": 0.}, *L["words"][1:]]}
+    a, b = S.way(L, SIZE), S.way(H, SIZE)
+    far = lambda W, T: np.linalg.norm(W.eye(T)[0] - W.stops[0]["c"])
+    assert far(b, 0) < .8 * min(far(a, 0), far(b, .9)) and abs(far(b, 1.4) - far(a, 1.4)) < 1.
+    assert b.matrix(b.stops[0], 0, 0.) is not None and a.matrix(a.stops[0], 0, 0.) is None  # the word is there with the first picture
+    assert S.frame(H, 0, SIZE, U).mean() > 20
+
+
+def test_mistakes_in_acts_and_signs():
+    say = lambda L: " ".join(S.problems(L))
+    L = film()
+    assert "unknown act 'dance'" in say({**L, "words": [{**L["words"][0], "act": "dance"}]}) and "unknown form 'cat'" in say({**L, "signs": [{"group": 0, "form": "cat"}]})
+    assert "has no t, d, asset" in say({**L, "signs": [{"group": 0, "form": "mark"}]}) and "group that has words" in say({**L, "signs": [{"group": 9, "form": "star", "t": 1, "d": 1}]})
+    for kw in ({"hook": True}, {"signs": [{"group": 0, "form": "star", "t": 1, "d": 1}]}, {"words": [{**L["words"][0], "act": "beat"}]}):
+        assert "calm film" in say({**L, "calm": True, **kw})
+
+
+def test_what_is_said_brings_acts_and_signs(tmp_path):
+    p, a = recording(tmp_path, spoken("هذا سعر غالي | صورة حلوة هنا | قلبي وياك دائما"), {})
+    cv2.imwrite(str(tmp_path / "logo.png"), cv2.cvtColor(logo(), cv2.COLOR_RGBA2BGRA))
+    tl, notes = direct(p, a, cta={"headline": "Mfs"})
+    L = tl["layers"][-1]
+    act = {q["text"]: q.get("act") for q in L["words"]}
+    assert L["hook"] and act["هذا"] == "burst" and act["غالي"] == "heavy" and act["صورة"] == "snap" and act["قلبي"] == "beat" and L["words"][0]["from"] == 0
+    assert [q["form"] for q in L["signs"]] == ["camera", "heart"] and {"boom", "impact", "click", "draw_line"} <= {q["name"] for q in tl["audio"]["sfx"]} and any("The thread draws" in n for n in notes)
+    assert S.problems(L) == []
+    L = direct(p, a, journey={"lively": False, "hook": False})[0]["layers"][-1]
+    assert not L["hook"] and "signs" not in L and not any("act" in q for q in L["words"])
+    L = direct(p, a, journey={"lines": [{"text": "سعر غالي", "act": "shake", "on": "سعر", "sign": "coin"}, {"text": "صورة", "act": "no", "sign": "no"}], "hook": False})[0]["layers"][-1]
+    assert [q.get("act") for q in L["words"]][:3] == ["shake", None, None] and [q["form"] for q in L["signs"]] == ["coin"]
+    with pytest.raises(StudioError, match="Unknown act 'dance'"):
+        direct(p, a, journey={"lines": [{"text": "سعر", "act": "dance"}]})
+    p.add_asset("logo", tmp_path / "logo.png")
+    tl, _ = direct(p, a, cta={"headline": "Mfs"}, journey={})
+    q = tl["layers"][-1]["signs"][-1]
+    assert q["form"] == "mark" and q["asset"] == "logo" and q["t"] < tl["layers"][-1]["words"][-1]["t"]
 
 
 @pytest.mark.slow

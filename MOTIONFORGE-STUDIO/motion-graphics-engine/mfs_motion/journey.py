@@ -2,6 +2,7 @@
 
 The layer (kind "film") has "words" (text, t, end, group, row, stuff) and "places" ({"place", "start"}: the second its first group is said). Words of a group stand
 together; the camera reaches them as the first is said, the thread draws its line under them while they are said, and then runs on to the next.
+A word may play out its meaning ("act"), the thread may draw a sign above a group or a client's mark ("signs"), and "hook" opens on the first word from close by: see journey_acts.
 "calm": true is the way for the Quran: a ray of light instead of a thread, whole phrases in Uthmani script that light up and fade, nothing playful, nothing torn apart.
 """
 import functools
@@ -15,6 +16,7 @@ from scipy.interpolate import PchipInterpolator
 
 from . import app3d_art as A
 from . import brand_scenes as B
+from . import journey_acts as X
 from . import journey_mesh as J
 from . import journey_places as P
 
@@ -23,6 +25,9 @@ COLOURS = ("thread", "main", "second", "ink")
 STUFF = {"gold": 0, "flower": 1, "wax": 2, "glow": 3, "gloss": 4, "wood": 5, "stone": 6, "ice": 7, "book": 8, "tile": 9}
 ENTER = ("pop", "rise", "drop", "turn", "write")
 MOST = 12
+PLATES = 20
+OWN = 10  # the stuff of a client's mark: its own colour, hardly touched by the light of the place
+SHOTS = ((0., 0.), (1.15, -.30), (-.35, -.95), (-1.15, .55), (.2, 1.15), (1., .5), (-.9, -.5))  # from where the camera comes to a group: straight, round it, from below, from above
 EM, PITCH, GAP, DEEP = 420, 1.16, .24, .20  # letters are drawn EM points high; a line, a space and the depth of a letter in parts of its height
 
 linear = J.lin
@@ -56,18 +61,24 @@ def ink(text, font):
 
 
 def solid(text, font, deep=DEEP):
-    """The word as a solid thing, 1 high, its ink's middle at x = 0 and its line at y = 0: (points, triangles, field). field: how full a point is and how far from the edge."""
+    """The word as a solid thing, 1 high, its middle at x = 0 and its line at y = 0: (points, triangles, field). field: how full a point is and how far from the edge."""
     a, base, mid, _ = ink(text, font)
+    return cut(a, base, mid, deep)
+
+
+def cut(a, base, mid, deep, em=EM):
+    """A picture of ink as a body. Its front is a picture on a plate, its sides follow the line round it."""
     h, w = a.shape
-    x0, x1, y0, y1 = -mid / EM, (w - mid) / EM, (base - h) / EM, base / EM
+    x0, x1, y0, y1 = -mid / em, (w - mid) / em, (base - h) / em, base / em
     V, I = [], []
     for s, z in ((0, deep / 2), (1, -deep / 2)):
-        n = len(V)
-        V += [(x, y, z, 0, 0, 1 - 2 * s, u, v, 0, s) for x, y, u, v in ((x0, y0, 0, 1), (x1, y0, 1, 1), (x1, y1, 1, 0), (x0, y1, 0, 0))]
-        I += [(n, n + 1, n + 2), (n, n + 2, n + 3)]
+        for k in range(PLATES):  # in strips, so that a word can wave
+            n, a_, b_ = len(V), k / PLATES, (k + 1) / PLATES
+            V += [(x0 + (x1 - x0) * u, y, z, 0, 0, 1 - 2 * s, u, v, 0, s) for u, y, v in ((a_, y0, 1), (b_, y0, 1), (b_, y1, 0), (a_, y1, 0))]
+            I += [(n, n + 1, n + 2), (n, n + 2, n + 3)]
     V, I = [np.array(V, float)], [np.array(I)]
     soft = cv2.GaussianBlur(a, (0, 0), 2.).astype(float)
-    n, edges = 8, []
+    n, edges = len(V[0]), []
     for c in cv2.findContours((cv2.resize(a, None, fx=2, fy=2, interpolation=cv2.INTER_LINEAR) > 127).astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)[0]:
         q = c[:, 0].astype(float) / 2
         if len(q) < 24:
@@ -83,7 +94,7 @@ def solid(text, font, deep=DEEP):
         if at(q + m * 4).sum() > at(q - m * 4).sum():
             m = -m
         k = len(q)
-        X, Y = (q[:, 0] - mid) / EM, (base - q[:, 1]) / EM
+        X, Y = (q[:, 0] - mid) / em, (base - q[:, 1]) / em
         for z in (deep / 2, -deep / 2):
             V.append(np.stack([X, Y, np.full(k, z), m[:, 0], -m[:, 1], np.zeros(k), np.zeros(k), np.zeros(k), np.zeros(k), np.full(k, 2.)], 1))
         i = np.arange(k); j = (i + 1) % k
@@ -91,7 +102,7 @@ def solid(text, font, deep=DEEP):
         n += 2 * k
     full = np.zeros((h * 2, w * 2), np.uint8)  # the front is cut along the same line as the sides
     cv2.fillPoly(full, edges, 255, cv2.LINE_AA, 4)
-    far = cv2.GaussianBlur(cv2.distanceTransform((full > 127).astype(np.uint8), cv2.DIST_L2, 5).astype(np.float32), (0, 0), 3.4) / EM / 2
+    far = cv2.GaussianBlur(cv2.distanceTransform((full > 127).astype(np.uint8), cv2.DIST_L2, 5).astype(np.float32), (0, 0), 3.4) / em / 2
     tex = np.stack([full.astype(np.float32) / 255, far], -1)
     return np.concatenate(V).astype("f4"), np.concatenate(I).astype("i4"), tex
 
@@ -209,6 +220,14 @@ class Way:
             pi = max([j for j, q in enumerate(places) if q["start"] <= a + .05] or [0])
             name = places[pi]["place"]
             at, hw, hh = _block(json.dumps([[W[i]["text"], W[i].get("row", 0), W[i].get("scale", 1), font_of(L, W[i])] for i in ids], ensure_ascii=False), wide, tall)
+            sg = next((q for q in L.get("signs", []) if q["group"] == g), None) if not self.calm else None
+            if sg:  # room for what the thread draws above the words
+                ws, hs = (sg.get("ratio", 1.) / 2, .5) if sg["form"] == "mark" else X.sign(sg["form"])[1:]
+                k = min(sg.get("tall", 1.7) / (2 * hs), wide * .86 / (2 * ws))
+                up = (2 * hs * k + .42) / 2
+                at, hh, hw = [(x, y - up, z) for x, y, z in at], hh + up, max(hw, ws * k)
+                sg = {**sg, "k": k, "y": hh - hs * k}
+                a = min(a, sg["t"])
             dist = max(hw / (.79 * th * size[0] / size[1]), hh / (.60 * th), 3.4)
             if pi != last:
                 y = P.PLACES[name][2]
@@ -224,14 +243,16 @@ class Way:
             yaw = 0. if self.calm else (0., .08, -.08, .04)[n % 4]
             c = np.array([0. if self.calm else (0., -.28, .28, .1)[n % 4], base + max(high, hh + .75) + (0. if self.calm else (0., .25, -.1)[k % 3]), z])
             here["zs"].append(z)
-            self.stops.append({"g": g, "ids": ids, "a": a, "b": b, "at": at, "hw": hw, "hh": hh, "c": c, "yaw": yaw, "dist": dist, "place": len(self.places) - 1, "n": n, "rtl": rtl(" ".join(W[i]["text"] for i in ids)),
+            self.stops.append({"g": g, "ids": ids, "a": a, "b": b, "at": at, "hw": hw, "hh": hh, "c": c, "yaw": yaw, "dist": dist, "place": len(self.places) - 1, "n": n, "sign": sg, "from": min([a, *(W[i].get("from", a) for i in ids)]), "rtl": rtl(" ".join(W[i]["text"] for i in ids)),
                                "out": max((W[i].get("end", 1e9) for i in ids), default=1e9)})
             last = pi
         S = self.stops
         for i, q in enumerate(self.places):  # where a place begins and ends
             q["z0"] = q["zs"][0] + 7.5
             q["z1"] = min(self.places[i + 1]["zs"][0] + 7.5 if i + 1 < len(self.places) else q["zs"][-1] - 11., q["zs"][-1] - 4.5)
-        eye, turn, t, focus = [], [], [], []
+        eye, turn, t, focus, left = [], [], [], [], []
+        def key(u, e, d):
+            eye.append(e); t.append(u); turn.append((math.atan2(-d[0], -d[2]), math.atan2(d[1], math.hypot(d[0], d[2])))); focus.append(np.linalg.norm(d))
         for n, s in enumerate(S):
             nxt = S[n + 1]["a"] if n + 1 < len(S) else self.end + 1.2
             quiet = nxt - s["b"]
@@ -248,14 +269,33 @@ class Way:
             wob = .22 if self.calm else .5
             far, near = (1.07, .97) if self.calm else (1.10, .90)
             if n == 0:
-                far += .10
-            if n + 1 == len(S) and quiet > 4 and not self.calm:  # it draws back from the last words
-                near = 1.42
+                far += .10 if not L.get("hook") or self.calm else -.10
+            if n + 1 == len(S) and not self.calm:  # it draws back from the last words
+                near = 1.42 if quiet > 4 else 1.02
+            if n == 0 and L.get("hook") and not self.calm and s["a"] < 4:  # it opens on the face of the first word and is thrown back as the next are said
+                i = min(range(len(s["ids"])), key=lambda i: W[s["ids"][i]]["t"])
+                b, (x, y, z_) = ink(W[s["ids"][i]]["text"], font_of(L, W[s["ids"][i]]))[3], s["at"][i]
+                c = s["c"] + r * x + [0, y + (b[1] + b[3]) / 2 * z_, 0]
+                near_ = max((b[2] - b[0]) * z_ / 2 / (.72 * th * size[0] / size[1]), (b[3] - b[1]) * z_ / 2 / (.5 * th), 1.5)
+                hold = max(.10, s["a"] + .10)
+                for u, k in ((-.05, 1.), (hold, .93 if hold < .4 else .80)):
+                    e = c + f * near_ * k + r * .34 * near_ + [0, -.20 * near_, 0]
+                    key(u, e, c - e)
+                s["in"] = hold + .50
+                s["leave"] = max(s["leave"], s["in"] + .15)
+                self.hook = c, near_
+            shot = SHOTS[n % len(SHOTS)] if not self.calm and n else (0., 0.)
             for u, k, w in ((s["in"], far, 1), (s["leave"], near, -1)):
                 e = s["c"] + f * s["dist"] * k + r * sg * w * wob + [0, .16 * sg * w - .12, 0]
+                if w > 0:
+                    e = e + (r * shot[0] + [0, shot[1], 0]) * s["dist"] / 4.5
+                elif n + 1 == len(S) and quiet > 2.5 and not self.calm:  # and goes round them a little
+                    e = e + r * .16 * s["dist"] * sg * w
+                e[1] = max(e[1], self.places[s["place"]]["y"] + .45)
                 d = s["c"] - e
                 d = d + [0, -.17 * s["hh"], 0]
-                eye.append(e); t.append(u); turn.append((math.atan2(-d[0], -d[2]), math.atan2(d[1], math.hypot(d[0], d[2])))); focus.append(np.linalg.norm(d))
+                key(u, e, d)
+            left.append(len(t) - 1)
         t[0] = min(t[0], 0.) if len(t) < 2 or t[1] > .2 else -.3
         t = np.array(t)
         for i in range(1, len(t)):
@@ -263,7 +303,7 @@ class Way:
         self._eye, self._turn, self._focus = PchipInterpolator(t, np.array(eye)), PchipInterpolator(t, np.array(turn)), PchipInterpolator(t, np.array(focus))
         self.t0, self.t1 = t[0], t[-1]
         for s, n in zip(S, range(len(S))):
-            s["leave"] = float(t[2 * n + 1])
+            s["leave"] = float(t[left[n]])
         self._line(rng)
 
     def _line(self, rng):
@@ -361,7 +401,13 @@ class Way:
         how = q.get("enter") or ("write" if q.get("stuff") == "glow" else "rise" if q.get("stuff") == "flower" else ENTER[(s["n"] * 2 + k) % 4])
         M, shown, gone = np.eye(4), 1., 0.
         size = z * (1 + .04 * beat)
-        if self.calm:  # a word of the Quran is always whole: it comes and goes as light does
+        act = q.get("act") if not self.calm else None
+        if act:
+            m = self.lively(q, T)
+            if m is None:
+                return None
+            M = m[0]
+        elif self.calm:  # a word of the Quran is always whole: it comes and goes as light does
             if t < -.10:
                 return None
             shown = ez((t + .10) / .40)
@@ -383,6 +429,10 @@ class Way:
                 y += (1 - ez(v * 1.6)) * 2.6 + .16 * math.sin(cl(v - .62, 0, .38) / .38 * math.pi) * (v < 1); size *= ez(u * 2)
             else:
                 M = _turn((1 - back(u * .8)) * 1.5); size *= ez(u * 1.5)
+        if not self.calm:  # what lands beside it makes it hop
+            for j in s["ids"]:
+                if j != i and (b := X.BLOWS.get(L["words"][j].get("act"))) and 0 < (u := T - L["words"][j]["t"] - b[0]) < .6:
+                    y += .16 * b[1] * math.exp(-u * 7) * abs(math.sin(u * 15))
         off = T - (min(s["leave"], s["out"]) + s["go"] * (.30 if self.calm else .18) if s["n"] + 1 < len(self.stops) else 1e9)
         sx = 0.
         if off > 0:
@@ -391,6 +441,8 @@ class Way:
                 shown *= 1 - ez(off / .45)
                 if off >= .45:
                     return None
+            elif act == "fly":
+                y += 13 * off ** 2; sx = 2.2 * off ** 2
             elif multi and s["n"] % 3 != 2:
                 sx = (1 if x > 0 else -1) * 7. * (off / .55) ** 2 * .9
                 size *= 1.
@@ -401,8 +453,17 @@ class Way:
                 return None
         if abs(size) < .02:  # nothing to see yet, and nothing to light
             return None
-        G = _to(*s["c"]) @ _turn(s["yaw"]) @ _to(x + sx, y, 0) @ M @ np.diag([size, size, size, 1.])
+        G = _to(*s["c"]) @ _turn(s["yaw"]) @ _to(x + sx, y, 0)
+        G = G @ np.diag([size, size, size, 1.]) @ M if act else G @ M @ np.diag([size, size, size, 1.])
         return G, shown, gone
+
+    def lively(self, q, T):
+        """(movement, warp, light that runs over it) of a word that plays out its meaning, or None while it is not there."""
+        a = q.get("from", q["t"])
+        t = T - a
+        if a < q["t"] and T > q["t"]:  # it stood there before it was said
+            t = max(.8, T - q["t"])
+        return X.move(q["act"], t, ink(q["text"], font_of(self.L, q))[3], rtl(q["text"]), first=a <= .05)
 
 
 @functools.lru_cache(maxsize=8)
@@ -412,11 +473,12 @@ def way(L, size): return _way(json.dumps(L, sort_keys=True, ensure_ascii=False),
 
 # --- the film ------------------------------------------------------------------------------------------------------------
 
+BITS = {"drop": linear("#cfeaff"), "ember": np.array([3.2, 1.1, .25])}
 INKS = {"gold": None, "flower": "#1d5c34", "wax": "#efe0c0", "glow": "#ffc070", "gloss": None, "wood": "#8a4f28", "stone": "#dcb27c", "ice": "#8fd0ea", "book": "#fff0d8", "tile": "#14716e"}
 
 
 class Film:
-    def __init__(self, L, w, h, size):
+    def __init__(self, L, w, h, size, image=None):
         from .journey_gl import Stage
         self.L, self.w, self.h, self.size = L, w, h, tuple(size)
         self.g = Stage(w, h)
@@ -432,6 +494,28 @@ class Film:
         s = np.repeat(W.s, 8)
         a = np.tile(np.arange(8) / 8, len(p))
         self.line = self.g.line(np.concatenate([V, N, np.stack([s, a, s * 0], 1)], 1).astype("f4"), I.astype("i4"))
+        self.blows = [] if W.calm else [(q.get("from", q["t"]) + b[0], b[1]) for q in L["words"] if (b := X.BLOWS.get(q.get("act")))]
+        self.flashes = [] if W.calm else [q["t"] for q in L["words"] if q.get("act") == "snap"]
+        self.signs = []
+        for st in W.stops:
+            if not (q := st["sign"]):
+                continue
+            mark = X.read_mark(image(q["asset"])) if q["form"] == "mark" and image else None
+            if q["form"] == "mark" and not mark:
+                continue
+            V, I, n, S = X.tube(X.mark_strokes(mark) if mark else X.sign(q["form"])[0], (.034 if mark else .068) / q["k"], .06)
+            body = []
+            for k, (m, c) in enumerate([(None, mark["tile"])] * bool(mark["tile"]) + mark["parts"] if mark else []):
+                h_, w_ = mark["seen"].shape
+                if m is None:  # its own ground becomes a tile
+                    m = np.zeros((h_ + 40, w_ + 40), np.uint8)
+                    p = np.array(X._round(-mark["ratio"] / 2, -.5, mark["ratio"] / 2, .5, .13)) * h_ + [w_ / 2 + 20, h_ / 2 + 20]
+                    cv2.fillPoly(m, [np.round(p * 32).astype(np.int32)], 255, cv2.LINE_AA, 5)
+                    body.append((self.g.wordform(*cut(m, h_ / 2 + 20, w_ / 2 + 20, .10, h_)), c, -.09))
+                else:
+                    m = np.pad(m, 20)
+                    body.append((self.g.wordform(*cut(m, h_ / 2 + 20, w_ / 2 + 20, .07, h_)), c, .0))
+            self.signs.append({**q, "stop": st, "line": self.g.line(V, I), "long": n, "S": S, "body": body, "ratio": mark["ratio"] if mark else 1.})
 
     def world(self, i):
         if i not in self.worlds:
@@ -474,6 +558,9 @@ class Film:
         hits = [h for h in L.get("hits", []) if h <= T]
         beat = 0. if W.calm else math.exp(-(T - hits[-1]) * 7) if hits else 0.
         sh = 0. if W.calm else .010
+        if self.blows:
+            a, b = X.jolt(self.blows, T), X.jolt(self.blows, T - 1 / 60)
+            eye, at, eye0, at0 = eye + a, at + a, eye0 + b, at0 + b
         eye = eye + sh * np.array([math.sin(T * 2.1), math.sin(T * 2.7 + 1), 0])
         front = eye[2] - 17. + 20. * (1 - ez((T + .12) / .60)) if not W.calm else -1e6
         shapes = []
@@ -494,14 +581,15 @@ class Film:
         lamps.sort(key=lambda q: np.sum((np.asarray(q[0]) - ahead) ** 2))
         lamps = [(tuple(map(float, a)), tuple(map(float, np.asarray(b) / max(b))), float(max(b)) * (1 + .3 * beat)) for a, b in lamps[:7]]
         lamps.append((tuple(map(float, tip + [0, .1, .25])), (1., .62, .30) if not W.calm else (1., .86, .6), 2.6 if not W.calm else 1.8))
-        words = []
+        words, bits, lines, sparks = [], [], [], []
         for st in W.stops:
-            if T < st["a"] - .3 or T > st["leave"] + 1.2 and st["n"] + 1 < len(W.stops):
+            if T < min(st["a"], st["from"]) - .3 or T > st["leave"] + 1.2 and st["n"] + 1 < len(W.stops):
                 continue
             for j, i in enumerate(st["ids"]):
                 if i in self.hidden or (m := W.matrix(st, j, T, beat)) is None:
                     continue
                 q = L["words"][i]
+                act = None if W.calm else q.get("act")
                 stuff = q.get("stuff", "gold")
                 lit = W.calm and W.places[st["place"]]["name"] in ("river", "desert", "space", "sea")  # a verse stands out from its ground: gold where it is bright, light where it is dark
                 if W.calm and not lit:
@@ -512,11 +600,46 @@ class Film:
                 c = linear(q["color"]) if q.get("color") else self.pal["thread"] if stuff == "gloss" else self.pal["main"] if stuff == "gold" else linear(INKS[stuff])
                 if stuff == "glow":
                     c = c * 1.15
-                warm = not W.calm and stuff == "gold" and W.places[st["place"]]["name"] in ("alley", "desert", "room")  # gold does not stand out from bricks, sand and candle light: there it shines
+                warm = not W.calm and stuff == "gold" and (act == "burst" or W.places[st["place"]]["name"] in ("alley", "desert", "room", "city", "street"))  # gold does not stand out from bricks, sand, candle light and the night: there it shines
                 if stuff == "gold" and (lit or warm):
-                    k = .55 if lit else .22
-                    c = c * (1 - k) + self.pal["ink"] * k
+                    part = .55 if lit else .22
+                    c = c * (1 - part) + self.pal["ink"] * part
                 words.append({"form": f, "extra": extra if m[2] < .5 and m[1] >= 1 else None, "M": m[0], "shown": 1. if W.calm else m[1], "seen": m[1] if W.calm else 1., "gone": m[2], "glow": 3. if lit else 4.5 + beat if warm else beat, "stuff": STUFF[stuff], "ink": tuple(map(float, c)), "ink2": tuple(map(float, self.pal["thread"] if stuff == "book" else self.pal["main"])), "bevel": .035, "box": tuple(map(float, box))})
+                if act == "break" and T > q["t"] + .34:  # it goes in two
+                    open_ = back((T - q["t"] - .34) / .30)
+                    whole, x = words.pop(), (b[0] + b[2]) / 2
+                    for side, e in ((-1, b[0]), (1, b[2])):
+                        words.append({**whole, "M": whole["M"] @ X.about(X._rot("z", side * .15 * open_), e, b[1]) @ _to(side * .05 * open_, 0, 0), "crack": (float(side), x)})
+                if act:
+                    live = W.lively(q, T)
+                    for o in words[-2 if "crack" in words[-1] else -1:]:
+                        o.update(warp=(*(live[1] if not extra else (0., 0., 0.)), 0.), sweep=-9. if live[2] is None else live[2])
+                    for t in dict.fromkeys((q.get("from", q["t"]), q["t"])):
+                        for kind, p, big, clear, name in X.bits(act, T - t, None, (q["text"], font_of(L, q)), b, i):
+                            if len(p):
+                                p = p @ m[0][:3, :3].T + m[0][:3, 3]
+                                bits.append((float(kind), np.c_[p, np.broadcast_to(big, len(p)) * np.linalg.norm(m[0][:3, 0]), np.broadcast_to(clear * (1 - min(1., m[2])), len(p)), np.arange(len(p)) * 1.7 + i].astype("f4"), tuple(map(float, BITS[name] if name in BITS else self.pal[name]))))
+        for q in self.signs:
+            st, long = q["stop"], q["d"]
+            gone = ez((T - st["leave"]) / .42) if st["n"] + 1 < len(W.stops) else 0.
+            if T < q["t"] or gone >= 1:
+                continue
+            done = (T - q["t"]) / long
+            G = _to(*st["c"]) @ _turn(st["yaw"]) @ _to(0, q["y"], .10) @ np.diag([q["k"] * (1 + .02 * beat)] * 3 + [1.])
+            to = q["long"] * (1 - (1 - cl(done)) ** 1.6)
+            tail = q["long"] * (ez((T - q["t"] - long - .1) / .55) if q["body"] else gone)  # once the mark is filled its outline runs off, so that it stands as it is
+            if tail < q["long"]:
+                lines.append((q["line"], G, to, tail, 1.))
+            if done < 1.12:
+                p = (G @ [*X.pen(q["S"], to), 1.])[:3]
+                sparks.append((p, .26 * (1 - ez((done - 1) / .12))))
+            for j, (f, c, z) in enumerate(q["body"]):
+                come = (T - q["t"] - long * .72 - .09 * j) / .34
+                if come > 0:
+                    big = back(come)
+                    M = G @ _to(0, 0, z - .10 + (1 - big) * -.5) @ np.diag([big, big, max(.05, big), 1.])
+                    sw = -.3 + 1.6 * (T - q["t"] - long - .45) / .7
+                    words.append({"form": f, "extra": None, "M": M, "shown": 1., "seen": 1., "gone": 0., "glow": 0., "stuff": OWN, "ink": tuple(map(float, linear("#%02x%02x%02x" % tuple(c)))), "ink2": (1., 1., 1.), "bevel": .02, "box": (-q["ratio"] / 2, -.5, q["ratio"] / 2, .5), "warp": (0., 0., 0., 0.), "sweep": sw if 0 < come and -.3 < sw < 1.3 else -9.})
         dust = []
         for i, w in ([(now, 1. - k)] if new is None else [(now, 1 - u), (new, u)]):
             q = P.PLACES[W.places[i]["name"]]
@@ -526,14 +649,19 @@ class Film:
                     continue
                 c = self.pal["thread"] if colour == "#e2476a" else linear(colour)
                 dust.append(((float(kind), big, fall, drift), tuple(map(float, c * max(.35, min(1.2, float(light["expo"]))))), int(many * w), (11., 11., 22.)))
-        fade = ez((T + .25) / .35) * (1 - ez((T - (W.end - L.get("fade", .5))) / max(.05, L.get("fade", .5) - .04)))
+        st = W.stops[W.stop(T)]
+        free = (0., 0., 0., 0.)
+        ending = ez((T - st["from"]) / .8) if st["sign"] and st["sign"]["form"] == "mark" else 0.  # the place steps back behind a client's name
+        if not W.calm and (big := ez((T - st["from"] + .45) / .4) * (1 - ez((T - st["leave"]) / .25) * (st["n"] + 1 < len(W.stops)))) > .02:  # lights and flags that hang between the camera and the words make room
+            free = (float(st["c"][0]), float(st["c"][1]), float((st["hw"] + .30) * big), float((st["hh"] + .30) * big))
+        fade = (1. if L.get("hook") and not W.calm else ez((T + .25) / .35)) * (1 - ez((T - (W.end - L.get("fade", .5))) / max(.05, L.get("fade", .5) - .04)))
         sea = 1. if here["name"] == "sea" else 0.
         return {"T": T, "eye": eye, "at": at, "roll": roll(T), "eye0": eye0, "at0": at0, "roll0": roll(T - 1 / 60), "fov": W.fov + (0 if W.calm else min(9., v * .42)) - 1.2 * beat,
                 "light": {"top": tuple(light["top"]), "hor": tuple(light["hor"]), "low": tuple(light["low"]), "sunc": tuple(light["sunc"]), "sund": tuple(light["sund"]), "disc": (light["disc"][0], light["disc"][1] * (.45 if W.calm else 1.), *light["disc"][2:]), "sk": tuple(light["sk"]), "amb": tuple(light["amb"]), "gnd": tuple(light["gnd"]), "fog": (*map(float, light["fog"]), float(here["y"])), "sea": sea},
-                "shapes": shapes, "ball": tuple(map(float, ball)), "ember": (3.4, 1.35, .35) if not W.calm else (1.6, 1.35, .95), "words": words, "line": self.line, "upto": s, "thread": tuple(map(float, self.pal["thread"] if not W.calm else linear("#ffdf9e"))),
+                "shapes": shapes, "ball": tuple(map(float, ball)), "ember": (3.4, 1.35, .35) if not W.calm else (1.6, 1.35, .95), "words": words, "free": free, "freez": float(st["c"][2]) + .3, "lines": [(self.line, np.eye(4), s, -1., 0.), *lines], "bits": bits, "sparks": sparks, "thread": tuple(map(float, self.pal["thread"] if not W.calm else linear("#ffdf9e"))),
                 "still": float(W.calm), "calm": W.calm, "lamps": lamps, "beat": beat, "surf": surf, "water": water or (1., 0., 0.), "mirror": here["y"] if water else None, "dust": dust,
-                "spark": tip, "sparksize": .40 * (1 - .75 * ez((T - W.h1 + .5) / .8)) * (1 + .25 * beat + .10 * math.sin(T * 23)) if not W.calm else .42, "sparkink": (1., .55, .22) if not W.calm else (1., .82, .5), "dim": .52 if W.calm else .66, "focus": float(W._focus(cl(T, W.t0, W.t1))), "open": .55 if not W.calm else .42,
-                "drag": 1., "fade": fade, "expo": float(light["expo"]), "warm": float(light["warm"]), "flash": .10 * beat + (.5 * math.exp(-((k - .30) / .12) ** 2) if new is not None and not W.calm else 0.)}
+                "spark": tip, "sparksize": .40 * (1 - .75 * ez((T - W.h1 + .5) / .8)) * (1 + .25 * beat + .10 * math.sin(T * 23)) if not W.calm else .42, "sparkink": (1., .55, .22) if not W.calm else (1., .82, .5), "dim": .52 if W.calm else .66 - .26 * ending, "focus": float(W._focus(cl(T, W.t0, W.t1))), "open": .55 if not W.calm else .42,
+                "drag": 1., "fade": fade, "expo": float(light["expo"]), "warm": float(light["warm"]), "flash": 1.7 * sum(math.exp(-(T - t) * 10) for t in self.flashes if T >= t) + .10 * beat + (.5 * math.exp(-((k - .30) / .12) ** 2) if new is not None and not W.calm else 0.)}
 
     def picture(self, T): return self.g.picture(self.state(T))
     def close(self): self.g.close()
@@ -546,11 +674,11 @@ _films = {}
 
 def frame(L, t, size, unit=1.0, who=None, image=None, words=True, before=None, seed=0):
     w, h = (int(round(v * unit)) // 2 * 2 for v in size)
-    key = hashlib.sha1(json.dumps([L, w, h], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    key = hashlib.sha1(json.dumps([L, w, h], sort_keys=True, ensure_ascii=False).encode()).hexdigest(), id(getattr(image, "__self__", image)) if assets(L) else None
     if key not in _films:
         while _films:
             _films.popitem()[1].close()
-        _films[key] = Film(L, w, h, size)
+        _films[key] = Film(L, w, h, size, image)
     F = _films[key]
     F.hidden = frozenset() if words is True else frozenset(range(len(L["words"]))) if words is False else frozenset(words)
     with F.g.c:
@@ -630,8 +758,19 @@ def problems(L):
             out.append(f"words.{i}: unknown stuff '{q['stuff']}' (use {', '.join(STUFF)})")
         elif q.get("enter", "pop") not in ENTER:
             out.append(f"words.{i}: unknown enter '{q['enter']}' (use {', '.join(ENTER)})")
+        elif q.get("act") and q["act"] not in X.ACTS:
+            out.append(f"words.{i}: unknown act '{q['act']}' (use {', '.join(X.ACTS)})")
+    if L.get("calm") and (L.get("hook") or L.get("signs") or any(q.get("act") for q in L["words"])):
+        out.append("a calm film (the Quran) has no hook, no acts and no signs")
+    for i, q in enumerate(L.get("signs", [])):
+        if q.get("form") not in (*X.SIGNS, "mark"):
+            out.append(f"signs.{i}: unknown form '{q.get('form')}' (use {', '.join(X.SIGNS)}, or mark with an asset)")
+        elif miss := [a for a in ("group", "t", "d", *(("asset",) if q["form"] == "mark" else ())) if a not in q]:
+            out.append(f"signs.{i} ({q['form']}) has no {', '.join(miss)}")
+        elif q["d"] <= 0 or q["group"] not in groups(L):
+            out.append(f"signs.{i} ({q['form']}): needs a d above 0 and a group that has words")
     out += [f"more than {MOST} words stand together in group {g}" for g, ids in groups(L).items() if len(ids) > MOST]
     return out
 
 
-def assets(L): return []
+def assets(L): return [q["asset"] for q in L.get("signs", []) if q.get("asset")]

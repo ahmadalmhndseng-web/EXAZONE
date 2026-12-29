@@ -108,7 +108,7 @@ stands one thing: the speaker in black and white before a circle, a player that 
 brand's colour (heart, scale, price tag, clapper, lens, hook ..) that does its act on the word. A voice alone is enough. Same file, style 22; all options at the top of `studio-core/mfs_core/magazine_director.py`.
 
 `journey` turns a song, a voice or a recitation of the Quran into one 3D flight without a cut: a thread leads the camera through thirteen places (an alley of Baghdad, the Tigris, clouds, a garden, the sea ..) and every
-word stands there as a solid thing of gold, flowers, wax, ice, stone. Verses come from a checked mushaf in `shared-assets/quran`, never from speech recognition, and are shown calmly, without music or effects.
+word stands there as a solid thing of gold, flowers, wax, ice, stone. It opens on the face of the first word, words play out their meaning (a heavy one falls, a broken one goes in two), and the thread draws signs above them and the client's logo at the end. Verses come from a checked mushaf in `shared-assets/quran`, never from speech recognition, and are shown calmly, without music or effects.
 Same file, style 23; all options at the top of `studio-core/mfs_core/journey_director.py`.
 
 ## Learn from a reference

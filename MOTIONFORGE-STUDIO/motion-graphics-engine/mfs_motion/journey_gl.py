@@ -6,6 +6,7 @@ import numpy as np
 from .gl import FULL, context, look, persp
 
 LAMPS = 8
+NONE = (0., 0., 0., 0.)
 SKY = """
 uniform vec3 top,hor,low,sunc,sund,disc; uniform vec4 sk; uniform float T; /* sk: stars, clouds, size of the sun or moon, how much it is a moon */
 float h1(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
@@ -45,9 +46,9 @@ EDGE = """
 uniform vec4 ball; uniform float part; uniform vec3 ember;
 float edge(vec3 p){ if(part<.5) return 9.; float d=length(p-ball.xyz)-ball.w+(fb(p*.9)-.45)*2.6+(n3(p*5.)-.5)*.5; return part<1.5?-d:d; } /* part: 1 only inside the ball, 2 only outside */
 """
-WORLD = "#version 330\nin vec3 wp,wn,col; flat in int mat; uniform float still; out vec4 o; uniform sampler2D MIR; uniform vec2 px; uniform vec3 water;" + SKY + LIGHT + EDGE + """
+WORLD = "#version 330\nin vec3 wp,wn,col; flat in int mat; uniform float still; out vec4 o; uniform sampler2D MIR; uniform vec2 px; uniform vec3 water; uniform vec4 free; uniform float freez;" + SKY + LIGHT + EDGE + """
 vec2 wall(vec3 p,vec3 n){ vec3 a=abs(n); return a.y>.6?p.xz:a.x>a.z?p.zy:p.xy; }
-void main(){ float eg=edge(wp); if(eg<0.) discard; vec3 n=normalize(wn),v=normalize(eye-wp),a=col; if(dot(n,v)<0.&&mat!=7) n=-n; float gl=.25,me=0.,wr=.1; vec3 em=vec3(0); vec2 q=wall(wp,n); float D=length(eye-wp); float fine=1.-smoothstep(9.,26.,D);
+void main(){ float eg=edge(wp); if(eg<0.) discard; if(free.z>0.&&wp.z>freez&&eye.z>wp.z){ vec2 u=eye.xy+(wp.xy-eye.xy)*(eye.z-freez)/(eye.z-wp.z); vec2 k=abs(u-free.xy); if(k.x<free.z&&k.y<free.w) discard; } vec3 n=normalize(wn),v=normalize(eye-wp),a=col; if(dot(n,v)<0.&&mat!=7) n=-n; float gl=.25,me=0.,wr=.1; vec3 em=vec3(0); vec2 q=wall(wp,n); float D=length(eye-wp); float fine=1.-smoothstep(9.,26.,D);
  if(mat==1){ gl=.82; me=1.; n=normalize(n+(vec3(n3(wp*9.),n3(wp*9.+5.),n3(wp*9.+9.))-.5)*.10*fine); }
  else if(mat==2){ float g=n3(vec3(q.x*1.3,q.y*13.,1.))+.5*n3(vec3(q.x*4.,q.y*46.,3.)); a*=.62+.5*g; float s=fract(q.y*.8); a*=mix(1.,smoothstep(0.,.025,s)*smoothstep(1.,.975,s)*.6+.4,fine); gl=.42; }
  else if(mat==3){ vec2 b=q*vec2(1.9,5.2); float r=floor(b.y); b.x+=.5*mod(r,2.); vec2 f=fract(b); float e=smoothstep(.0,.07,f.x)*smoothstep(1.,.93,f.x)*smoothstep(.0,.16,f.y)*smoothstep(1.,.84,f.y); float k=h1(vec3(floor(b.x),r,2.)); a*=mix(1.,mix(.62,.72+.5*k,e),fine*.8+.2); a*=.85+.3*n3(wp*2.); gl=.05; n=normalize(n+vec3(0.,(f.y-.5)*(1.-e)*.8*fine,0.)); }
@@ -70,15 +71,15 @@ void main(){ float eg=edge(wp); if(eg<0.) discard; vec3 n=normalize(wn),v=normal
   vec3 h=normalize(sund+v); vec3 g=sunc*pow(max(dot(m,h),0.),260.)*4.; vec3 c=mix(a*(amb*.7+sunc*.12),r,clamp(f*water.y+water.z,0.,1.))+g; for(int i=0;i<lamps;i++){ vec3 d=lp[i].xyz-wp; float rr=dot(d,d); if(rr<140.) c+=lc[i].rgb*lc[i].w*pow(max(dot(m,normalize(normalize(d)+v)),0.),90.)*1.4/(1.+rr*.1); } o=vec4(air(c,wp),D); return; }
  vec3 c=lit(wp,n,v,a,gl,me,wr)+em+ember*exp(-eg*4.5)*step(.5,part); o=vec4(air(c,wp),D); }"""
 THREAD_VS = """#version 330
-uniform mat4 PV; in vec3 p,n; in vec3 c; out vec3 wp,wn,col; void main(){ wp=p; wn=n; col=c; gl_Position=PV*vec4(p,1.); }"""
-THREAD = "#version 330\nin vec3 wp,wn,col; uniform float upto,ray; uniform vec3 ink; out vec4 o;" + SKY + LIGHT + """
-void main(){ if(col.x>upto) discard; float D=length(eye-wp); float e=exp(-(upto-col.x)*1.1); if(ray>.5){ o=vec4(air(ink*(1.5+3.*e+.35*sin(col.x*2.-T*5.)),wp),D); return; }
- vec3 n=normalize(wn),v=normalize(eye-wp); float s=sin(col.x*46.+col.y*6.283*2.); n=normalize(n+v*.25*s); vec3 a=ink*(.72+.4*s); vec3 c=lit(wp,n,v,a,.2,0.,.35)+a*.22+vec3(3.,1.3,.35)*e*e*2.; o=vec4(air(c,wp),D); }"""
+uniform mat4 PV,M; in vec3 p,n; in vec3 c; out vec3 wp,wn,col; void main(){ vec4 w=M*vec4(p,1.); wp=w.xyz; wn=mat3(M)*n; col=c; gl_Position=PV*w; }"""
+THREAD = "#version 330\nin vec3 wp,wn,col; uniform float upto,ray,tail,bright; uniform vec3 ink; out vec4 o;" + SKY + LIGHT + """
+void main(){ if(col.x>upto||col.x<tail) discard; float D=length(eye-wp); float e=exp(-(upto-col.x)*1.1); if(ray>.5){ o=vec4(air(ink*(1.5+3.*e+.35*sin(col.x*2.-T*5.)),wp),D); return; }
+ vec3 n=normalize(wn),v=normalize(eye-wp); float s=sin(col.x*46.+col.y*6.283*2.); n=normalize(n+v*.25*s); vec3 a=ink*(.72+.4*s); vec3 c=lit(wp,n,v,a,.2,0.,.35)+a*(.22+1.1*bright)+vec3(3.,1.3,.35)*e*e*2.; o=vec4(air(c,wp),D); }"""
 WORD_VS = """#version 330
-uniform mat4 PV,M; in vec3 p,n,c; in float m; sample out vec2 uv; out vec3 wp,wn,lo; flat out int side; uniform vec4 box; uniform vec2 split; out float away;
-void main(){ vec3 q=p; away=split.x; vec4 w=M*vec4(q,1.); wp=w.xyz; lo=p; wn=mat3(M)*n; uv=c.xy; side=int(m+.5); gl_Position=PV*w; }""".replace("#version 330", "#version 400")
-WORD = "#version 400\nsample in vec2 uv; in vec3 wp,wn,lo; flat in int side; in float away; uniform sampler2D X; uniform float bevel,gone,shown,glow; uniform vec4 box; uniform int stuff; uniform vec3 ink,ink2; uniform mat4 M; uniform vec3 ember; uniform float seen; layout(location=0,index=0) out vec4 o; layout(location=0,index=1) out vec4 much;" + SKY + LIGHT + """
-void main(){ vec3 n=normalize(wn),v=normalize(eye-wp); vec3 a=ink; float gl=.3,me=0.,wr=.15; vec3 em=vec3(0); float D=length(eye-wp); float e=0.; vec2 ts=vec2(textureSize(X,0));
+uniform mat4 PV,M; in vec3 p,n,c; in float m; sample out vec2 uv; out vec3 wp,wn,lo; flat out int side; uniform vec4 box; uniform vec2 split; uniform vec4 warp; out float away;
+void main(){ vec3 q=p; away=split.x; q.y+=warp.x*sin(q.x*3.2-warp.y); q.z+=warp.x*1.6*cos(q.x*3.2-warp.y); q.x+=warp.z*(q.y-box.y); vec4 w=M*vec4(q,1.); wp=w.xyz; lo=p; wn=mat3(M)*n; uv=c.xy; side=int(m+.5); gl_Position=PV*w; }""".replace("#version 330", "#version 400")
+WORD = "#version 400\nsample in vec2 uv; in vec3 wp,wn,lo; flat in int side; in float away; uniform sampler2D X; uniform float bevel,gone,shown,glow,sweep; uniform vec2 crack; uniform vec4 box; uniform int stuff; uniform vec3 ink,ink2; uniform mat4 M; uniform vec3 ember; uniform float seen; layout(location=0,index=0) out vec4 o; layout(location=0,index=1) out vec4 much;" + SKY + LIGHT + """
+void main(){ if(crack.x!=0.&&crack.x*(lo.x-crack.y-.10*(abs(fract(lo.y*3.1)-.5)*4.-1.)-.12*lo.y)<0.) discard; vec3 n=normalize(wn),v=normalize(eye-wp); vec3 a=ink; float gl=.3,me=0.,wr=.15; vec3 em=vec3(0); float D=length(eye-wp); float e=0.; vec2 ts=vec2(textureSize(X,0));
  if(side<2){ vec2 d=texture(X,uv).rg; if(d.r<.5) discard; e=1.-clamp(d.g/bevel,0.,1.); vec2 s=1.5/ts; vec2 g=vec2(texture(X,uv+vec2(s.x,0)).g-texture(X,uv-vec2(s.x,0)).g,texture(X,uv-vec2(0,s.y)).g-texture(X,uv+vec2(0,s.y)).g); float L=length(g); if(L>1e-5){ g/=L; vec3 t=normalize(mat3(M)*vec3(-g,0.)); n=normalize(n*(1.-e*.72)+t*e*.85); } }
  float x=(lo.x-box.x)/(box.z-box.x); if(shown<1.){ float k=shown*1.12-.06; if(x>k) discard; em+=ember*exp(-(k-x)*22.)*step(shown,.995); }
  if(gone>0.){ float f=fb(lo*3.1)*1.12+.1*(lo.y-box.y)/(box.w-box.y); if(f<gone) discard; em+=ember*smoothstep(.07,0.,f-gone); }
@@ -94,11 +95,13 @@ void main(){ vec3 n=normalize(wn),v=normalize(eye-wp); vec3 a=ink; float gl=.3,m
  else if(stuff==7){ a=mix(ink,vec3(1.),.25+.4*(1.-e)); gl=.92; wr=.7; em+=ink*(.18+.3*e); }
  else if(stuff==8){ a=ink*(.93+.1*n3(lo*20.)); wr=.5; if(side<2){ em+=ink2*0.; float b=smoothstep(.035,.02,abs(texture(X,uv).g-bevel*1.5)); a=mix(a,ink2,b); } }
  else if(stuff==9){ a=ink; gl=.55; if(side<2) a=mix(ink,ink2,e*.9); em+=a*.16; }
+ else if(stuff==10){ a=ink*.6; gl=.4; em+=ink*.60; }
+ if(sweep>-5.) em+=mix(vec3(1.),ink,.45)*.95*exp(-pow((x+up*.22-sweep)*10.,2.));
  vec3 c=lit(wp,n,v,a,gl,me,wr)+em+a*amb*.18; if(any(isnan(c))||any(isinf(c))) c=a*amb; o=vec4(air(c,wp),D);  much=vec4(seen); }"""
 SKYF = "#version 330\nin vec2 t; out vec4 o; uniform mat4 INV; uniform vec3 eye; uniform float sea;" + SKY + """
 void main(){ vec4 q=INV*vec4(t*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-eye); vec3 c=sky(d); if(sea>.5){ float a=atan(d.x,d.y+.6); float r=pow(n3(vec3(a*9.,T*.25,1.)),3.)+.6*pow(n3(vec3(a*21.,T*.4,5.)),3.); c+=sunc*r*.9*smoothstep(-.25,.75,d.y); } o=vec4(c,200.); }"""
 DEPTH_FS = "#version 330\nin vec3 wp,wn,col; flat in int mat; uniform float T; float h1(vec3 p){ return .5; } float n3(vec3 p){ return .5; } float fb(vec3 p){ return .45; }" + EDGE + "void main(){ if(mat==7||mat==13||edge(wp)<0.) discard; }"
-WDEPTH = "#version 400\nsample in vec2 uv; in vec3 wp,wn,lo; flat in int side; uniform sampler2D X; uniform float gone,shown; uniform vec4 box; void main(){ if(side<2&&texture(X,uv).r<.5) discard; if((lo.x-box.x)/(box.z-box.x)>shown*1.12-.06&&shown<1.) discard; if(gone>.55) discard; }"
+WDEPTH = "#version 400\nsample in vec2 uv; in vec3 wp,wn,lo; flat in int side; uniform sampler2D X; uniform float gone,shown; uniform vec4 box; uniform vec2 crack; void main(){ if(crack.x!=0.&&crack.x*(lo.x-crack.y-.10*(abs(fract(lo.y*3.1)-.5)*4.-1.)-.12*lo.y)<0.) discard; if(side<2&&texture(X,uv).r<.5) discard; if((lo.x-box.x)/(box.z-box.x)>shown*1.12-.06&&shown<1.) discard; if(gone>.55) discard; }"
 DUST_VS = """#version 330
 uniform mat4 PV; uniform vec3 eye,span; uniform vec4 kind; uniform float T,tall,surf; out vec3 k; out float D;
 /* kind: which, how big, how fast it falls, how much it drifts */
@@ -115,6 +118,13 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; float r=length(q),a=0.; vec3 c=ink; int
  else if(m==5){ float t=.5+.5*sin(k.z*3.); a=(exp(-r*r*7.)+.5*exp(-abs(q.x)*16.)*exp(-abs(q.y)*3.)+.5*exp(-abs(q.y)*16.)*exp(-abs(q.x)*3.))*t*smoothstep(1.,.7,r); c*=2.2; } /* sparkles */
  else if(m==6){ a=smoothstep(1.,.9,r)*(.10+.75*smoothstep(.62,.95,r))+.8*smoothstep(.22,.1,length(q-vec2(-.35,-.4))); }  /* bubbles */
  a*=smoothstep(.7,2.2,D)*smoothstep(30.,16.,D); if(a<.004) discard; o=vec4(c*a,a); }"""
+BITS_VS = """#version 330
+uniform mat4 PV; uniform vec3 eye; uniform float T,tall; uniform vec4 kind; in vec3 p,q; out vec3 k; out float D,al; /* q: how big, how clear, which */
+void main(){ vec4 c=PV*vec4(p,1.); D=length(p-eye); al=q.y; k=vec3(q.z,fract(q.z*.618),T*5.+q.z); gl_Position=c; gl_PointSize=min(q.x*tall/max(c.w,.3),tall*.16); if(q.y<=0.) gl_Position=vec4(2.); }"""
+BITS = DUST.replace("in float D;", "in float D,al;").replace("a*=smoothstep(.7,2.2,D)*smoothstep(30.,16.,D);", """if(m==7){ a=smoothstep(1.,.5,length(vec2(q.x*2.6,q.y)))*.95; c*=1.2; } /* a drop */
+ else if(m==8){ a=exp(-r*r*5.); }                                                       /* an ember */
+ else if(m==9){ vec2 h=vec2(abs(q.x)*1.15,-q.y*1.15+.28); a=smoothstep(.06,-.04,length(h-vec2(.42*clamp(h.y+.2,0.,1.),0.))-.62+.30*max(-h.y,0.)); c*=1.3; } /* a heart */
+ a*=al*smoothstep(.25,.9,D);""")
 SPARK = """#version 330
 in vec2 t; out vec4 o; uniform vec2 at,asp; uniform float size,T,calm; uniform vec3 ink; uniform sampler2D A; uniform float dist;
 void main(){ vec2 q=(t-at)*asp/size; float r=length(q); float z=texture(A,t).a; float vis=smoothstep(dist-.9,dist-.2,z); float a=atan(q.y,q.x); float s=pow(abs(sin(a*4.+T*7.)),24.)+pow(abs(sin(a*3.-T*5.)),30.); vec3 c=ink*(exp(-r*r*18.)*7.+exp(-r*3.4)*.8+(1.-calm)*s*exp(-r*2.6)*1.3); o=vec4(c*vis*step(r,3.),0.); }"""
@@ -157,7 +167,7 @@ class Stage:
         c = self.c
         c.enable(moderngl.DEPTH_TEST | moderngl.PROGRAM_POINT_SIZE)
         P = lambda vs, fs: c.program(vertex_shader=vs, fragment_shader=fs)
-        self.p = {"world": P("#version 330\n" + GROW, WORLD), "depth": P("#version 330\n" + GROW, DEPTH_FS), "thread": P(THREAD_VS, THREAD), "word": P(WORD_VS, WORD), "wdepth": P(WORD_VS, WDEPTH), "dust": P(DUST_VS, DUST)}
+        self.p = {"world": P("#version 330\n" + GROW, WORLD), "depth": P("#version 330\n" + GROW, DEPTH_FS), "thread": P(THREAD_VS, THREAD), "word": P(WORD_VS, WORD), "wdepth": P(WORD_VS, WDEPTH), "dust": P(DUST_VS, DUST), "bits": P(BITS_VS, BITS)}
         self.p |= {k: P(FULL, v) for k, v in {"sky": SKYF, "spark": SPARK, "ao": AO, "blur": BLUR, "lens": LENS, "fill": FILL, "post": POST}.items()}
         self.full = {k: c.vertex_array(self.p[k], []) for k in ("sky", "spark", "ao", "blur", "lens", "fill", "post", "dust")}
         self.ms = c.framebuffer([c.renderbuffer((w, h), 4, samples=4, dtype="f2")], c.depth_renderbuffer((w, h), samples=4))
@@ -252,7 +262,7 @@ class Stage:
         for q in S["words"]:
             if q["gone"] < .5 and q["seen"] > .5:
                 q["form"]["tex"].use(0)
-                self.set("wdepth", M=mat(q["M"]), gone=q["gone"], shown=q["shown"], box=q["box"])
+                self.set("wdepth", M=mat(q["M"]), gone=q["gone"], shown=q["shown"], box=q["box"], warp=q.get("warp", NONE), crack=q.get("crack", (0., 0.)))
                 q["form"]["wdepth"].render()
         L = {**S["light"], "T": S["T"], "eye": tuple(S["eye"]), "SM": mat(SM), "SH": 3, "beat": S["beat"], "surf": S["surf"], "lamps": len(S["lamps"])}
         pads = [*S["lamps"], *[((0, 0, 0), (0, 0, 0), 0.)] * (LAMPS - len(S["lamps"]))][:LAMPS]
@@ -263,7 +273,7 @@ class Stage:
         self.sh.use(3)
         self.set("world", M=one, still=S["still"], MIR=2, water=S["water"], ball=S["ball"], ember=S["ember"])
         self.set("word", ember=S["ember"])
-        self.set("thread", upto=S["upto"], ray=float(S["calm"]), ink=S["thread"])
+        self.set("thread", ray=float(S["calm"]), ink=S["thread"])
 
         def draw(PV, to, size, flip):
             to.use()
@@ -274,16 +284,17 @@ class Stage:
             c.enable(gl.DEPTH_TEST)
             if flip:
                 c.enable_direct(0x3000)
-            self.set("world", PV=mat(PV), clipy=S["mirror"] + .02 if flip else -999., flip=0., px=(1 / size[0], 1 / size[1]))
+            self.set("world", PV=mat(PV), clipy=S["mirror"] + .02 if flip else -999., flip=0., px=(1 / size[0], 1 / size[1]), free=NONE if flip else S["free"], freez=S["freez"])
             for v, part, front in S["shapes"]:
                 self.set("world", part=part, head=front)
                 v["world"].render()
             if flip:
                 c.disable_direct(0x3000)
+            self.set("world", free=NONE)
             self.set("word", PV=mat(PV), X=0)
             for q in [] if flip and S["calm"] else S["words"]:  # a verse is never seen upside down in water
                 q["form"]["tex"].use(0)
-                self.set("word", M=mat(q["M"]), gone=q["gone"], shown=q["shown"], glow=q["glow"], stuff=q["stuff"], ink=q["ink"], ink2=q["ink2"], bevel=q["bevel"], box=q["box"], seen=q["seen"])
+                self.set("word", M=mat(q["M"]), gone=q["gone"], shown=q["shown"], glow=q["glow"], stuff=q["stuff"], ink=q["ink"], ink2=q["ink2"], bevel=q["bevel"], box=q["box"], seen=q["seen"], warp=q.get("warp", NONE), crack=q.get("crack", (0., 0.)), sweep=q.get("sweep", -9.))
                 if q["seen"] < 1:  # a whole word fades in or out: first only its depth, then its nearest face, seen through
                     to.color_mask = False, False, False, False
                     q["form"]["word"].render()
@@ -299,9 +310,9 @@ class Stage:
                     self.set("world", M=mat(q["M"]), still=1., part=0.)
                     q["extra"]["world"].render()
                     self.set("world", M=one, still=S["still"])
-            if S["line"]:
-                self.set("thread", PV=mat(PV))
-                S["line"].render()
+            for v, M, upto, tail, bright in S["lines"]:
+                self.set("thread", PV=mat(PV), M=mat(M), upto=upto, tail=tail, bright=bright)
+                v.render()
 
         if S["mirror"] is not None:
             F = np.eye(4); F[1, 1], F[1, 3] = -1, 2 * S["mirror"]
@@ -314,17 +325,23 @@ class Stage:
         for kind, ink, count, span in S["dust"]:
             self.set("dust", PV=mat(PV), eye=tuple(S["eye"]), span=span, kind=kind, T=S["T"], tall=float(h), surf=S["surf"], ink=ink)
             self.full["dust"].render(gl.POINTS, vertices=count)
+        for kind, v, ink in S["bits"]:
+            self.set("bits", PV=mat(PV), eye=tuple(S["eye"]), kind=(kind, 0., 0., 0.), T=S["T"], tall=float(h), ink=ink)
+            b = self.c.buffer(v.tobytes())
+            a = self.c.vertex_array(self.p["bits"], [(b, "3f 3f", "p", "q")])
+            a.render(gl.POINTS)
+            a.release(); b.release()
         self.ms.depth_mask = True
         c.disable(gl.BLEND)
         c.copy_framebuffer(self.a[1], self.ms)
         A = self.a[0]
-        if S["spark"] is not None:
-            q = PV @ [*S["spark"], 1.]
+        for at, big in [(S["spark"], S["sparksize"])] * (S["spark"] is not None) + S["sparks"]:
+            q = PV @ [*at, 1.]
             if q[3] > .3:
                 c.enable(gl.BLEND)
                 c.blend_func = (gl.ONE, gl.ONE, gl.ZERO, gl.ONE)
                 c.copy_framebuffer(self.b[1], self.a[1])
-                self.pass_("spark", self.a[1], {"A": self.b[0]}, at=(q[0] / q[3] * .5 + .5, q[1] / q[3] * .5 + .5), asp=(w / h, 1.), size=min(.5, S["sparksize"] / q[3]), T=S["T"], ink=S["sparkink"], dist=float(np.linalg.norm(np.subtract(S["spark"], S["eye"]))), calm=float(S["calm"]))
+                self.pass_("spark", self.a[1], {"A": self.b[0]}, at=(q[0] / q[3] * .5 + .5, q[1] / q[3] * .5 + .5), asp=(w / h, 1.), size=min(.5, big / q[3]), T=S["T"], ink=S["sparkink"], dist=float(np.linalg.norm(np.subtract(at, S["eye"]))), calm=float(S["calm"]))
                 c.disable(gl.BLEND)
         self.pass_("ao", self.s1[1], {"A": A}, px=(1 / w, 1 / h), foc=.5 / math.tan(math.radians(S["fov"]) / 2))
         self.pass_("blur", self.s2[1], {"A": self.s1[0]}, d=(1.4 / w, 0.), th=0.)
