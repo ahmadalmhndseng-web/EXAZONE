@@ -299,6 +299,12 @@ class Way:
                 pts.append(put(s, -d * (w + 2.5), y + .4, -2.))
         m = 14
         self.points = J.curve(pts, m)
+        for q in S:  # on its way to a group it runs below the words, never in front of them
+            z = self.points[:, 2] - q["c"][2]
+            far = q["dist"] * 1.25
+            k = np.clip((z - .42) / .5, 0, 1) * np.clip((far + 2.5 - z) / 2.5, 0, 1)
+            over = self.points[:, 1] - (q["c"][1] - q["hh"] - .34)
+            self.points[:, 1] -= k * np.maximum(over, 0)
         for i, q in enumerate(self.places):  # it never runs into the ground
             z = self.points[:, 2]
             on = (z <= q["z0"] if i else z > -1e9) & (z > self.places[i + 1]["z0"] if i + 1 < len(self.places) else z > -1e9)
@@ -504,9 +510,11 @@ class Film:
                 if stuff == "glow":
                     c = c * 1.15
                 lit = W.calm and W.places[st["place"]]["name"] not in ("clouds", "garden", "snow")  # a verse stands out from its ground: gold where it is bright, light where it is dark
-                if stuff == "gold" and (lit or not W.calm and W.places[st["place"]]["name"] in ("desert", "room")):  # gold does not stand out from sand and candle light
-                    c = c * .45 + self.pal["ink"] * .55
-                words.append({"form": f, "extra": extra if m[2] < .5 and m[1] >= 1 else None, "M": m[0], "shown": 1. if W.calm else m[1], "seen": m[1] if W.calm else 1., "gone": m[2], "glow": 3. if lit else beat, "stuff": STUFF[stuff], "ink": tuple(map(float, c)), "ink2": tuple(map(float, self.pal["thread"] if stuff == "book" else self.pal["main"])), "bevel": .035, "box": tuple(map(float, box))})
+                warm = not W.calm and stuff == "gold" and W.places[st["place"]]["name"] in ("alley", "desert", "room")  # gold does not stand out from bricks, sand and candle light: there it shines
+                if stuff == "gold" and (lit or warm):
+                    k = .55 if lit else .22
+                    c = c * (1 - k) + self.pal["ink"] * k
+                words.append({"form": f, "extra": extra if m[2] < .5 and m[1] >= 1 else None, "M": m[0], "shown": 1. if W.calm else m[1], "seen": m[1] if W.calm else 1., "gone": m[2], "glow": 3. if lit else 4.5 + beat if warm else beat, "stuff": STUFF[stuff], "ink": tuple(map(float, c)), "ink2": tuple(map(float, self.pal["thread"] if stuff == "book" else self.pal["main"])), "bevel": .035, "box": tuple(map(float, box))})
         dust = []
         for i, w in ([(now, 1. - k)] if new is None else [(now, 1 - u), (new, u)]):
             q = P.PLACES[W.places[i]["name"]]
@@ -522,7 +530,7 @@ class Film:
                 "light": {"top": tuple(light["top"]), "hor": tuple(light["hor"]), "low": tuple(light["low"]), "sunc": tuple(light["sunc"]), "sund": tuple(light["sund"]), "disc": (light["disc"][0], light["disc"][1] * (.45 if W.calm else 1.), *light["disc"][2:]), "sk": tuple(light["sk"]), "amb": tuple(light["amb"]), "gnd": tuple(light["gnd"]), "fog": (*map(float, light["fog"]), float(here["y"])), "sea": sea},
                 "shapes": shapes, "ball": tuple(map(float, ball)), "ember": (3.4, 1.35, .35) if not W.calm else (1.6, 1.35, .95), "words": words, "line": self.line, "upto": s, "thread": tuple(map(float, self.pal["thread"] if not W.calm else linear("#ffdf9e"))),
                 "still": float(W.calm), "calm": W.calm, "lamps": lamps, "beat": beat, "surf": surf, "water": water or (1., 0., 0.), "mirror": here["y"] if water else None, "dust": dust,
-                "spark": tip, "sparksize": .40 * (1 - .75 * ez((T - W.h1 + .5) / .8)) * (1 + .25 * beat + .10 * math.sin(T * 23)) if not W.calm else .42, "sparkink": (1., .55, .22) if not W.calm else (1., .82, .5), "dim": .52 if W.calm else .74, "focus": float(W._focus(cl(T, W.t0, W.t1))), "open": .55 if not W.calm else .42,
+                "spark": tip, "sparksize": .40 * (1 - .75 * ez((T - W.h1 + .5) / .8)) * (1 + .25 * beat + .10 * math.sin(T * 23)) if not W.calm else .42, "sparkink": (1., .55, .22) if not W.calm else (1., .82, .5), "dim": .52 if W.calm else .66, "focus": float(W._focus(cl(T, W.t0, W.t1))), "open": .55 if not W.calm else .42,
                 "drag": 1., "fade": fade, "expo": float(light["expo"]), "warm": float(light["warm"]), "flash": .10 * beat + (.5 * math.exp(-((k - .30) / .12) ** 2) if new is not None and not W.calm else 0.)}
 
     def picture(self, T): return self.g.picture(self.state(T))

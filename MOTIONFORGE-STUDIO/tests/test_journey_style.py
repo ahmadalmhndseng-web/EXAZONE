@@ -90,6 +90,14 @@ def test_words_stand_until_they_are_read():
         assert x0 > -10 and x1 < 1090 and y0 > 60 and y1 < 1500, q["text"]
 
 
+def test_the_thread_never_runs_in_front_of_words():
+    W = S.way(film([["وين", "المسافر"], ["يرجع", "عالي"], ["لأن", "الغيمة"], ["دجلة"]], each=1.7), SIZE)
+    for s in W.stops:
+        z = W.points[:, 2] - s["c"][2]
+        near = W.points[(z > .95) & (z < s["dist"] * 1.2)]
+        assert (near[:, 1] < s["c"][1] - s["hh"] - .25).all()
+
+
 @pytest.mark.parametrize("text,font", [("يسألك؟", "lemonada:700"), ("القيّوم", Q.FONT), ("أَحَدُۢ", Q.FONT), ("ٱلرَّحۡمَٰنِ", Q.FONT)])
 def test_no_mark_of_a_letter_is_lost(text, font):
     a = S.ink(text, font)[0] > 127
