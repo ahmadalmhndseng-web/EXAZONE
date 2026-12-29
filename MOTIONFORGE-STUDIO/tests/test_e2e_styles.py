@@ -16,7 +16,7 @@ from mfs_type import animate, fonts
 
 BRIEF = {"headline": "سر التسويق", "name": "أحمد علي", "role": "خبير تسويق", "badge": "خصم 50%", "cta": {"headline": "ابدأ اليوم", "button": "راسلنا", "handle": "@demo"}}
 
-EDITED = sorted(n for n, s in styles().items() if s.get("directing") != "screen")  # style 26 is made by a tool of its own: test_screen.py
+EDITED = sorted(n for n, s in styles().items() if s.get("directing") not in ("screen", "reel"))  # styles 26 and 29 are made by tools of their own: test_screen.py, test_reel.py
 
 
 @pytest.mark.parametrize("name", EDITED)

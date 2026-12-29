@@ -1,0 +1,7 @@
+# Where this comes from
+
+* **The reel tool** (`engine/`, `scripts/`, `reference.md`, `GUIDE.md`, `example/`): `reel-maker` from https://github.com/ClaudeWorkflows/claude-cinematic-reels (commit de4b153, December 2026), MIT, Copyright (c) 2026 claudeworkflows. The licence is in `LICENSE`.
+* **Changed here for MotionForge Studio:** Arabic (fonts, direction, joined letters, room for the dots, search of words in any spelling), one recording in place of a file for each line, `max`, `al`, `mh`; `photos.py` searches an open collection and needs no account; `cutout.py` runs on the studio's own Python with two smaller models that are checked when they are brought; `wipe.py` is new; `preview` in 1080 and 4K only for the final; the original's scripts for installing, listening and cutting the voice are left out, because the studio does that work.
+* **Fonts** (`engine/fonts/`): Inter Display, Instrument Serif, Tajawal, Aref Ruqaa and Rakkas, SIL Open Font License 1.1.
+* **Models**, brought when first used: BiRefNet lite (MIT) for cutting out and MiDaS small (MIT) for depth. Addresses and checksums: `studio-core/mfs_core/models.py`.
+* **Photos of objects** found with `photos.py find`: Amazon Berkeley Objects, CC BY 4.0, https://amazon-berkeley-objects.s3.amazonaws.com. Name it in the caption of the film. The collection says nothing about brands that can be seen on the things: take them off or choose others.

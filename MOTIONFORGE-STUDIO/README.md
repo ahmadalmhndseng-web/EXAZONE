@@ -127,6 +127,9 @@ over the picture and becomes the roof of the next tower. Same file, style 25; al
 `screen` shows the speaker's film being edited by Claude on a 3D computer in a room. It is made by a tool of its own inside the skill (`screen/`, MIT,
 Node and a browser): `mfs screen P` hands it the tidied speech with the second of every word, and `mfs menu` shows it as number 26. See `references/screen.md` there.
 
+`reel` makes a film of real objects from a voice alone: photographs found in an open collection or sent by the client, cut out, with moving light and depth, one huge Arabic or Latin word in each scene, every word up when it is heard.
+It too has a tool of its own in the skill (`reel/`, MIT, Node and a browser): `mfs reel P` hands it the voice, the pictures, music and a first draft. Style 29; see `references/reel.md` there.
+
 ## Learn from a reference
 
 `mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,

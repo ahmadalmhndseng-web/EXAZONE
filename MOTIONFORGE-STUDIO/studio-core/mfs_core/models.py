@@ -10,7 +10,7 @@ _GH = "https://github.com"
 _ASR = f"{_GH}/k2-fsa/sherpa-onnx/releases/download/asr-models"
 _OMNI = "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-v2-int8-2026-02-05"
 
-REGISTRY = {
+REGISTRY = {  # "later": not part of the set-up, brought when the style that needs it is first used
     "rvm_mobilenetv3": {
         "url": f"{_GH}/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
         "sha256": "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828",
@@ -42,6 +42,14 @@ REGISTRY = {
         "sha256": "951b32409aade32bd525310bb39e9666773ba3fc611a39e817f620936d76c631",
         "dir": _OMNI, "license": "Apache-2.0", "use": "word timing",
         "keep": ("model.int8.onnx", "tokens.txt", "LICENSE")},
+    "birefnet_lite": {
+        "url": f"{_GH}/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+        "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+        "file": "birefnet_lite.onnx", "license": "MIT", "use": "cutting an object out of a photo (style 29)", "later": True},
+    "midas_small": {
+        "url": f"{_GH}/isl-org/MiDaS/releases/download/v2_1/model-small.onnx",
+        "sha256": "2d8c6cb8f415229daf1eb041024208e2608c9f98e17c81cc7c6ecb449c56fd58",
+        "file": "midas_small.onnx", "license": "MIT", "use": "the depth of an object in a photo (style 29)", "later": True},
 }
 
 

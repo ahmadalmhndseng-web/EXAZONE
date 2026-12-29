@@ -102,5 +102,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   [video-short](https://github.com/petergyang/video-short) by Peter Yang, MIT licence; nothing of its code is here.
 * The computer in `shared-assets/styles/screen.jpg` (menu picture of style 26) and in films of that style is "LG moniter" by Mohamed Ahmed on Sketchfab, CC BY 4.0, changed;
   the laptop and the television are listed in `CREDITS.md` of the skill's `screen/`. Films that show one name it in the caption.
+* Style 29 is drawn by a changed copy of `reel-maker` from [claude-cinematic-reels](https://github.com/ClaudeWorkflows/claude-cinematic-reels), MIT licence, Copyright (c) 2026 claudeworkflows, in the
+  skill's `reel/`; what was changed is in its `CREDITS.md`. Its two models, BiRefNet lite and MiDaS small (both MIT), are not part of the set-up: they are brought and checked when a photo is first cut out.
+* The lamp and the clock in `shared-assets/styles/reel.jpg` (menu picture of style 29) are photos from Amazon Berkeley Objects, CC BY 4.0, cut out and relit. Films with objects from there name it in the caption.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

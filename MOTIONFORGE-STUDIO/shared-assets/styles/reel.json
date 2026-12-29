@@ -1,0 +1,8 @@
+{
+  "id": "reel",
+  "directing": "reel",
+  "label_ar": "ريل سينمائي",
+  "description": "A premium reel from a voice alone: real photographs of things, cut out, lit and turning in space, one ground colour per scene, words as large as the screen that come up on the second they are heard and stand behind and before the objects, soft sounds on every landing. For adverts, tips and ideas that can be told with things. Made by the reel tool of the skill, not by mfs edit: mfs reel P hands the voice, the pictures and a first draft over",
+  "pace": {"max_pause": 0.45, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 4.0},
+  "music": {"mood": "luxury", "gain_db": -20, "duck_db": -6}
+}

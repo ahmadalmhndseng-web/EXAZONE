@@ -23,6 +23,7 @@ for f in a.rglob("*"):
 PY
 cp -r "$skill/screen" "$tmp/motionforge-studio/screen"
 (cd "$tmp/motionforge-studio/screen" && rm -rf .claude-plugin README.md node_modules && mv SKILL.md GUIDE.md && sed -i 's/`SKILL\.md`/`GUIDE.md`/g' cloud/CLOUD.md)
+cp -r "$skill/reel" "$tmp/motionforge-studio/reel"
 find "$tmp/motionforge-studio" -name __pycache__ -prune -exec rm -rf {} +
 (cd "$studio" && git archive --format=tar HEAD . ':(exclude).claude') | gzip -9 > "$tmp/motionforge-studio/assets/studio.tar.gz"
 rm -f "$out/motionforge-studio.skill"

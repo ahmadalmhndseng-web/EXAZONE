@@ -1,0 +1,2 @@
+Inter Display (rsms.me/inter) and Instrument Serif (github.com/Instrument/instrument-serif) are free fonts under the SIL Open Font License 1.1, https://openfontlicense.org
+Tajawal (Boutros Fonts, github.com/googlefonts/tajawal), Aref Ruqaa (Abdullah Aref and Khaled Hosny, github.com/aliftype/aref-ruqaa) and Rakkas (Zeynep Akay, github.com/zeynepakay/Rakkas) are free fonts under the same licence. Only their Arabic letters are kept here.

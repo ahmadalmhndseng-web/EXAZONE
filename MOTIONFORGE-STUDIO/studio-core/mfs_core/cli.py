@@ -77,6 +77,9 @@ def main(argv=None):
     c.add_argument("--only", help="some styles, by number or name: 1,4,viral")
     briefed.append(c)
     cmd("screen", "Style 26: hand the tidied speech to the screen tool, as one clip with the second of every word").add_argument("project")
+    c = cmd("reel", "Style 29: hand the speech, the pictures and a first draft of the film to the reel tool")
+    c.add_argument("project")
+    briefed.append(c)
     c = cmd("edit", "Build the timeline automatically (keeps the old one in the undo history)")
     c.add_argument("project")
     briefed.append(c)
@@ -171,7 +174,7 @@ def _run(a):
     say = lambda m: print(f"[{time.time() - t0:5.0f}s] {m}", flush=True)
     if a.cmd == "setup":
         for n, m in models.REGISTRY.items():
-            if n != "whisper-base":
+            if n != "whisper-base" and not m.get("later"):
                 had = models.is_installed(n)
                 models.get(n)
                 print(f"{n}: {'present' if had else 'installed'} ({m['use']}, {m['license']})")
@@ -277,6 +280,10 @@ def _run(a):
     elif a.cmd == "screen":
         out, notes = P.screen(p, say)
         print("\n".join(notes) + f"\nFolder of the film: {out}")
+    elif a.cmd == "reel":
+        _brief(p, a)
+        out, notes = P.reel(p, say)
+        print("\n".join(notes) + f"\nFolder of the film: {out}")
     elif a.cmd == "edit":
         _brief(p, a)
         _, notes = P.edit(p, say)
@@ -378,8 +385,8 @@ def _doctor():
         row("Blender", True, f"{v}, for style 24")
     else:
         print("note    Blender is not installed, so style 24 (diorama) cannot be made here. To install it: mfs setup --blender")
-    for n in models.REGISTRY:
-        if n != "whisper-base":
+    for n, m in models.REGISTRY.items():
+        if n != "whisper-base" and not m.get("later"):
             row(f"model {n}", models.is_installed(n), "" if models.is_installed(n) else "run: mfs setup")
     print(f"studio: {paths.ROOT}")
     return 1 if bad else 0
