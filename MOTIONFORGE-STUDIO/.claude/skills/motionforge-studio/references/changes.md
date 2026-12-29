@@ -21,6 +21,7 @@
 | Shorter video | `mfs edit P --max-duration 20` |
 | For another platform | `mfs edit P --aspect 4:5` (or 1:1, 16:9) |
 | Another cover or slide | change the words in `social.json` (copy it first), `mfs social P --load` it, `--only thumbnails` or `carousel` for one part |
+| A page of style 27: another place, thing, gesture or figure | `tale.scenes` in `P/project.json` under `brief`, then `$MFS edit P`; for one value `$MFS set P film scenes.2.place shop` |
 | A change in style 26 (the screen) | `references/screen.md`: the scenes are in `film.js` |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 

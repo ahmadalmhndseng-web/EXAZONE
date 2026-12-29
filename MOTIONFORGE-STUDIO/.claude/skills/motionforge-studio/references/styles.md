@@ -1,4 +1,4 @@
-# The 26 styles
+# The 27 styles
 
 | No. | Name | العربي | Suits | Avoid when |
 |---|---|---|---|---|
@@ -28,8 +28,9 @@
 | 24 | `diorama` | عوالم مصغّرة | a voice of 6 to 20 seconds that sells or teaches, or an ad for a product without a face: one flight without a visible cut through real-looking miniature sets (shop, street, present, photo studio, inside a telephone), the words solid letters that move on shelves and stairs, the client's product in every place, an end that is the beginning | in a hurry (hours for the final), a speaker who must be seen, more than about 20 seconds, lists of prices, the Quran, Blender cannot be installed |
 | 25 | `tower` | برج الكلمات | a poem with a rhyme, a rap or a song, a strong statement, a hook, a voice-over that is fast and sure of itself; 5 to 60 seconds, from a sound file alone, no picture needed; one strong colour on black | the speaker or a product must be seen, calm or tender words, a slow explanation, lists of prices, the Quran |
 | 26 | `screen` | مونتاج الشاشة | one speaker with one strong idea, told in 15 to 25 seconds: a review, a lesson, an opinion, a story, a client who wants to ride the trend; the viewer watches Claude edit the clip on a computer in a room | no speaker or no speech, more than about 30 seconds, an offer that must stay readable all the time (the film is small on the screen until the camera flies in), the Quran |
+| 27 | `tale` | حكاية مرسومة | something explained simply (a question, one example, the answer), an ad in which the product itself speaks (a tooth, a cup, a phone), clinics, food, schools, children, warm stories; from a voice of 8 to 90 seconds, no picture needed; two brand colours | the real product, place or speaker must be seen, luxury, a hard and fast sale, mourning, the Quran |
 
-Recommend from what is said and seen: one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, a speaker with one strong idea who wants the trend or something nobody expects → 26, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
+Recommend from what is said and seen: something to explain, or a product that could tell it itself → 27, one speaker who tells a story or reviews something, with room over the head → 16, a speaker who sells, compares or lists with energy → 17, a speaker with an offer, several products or an address, on a clean ground → 19, an app, delivery or food ad with cut-out pictures → 15, a voice alone, an idea or a service to explain, or a speaker who does not want to be seen → 18, an app or a shop that should look like an expensive 3D film, or music without a voice → 20, a poem, a song or a story recited, without footage → 21, the same with a rhyme and force, or a hook that should hit → 25, a speaker with one strong idea who wants the trend or something nobody expects → 26, one idea explained with a question and an answer, by a speaker or a voice, that should look like a designed magazine → 22, a song, a voice with feeling, or the Quran → 23, a short voice for a shop or a product that should look filmed in a real miniature world and be watched twice → 24, an offer with a price → 3, several models or sizes listed aloud → 1, 13 or 14, a company or service with its own colours → 14, footage with a dull background → 13, advice → 2 or 10,
 no speech → 6. With silent clips, cuts follow the beat of the music.
 
 # Style 1, `scene`, in full
@@ -641,3 +642,49 @@ A minute of film takes about a minute in the preview and 3 to 5 at full size on 
 ## 26. screen, مونتاج الشاشة
 
 Made by the screen tool in `screen/`, with every scene drawn for its words. The whole way, from the choice to the 4K film: `references/screen.md`.
+
+# Style 27, `tale`, in full
+
+A picture book that moves. Somebody drawn by hand, or the thing itself with a face, stands in a painted place and tells it with the client's voice: the mouth follows the letters and the loudness, the eyes blink, the hands act. What is named
+is painted beside it on its word, a broad brush turns the page, and the words are lettered above the head, never on the figure. Lines tremble like crayon, eight drawings a second.
+
+```json
+{
+  "style": "tale", "language": "ar", "colors": "#0b8a94,#ee5a78",
+  "tale": {
+    "hero": "cup",
+    "question": "ليش تبرد القهوة؟", "answer": "الغطا|*يحفظ الحرارة*", "steps": true,
+    "scenes": [
+      {"place": "kitchen", "things": [{"thing": "question", "at": 0}], "acts": [{"act": "think", "at": 0}]},
+      {"say": "أول", "place": "room", "things": [{"thing": "plate", "say": "بصحن"}]},
+      {"say": "وصديقي", "place": "street", "things": [{"who": "uncle", "say": "وصديقي", "act": "wave"}]},
+      {"say": "للرجال", "place": "day", "hero": null, "things": [{"who": "man", "say": "للرجال", "act": "cheer", "stay": true}, {"who": "hijabi", "say": "والنساء", "act": "cheer", "stay": true}]},
+      {"say": "الغطا", "place": "kitchen", "things": [{"thing": "check", "say": "يحفظ"}]}
+    ]
+  },
+  "pictures": [{"asset": "product", "say": "منتجنا"}],
+  "cta": {"headline": "اسم المحل", "handle": "@name"}
+}
+```
+
+| Piece | Choices |
+|---|---|
+| `hero`, `who` | people: girl boy woman hijabi man doctor doctor_m uncle grandpa seller boss courier; or any thing below. `{"figure": "man", "hair": "curly", "wear": "suit", "beard": "beard", "skin": "tan", "glasses": true}` changes one. `null`: nobody |
+| `place` | day night room clinic street (old Baghdad) shop kitchen school river office idea (coloured paper) |
+| `thing` | tooth brush filling pliers medicine phone laptop cup burger plate cake bag box scooter car house key book pencil bulb heart star clock calendar coin gift camera flower palm plane megaphone question check cross pin dress perfume ball cloud |
+| `act` | talk point show wave ache sad think wonder cheer love walk no idle |
+| `shot` | full, close (the face), small. Another shot in the same place is a plain cut; another place turns the page with the brush |
+
+1. `mfs new P --voice voice.mp3 --style tale`, `mfs analyze P`, `mfs transcript P --script script.txt`, `mfs edit P`. Places, things, gestures and who tells it are found from single words ("أني كوب" makes the cup speak).
+2. Read the pages in the notes and write `scenes` yourself where the sense asks for it: the machine sees words, not meaning. Up to three things in a page, people and things in separate pages, a page of 1.2 to 6 seconds.
+3. `lines` as in style 25 without its marks for size: `"صارلي ساعة|*أبرد!*"`, `|` for a new row, `*word*` in colour. Left out, everything clearly heard is shown.
+4. `mfs preview P`: does every page show what the sentence means, does nobody point at nothing, are the words right.
+
+* Put the strongest feeling close: a page with `"shot": "close"` and no things on the word that hurts or surprises.
+* Only the hero's mouth moves. Somebody who comes (`who`) listens; a page with `hero: null` shows up to three people in a row.
+* `pictures` puts the client's own picture beside the figure on its word: a cut-out as a sticker, a photo taped to the page.
+* The figures are drawings and stand for nobody. Do not make one of a real person, and say so if asked.
+* The colours are the brand's: the first for clothes, walls and paper, the second for the brush, the key words and the things.
+* A song or a recording with music stays as it is (`sound`: `whole`). Never with verses of the Quran: use style 23.
+
+15 seconds take about half a minute in the preview. All shapes work; in a wide picture the words stand beside the figure.

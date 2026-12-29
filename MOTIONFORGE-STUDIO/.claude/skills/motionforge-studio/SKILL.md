@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 26 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic requests too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 27 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic requests too: "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "فيديو شرح", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
 ---
 
 # MotionForge Studio
@@ -12,6 +12,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
 
 * **They want an ad and have not sent a video** ("اريد اعمل اعلان", an ad for a product, a company, anything): follow `references/new-ad.md`. Four steps, one per message:
   raw footage or not, what the ad is for, script for 15, 30 or 45 seconds, search words and a reference or idea. Then the film. Start with step 1 at once; set the studio up in the background.
+* **They want something explained** ("فيديو شرح", "اشرح", "شلون يشتغل"): the same four steps, with the script of "A film that explains" in `references/new-ad.md`; style 27 is made for it.
 * **They sent footage to edit**: go on below.
 * **They sent an example to follow**: `references/reference-video.md`.
 * **They want a cover, thumbnail or carousel** ("ثمنيل", "غلاف", "كاروسيل", "كرسل"): section 7. It is content of its own and needs no video.
@@ -59,7 +60,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 26 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 27 styles on their own footage in
 about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the tidied speech (the hook, the new order, what went out, length before and after), the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
@@ -75,7 +76,7 @@ $MFS preview P
 ```
 
 `--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
-For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`) and 25 (`tower`) read their sections in `references/styles.md`: they need a brief file to be at their best.
+For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`), 25 (`tower`) and 27 (`tale`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Style 26 (`screen`, مونتاج الشاشة) is not made with `edit` and `preview`: once they chose it, follow `references/screen.md`.
 
@@ -88,13 +89,13 @@ Prices, phone numbers, offers and addresses come from the footage or the person.
 
 ## 5. Check it yourself, then send it
 
-Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 25: of every scene). Check:
+Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 25 and 27: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;
 * hair, hands and what they hold look as filmed: put a close-up beside the same moment of the footage; a cut-out look is a reason to send nothing yet;
 * each big word can still be read, including the dots: an Arabic word with a dot hidden or added is a different word;
 * nothing covers the face, captions match the voice, spelling is right;
-* every line of the printed report says `ok`; explain any `WARN`.
+* every line of the printed report says `ok`; explain any `WARN`. `still picture` means that hardly anything moves for four seconds or more: repair it, do not explain it away.
 
 If the person wants no contact at all between head and type, use `$MFS edit P --behind clear`.
 Fix what you find, then send the preview video itself, and say what is a stand-in (drawn product, synthesised music).

@@ -99,6 +99,11 @@ def test_style_edits_renders_and_passes_quality_control(name, tmp_path, monkeypa
         assert L["type"] == "tower" and [q["text"] for q in L["words"]][-2:] == ["ابدأ اليوم", "@demo"] and L["words"][-2]["slam"]
         assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= set(" ".join(q["text"] for q in L["words"]).split())
         return
+    if styles()[name].get("directing") == "tale":  # somebody drawn tells it; the footage only gives its voice
+        L = tl["layers"][-1]
+        assert L["type"] == "tale" and [q["text"] for q in L["words"]][-3:] == ["ابدأ", "اليوم", "@demo"]
+        assert set("السر الأول المحتوى القوي الثاني التصوير".split()) <= {q["text"] for q in L["words"]}
+        return
     if solid:  # every word stands in a place, the last ones are the client's
         L = tl["layers"][-1]
         assert L["type"] == "diorama" and L["places"][0]["place"] == L["places"][-1]["place"] == "shop" and [w["text"] for w in L["words"]][-2:] == ["ابدأ اليوم", "@demo"]

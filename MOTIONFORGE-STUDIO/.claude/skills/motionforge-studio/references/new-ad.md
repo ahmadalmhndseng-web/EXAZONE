@@ -11,7 +11,7 @@ Remember the answer, it decides how the film is made (table at the end). If yes,
 
 ## Step 2. What is the ad for?
 
-Kind (product, company, shop, restaurant, clinic, property, event, service, other), and in the same message the few facts that a script cannot do without:
+Kind (product, company, shop, restaurant, clinic, property, event, service, a film that explains something, other), and in the same message the few facts that a script cannot do without:
 name, what is offered, who it is for, the one thing that makes it better, price or offer if there is one, how to get in touch,
 and the length: 15, 30 or 45 seconds. Offer to start from the name and kind alone; then leave gaps such as `[السعر]` in the script instead of
 making up prices, discounts, guarantees or numbers of customers.
@@ -47,7 +47,27 @@ Ask whether to change something, or to go on with step 4 (it comes before the fi
 Follow `before-render.md`: search words made for this ad, then **1** they upload a reference video, or **2** you make it from the script and the idea. End the turn there.
 This step is never skipped because the voice and the pictures have already arrived. Only an answer to it, or a reference they already sent, starts the film.
 
+## A film that explains («فيديو شرح»)
+
+For "فيديو شرح", "اشرح شلون يشتغل", a service nobody understands, a tip that shows the client knows the trade. It sells by being useful: the name comes at the end, once.
+
+| Part | 15 s | 30 s | 45 s |
+|---|---|---|---|
+| the question, as the customer asks it, in the first 3 seconds | 1 sentence | 1 | 1 |
+| one example, the same from beginning to end (one cup, one tooth, one customer) | 1 | 3 to 4 | 5 to 6 |
+| two or three steps or reasons, each with something that can be drawn | 2 short | 3 | 3 with a why |
+| the answer to that very question, in one short sentence | 1 | 1 | 1 |
+| what to do now | end card | end card | 1 and the end card |
+
+One question, one example, one answer. No list of everything the client offers, no "في هذا الفيديو راح نشرح". Whoever hears only the first and the last sentence must know the answer. Facts come from the person or are
+common knowledge; about health, money and law, ask the client to read the script. The words of the table in step 3 (how many are spoken) hold here too.
+
+Style 27 (`tale`) is made for it: `question` stands on the first picture before it is said, `steps` numbers the things, `answer` stands at the end. A speaker who explains to the camera → 10 or 22; an app or a service in steps → 18.
+
 ## A character that speaks
+
+**Drawn by the studio**, with nothing to upload: style 27. "أني كوب" in the script is enough, and 39 things and 12 people can speak. **From the client's or Gemini's pictures**, in styles 14 and 15:
+
 
 The product or a mascot telling the story itself is the strongest idea for a film without footage. For drawings only, never for a photo of a real person.
 
@@ -63,7 +83,7 @@ The product or a mascot telling the story itself is the strongest idea for a fil
 |---|---|
 | someone talks in it | the normal way: `SKILL.md`, section 2 |
 | shots without talking | `$MFS new P shot1.mp4 shot2.mp4 --voice voice.mp3`: the shots lie under the voice in the order given, without their own sound, and change between words. Then menu, choice, edit as usual |
-| no footage | `$MFS new P --voice voice.mp3`: type, 3D pictures and the client's pictures only. Style 14, or 15 for an app, delivery or food ad with cut-out characters and pictures. There is no menu without footage: name the two and recommend one |
+| no footage | `$MFS new P --voice voice.mp3`: type, 3D pictures and the client's pictures only. Style 14, or 15 for an app, delivery or food ad with cut-out characters and pictures. Something to explain, or a product that speaks: 27, which needs no pictures at all. There is no menu without footage: name two or three and recommend one |
 
 ```bash
 $MFS new P --voice voice.mp3 --language ar --brief brief.json
@@ -75,7 +95,7 @@ $MFS edit P && $MFS preview P
 
 If they changed the text while recording, compare with what `analyze` printed first and correct `script.txt`.
 
-`brief.json` as for style 14, 15, 18, 20, 21, 22 or 23 in `styles.md`, and for a film without footage above all:
+`brief.json` as for style 14, 15, 18, 20, 21, 22, 23, 25 or 27 in `styles.md`, and for a film without footage above all:
 
 ```json
 {"products": [{"asset": "cup"}],
@@ -89,5 +109,5 @@ If they changed the text while recording, compare with what `analyze` printed fi
 * A picture item can name its scene, `"shot": "flat"` (also `arch`, `jump`), and a movement, `"act": "float"` for things, `"hop"` for happy characters. Pale pictures need `flat` or `arch`: on white they vanish.
 * Other shape than vertical: `--aspect 1:1` already with `new`, since the picture under the voice is made there.
 * No voice yet? Do not wait: a draft voice shows the rhythm, if a text-to-speech tool is at hand. Call it a draft, and swap it for theirs before export (a new project with the same brief).
-* The studio has no stock footage. What it has: 26 styles, 16 drawn places (style 21), 32 solid 3D things in any brand's colour (style 22), a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces, a laptop, a clock, a book, an eye), and what the person sends. Say this
+* The studio has no stock footage. What it has: 27 styles, 39 painted things, 12 figures and 11 places (style 27), 16 drawn places (style 21), 32 solid 3D things in any brand's colour (style 22), a few 3D pictures of its own (money, keys, megaphone, astronaut, buildings, faces, a laptop, a clock, a book, an eye), and what the person sends. Say this
   if they expect a library, and offer search words for free stock shots (Pexels, Pixabay) that they download and send.

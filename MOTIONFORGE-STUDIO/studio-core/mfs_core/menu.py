@@ -16,7 +16,7 @@ from . import jsonio, paths, screen
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen tale".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -46,7 +46,7 @@ def pick(which):
 def best_moment(tl):
     """The second at which most of the big type is on screen; the first of them if there are several."""
     end = tl["duration_frames"] / tl["canvas"]["fps"]
-    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama", "tower")]
+    paper = [x for x in tl["layers"] if x.get("type") in ("collage", "motion", "pop", "world", "halftone", "dot", "app3d", "poem", "magazine", "journey", "diorama", "tower", "tale")]
     if paper and paper[-1]["type"] == "diorama":  # the sentence it opens with
         L = paper[-1]
         return L["start"] + max(q["t"] for q in L["words"] if (q["place"], q["group"]) == min((v["place"], v["group"]) for v in L["words"])) + .3

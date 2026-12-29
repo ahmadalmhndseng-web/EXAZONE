@@ -275,6 +275,27 @@ def layout(project, tl):
     return out
 
 
+STILL, LONG_STILL = 0.25, 4.0  # grey levels of 255 that change in half a second; seconds without more than that
+
+
+def still(path):
+    """[(from, to)] in seconds where the picture hardly changes for four seconds or more, though it may not be frozen to the last pixel: two small
+    grey pictures a second, without the lowest fifth, where captions would hide it. After the liveliness check of video-explainer (Peter Yang, MIT)."""
+    w, h = 80, 80
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps=2,crop=iw:ih*0.8:0:0,scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.uint8)[:len(raw) // (w * h) * w * h].reshape(-1, h, w).astype(np.float32)
+    quiet = [*(np.abs(np.diff(x, axis=0)).mean((1, 2)) < STILL), False] if len(x) > 1 else [False]
+    out, a = [], None
+    for i, q in enumerate(quiet):
+        if q and a is None:
+            a = i
+        if not q and a is not None:
+            if (i - a) / 2 >= LONG_STILL:
+                out.append((a / 2, i / 2))
+            a = None
+    return out
+
+
 def file(project, tl, path, final=False, width=None):
     """Checks on the rendered MP4."""
     out, cfg, c, n = [], project.config["audio"], tl["canvas"], tl["duration_frames"]
@@ -304,6 +325,11 @@ def file(project, tl, path, final=False, width=None):
     froze = [x for x in froze if x < card]  # an end card is meant to hold still
     if froze:
         out.append(item("frozen picture", "warn", "picture stands still from " + ", ".join(f"{x:.1f}s" for x in froze)))
+    calm = [(a, min(b, card)) for a, b in still(path) if min(b, card) - a >= LONG_STILL]
+    if calm:
+        out.append(item("still picture", "warn", "hardly anything moves " + ", ".join(f"from {a:.1f}s to {b:.1f}s" for a, b in calm) + ": people scroll on. Give this part a movement, a picture or a cut"))
+    elif not froze:
+        out.append(item("still picture", "pass", "something moves all the time"))
     if i["has_audio"]:
         from mfs_audio.mix import measure
         m = measure(path)
