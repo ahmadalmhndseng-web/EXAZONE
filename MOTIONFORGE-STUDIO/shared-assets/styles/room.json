@@ -1,0 +1,19 @@
+{
+  "id": "room",
+  "directing": "room",
+  "label_ar": "غرفة الوثائقي",
+  "description": "A documentary told in one room without a cut: it opens black and white and close, falls back while the lamp comes on, and things light up on their word with a gold ring under them. A map of real borders, or a dark table, comes down out of the lens over the speaker, a country lights up, a gold line runs from city to city, a red ring puts the lights out, and the camera flies through it back into the room. The last sentence comes word by word, its one gold word drawn long and pulled together. With a speaker, who stays as filmed and is never touched by a word, or with a voice alone in a library with a lamp. Made by the room tool of the skill, not by mfs edit: mfs room P hands everything over",
+  "pace": {
+    "max_pause": 0.35,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0,
+    "max_shot": 99,
+    "shot": 3.0
+  },
+  "music": {
+    "mood": "cinematic",
+    "gain_db": -20,
+    "duck_db": -6
+  }
+}

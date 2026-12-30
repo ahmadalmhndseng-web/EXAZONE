@@ -136,6 +136,9 @@ Its tool (`clippings/`, MIT) shares the engine room of `reel`: `mfs clippings P`
 `depth` is a documentary with real depth: pictures standing one behind the other, a camera that begins on a detail and falls back, lens and motion blur, a scene that becomes a photo in an old file.
 Its tool (`depth/`, made for the studio) uses the tools of `reel` and `clippings`: `mfs depth P`. Style 31; see `references/depth.md` there.
 
+`room` is a documentary in one take: the speaker as filmed, or a library with a lamp, things that light up on their word, and a map with real borders that comes down out of the lens and is flown through.
+Its tool (`room/`, made for the studio) uses the tools of `reel` and `clippings`: `mfs room P`. Style 32; see `references/room.md` there.
+
 ## Learn from a reference
 
 `mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,

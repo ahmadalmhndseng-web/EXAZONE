@@ -109,5 +109,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   skill's `clippings/`; what was changed is in its `CREDITS.md`. The pictures in its example and in `shared-assets/styles/clippings.jpg` are public domain (NASA).
 * Style 31 is drawn by an engine of the studio's own, in the skill's `depth/`; it runs in the page and with the renderer, mixer and checker of styles 29 and 30. The jar, the place, the lamp and the desk in its example and in
   `shared-assets/styles/depth.jpg` were modelled for the studio in Blender: a reconstruction, not photos of the find.
+* Style 32 is drawn on one canvas by an engine of the studio's own, in the skill's `room/`. `mfs room` writes the speaker as pictures with masks and a coarse grid of where the person is; the engine asks the
+  grid before it sets a word. Borders: Natural Earth through world-atlas. The library, the book, the crown and the hourglass were modelled for the studio in Blender. Arabic place names: `shared-assets/places.json`.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, or in style 31 (depth): mfs depth")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, or in style 32 (room): mfs room")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -109,6 +109,12 @@ def depth(p, say=quiet):
     """The same for the depth tool (style 31)."""
     from . import depth as D31
     return D31.hand_over(p, _analyses(p, say), say)
+
+
+def room(p, say=quiet):
+    """The same for the room tool (style 32), with the speaker if there is footage."""
+    from . import room as R32
+    return R32.hand_over(p, _analyses(p, say), say)
 
 
 def edit(p, say=quiet):
@@ -175,4 +181,4 @@ def open_saved(file, root, say=quiet):
     return bundle.unpack(file, root, lambda p, ident: working_copy(p, ident, say))
 
 
-__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "edit", "change", "preview", "export", "save", "open_saved"]
+__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "edit", "change", "preview", "export", "save", "open_saved"]

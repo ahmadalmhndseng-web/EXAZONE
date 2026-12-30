@@ -148,9 +148,9 @@ def draft(said, brief, photos, logo=None):
     return "\n".join([*out, "start(END);", ""])
 
 
-def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft):
+def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft, before=None):
     """Write the speech, the pictures and, if there is none yet, a draft into <project>/reel. Returns (folder, notes).
-    name, folder and make are given by style 30, which is handed over in the same way."""
+    name, folder and make are given by styles 30 to 32, which are handed over in the same way; before(timeline, folder) runs ahead of the draft and returns notes."""
     from mfs_audio import mix, synth
     from mfs_timeline import timeline as T
 
@@ -186,6 +186,7 @@ def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=dr
     whole = way["sound"] == "whole" if way.get("sound") else poem_director.has_music(x.mean(1), SR, heard)
 
     notes = [f"{n}. {q[0][1]:5.2f}s  {' '.join(w[0] for w in q)}" for n, q in enumerate(said, 1)]
+    notes += before(tl, out) if before else []
     logo, own = None, {k: v for k, v in assets.items() if str(v["file"]).lower().endswith(PICTURES)}
     for k, v in own.items():
         pic = cv2.imread(str(p.path(v["file"])), cv2.IMREAD_UNCHANGED)
