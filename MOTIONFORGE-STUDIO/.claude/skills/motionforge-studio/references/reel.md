@@ -43,6 +43,6 @@ The tool is in `reel/` of this skill: `reel/GUIDE.md` (read it before writing a 
 | Other colours | the constants at the top of `reel.js` |
 | A word is spelled wrong | `$MFS transcript`, then `reel.sh` again: `reel.js` is kept, the words in it are corrected by hand |
 | Another sentence, shorter | the plan or the voice, then `reel.sh`; line numbers change, so go through every scene |
-| Other music | `music.wav` or `music.mp3` in `P/reel` |
+| Other music | `music.wav` or `music.mp3` in `P/reel`; music in pieces and sounds from the library: `music.json` and `sounds.json`, see the top of `reel/scripts/mix.py` |
 
 `$MFS save P` puts the film's scenes, photos and voice into the `.mfs` file. After `$MFS open`, run `reel.sh P` once and go on.

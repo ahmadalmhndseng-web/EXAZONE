@@ -140,6 +140,14 @@ def test_the_draft_is_drawn_mixed_and_checked_and_its_strip_is_up_when_the_words
     first = (f / "out" / "frames-draft" / "f00003.jpg").read_bytes()
     run("node", SHARED / "render.mjs", f, "draft", ".6", ".8")
     assert (f / "out" / "frames-draft" / "f00003.jpg").read_bytes() == first  # a second part does not undo the first
+    # music in pieces and sounds from the library, on a second; the pictures stay
+    (f / "music.json").write_text(json.dumps({"parts": [{"file": "dark-trailer-strings", "from": 13.4, "at": 1, "to": 2}], "duck": .7, "level": -27}))
+    (f / "sounds.json").write_text(json.dumps([["stone-hit", 1.5, -6]]))
+    before = json.loads(run("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "json", f / "out" / "draft.mp4"))
+    assert "Saved" in run(sys.executable, SHARED / "mix.py", f, "draft") and "same pictures" in run(sys.executable, SHARED / "mix.py", f, "draft")
+    assert json.loads(run("ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "json", f / "out" / "draft.mp4")) == before
+    (f / "sounds.json").write_text(json.dumps([["no-such-sound", 1.5, -6]]))
+    assert "no-such-sound" in subprocess.run([sys.executable, SHARED / "mix.py", f, "draft"], capture_output=True, text=True).stderr
     mine = "// mine\n" + (f / "reel.js").read_text(encoding="utf-8")
     (f / "reel.js").write_text(mine, encoding="utf-8")
     assert cli.main(["clippings", str(p.root)]) == 0 and (f / "reel.js").read_text(encoding="utf-8") == mine  # a written film is never replaced

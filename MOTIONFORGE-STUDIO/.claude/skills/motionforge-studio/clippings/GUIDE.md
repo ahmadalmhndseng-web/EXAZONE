@@ -45,6 +45,7 @@ node render.mjs F stills 2.9            # one full picture
 * Does a strip touch the edge? 40 px stay free, the top 220 and the bottom 160.
 * Is a word up before it is spoken? Are the dots of its letters there?
 * Is the edge of a picture or an empty corner visible after a zoom?
+* **Music that holds attention:** write `music.json` with pieces of the library's tracks (`templates/library/music`, notes in its `manifest.json`): a build up to the first big picture, silence for a moment where something stops, a drop on the reveal, a quiet stretch, another piece in the same key for the ending, its last hit after the last word. Put cuts on the beat of the track. `sounds.json` adds library sounds by name, each with its loudest moment on the second you give. Copies `sounds/swish-2.wav` and so on take turns. All of it is explained at the top of `reel/scripts/mix.py`; run `mix.py` alone for a new sound on the same pictures.
 * Do two scenes in a row look alike? Would the film still make sense with the sound off?
 * Does the object do what the line says, or is it only standing there?
 
