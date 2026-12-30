@@ -107,5 +107,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
 * The lamp and the clock in `shared-assets/styles/reel.jpg` (menu picture of style 29) are photos from Amazon Berkeley Objects, CC BY 4.0, cut out and relit. Films with objects from there name it in the caption.
 * Style 30 is drawn by a changed copy of `vox-style-edit` from [claude-vox-style-edit](https://github.com/ClaudeWorkflows/claude-vox-style-edit), MIT licence, Copyright (c) 2026 claudeworkflows, in the
   skill's `clippings/`; what was changed is in its `CREDITS.md`. The pictures in its example and in `shared-assets/styles/clippings.jpg` are public domain (NASA).
+* Style 31 is drawn by an engine of the studio's own, in the skill's `depth/`; it runs in the page and with the renderer, mixer and checker of styles 29 and 30. The jar, the place, the lamp and the desk in its example and in
+  `shared-assets/styles/depth.jpg` were modelled for the studio in Blender: a reconstruction, not photos of the find.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

@@ -27,6 +27,7 @@
 | A change in style 26 (the screen) | `references/screen.md`: the scenes are in `film.js` |
 | A change in style 29 (the cinematic reel) | `references/reel.md`: the scenes are in `P/reel/reel.js` |
 | A change in style 30 (documentary clippings) | `references/clippings.md`: the scenes are in `P/clippings/reel.js` |
+| A change in style 31 (documentary in depth) | `references/depth.md`: the scenes are in `P/depth/reel.js` |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 
 Ids differ between styles, so look at `mfs layers P` first. All settings: `documentation/TIMELINE.md` in the studio folder.

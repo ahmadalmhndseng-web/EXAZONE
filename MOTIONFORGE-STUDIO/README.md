@@ -133,6 +133,9 @@ It too has a tool of its own in the skill (`reel/`, MIT, Node and a browser): `m
 `clippings` tells a story with real photographs, old paintings and engravings cut out on bold colour: snap zooms, a shutter, falling prints and words on strips, a big change on a spoken word every half second.
 Its tool (`clippings/`, MIT) shares the engine room of `reel`: `mfs clippings P`. Style 30; see `references/clippings.md` there.
 
+`depth` is a documentary with real depth: pictures standing one behind the other, a camera that begins on a detail and falls back, lens and motion blur, a scene that becomes a photo in an old file.
+Its tool (`depth/`, made for the studio) uses the tools of `reel` and `clippings`: `mfs depth P`. Style 31; see `references/depth.md` there.
+
 ## Learn from a reference
 
 `mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,

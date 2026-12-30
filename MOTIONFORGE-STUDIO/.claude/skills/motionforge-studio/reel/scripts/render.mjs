@@ -21,10 +21,12 @@ const MIME={html:'text/html',js:'text/javascript',png:'image/png',webp:'image/we
 const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!fs.existsSync(f)&&f.endsWith('.png'))f=f.slice(0,-3)+'webp';if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));const port=srv.address().port;
 const gpu=process.platform==='darwin'?['--use-angle=metal','--enable-gpu']:process.platform==='win32'?['--use-angle=d3d11','--enable-gpu']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
-const args=[...gpu,'--ignore-gpu-blocklist'];let br;
-for(const o of [{},{channel:'chrome'},{channel:'msedge'},{executablePath:'/usr/bin/chromium'}])try{br=await pw.chromium.launch({args,...o});break}catch{}
-if(!br){console.log('No browser found. Install Google Chrome, or run: npx playwright install chromium');process.exit(1)}let failed=false;
-const open=async(dpr,clean)=>{const pg=await br.newPage();if(clean)await pg.addInitScript('window.CLEAN=1');pg.on('pageerror',e=>{failed=true;console.log('ERROR',e.message||e)});pg.on('console',m=>{if(!/GPU stall|GL Driver/.test(m.text()))console.log(m.text())});
+const args=[...gpu,'--ignore-gpu-blocklist'],all=[];
+// every page in a browser of its own: without a graphics card one browser draws with one processor only, however many pages it has
+const launch=async()=>{for(const o of [{},{channel:'chrome'},{channel:'msedge'},{executablePath:'/usr/bin/chromium'}])try{const b=await pw.chromium.launch({args,...o});all.push(b);return b}catch{}};
+const br={close:()=>Promise.all(all.map(b=>b.close()))},first=await launch();let spare=first;
+if(!first){console.log('No browser found. Install Google Chrome, or run: npx playwright install chromium');process.exit(1)}let failed=false;
+const open=async(dpr,clean)=>{const b=spare||await launch();spare=null;const pg=await b.newPage();if(clean)await pg.addInitScript('window.CLEAN=1');pg.on('pageerror',e=>{failed=true;console.log('ERROR',e.message||e)});pg.on('console',m=>{if(!/GPU stall|GL Driver/.test(m.text()))console.log(m.text())});
  await pg.goto(`http://127.0.0.1:${port}/index.html?dpr=${dpr}`);const ok=await pg.evaluate(async()=>{if(!window.ready)return 'reel.js did not reach start()';try{await window.ready;return ''}catch(e){return 'Could not load: '+(e.message||e)}});if(ok){console.log(ok);await br.close();srv.close();process.exit(1)}return pg};
 const shot=async(pg,t,f,q=.95)=>fs.writeFileSync(f,Buffer.from((await pg.evaluate(([t,q])=>grab(t,q),[t,q])).slice(23),'base64'));
 const time=t=>t.toFixed(3).padStart(6,'0');

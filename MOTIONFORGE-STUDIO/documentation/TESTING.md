@@ -23,11 +23,13 @@ word times. They are skipped, not passed, if those services cannot be reached.
 | Exported layers re-stacked | against the direct render | 41 dB PSNR |
 | `scene` layers re-stacked, during a whip | attached and adaptive type, `fx` transition | 44 dB still, 41 dB in the transition |
 | film from a voice and its script, no footage | words timed, edit, render and checks | all pass |
-| 27 of the 30 styles, 4 shapes | full edit, render and checks on real footage (style 24: every twelfth picture from Blender) | all pass |
+| 27 of the 31 styles, 4 shapes | full edit, render and checks on real footage (style 24: every twelfth picture from Blender) | all pass |
 | Style 29 (`reel`) | an Arabic voice handed over, drawn and mixed; the words found again on their seconds in the picture | all pass |
 | Speed of style 29 | 27.9 s vertical film, 838 pictures | preview in 1080 wide 3.8 min, sound 15 s; a photo cut out in about 9 s |
 | Style 30 (`clippings`) | an Arabic voice handed over, drawn, mixed and checked; strips up when their words are heard, no letter outside its strip; licences of the picture search | all pass |
 | Speed of style 30 | 16.9 s vertical film, 509 pictures | preview in 1080 wide 6.8 min, sound and check 15 s |
+| Style 31 (`depth`) | an Arabic voice handed over, drawn, mixed and checked; a scene as a photo stays on its page seen from the side, a name plate stays uncovered | all pass |
+| Speed of style 31 | 13.5 s vertical film, 404 pictures | preview in 1080 wide 8.3 min; one browser for each page instead of one for all: 2.5 times as fast as before |
 | Speed | 13.1 s vertical video, 1080x1920 | analysis and edit 30 s, preview 15 s, final 33 s, layers 194 s |
 | Speed of style 20 (`app3d`) | 15.9 s vertical film, 1080x1920, 12 pictures blended into each | 14 min |
 | Mushaf text of style 23 | all 6236 verses, the letters compared with a second, separate source | no difference |

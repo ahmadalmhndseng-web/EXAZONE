@@ -1,0 +1,19 @@
+{
+  "id": "depth",
+  "directing": "depth",
+  "label_ar": "وثائقي بعمق",
+  "description": "A documentary reel in real depth: every scene is a small world of pictures standing one behind the other, and a camera that begins on a detail and falls back fast, with lens blur and motion blur. A scene turns out to be a photo in an old file, a marker goes over the line that counts, words pile up in the dark, a brush ring, a circle of red light or a keyhole opens the next world, a white jolt with a deep hit on the word that matters. For a mystery, history, a case, the story of a thing or a brand, told by a voice. Made by the depth tool of the skill, not by mfs edit: mfs depth P hands the voice, the pictures and a first draft over",
+  "pace": {
+    "max_pause": 0.35,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0,
+    "max_shot": 99,
+    "shot": 3.0
+  },
+  "music": {
+    "mood": "cinematic",
+    "gain_db": -20,
+    "duck_db": -6
+  }
+}
