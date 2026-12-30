@@ -23,6 +23,7 @@ A cut-out that slides in from the side and stops is a slide show, and it is the 
 **4. Pictures.** In this order: the client's own, then
 
 * `archive.py F find "octopus engraving" "old map Baghdad"`: paintings, engravings, maps and museum photos from Wikimedia Commons, public domain and CC0 only. Look at `photos/_candidates.jpg`, then `archive.py F get octopus "Exact file name.jpg"`. 2000 px or more. If the site is blocked the tool says so: the person can allow it in the settings of the environment.
+* If Wikimedia is blocked: Smithsonian Open Access lies on `smithsonian-open-access.s3-us-west-2.amazonaws.com`. Records are in `metadata/edan/<fsg|nmah|chndm|saam>/00.txt` to `ff.txt` (one JSON a line; take only pictures whose `usage.access` is `CC0`), pictures in `media/<fs|nmah|chsdm|saam>/<idsId>.jpg`: old paintings, astrolabes, clocks, drawings and casts of hands.
 * `photos.py F find "wall clock"` of style 29: photographs of single things on white. Named in the caption of the film.
 * What does not exist as a photo (a ruler, a thread, a magnifier, a beam) is painted with `paint`.
 
