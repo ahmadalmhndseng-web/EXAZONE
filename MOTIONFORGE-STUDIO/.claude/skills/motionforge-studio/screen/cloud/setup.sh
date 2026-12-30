@@ -11,6 +11,8 @@ cp -r "$skill/engine" "$skill/montage.mjs" "$skill/package.json" "$work/"
 mods="$work/node_modules"; mkdir -p "$mods"
 global="$(npm root -g 2>/dev/null || true)"
 if [ ! -e "$mods/playwright" ] && [ -d "$global/playwright" ]; then ln -s "$global/playwright" "$mods/playwright"; fi
+mine="$HOME/.cache/reel-maker/node_modules/playwright"
+if [ ! -e "$mods/playwright" ] && [ -d "$mine" ]; then ln -s "$mine" "$mods/playwright"; fi
 if [ ! -e "$mods/ffmpeg-static" ] && ff="$(command -v ffmpeg)"; then
   mkdir -p "$mods/ffmpeg-static"; echo '{"name":"ffmpeg-static","version":"0.0.0","main":"index.js"}' > "$mods/ffmpeg-static/package.json"
   echo "module.exports = '$ff';" > "$mods/ffmpeg-static/index.js"

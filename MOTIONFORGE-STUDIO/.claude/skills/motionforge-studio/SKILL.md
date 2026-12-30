@@ -35,6 +35,8 @@ bash <this skill's folder>/scripts/studio.sh
 It prints `MFS=` (the command) and `PROJECTS=` (where client projects go). The first run on a new machine downloads
 1.2 GB and takes a few minutes: start it in the background straight away and tell the person. If a download is refused, say which host is blocked.
 
+This skill works the same in Claude Code and in Google Antigravity. In Antigravity, on Windows, or anywhere on the person's own computer, read `references/programs.md` first: how to run the commands and how to hand over files there.
+
 ## 2. Look before you show anything
 
 ```bash

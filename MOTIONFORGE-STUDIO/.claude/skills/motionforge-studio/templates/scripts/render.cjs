@@ -6,7 +6,9 @@
    --scale 2 draws the page twice as large (2160x3840), for a 4K film.
    Several browser pages draw at the same time (--workers, default 3). The page is asked for each frame by time, so the result is exact. */
 const path = require("path"), fs = require("fs"), os = require("os"), { spawn, spawnSync } = require("child_process");
-const { chromium } = require("playwright");
+let chromium;
+for (const from of [__dirname, process.cwd(), path.join(os.homedir(), ".cache/reel-maker")]) try { ({ chromium } = require(require.resolve("playwright", { paths: [from] }))); break; } catch {}
+if (!chromium) { console.error("Playwright is missing. Run scripts/studio.sh of the skill once more: it brings it."); process.exit(1); }
 const A = process.argv.slice(2), opt = {}, pos = [], flags = new Set(["alpha", "silent", "plates"]);
 for (let i = 0; i < A.length; i++) if (A[i].startsWith("--")) { const k = A[i].slice(2); opt[k] = flags.has(k) ? true : A[++i]; } else pos.push(A[i]);
 const [page0, out0] = pos;

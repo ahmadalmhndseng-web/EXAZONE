@@ -30,3 +30,8 @@ find "$tmp/motionforge-studio" -name __pycache__ -prune -exec rm -rf {} +
 rm -f "$out/motionforge-studio.skill"
 (cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio.skill" motionforge-studio)
 echo "$out/motionforge-studio.skill"
+# The same skill for a computer: one zip with installers that put it in Claude Code and in Google Antigravity
+cp "$skill/install/"* "$tmp/"
+rm -f "$out/motionforge-studio-claude-antigravity.zip"
+(cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio-claude-antigravity.zip" motionforge-studio $(cd "$skill/install" && ls))
+echo "$out/motionforge-studio-claude-antigravity.zip"

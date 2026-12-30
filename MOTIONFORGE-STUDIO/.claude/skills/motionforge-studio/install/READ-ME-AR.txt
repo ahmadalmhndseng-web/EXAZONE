@@ -1,0 +1,36 @@
+مهارة MotionForge Studio
+تشتغل على Claude Code وعلى Google Antigravity
+
+قبل البداية: فك ضغط الملف كله بمجلد عادي.
+يحتاج مساحة 5 غيغا تقريباً وإنترنت، مرة وحدة بس.
+
+==== ويندوز ====
+1. افتح PowerShell كمسؤول (كلك يمين ثم Run as administrator) واكتب:
+     wsl --install -d Ubuntu-24.04
+   أعد تشغيل الحاسبة، افتح برنامج Ubuntu واختار اسم وكلمة سر.
+   (إذا مثبت عندك من قبل، اترك هالخطوة)
+2. افتح المجلد اللي فكيت بيه الضغط، اكتب powershell بشريط العنوان فوگ واضغط Enter، وبعدها:
+     powershell -ExecutionPolicy Bypass -File install.ps1
+
+==== ماك (معالج Apple: M1 وفوگ) ====
+1. ثبت Homebrew من brew.sh وبعدها اكتب بالـ Terminal:
+     brew install ffmpeg node python@3.13
+2. من المجلد اللي فكيت بيه الضغط:
+     bash install.sh
+
+==== لينكس (Ubuntu 24.04) ====
+     sudo bash motionforge-studio/scripts/prepare-linux.sh
+     bash install.sh
+
+==== الاستخدام ====
+سد البرنامج وافتحه من جديد، افتح مجلد شغلك، واكتب بالمحادثة:
+     اريد اعمل اعلان
+أو:  /motionforge-studio
+
+الاثنين يستخدمون نفس الاستوديو ونفس المشاريع: تبدي بواحد وتكمل بالثاني.
+المشاريع والفيديوهات تلگاها بمجلد studio-projects داخل المجلد اللي فاتحه.
+
+==== يدوياً بدون المثبّت ====
+انسخ مجلد motionforge-studio إلى:
+  Claude Code:   .claude/skills          داخل مجلد المستخدم مالتك
+  Antigravity:   .gemini/config/skills   داخل مجلد المستخدم مالتك
