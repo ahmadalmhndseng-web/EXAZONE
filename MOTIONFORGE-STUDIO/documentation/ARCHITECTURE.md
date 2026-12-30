@@ -113,5 +113,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   grid before it sets a word. Borders: Natural Earth through world-atlas. The library, the book, the crown and the hourglass were modelled for the studio in Blender. Arabic place names: `shared-assets/places.json`.
 * Style 33 is drawn the same way by the skill's `neon/`; `mfs neon` uses the speaker, mask and grid of style 32. The light of the brand's colour falls on the whole filmed picture through a soft gradient, and the mask only
   puts the same lit pixels back over what stands behind the person, so no edge is drawn. The wall and the glass things were modelled for the studio in Blender, in grey, and are coloured in the engine.
+* Style 34 is drawn the same way by the skill's `glass/`; `mfs glass` uses the speaker, mask and grid of style 32. A light word is stretched with joining lines until its letters stand clear of the person on both sides for as long as it is up;
+  only the line lies behind the head. The renderer also reports a piece that comes where no word begins.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

@@ -17,7 +17,7 @@ from .project import Project
 FILES = ("project.json", "timeline.json", "approvals.json", "social.json", "sources/*", "assets/*", "analysis/*", "work/history/*", "work/mattes/*",
          "review/round-*/*.json", "review/round-*/*.jpg", "review/round-*/*.html",
          *(f"screen/film/{q}" for q in ("*.js", "*.json", "*.txt", "*.jpg", "*.png", "*.ttf", "*.otf", "clip.mp4", ".work/prep.json", ".work/voice.wav", ".work/raw/*", ".work/who/*")),
-         *(f"{d}/{q}" for d in ("reel", "clippings", "depth", "room", "neon") for q in ("*.js", "*.json", "*.txt", "music.wav", "photos/*", "img/*", "voice/*", "sounds/*")))
+         *(f"{d}/{q}" for d in ("reel", "clippings", "depth", "room", "neon", "glass") for q in ("*.js", "*.json", "*.txt", "music.wav", "photos/*", "img/*", "voice/*", "sounds/*")))
 FOLDERS = ("sources", "assets", "work", "analysis", "renders", "review")
 
 

@@ -1,0 +1,19 @@
+{
+  "id": "glass",
+  "directing": "glass",
+  "label_ar": "زجاج ونيون",
+  "description": "The speaker stays in their own room, in the light of the brand's one colour, and the words are built into it: one large word in the colour, a light word whose long line runs behind the head with every letter beside it, panes of glass from the corners with a word standing in them, a white capsule that grows out of a dot, a list under an arch of glass with a row for each word, and a circle that rises with the last words on its rim. Straight cuts between far and near, small steps of the camera on a word, and one cut that turns the colours of the room round for three pictures. No letter is ever on the person. Made by the glass tool of the skill, not by mfs edit: mfs glass P hands everything over",
+  "pace": {
+    "max_pause": 0.3,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0,
+    "max_shot": 99,
+    "shot": 3.0
+  },
+  "music": {
+    "mood": "tech",
+    "gain_db": -20,
+    "duck_db": -6
+  }
+}

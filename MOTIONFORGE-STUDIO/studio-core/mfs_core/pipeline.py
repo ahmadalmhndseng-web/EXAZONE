@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, or in style 33 (neon): mfs neon")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, in style 33 (neon): mfs neon, or in style 34 (glass): mfs glass")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -121,6 +121,12 @@ def neon(p, say=quiet):
     """The same for the neon tool (style 33)."""
     from . import neon as N33
     return N33.hand_over(p, _analyses(p, say), say)
+
+
+def glass(p, say=quiet):
+    """The same for the glass tool (style 34)."""
+    from . import glass as G34
+    return G34.hand_over(p, _analyses(p, say), say)
 
 
 def edit(p, say=quiet):
@@ -187,4 +193,4 @@ def open_saved(file, root, say=quiet):
     return bundle.unpack(file, root, lambda p, ident: working_copy(p, ident, say))
 
 
-__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "edit", "change", "preview", "export", "save", "open_saved"]
+__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "glass", "edit", "change", "preview", "export", "save", "open_saved"]
