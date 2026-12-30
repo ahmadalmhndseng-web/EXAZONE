@@ -139,6 +139,9 @@ Its tool (`depth/`, made for the studio) uses the tools of `reel` and `clippings
 `room` is a documentary in one take: the speaker as filmed, or a library with a lamp, things that light up on their word, and a map with real borders that comes down out of the lens and is flown through.
 Its tool (`room/`, made for the studio) uses the tools of `reel` and `clippings`: `mfs room P`. Style 32; see `references/room.md` there.
 
+`neon` is an offer in a studio of the brand's colour: words that come on like a lamp, capsules of glass and neon, glass things near the lens; the speaker as filmed, or a voice alone.
+Its tool (`neon/`, made for the studio) shares the same tools: `mfs neon P`. Style 33; see `references/neon.md` there.
+
 ## Learn from a reference
 
 `mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,

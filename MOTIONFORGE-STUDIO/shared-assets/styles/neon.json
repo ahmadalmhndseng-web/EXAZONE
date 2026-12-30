@@ -1,0 +1,19 @@
+{
+  "id": "neon",
+  "directing": "neon",
+  "label_ar": "نيون الاستوديو",
+  "description": "An offer told in a studio of one colour, the brand's, with the light of a window on its wall. Every word comes on like a lamp: blue and out of focus, then white with a glow. The call hangs on a capsule of glass, three services drop out of one another as neon capsules with icons, the promise stands wide and heavy under a thin line, small cards tell the steps, and the camera pushes in for the last call. Blurred glass things pass near the lens and cuts hide in a moment out of focus. With a speaker, who stays as filmed in their own room under light of that colour and is never touched by a word, or with a voice alone. Made by the neon tool of the skill, not by mfs edit: mfs neon P hands everything over",
+  "pace": {
+    "max_pause": 0.3,
+    "punch": 0,
+    "alt_zoom": 1.0,
+    "push": 0,
+    "max_shot": 99,
+    "shot": 3.0
+  },
+  "music": {
+    "mood": "tech",
+    "gain_db": -20,
+    "duck_db": -6
+  }
+}

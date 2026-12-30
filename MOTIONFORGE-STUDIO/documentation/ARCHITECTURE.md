@@ -111,5 +111,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   `shared-assets/styles/depth.jpg` were modelled for the studio in Blender: a reconstruction, not photos of the find.
 * Style 32 is drawn on one canvas by an engine of the studio's own, in the skill's `room/`. `mfs room` writes the speaker as pictures with masks and a coarse grid of where the person is; the engine asks the
   grid before it sets a word. Borders: Natural Earth through world-atlas. The library, the book, the crown and the hourglass were modelled for the studio in Blender. Arabic place names: `shared-assets/places.json`.
+* Style 33 is drawn the same way by the skill's `neon/`; `mfs neon` uses the speaker, mask and grid of style 32. The light of the brand's colour falls on the whole filmed picture through a soft gradient, and the mask only
+  puts the same lit pixels back over what stands behind the person, so no edge is drawn. The wall and the glass things were modelled for the studio in Blender, in grey, and are coloured in the engine.
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.
