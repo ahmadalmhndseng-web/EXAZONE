@@ -147,3 +147,11 @@ def test_the_map_has_sea_and_the_country_in_the_colour_of_the_brand(tmp_path):
     assert .08 < blue.mean() < .4 and 380 < np.median(xs) < 700                # Iraq in the middle, found by its capital
     sea = (im[..., 2] > im[..., 0] * 1.6) & (im[..., 0] < 45) & (im[..., 1] > im[..., 0] * 1.5)
     assert .01 < sea.mean() < .3                                              # the Gulf is there, and it is not everywhere
+
+
+@pytest.mark.slow
+def test_a_rented_town_leaves_no_lake_in_the_land(tmp_path):
+    f = film(tmp_path / "film", "stage({});map({t:0,end:9,enter:'cut',on:'Kazakhstan',cam:[[0,[63.3,45.9],4,0]]});start(9);")
+    im, _ = still(f, 3)
+    sea = (im[..., 2] > im[..., 0] * 1.6) & (im[..., 1] > im[..., 0] * 1.5)
+    assert sea[700:1050, 300:800].mean() < .01
