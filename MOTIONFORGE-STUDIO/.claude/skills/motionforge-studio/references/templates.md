@@ -39,4 +39,6 @@ $MFS set P audio sfx '[{"t":4.2,"asset":"whoosh","gain_db":-8}]'      # the whol
 AVL use mus-kitchen-groove $PROJECTS/<client>/pieces && $MFS add P <the file> --as music
 ```
 
+Choose by what the film says: history, facts, a secret → `documentary` or `cinematic`; a costly brand → `electronic` or `cinematic`; food, a shop, a family → `groove`; an app, news, a launch → `pulse`; somebody explaining → `quiet-bed`; cars, sport, night → `dark` (the moods are in `library/music/manifest.json`, with the second at which each track opens up). Then place it: the drop on the first big picture, silence for a moment before a reveal, quiet under what matters, the last hit after the last word. Music stays 14 to 18 dB under speech; an effect sits on something seen, and never on a word. In styles 29 and 30 `music.json` and `sounds.json` do this (top of `reel/scripts/mix.py`).
+
 A file starts at `t`. The music is machine-made and free to use, by the library's own words; the client's own song comes first when they have one.

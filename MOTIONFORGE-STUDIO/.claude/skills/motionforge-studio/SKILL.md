@@ -94,6 +94,8 @@ Three rules for every film with a speaker, whatever the style:
 * the first two seconds say what it is about to somebody with the sound off: a headline of 2 to 5 words and the thing itself; and what the hook promises is answered before the end;
 * a clip or picture comes on the word that names it, not before, and each one once if there are enough of them.
 
+**Sound comes out of the library, in every film that needs it, from the first preview on**: a track and effects chosen for what the film says, not the plain bed the studio draws by itself. How: `references/templates.md`, "Sounds and music". Left as they are: a recording that has its own music, a song of the client, a style that has none on purpose, and the Quran, which never gets music or effects.
+
 Prices, phone numbers, offers and addresses come from the footage or the person. If one is missing, leave it out and say so.
 
 ## 5. Check it yourself, then send it
