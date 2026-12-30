@@ -137,6 +137,9 @@ def test_the_draft_is_drawn_mixed_and_checked_and_its_strip_is_up_when_the_words
     whole = json.loads((f / "out" / "info.json").read_text())["END"] * 30
     assert int(run("node", SHARED / "render.mjs", f, "draft", "0", ".3").split()[0]) <= 14  # a small change: only these seconds are drawn again
     assert len(list((f / "out" / "frames-draft").glob("*.jpg"))) == pytest.approx(whole, abs=1)
+    run("node", SHARED / "render.mjs", f, "stills", "1.5")  # frame 45 was not drawn again: its colours are still the drawn ones
+    seen, drawn = (cv2.resize(cv2.imread(str(f / "out" / q)), (54, 96), interpolation=cv2.INTER_AREA).astype(int) for q in ("frames-draft/f00045.jpg", "still-01.500.jpg"))
+    assert np.abs((seen - drawn).mean((0, 1))).max() < 5
     first = (f / "out" / "frames-draft" / "f00003.jpg").read_bytes()
     run("node", SHARED / "render.mjs", f, "draft", ".6", ".8")
     assert (f / "out" / "frames-draft" / "f00003.jpg").read_bytes() == first  # a second part does not undo the first
