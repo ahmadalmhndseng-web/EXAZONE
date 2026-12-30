@@ -193,3 +193,21 @@ def test_a_huge_painted_picture_is_not_lost_in_4k():
     js = f"const DPR=2,S=[];const canvR=(w,h,f)=>{{f({{scale:s=>S.push(w,h,s)}});}};{line}canv(3120,4425,()=>0);canv(1000,460,()=>0);console.log(JSON.stringify(S))"
     w, h, s, *small = json.loads(run("node", "-e", js))
     assert h == 8192 and w / h == pytest.approx(3120 / 4425, abs=.001) and s == pytest.approx(8192 / 4425) and small == [2000, 920, 2]
+
+
+def test_the_skill_installs_for_both_programs_and_keeps_what_was_there(tmp_path):
+    """One folder for Claude Code and Google Antigravity; an older copy is put aside, and a folder of somebody else is left alone."""
+    box, home = tmp_path / "box", tmp_path / "home"
+    (box / "motionforge-studio").mkdir(parents=True)
+    shutil.copy(SKILL / "SKILL.md", box / "motionforge-studio")
+    shutil.copy(SKILL / "install" / "install.sh", box)
+    other = home / ".gemini" / "antigravity" / "skills" / "motionforge-studio"
+    other.mkdir(parents=True)
+    (other / "SKILL.md").write_text("name: another\n")
+    for _ in range(2):
+        subprocess.run(["bash", str(box / "install.sh"), "--no-studio"], env={"HOME": str(home), "PATH": "/usr/bin:/bin"}, check=True, capture_output=True)
+    for d in (".claude/skills", ".gemini/config/skills"):
+        assert (home / d / "motionforge-studio" / "SKILL.md").read_bytes() == (SKILL / "SKILL.md").read_bytes()
+        assert not (home / d / "motionforge-studio" / "motionforge-studio").exists()
+    assert len(list((home / ".motionforge-studio-before").iterdir())) == 2
+    assert (other / "SKILL.md").read_text() == "name: another\n"

@@ -27,7 +27,12 @@ def find(name, *places):  # a file of the film, or a piece of the library by its
     for d in [root, P('sounds')] + [os.path.join(SKILL, x) for x in places]:
         for e in ('', '.wav', '.mp3'):
             if os.path.isfile(os.path.join(d, name + e)): return os.path.join(d, name + e)
-    sys.exit(f'No sound or music called "{name}". If the library is not here yet, fetch it: templates/SKILL.md')
+    avl = os.path.join(SKILL, 'templates', 'scripts', 'avl.py')  # a packed skill leaves the music out: bring this one piece
+    for d, kind in (('templates/library/music', 'mus-'), ('templates/library/sfx/synth', 'sfx-')):
+        if d in places and os.path.exists(avl): subprocess.run([sys.executable, avl, 'fetch', kind + name], capture_output=True)
+        f = os.path.join(SKILL, d, name + '.mp3')
+        if os.path.isfile(f): return f
+    sys.exit(f'No sound or music called "{name}" in the library, or it could not be fetched.')
 rms = lambda x: float(np.sqrt((x ** 2).mean()) + 1e-9)
 # ---- soft sounds, drawn as waves
 rng = np.random.default_rng(4); T = lambda d: np.arange(int(d * R)) / R

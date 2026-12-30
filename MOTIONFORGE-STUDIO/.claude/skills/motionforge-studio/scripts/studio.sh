@@ -39,9 +39,16 @@ fi
 # The browser that draws styles 26, 29 and 30 and the templates: found where it is, otherwise put in one place that all of them look in.
 browser="$HOME/.cache/reel-maker"
 if ! command -v node >/dev/null; then echo "note: Node 20 or newer is missing (nodejs.org). Styles 26, 29 and 30 and the templates need it, the others do not."
-elif ! (cd "$browser" 2>/dev/null && node -e "require('playwright')" 2>/dev/null) && ! node -e "require('playwright')" 2>/dev/null && ! [ -d "$(npm root -g 2>/dev/null)/playwright" ]; then
-  echo "Bringing the browser that draws the pictures, about 200 MB"
-  mkdir -p "$browser" && (cd "$browser" && npm install --silent --no-fund --no-audit playwright@1.63.0 && npx playwright install chromium) >&2 || echo "note: the browser could not be brought, so styles 26, 29 and 30 and the templates cannot be made yet."
+else
+  seen() { (cd "$1" 2>/dev/null && node -e "require('playwright')" 2>/dev/null); }
+  everywhere="$(npm root -g 2>/dev/null || true)/playwright"
+  if ! seen "$browser" && [ -d "$everywhere" ]; then mkdir -p "$browser/node_modules" && ln -sfn "$everywhere" "$browser/node_modules/playwright"; fi
+  draws() { (cd "$browser" && node -e "require('playwright').chromium.launch().then(b => b.close(), () => process.exit(1))" 2>/dev/null); }
+  if ! seen "$browser" || ! draws; then
+    echo "Bringing the browser that draws the pictures, about 200 MB"
+    mkdir -p "$browser" && (cd "$browser" && { seen . || npm install --silent --no-fund --no-audit playwright@1.63.0; } && node node_modules/playwright/cli.js install chromium) >/dev/null 2>&1 || true
+    draws || echo "note: the browser is missing or does not start, so styles 26, 29 and 30 and the templates cannot be made yet. On Linux and WSL: sudo bash $here/prepare-linux.sh, then this again. Otherwise the network refuses cdn.playwright.dev."
+  fi
 fi
 
 # Client footage must never end up in a commit.
