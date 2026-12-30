@@ -182,3 +182,11 @@ def test_the_menu_shows_the_style_with_the_films_own_words_on_strips(tmp_path):
     plain = cv2.resize(cv2.imread(str(paths.STYLES / "clippings.jpg")), (360, 640), interpolation=cv2.INTER_AREA).astype(int)
     rows = np.where((np.abs(pic - plain).max(2) > 60).sum(1) > 20)[0]
     assert len(rows) > 60 and rows.min() > 40 and rows.max() < 600
+
+
+def test_a_huge_painted_picture_is_not_lost_in_4k():
+    """Over 8192 a side the browser draws nothing: such a picture is made at the largest size that works, in its shape."""
+    line = next(q for q in (SKILL / "reel" / "engine" / "kit.js").read_text(encoding="utf-8").splitlines() if q.startswith("const canv="))
+    js = f"const DPR=2,S=[];const canvR=(w,h,f)=>{{f({{scale:s=>S.push(w,h,s)}});}};{line}canv(3120,4425,()=>0);canv(1000,460,()=>0);console.log(JSON.stringify(S))"
+    w, h, s, *small = json.loads(run("node", "-e", js))
+    assert h == 8192 and w / h == pytest.approx(3120 / 4425, abs=.001) and s == pytest.approx(8192 / 4425) and small == [2000, 920, 2]

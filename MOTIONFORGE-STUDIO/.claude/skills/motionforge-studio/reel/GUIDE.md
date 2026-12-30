@@ -59,10 +59,10 @@ node render.mjs F info && node render.mjs F preview && python mix.py F preview &
 **8. Final, only after they approved the last preview in their own words:**
 
 ```bash
-node render.mjs F final 1 && python mix.py F final
+node render.mjs F final 2 30 && python mix.py F final   # 4K; final 1 would be only 1080
 ```
 
-4K with 60 pictures a second. Without the `1` it is made 1080 wide. Photos should be about as wide in pixels as twice their `w`, or they are soft.
+`final 2 30` is 2160 x 3840 with 30 pictures a second; leave the 30 out for 60. It needs about 3 GB of free disk for 30 seconds. Photos should be about as wide in pixels as twice their `w`, or they are soft.
 
 ## Feedback
 

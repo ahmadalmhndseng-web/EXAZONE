@@ -12,7 +12,8 @@ const CUES=[];const fx=(k,t,g=1,pan=0)=>CUES.push([k,+t.toFixed(3),g,pan]);windo
 // Shared helpers for the reels: painted paper, floating cards, falling confetti, conveyor rows.
 // canvases are drawn DPR times larger, so painted layers stay sharp in 4K; code still draws in the 1x size
 const canvR=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),c);return c};
-const canv=(w,h,f)=>canvR(Math.round(w*DPR),Math.round(h*DPR),(k,c)=>{k.scale(DPR,DPR);f(k,c)});
+// (never more than 8192 a side: a larger picture stays empty on many computers)
+const canv=(w,h,f)=>{const D=Math.min(DPR,8192/Math.max(w,h));return canvR(Math.round(w*D),Math.round(h*D),(k,c)=>{k.scale(D,D);f(k,c)})};
 // paint(w,h,draw) = a texture drawn once the fonts are ready
 const paint=(w,h,f)=>{const T={w,h};late.push(()=>{const c=canv(w,h,f);Object.assign(T,mk(c),{cv:c})});return T};
 // put(texture,{x,y,w,t,...}) adds a painted layer with the same options as img()

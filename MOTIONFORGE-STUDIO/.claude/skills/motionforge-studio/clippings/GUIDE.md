@@ -58,7 +58,7 @@ node render.mjs F info && node render.mjs F preview && python mix.py F preview &
 `draft` in place of `preview` is half size and quicker. After a small change `preview 11.5 14` draws only these seconds again. `check.py` hears whether the voice is on time, and looks for still, empty and odd pictures, for too much flashing (more than six changes of light in a second can harm people: always correct it: a `neg` and a `shutter` need a second between them) and for how lively it is.
 Look at `out/cuts.jpg` and at frames of `out/preview.mp4` itself. Then show it. You cannot hear: ask the person to listen once.
 
-**8. Final, only after they approved the last preview in their own words:** `node render.mjs F final 1 && python mix.py F final`. 4K with 60 pictures a second.
+**8. Final, only after they approved the last preview in their own words:** `node render.mjs F final 2 30 && python mix.py F final`. 4K with 30 pictures a second (leave the 30 out for 60). It needs about 3 GB of free disk for 30 seconds.
 
 **9. Pictures for a cover, only if they ask:** `render.mjs F thumbs 1.2,4.8` saves these seconds without words, large.
 
