@@ -2,33 +2,42 @@
 //   info                      length, sound cues and layers (writes out/info.json, needed by mix.py)
 //   stills 0.5,1.2,3          single pictures      -> out/still-00.500.jpg ...
 //   sheet 0 6 [12]            12 pictures between second 0 and 6 on one sheet -> out/sheet.jpg
+//   sheet 0.4,1.2,2.9         exactly these seconds on one sheet
+//   thumbs 1.2,4.8            large pictures of these seconds without words (style 30) -> out/thumb-01.200.jpg ...
 //   draft                     half size, 30 fps, for your own eyes            -> out/frames-draft
 //   preview                   1080 x 1920, 30 fps, what the person is shown   -> out/frames-preview
+//   preview 11.5 14           only these seconds again, after a small change; the rest stays as it was drawn (also draft)
 //   final [1]                 4K size, 60 fps, after they approved (1 = 1080) -> out/frames-final
-import http from 'http';import fs from 'fs';import path from 'path';import os from 'os';import {createRequire} from 'module';import {fileURLToPath} from 'url';
+import http from 'http';import fs from 'fs';import path from 'path';import os from 'os';import {createRequire} from 'module';import {fileURLToPath} from 'url';import {execFileSync} from 'child_process';
 const [root0,what='info',a,b,c]=process.argv.slice(2);if(!root0){console.log('Give the reel folder first.');process.exit(1)}
 const root=path.resolve(root0),out=path.join(root,'out');fs.mkdirSync(out,{recursive:true});
 const here=path.dirname(fileURLToPath(import.meta.url));let pw;
 for(const p of [root,process.cwd(),here,path.join(os.homedir(),'.cache/reel-maker'),...(process.env.NODE_PATH||'').split(path.delimiter).filter(Boolean)])try{pw=createRequire(p+'/')('playwright');break}catch{}
 if(!pw){console.log('Playwright is missing: npm install playwright, in this folder or in the folder of the film.');process.exit(1)}
-const MIME={html:'text/html',js:'text/javascript',png:'image/png',jpg:'image/jpeg',ttf:'font/ttf',woff2:'font/woff2',otf:'font/otf'};
+// the size of every picture, so reel.js can ask for its shape with RT('name')
+{const S={},d=path.join(root,'img');for(const f of fs.existsSync(d)?fs.readdirSync(d):[]){if(!/\.(png|webp)$/.test(f)||/_d\.\w+$/.test(f))continue;const b=Buffer.alloc(30),h=fs.openSync(path.join(d,f));fs.readSync(h,b,0,30,0);fs.closeSync(h);S[f.replace(/\.\w+$/,'')]=f.endsWith('png')?[b.readUInt32BE(16),b.readUInt32BE(20)]:[1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)]}fs.writeFileSync(path.join(root,'sizes.js'),'window.SIZES='+JSON.stringify(S)+';\n')}
+const MIME={html:'text/html',js:'text/javascript',png:'image/png',webp:'image/webp',jpg:'image/jpeg',ttf:'font/ttf',woff2:'font/woff2',otf:'font/otf'};
 // a tiny server that only this computer can reach, and only for files inside the reel folder
-const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
+const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!fs.existsSync(f)&&f.endsWith('.png'))f=f.slice(0,-3)+'webp';if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MIME[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));const port=srv.address().port;
 const gpu=process.platform==='darwin'?['--use-angle=metal','--enable-gpu']:process.platform==='win32'?['--use-angle=d3d11','--enable-gpu']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
 const args=[...gpu,'--ignore-gpu-blocklist'];let br;
 for(const o of [{},{channel:'chrome'},{channel:'msedge'},{executablePath:'/usr/bin/chromium'}])try{br=await pw.chromium.launch({args,...o});break}catch{}
 if(!br){console.log('No browser found. Install Google Chrome, or run: npx playwright install chromium');process.exit(1)}let failed=false;
-const open=async dpr=>{const pg=await br.newPage();pg.on('pageerror',e=>{failed=true;console.log('ERROR',e.message||e)});pg.on('console',m=>{if(!/GPU stall|GL Driver/.test(m.text()))console.log(m.text())});
+const open=async(dpr,clean)=>{const pg=await br.newPage();if(clean)await pg.addInitScript('window.CLEAN=1');pg.on('pageerror',e=>{failed=true;console.log('ERROR',e.message||e)});pg.on('console',m=>{if(!/GPU stall|GL Driver/.test(m.text()))console.log(m.text())});
  await pg.goto(`http://127.0.0.1:${port}/index.html?dpr=${dpr}`);const ok=await pg.evaluate(async()=>{if(!window.ready)return 'reel.js did not reach start()';try{await window.ready;return ''}catch(e){return 'Could not load: '+(e.message||e)}});if(ok){console.log(ok);await br.close();srv.close();process.exit(1)}return pg};
 const shot=async(pg,t,f,q=.95)=>fs.writeFileSync(f,Buffer.from((await pg.evaluate(([t,q])=>grab(t,q),[t,q])).slice(23),'base64'));
 const time=t=>t.toFixed(3).padStart(6,'0');
 if(what==='info'){const pg=await open(.25);const i=await pg.evaluate(()=>({END,W,H,CUES,LINES,whole:Object.values(WD).some(q=>q.at!=null),scenes:scenes.map(s=>[s.t0,s.t1])}));fs.writeFileSync(path.join(out,'info.json'),JSON.stringify(i));console.log(`${i.END.toFixed(2)} seconds, ${i.scenes.length} scenes, ${i.CUES.length} sound cues`)}
 else if(what==='stills'){const pg=await open(1);for(const t of a.split(','))await shot(pg,+t,path.join(out,`still-${time(+t)}.jpg`));console.log('Saved in out/')}
-else if(what==='sheet'){const pg=await open(.5),A=+a,B=+b,n=+(c||12);const u=await pg.evaluate(async([A,B,n])=>{const col=W>H?4:6,s=W>H?480/W:300/W,w=Math.round(W*s),h=Math.round(H*s),k=document.createElement('canvas');k.width=col*(w+8);k.height=Math.ceil(n/col)*(h+30);const x=k.getContext('2d');x.fillStyle='#222';x.fillRect(0,0,9999,9999);x.font='18px sans-serif';for(let i=0;i<n;i++){const t=A+(B-A)*i/Math.max(1,n-1);seek(t);const X=i%col*(w+8)+4,Y=Math.floor(i/col)*(h+30)+24;x.drawImage(cv,X,Y,w,h);x.fillStyle='#fff';x.fillText(t.toFixed(2)+' s',X,Y-6)}return k.toDataURL('image/jpeg',.9)},[A,B,n]);fs.writeFileSync(path.join(out,'sheet.jpg'),Buffer.from(u.slice(23),'base64'));console.log('Look at out/sheet.jpg')}
-else if(['draft','preview','final'].includes(what)){const fps=what==='final'?60:30,dpr={draft:.5,preview:1,final:+(a||2)}[what],dir=path.join(out,'frames-'+what);fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
- const n0=Math.min(4,Math.max(1,os.cpus().length-1)),pages=await Promise.all(Array.from({length:n0},()=>open(dpr))),N=Math.round(await pages[0].evaluate(()=>END)*fps);let next=0,done=0;const s=Date.now();
- await Promise.all(pages.map(async pg=>{while(next<N){const f=next++;await shot(pg,f/fps,path.join(dir,`f${String(f).padStart(5,'0')}.jpg`));if(++done%150===0)console.log(`${done} of ${N} pictures, about ${Math.ceil((Date.now()-s)/done*(N-done)/60000)} min left`)}}));
+else if(what==='thumbs'){const pg=await open(2,1);for(const t of a.split(','))await shot(pg,+t,path.join(out,`thumb-${time(+t)}.jpg`),.94);console.log('Saved in out/')}
+else if(what==='sheet'){const pg=await open(.5),list=a.includes(',')?a.split(',').map(Number):Array.from({length:+(c||12)},(_,i)=>+a+(b-a)*i/Math.max(1,+(c||12)-1)),n=list.length;const u=await pg.evaluate(async([list,n])=>{const col=W>H?4:6,s=W>H?480/W:300/W,w=Math.round(W*s),h=Math.round(H*s),k=document.createElement('canvas');k.width=col*(w+8);k.height=Math.ceil(n/col)*(h+30);const x=k.getContext('2d');x.fillStyle='#222';x.fillRect(0,0,9999,9999);x.font='18px sans-serif';for(let i=0;i<n;i++){const t=list[i];seek(t);const X=i%col*(w+8)+4,Y=Math.floor(i/col)*(h+30)+24;x.drawImage(cv,X,Y,w,h);x.fillStyle='#fff';x.fillText(t.toFixed(2)+' s',X,Y-6)}return k.toDataURL('image/jpeg',.9)},[list,n]);fs.writeFileSync(path.join(out,'sheet.jpg'),Buffer.from(u.slice(23),'base64'));console.log('Look at out/sheet.jpg')}
+else if(['draft','preview','final'].includes(what)){const fps=what==='final'?60:30,dpr={draft:.5,preview:1,final:+(a||2)}[what],dir=path.join(out,'frames-'+what),film=path.join(out,what+'.mp4'),part=what!=='final'&&b!=null&&fs.existsSync(film);
+ fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
+ if(part)execFileSync('ffmpeg',['-v','error','-i',film,'-an','-q:v','1','-start_number','0',path.join(dir,'f%05d.jpg')]);   // the rest comes from the film as it is
+ const n0=Math.min(4,Math.max(1,os.cpus().length-1)),pages=await Promise.all(Array.from({length:n0},()=>open(dpr))),ALL=Math.round(await pages[0].evaluate(()=>END)*fps),name=f=>path.join(dir,`f${String(f).padStart(5,'0')}.jpg`),todo=Array.from({length:ALL},(_,f)=>f).filter(f=>!part||(f>=a*fps-1&&f<=b*fps)||!fs.existsSync(name(f))),N=todo.length;let next=0,done=0;
+ if(part&&Math.abs(fs.readdirSync(dir).filter(f=>f.endsWith('.jpg')).length-ALL)>2){console.log('The film has another length now: draw it whole.');await br.close();srv.close();process.exit(1)}const s=Date.now();
+ await Promise.all(pages.map(async pg=>{while(next<N){const f=todo[next++];await shot(pg,f/fps,name(f));if(++done%150===0)console.log(`${done} of ${N} pictures, about ${Math.ceil((Date.now()-s)/done*(N-done)/60000)} min left`)}}));
  fs.writeFileSync(path.join(dir,'fps.txt'),String(fps));console.log(`${N} pictures in ${((Date.now()-s)/60000).toFixed(1)} min`)}
 else console.log('Unknown: '+what);
 await br.close();srv.close();process.exit(failed?1:0);

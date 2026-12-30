@@ -130,6 +130,9 @@ Node and a browser): `mfs screen P` hands it the tidied speech with the second o
 `reel` makes a film of real objects from a voice alone: photographs found in an open collection or sent by the client, cut out, with moving light and depth, one huge Arabic or Latin word in each scene, every word up when it is heard.
 It too has a tool of its own in the skill (`reel/`, MIT, Node and a browser): `mfs reel P` hands it the voice, the pictures, music and a first draft. Style 29; see `references/reel.md` there.
 
+`clippings` tells a story with real photographs, old paintings and engravings cut out on bold colour: snap zooms, a shutter, falling prints and words on strips, a big change on a spoken word every half second.
+Its tool (`clippings/`, MIT) shares the engine room of `reel`: `mfs clippings P`. Style 30; see `references/clippings.md` there.
+
 ## Learn from a reference
 
 `mfs study reference.mp4 folder` lays out every frame, numbered, and measures shots, transitions, camera moves, what appears where, colours,

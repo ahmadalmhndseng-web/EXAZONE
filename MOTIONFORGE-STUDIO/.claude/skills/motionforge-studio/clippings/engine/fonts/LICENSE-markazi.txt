@@ -1,0 +1,1 @@
+Markazi Text (Borna Izadpanah, Fiona Ross and Florian Runge, github.com/BornaIz/markazitext) is a free font under the SIL Open Font License 1.1, https://openfontlicense.org. Only its Arabic letters are kept here.

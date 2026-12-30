@@ -38,3 +38,15 @@ const typed=(s,{x=CX,y,fs,t,col='#1f1c1b',cur:cc='#d5643f',cps=22,x1,cls='h',ord
   it.drw=(n,on)=>{const k=c.getContext('2d');k.setTransform(S,0,0,S,0,0);k.clearRect(0,0,9999,999);k.font=`${wt} ${fs}px ${fam}`;k.letterSpacing=ls*fs+'px';k.fillStyle=col;k.textAlign=ar?'right':'left';k.direction=ar?'rtl':'ltr';const X=ar?cw-pad:pad,D=ar?-1:1;k.fillText(s.slice(0,n),X,fs*BL);if(on){k.fillStyle=cc;const e=k.measureText(s.slice(0,n)).width+(n?fs*.05:0);k.fillRect(ar?X-e-fs*.5:X+e,fs*BL,fs*.5,fs*.09)}upd(TT,c)}});
  it.fn=T=>{const u=T-t-.4,n=cl(Math.floor(u*cps),0,s.length),done=u*cps-s.length,on=done<0?(u>0||(T-t)%.4<.25):done<cps&&(done/cps)%.44<.24,key=n+(on?'_':'');if(key!==last){last=key;it.drw(n,on)}};
  for(let i=0;i<s.length;i++)if(s[i]!==' ')fx('key',t+.4+(i+1)/cps,.8);return t+.4+s.length/cps};
+
+// strip(): a flat bar wipes in first, from the side where reading begins, then the words land on it one by one.
+// Its middle stands at y-.33*fs whatever the face. It is as high as its letters: joined Arabic letters climb and hang, so their ink is measured.
+// max: the strip is made smaller until it is no wider than this
+const strip=(ws,o)=>{if(window.CLEAN)return {};const p=o.pad??.26,t0=o.t??ws[0][1]-.16,it=put(lineTxR(o.bg||'#d8321f'),{x:o.x,y:o.y-o.fs*.33,w:10,t:t0,x1:o.x1??cur.t1,ord:(o.ord??50)-1,z:o.z??0,sh:o.sh??.25,sx:-6,sy:10,sb:16,drift:0,d:.01,pop:1,tb:0});
+ const to={z:0,drift:0,...o,col:o.col||'#f6ead2'};
+ late.push(()=>{const g=o.gap??.24,rtl=ws.some(q=>AR.test(q[0]));let W0=0,up=0,dn=0;for(const[s,,c]of ws){const q={cls:o.cls||'b',fs:o.fs,...c};const[wt,fam,ls]=face(q.cls,s);meas.font=`${wt} ${q.fs}px ${fam}`;meas.letterSpacing=ls*q.fs+'px';meas.wordSpacing=q.fs*.07+'px';const m=meas.measureText(s);W0+=m.width-ls*q.fs+g*o.fs;up=Math.max(up,m.actualBoundingBoxAscent);dn=Math.max(dn,m.actualBoundingBoxDescent)}W0-=g*o.fs;const f=o.max?Math.min(1,o.max/(W0+2*p*o.fs)):1,full=W0*f+2*p*o.fs*f;let hh=o.fs*(o.bh??1.1)*f;
+  if(rtl){up=Math.max(up,o.fs*.62);dn=Math.max(dn,o.fs*.2);hh=(up+dn+.26*o.fs*(o.bh??1.1))*f}it.y=o.y-o.fs*.33;to.y=rtl?it.y-(dn-up)*f/2:it.y+o.fs*.33*f;if(f<1)to.max=W0*f;else delete to.max;
+  const S=o.al=='l'?o.x-p*o.fs*f:o.al=='r'?o.x-W0*f-p*o.fs*f:o.x-full/2;it.fn=(t,q)=>{const k=out((t-t0)/.42);q.w=Math.max(3,full*k);q.ha=hh/q.w;q.x=rtl?S+full-q.w/2:S+q.w/2}});text(ws,to);return it};
+const lineTxR=c=>paint(64,64,k=>{k.fillStyle=c;k.fillRect(0,0,64,64)});
+// wds(line,'a few words',{after:second}) -> [[word,second],...] for strip() and text()
+const wds=(n,s,o={})=>{let last=o.after!=null?o.after-L[n]:-1;return s.split(' ').map(q=>{const h=WD[n].w.find(e=>key(e[0])===key(q)&&e[1]>last);if(!h)throw `line ${n}: "${q}" is not said after ${last}. Its words: `+WD[n].w.map(q=>q[0]).join(' ');last=h[1];return[q,L[n]+h[1]-.04]})};

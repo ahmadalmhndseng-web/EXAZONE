@@ -54,7 +54,7 @@ And one more: **the object means the line, it does not illustrate the noun.** "H
 node render.mjs F info && node render.mjs F preview && python mix.py F preview && python check.py F
 ```
 
-`draft` in place of `preview` is half size and three times as fast, while scenes still change. `check.py` lists jumps, empty and still moments: look at each (a camera flash is a jump that is meant). Look at frames of `out/preview.mp4` itself. Then show it. You cannot hear: ask the person to listen once.
+`draft` in place of `preview` is half size and three times as fast, while scenes still change. After a small change `preview 11.5 14` draws only these seconds again. `check.py` lists jumps, empty and still moments: look at each (a camera flash is a jump that is meant). Look at frames of `out/preview.mp4` itself. Then show it. You cannot hear: ask the person to listen once.
 
 **8. Final, only after they approved the last preview in their own words:**
 

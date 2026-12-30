@@ -80,6 +80,9 @@ def main(argv=None):
     c = cmd("reel", "Style 29: hand the speech, the pictures and a first draft of the film to the reel tool")
     c.add_argument("project")
     briefed.append(c)
+    c = cmd("clippings", "Style 30: hand the speech, the pictures and a first draft of the film to the clippings tool")
+    c.add_argument("project")
+    briefed.append(c)
     c = cmd("edit", "Build the timeline automatically (keeps the old one in the undo history)")
     c.add_argument("project")
     briefed.append(c)
@@ -280,9 +283,9 @@ def _run(a):
     elif a.cmd == "screen":
         out, notes = P.screen(p, say)
         print("\n".join(notes) + f"\nFolder of the film: {out}")
-    elif a.cmd == "reel":
+    elif a.cmd in ("reel", "clippings"):
         _brief(p, a)
-        out, notes = P.reel(p, say)
+        out, notes = getattr(P, a.cmd)(p, say)
         print("\n".join(notes) + f"\nFolder of the film: {out}")
     elif a.cmd == "edit":
         _brief(p, a)

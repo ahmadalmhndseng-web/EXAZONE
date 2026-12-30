@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, or in style 29 (reel): mfs reel")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, or in style 30 (clippings): mfs clippings")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -97,6 +97,12 @@ def reel(p, say=quiet):
     """Hand the speech, the pictures and a first draft to the reel tool (style 29)."""
     from . import reel as R29
     return R29.hand_over(p, _analyses(p, say), say)
+
+
+def clippings(p, say=quiet):
+    """The same for the clippings tool (style 30)."""
+    from . import clippings as C30
+    return C30.hand_over(p, _analyses(p, say), say)
 
 
 def edit(p, say=quiet):
@@ -163,4 +169,4 @@ def open_saved(file, root, say=quiet):
     return bundle.unpack(file, root, lambda p, ident: working_copy(p, ident, say))
 
 
-__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "edit", "change", "preview", "export", "save", "open_saved"]
+__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "edit", "change", "preview", "export", "save", "open_saved"]

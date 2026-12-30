@@ -105,5 +105,7 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
 * Style 29 is drawn by a changed copy of `reel-maker` from [claude-cinematic-reels](https://github.com/ClaudeWorkflows/claude-cinematic-reels), MIT licence, Copyright (c) 2026 claudeworkflows, in the
   skill's `reel/`; what was changed is in its `CREDITS.md`. Its two models, BiRefNet lite and MiDaS small (both MIT), are not part of the set-up: they are brought and checked when a photo is first cut out.
 * The lamp and the clock in `shared-assets/styles/reel.jpg` (menu picture of style 29) are photos from Amazon Berkeley Objects, CC BY 4.0, cut out and relit. Films with objects from there name it in the caption.
+* Style 30 is drawn by a changed copy of `vox-style-edit` from [claude-vox-style-edit](https://github.com/ClaudeWorkflows/claude-vox-style-edit), MIT licence, Copyright (c) 2026 claudeworkflows, in the
+  skill's `clippings/`; what was changed is in its `CREDITS.md`. The pictures in its example and in `shared-assets/styles/clippings.jpg` are public domain (NASA).
 * The shadow a person casts on type behind them is not part of the exported layers.
 * `timeline.xml` carries cuts, layer order and audio; text stays editable only in `timeline.json`.

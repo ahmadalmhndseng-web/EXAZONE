@@ -12,11 +12,11 @@ from mfs_project.project import Project
 from mfs_render.render import Renderer
 from mfs_type.draw import draw_text
 
-from . import jsonio, paths, reel, screen
+from . import clippings, jsonio, paths, reel, screen
 from .director import direct, styles
 from .errors import StudioError
 
-ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen tale duo reel".split()
+ORDER = "scene viral product_ad neon_tech luxury cinematic minimal corporate podcast educational documentary retro collage brand_motion app_pop space agency world halftone app3d poem magazine journey diorama tower screen tale duo reel clippings".split()
 SECONDS = 6  # of the edit: enough for the headline, and quick to cut out
 SOURCE = 9  # seconds of a spoken recording that such an edit is made from
 GAP, BAND, INK, PAPER = 24, 92, "#ffffff", (20, 26, 34)
@@ -92,8 +92,9 @@ def still(root, analyses, name, width):
     p = Project(root)  # its own copy: the project on disk is never changed
     if name == screen.NAME:  # made by the screen tool: its picture, with this footage on the screen
         return screen.picture(p, analyses, width, MatteStore(p.path("work", "mattes"), p.config["matting"]))
-    if name == reel.NAME:  # made by the reel tool: its picture, with this film's own words
-        return reel.picture(p, analyses, width)
+    for tool in (reel, clippings):  # made by a tool of its own: its picture, with this film's own words
+        if name == tool.NAME:
+            return tool.picture(p, analyses, width)
     brief = copy.deepcopy(p.data["brief"])
     brief.pop("cta", None)
     if brief.get("pictures") and name != "duo":  # its entries may be type alone

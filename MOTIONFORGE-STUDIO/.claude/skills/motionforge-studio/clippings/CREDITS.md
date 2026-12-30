@@ -1,0 +1,6 @@
+# Where this comes from
+
+* **The clippings tool** (`engine/`, `scripts/`, `sounds/`, `style.md`, `reference.md`, `GUIDE.md`, `example/`): `vox-style-edit` from https://github.com/ClaudeWorkflows/claude-vox-style-edit (commit 038bfd0, December 2026), MIT, Copyright (c) 2026 claudeworkflows. The licence is in `LICENSE`. Its sounds are its own, made by `scripts/make_sounds.py`.
+* **Changed here for MotionForge Studio:** Arabic (faces, direction, strips as high as the ink of joined letters that open from the right, search of words in any spelling, counters with Arabic units), one recording in place of a file for each line, `max`, `al`, `mh`; `check.py` and `archive.py` (their `photos.py`) run on the studio's own Python, and `archive.py` also refuses by itself what is not public domain or CC0; the engine room (`kit.js`, fonts, `render.mjs`, `mix.py`, `cutout.py`) is shared with style 29 in `../reel`; the original's scripts for installing and listening are left out, because the studio does that work.
+* **Fonts**: Markazi Text (`engine/fonts/`) and those of `../reel/engine/fonts/`, SIL Open Font License 1.1.
+* **Pictures of the example** (`example/img/`), public domain (NASA) and CC0 (Smithsonian): `example/photo-sources.txt`. A maker's print was taken off the reflector in `retro.webp`.

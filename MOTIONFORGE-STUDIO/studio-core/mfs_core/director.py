@@ -25,7 +25,7 @@ brief (every field optional):
   In the "tower" style also: colors, tower {"lines", "refrain", "sound", "echo"} (see tower_director).
   In the "duo" style also: colors, pictures [{"asset" or "big", "say", "layout", "label", "for", "from", "fit", "proof", "mark", "hide"}, ..] (see duo_director).
   In the "tale" style also: colors, pictures, tale {"hero", "scenes", "lines", "question", "answer", "steps", "sound"} (see tale_director).
-  In the "reel" style also: colors, reel {"objects": [{"say", "photo"}, ..], "sound", "music"} (see reel).
+  In the "reel" style also: colors, reel {"objects": [{"say", "photo"}, ..], "sound", "music"} (see reel); in "clippings" the same as clippings {..}.
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
@@ -392,8 +392,10 @@ def direct(project, analyses, say=lambda m: None):
         raise StudioError(f"Unknown style '{name}'. Available: {', '.join(known)}")
     if known[name].get("directing") == "reel":
         raise StudioError("Style 29 (reel) is made by the reel tool, which comes with the skill. Hand it the voice with: mfs reel <project>. For another style: mfs edit <project> --style <number>")
+    if known[name].get("directing") == "clippings":
+        raise StudioError("Style 30 (clippings) is made by the clippings tool, which comes with the skill. Hand it the voice with: mfs clippings <project>. For another style: mfs edit <project> --style <number>")
     if project.blank and known[name].get("directing") not in ("brand_motion", "app_pop", "world", "app3d", "poem", "magazine", "journey", "diorama", "tower", "tale"):
-        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower), 27 (tale) or, with mfs reel, 29 (reel)")
+        raise StudioError(f"Style '{name}' needs footage. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower), 27 (tale) or, with mfs reel and mfs clippings, 29 (reel) and 30 (clippings)")
     if known[name].get("directing") == "screen":
         raise StudioError("Style 26 (screen) is made by the screen tool, which comes with the skill. Hand it the speech with: mfs screen <project>. For another style: mfs edit <project> --style <number>")
     if brief.get("behind", "overlap") not in ("overlap", "clear"):

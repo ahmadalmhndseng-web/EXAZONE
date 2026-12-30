@@ -22,6 +22,7 @@ from .media import read_audio
 NAME, FOLDER, SR = "reel", "reel", 48000
 PUNCT = " .,،؛:!?؟…\"'«»()"
 MAIN, SECOND = "#c2532d", "#f6b01e"
+HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
 PICTURES = (".jpg", ".jpeg", ".png", ".webp")
 
 
@@ -49,7 +50,7 @@ def light(color):
 
 
 def brand(brief):
-    got = re.findall(r"#[0-9a-fA-F]{6}\b", str(brief.get("colors") or ""))
+    got = HEX.findall(str(brief.get("colors") or ""))
     return (got + [MAIN, SECOND][len(got):])[:2] if got else [MAIN, SECOND]
 
 
@@ -78,9 +79,9 @@ def grounds(main):
 def plan(said, brief, photos):
     """[{"before", "big", "after", "photo"}, ..], one for every line."""
     from .director import STOP_N, norm, pick_keywords
-    asked = [(str(q.get("say", "")).strip(PUNCT), q.get("photo")) for q in (brief.get("reel") or {}).get("objects", [])]
+    asked = [(str(q.get("say", "")).strip(PUNCT), q.get("photo")) for q in (brief.get(brief.get("style")) or brief.get(NAME) or {}).get("objects", [])]
     if gone := [f for _, f in asked if f not in photos]:
-        raise StudioError(f"reel.objects names a picture the project does not have: {', '.join(map(str, gone))}. Add it with mfs add, or put it into {FOLDER}/photos")
+        raise StudioError(f"objects names a picture the project does not have: {', '.join(map(str, gone))}. Add it with mfs add, or put it into the photos folder of the film")
     rest, out = [q for q in photos if q not in {f for _, f in asked}], []
     for q in said:
         clean = [w[0].strip(PUNCT) for w in q]
@@ -147,18 +148,19 @@ def draft(said, brief, photos, logo=None):
     return "\n".join([*out, "start(END);", ""])
 
 
-def hand_over(p, analyses, say=lambda m: None):
-    """Write the speech, the pictures and, if there is none yet, a draft into <project>/reel. Returns (folder, notes)."""
+def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft):
+    """Write the speech, the pictures and, if there is none yet, a draft into <project>/reel. Returns (folder, notes).
+    name, folder and make are given by style 30, which is handed over in the same way."""
     from mfs_audio import mix, synth
     from mfs_timeline import timeline as T
 
     from . import poem_director, quran
     from .director import cut, styles, words_on_timeline
     if not any(a["speech"]["words"] for a in analyses):
-        raise StudioError("Style 29 (reel) puts every word up when it is heard: it needs a voice, from footage or alone (mfs new P --voice voice.mp3)")
+        raise StudioError("This style puts every word up when it is heard: it needs a voice, from footage or alone (mfs new P --voice voice.mp3)")
     brief, fps, assets = p.data["brief"], p.fps, p.data["assets"]
-    way = brief.get("reel") or {}
-    segs = cut(analyses, styles()[NAME], {**({"pauses": "keep"} if p.blank and not brief.get("order") else {}), **brief}, (1080, 1920), fps, None)
+    way = brief.get(name) or {}
+    segs = cut(analyses, styles()[name], {**({"pauses": "keep"} if p.blank and not brief.get("order") else {}), **brief}, (1080, 1920), fps, None)
     heard = words_on_timeline(segs, analyses, fps)
     if not heard:
         raise StudioError("Nothing is left of the speech. Look at the plan of mfs tidy")
@@ -166,11 +168,11 @@ def hand_over(p, analyses, say=lambda m: None):
         raise StudioError("This is a recitation of the Quran. This style enlarges words and lets objects fall on them, which is not for the Quran: use style 23 (journey), which shows it from the mushaf")
     words = [[w["w"].strip(), round(w["s"], 3), round(w["e"], 3)] for w in heard if w["w"].strip(PUNCT)]
     said = lines(words)
-    out = p.path(FOLDER)
+    out = p.path(folder)
     for d in ("photos", "voice", "img", "out"):
         (out / d).mkdir(parents=True, exist_ok=True)
 
-    tl = T.new(1080, 1920, fps, NAME)
+    tl = T.new(1080, 1920, fps, name)
     tl.update(segments=segs, duration_frames=segs[-1]["start"] + T.length(segs[-1]))
     sounds = {}
 
@@ -199,7 +201,7 @@ def hand_over(p, analyses, say=lambda m: None):
         if "music" in assets:
             mix.sf.write(out / "music.wav", read_audio(p.path(assets["music"]["file"]), SR), SR, subtype="PCM_16")
         else:
-            mood = styles()[NAME]["music"]["mood"]
+            mood = styles()[name]["music"]["mood"]
             mix.sf.write(out / "music.wav", synth.music(mood, end + 4)[0], synth.SR, subtype="PCM_16")
             notes.append(f"Synthesised {mood} music bed")
 
@@ -213,7 +215,7 @@ def hand_over(p, analyses, say=lambda m: None):
         (out / "settings.js").write_text("window.SIZE={W:1920,H:1080};\n" if wide else "window.SIZE={W:1080,H:1920};\n", encoding="utf-8")
     photos = sorted({f.stem for f in (out / "photos").iterdir() if f.suffix.lower() in PICTURES and not f.name.startswith("_")})
     if not (out / "reel.js").exists():
-        (out / "reel.js").write_text(draft(said, brief, photos, logo), encoding="utf-8")
+        (out / "reel.js").write_text(make(said, {**brief, "style": name}, photos, logo), encoding="utf-8")
         notes.append(f"reel.js is a first draft with {len(photos)} photos. Photos: scripts/photos.py, cut out with scripts/cutout.py; then give every scene its own picture of what is meant")
         if wide:
             notes.append("The draft is laid out for a tall film. For 16:9 set the places in reel.js anew: the screen is 1920 x 1080")
@@ -225,10 +227,10 @@ def hand_over(p, analyses, say=lambda m: None):
 
 # --- the picture of the style --------------------------------------------------------------------------------------------------
 
-def picture(p, analyses, width):
-    """The style's picture with this film's own first words."""
+def picture(p, analyses, width, name=NAME, strips=None):
+    """The style's picture with this film's own first words, or, for style 30, on strips of (colour, ink)."""
     from .menu import fit
-    px = cv2.imread(str(paths.STYLES / f"{NAME}.jpg"))[..., ::-1].copy()
+    px = cv2.imread(str(paths.STYLES / f"{name}.jpg"))[..., ::-1].copy()
     h, w = px.shape[:2]
     words = [[q["w"], q["s"], q["e"]] for a in analyses for q in a["speech"]["words"]]
     head = [q.strip() for q in str(p.data["brief"].get("headline") or "").replace("|", "\n").split("\n") if q.strip()]
@@ -241,9 +243,14 @@ def picture(p, analyses, width):
         return fit(px, width)
     px = np.dstack([px, np.full((h, w), 255, np.uint8)])
     s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), px, w * 4)
-    for text, size, y, font, color in ((small, 78, 215, "tajawal:700", "#fbf4e8"), (big, 280, 455, "aref-ruqaa:700", "#fbf4e8")):
+    rows = [(small, 78, 215, "tajawal:700", "#fbf4e8", None), (big, 280, 455, "aref-ruqaa:700", "#fbf4e8", None)]
+    if strips:
+        a, b = strips
+        rows = [(small, 150, 260, "amiri:700", a, b), (big, 220, 1610 if small else 250, "aref-ruqaa:700", b, a)]
+    for text, size, y, font, color, strip in rows:
         if text:
             k = min(1.0, w * .84 / (len(text) * size * .42))
-            draw_text(s.getCanvas(), {"text": text, "font": font, "size": size * k, "x": w / 2, "y": y, "color": color, "anim_in": "none", "anim_out": "none"}, 1, 9)
+            box = {"box": {"color": strip, "pad": .25, "radius": 0}} if strip else {}
+            draw_text(s.getCanvas(), {"text": text, "font": font, "size": size * k, "x": w / 2, "y": y, "color": color, "anim_in": "none", "anim_out": "none", **box}, 1, 9)
     s.flushAndSubmit()
     return fit(px[..., :3], width)

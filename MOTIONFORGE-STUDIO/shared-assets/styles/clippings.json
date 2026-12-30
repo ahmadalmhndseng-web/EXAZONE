@@ -1,0 +1,8 @@
+{
+  "id": "clippings",
+  "directing": "clippings",
+  "label_ar": "قصاصات وثائقية",
+  "description": "The look of popular explainer and history reels: real photographs, old paintings and engravings cut out on bold colour with a turning sun behind them, snap zooms and cuts on the spoken word every half second, a camera shutter, falling prints, flashes, words on strips of colour. For a surprising fact, history, science, news, how a thing works, told by a voice. Made by the clippings tool of the skill, not by mfs edit: mfs clippings P hands the voice, the pictures and a first draft over",
+  "pace": {"max_pause": 0.3, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 0.7},
+  "music": {"mood": "bounce", "gain_db": -20, "duck_db": -6}
+}

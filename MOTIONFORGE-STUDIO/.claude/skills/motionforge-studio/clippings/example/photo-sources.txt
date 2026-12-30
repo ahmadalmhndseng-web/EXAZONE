@@ -1,0 +1,8 @@
+moon: Moon nearside LRO 5000.jpg | https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO_5000.jpg
+earth: The Earth seen from Apollo 17.jpg | https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
+buzz: Aldrin Apollo 11.jpg | https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11.jpg
+retro: Laser Ranging Retro-Reflector, Apollo (NASM2020-00365).jpg | https://commons.wikimedia.org/wiki/File:Laser_Ranging_Retro-Reflector%2C_Apollo_%28NASM2020-00365%29.jpg
+laser: Goddard Spaceflight Center Laser Ranging Facility.jpg | https://commons.wikimedia.org/wiki/File:Goddard_Spaceflight_Center_Laser_Ranging_Facility.jpg
+hand: Four studies of a right hand (SM 805z).png | https://commons.wikimedia.org/wiki/File:Four_studies_of_a_right_hand_%28SM_805z%29.png
+soil: Apollo 11 Lunar Laser Ranging Experiment.jpg | https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Laser_Ranging_Experiment.jpg
+NASA pictures are public domain, the Smithsonian one is CC0, the drawing of the hands is public domain. A maker's print was taken off the reflector here.

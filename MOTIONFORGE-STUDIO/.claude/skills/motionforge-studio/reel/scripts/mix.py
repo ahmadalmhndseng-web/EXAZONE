@@ -5,6 +5,8 @@
 Needs out/info.json (node render.mjs <reel> info). Music is optional: music.mp3 (or .wav, .m4a) in the reel folder.
 The soft sounds are made here, so nothing has to be downloaded. To use your own, put pop.wav, whoosh.wav, click.wav,
 tick.wav, key.wav or camera.wav in a folder called sounds/.
+music.json is optional too: {"start": 45.6, "keys": [[0,0],[13.2,0],[15.5,-14]]} starts 45.6 s into the track and changes its
+loudness in dB at those seconds of the reel. A film of style 30 brings its own sounds/ and more of them, louder in their place.
 A recording in one piece is voice/all.wav; then every line in words.js says when it starts (at).
 """
 import sys, os, re, glob, json, shutil, subprocess
@@ -29,6 +31,8 @@ def make(k, v):
     else: x = T(.16); n = band(rng.standard_normal(len(x)), 1500, 6000); y = n * np.exp(-x * 130) + .8 * n * np.exp(-np.clip(x - .075, 0, 1) * 130) * (x > .075)
     y = y / np.abs(y).max(); y[-200:] *= np.linspace(1, 0, 200); return np.stack([y, y], 1).astype('f4')
 LEVEL = dict(pop=-21, whoosh=-24, click=-18, tick=-23, key=-24, camera=-24); bank = {}
+LIVELY = os.path.exists(P('sounds/suck.wav'))  # style 30
+if LIVELY: LEVEL.update(thump=-9, camera=-13, snap=-16, swish=-22, deep=-20, suck=-22, toggle=-19)
 def sound(k, i):
     v = i % 3 if k == 'key' else 0
     if (k, v) not in bank:
@@ -45,15 +49,20 @@ for i, at in [('all', 0)] if I.get('whole') else enumerate(I['LINES']):
     v[:f_] *= np.linspace(0, 1, f_)[:, None]; v[-f_:] *= np.linspace(1, 0, f_)[:, None]; add(vo, v, at)
 env = np.sqrt(np.convolve((vo ** 2).mean(1), np.ones(7200) / 7200, 'same')); speaking = env > .03
 # ---- music, well under the voice and a little lower while somebody speaks
-mu = np.zeros((N, 2), 'f4'); m = glob.glob(P('music.*'))
+mu = np.zeros((N, 2), 'f4'); m = [f for f in glob.glob(P('music.*')) if f.rsplit('.', 1)[1].lower() in ('mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac')]
 if m:
-    x = load(m[0], END); x *= db(-31.5) / rms(x); x = x[:len(mu)]; mu[:len(x)] = x; duck = 1 - .42 * np.clip(env / .06, 0, 1); duck = np.convolve(duck, np.ones(9600) / 9600, 'same')
+    J = json.load(open(P('music.json'))) if os.path.exists(P('music.json')) else {}
+    x = load(m[0], END + J.get('start', 0))[round(J.get('start', 0) * R):]
+    if LIVELY: x = sosfilt(butter(2, 90, 'high', fs=R, output='sos'), x, axis=0).astype('f4')  # its thumps need the deep end for themselves
+    if J.get('keys'): x *= (10 ** (np.interp(np.arange(len(x)) / R, *zip(*J['keys'])) / 20))[:, None].astype('f4')
+    x *= db(-31.5) / rms(x); x = x[:len(mu)]; mu[:len(x)] = x; duck = 1 - .42 * np.clip(env / .06, 0, 1); duck = np.convolve(duck, np.ones(9600) / 9600, 'same')
     mu *= (duck * np.clip(t / .3, 0, 1) * np.clip((END - t) / 1.6, 0, 1))[:, None]
 fx = np.zeros((N, 2), 'f4'); n = 0
 for k, at, g, *pan in I['CUES']:
     if k not in LEVEL: sys.exit(f'Unknown sound "{k}". Use: {", ".join(LEVEL)}')
     if g <= 0 or at < 0 or at > END - .1: continue
     p = float(np.clip(pan[0] if pan else 0, -1, 1)); add(fx, sound(k, n) * db(LEVEL[k] + 20 * np.log10(g) + n % 4 * .4) * np.array([1 - max(p, 0), 1 + min(p, 0)], 'f4'), at); n += 1
+if LIVELY: fx *= np.convolve(1 - .3 * np.clip(env / .06, 0, 1), np.ones(4800) / 4800, 'same')[:, None]  # many sounds: they step back about 3 dB under speech
 wavfile.write(P('out/mix-raw.wav'), R, (vo + mu + fx).astype('f4'))
 if not speaking.any(): print(f'{n} sounds, no voice files found')
 else:
