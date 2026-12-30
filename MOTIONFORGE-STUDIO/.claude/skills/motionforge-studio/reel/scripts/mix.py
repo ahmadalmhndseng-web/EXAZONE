@@ -89,11 +89,12 @@ if m or J.get('parts'):
     mu *= (duck * np.clip(t / .3, 0, 1) * np.clip((END - t) / 1.6, 0, 1))[:, None]
 fx = np.zeros((N, 2), 'f4'); n = 0
 for k, at, g, *pan in I['CUES']:
+    if k.startswith('lib:'): continue  # a sound of the library, below: it moves with its scene
     if k not in LEVEL: sys.exit(f'Unknown sound "{k}". Use: {", ".join(LEVEL)}')
     if g <= 0 or at < 0 or at > END - .1: continue
     p = float(np.clip(pan[0] if pan else 0, -1, 1)); add(fx, sound(k, n) * db(LEVEL[k] + 20 * np.log10(g) + n % 4 * .4) * np.array([1 - max(p, 0), 1 + min(p, 0)], 'f4'), at); n += 1
 lib = np.zeros((N, 2), 'f4')
-for name, at, g, *pan in json.load(open(P('sounds.json'))) if os.path.exists(P('sounds.json')) else []:
+for name, at, g, *pan in [[q[0][4:], *q[1:]] for q in I['CUES'] if q[0].startswith('lib:')] + (json.load(open(P('sounds.json'))) if os.path.exists(P('sounds.json')) else []):
     x = load(find(name, 'templates/library/sfx/synth', 'screen/engine/sounds')); x /= np.abs(x).max(); a = at - peak(x) / R; p = float(np.clip(pan[0] if pan else 0, -1, 1))
     if a < 0: x = x[round(-a * R):]
     add(lib, x * db(g) * np.array([1 - max(p, 0), 1 + min(p, 0)], 'f4'), max(0, a)); n += 1

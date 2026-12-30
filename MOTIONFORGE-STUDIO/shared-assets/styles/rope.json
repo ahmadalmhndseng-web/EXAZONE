@@ -1,0 +1,8 @@
+{
+  "id": "rope",
+  "directing": "rope",
+  "label_ar": "الحبل",
+  "description": "A film from a voice alone on the brand's one colour, one large word at a time, held together by a rope: it is tied at the beginning, opened, drawn into a crown or another sign, ridden by a train, thrown across a giant no and tied again round the logo. Between them statues, old portraits and towers in black and white act out each line: a shrug among pointing hands, a tunnel of old pictures, a wall of screens that becomes one face, a portrait inside a portrait, a shadow that swallows a crowd, towers that stand up. Every scene comes in its own clean way. A recording with music of its own keeps it. Made by the rope tool of the skill, not by mfs edit: mfs rope P hands everything over",
+  "pace": {"max_pause": 0.3, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.5},
+  "music": {"mood": "trap", "gain_db": -20, "duck_db": -6}
+}

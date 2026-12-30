@@ -31,6 +31,7 @@
 | A change in style 32 (the documentary room) | `references/room.md`: the scenes are in `P/room/reel.js` |
 | A change in style 33 (the neon studio) | `references/neon.md`: the scenes are in `P/neon/reel.js` |
 | A change in style 34 (glass and neon) | `references/glass.md`: the scenes are in `P/glass/reel.js` |
+| A change in style 35 (the rope) | `references/rope.md`: the scenes are in `P/rope/reel.js` |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 
 Ids differ between styles, so look at `mfs layers P` first. All settings: `documentation/TIMELINE.md` in the studio folder.

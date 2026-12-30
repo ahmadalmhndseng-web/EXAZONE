@@ -29,6 +29,7 @@ cp -r "$skill/depth" "$tmp/motionforge-studio/depth"
 cp -r "$skill/room" "$tmp/motionforge-studio/room"
 cp -r "$skill/neon" "$tmp/motionforge-studio/neon"
 cp -r "$skill/glass" "$tmp/motionforge-studio/glass"
+cp -r "$skill/rope" "$tmp/motionforge-studio/rope"
 find "$tmp/motionforge-studio" -name __pycache__ -prune -exec rm -rf {} +
 (cd "$studio" && git archive --format=tar HEAD . ':(exclude).claude') | gzip -9 > "$tmp/motionforge-studio/assets/studio.tar.gz"
 rm -f "$out/motionforge-studio.skill"
