@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Pack this skill together with the committed studio code into one motionforge-studio.skill file.
 # The 177 MB of template files that are unchanged from their source stay out; templates/scripts/avl.py brings them the first time.
-# Usage: package.sh <output folder>
+# --full also makes motionforge-studio-full.zip, for a computer, with every template and all the music inside (about 200 MB).
+# Usage: package.sh <output folder> [--full]
 set -euo pipefail
 skill="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 studio="$(cd "$skill/../../.." && pwd -P)"
@@ -41,3 +42,10 @@ cp "$skill/install/"* "$tmp/"
 rm -f "$out/motionforge-studio-claude-antigravity.zip"
 (cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio-claude-antigravity.zip" motionforge-studio $(cd "$skill/install" && ls))
 echo "$out/motionforge-studio-claude-antigravity.zip"
+if [ "${2:-}" = --full ]; then
+  rsync -a --exclude __pycache__ --exclude SKILL.md "$skill/templates/" "$tmp/motionforge-studio/templates/" 2>/dev/null || {
+    (cd "$skill/templates" && tar -cf - --exclude=__pycache__ --exclude=./SKILL.md .) | tar -xf - -C "$tmp/motionforge-studio/templates"; }
+  rm -f "$out/motionforge-studio-full.zip"
+  (cd "$tmp" && python3 -m zipfile -c "$out/motionforge-studio-full.zip" motionforge-studio $(cd "$skill/install" && ls))
+  echo "$out/motionforge-studio-full.zip"
+fi

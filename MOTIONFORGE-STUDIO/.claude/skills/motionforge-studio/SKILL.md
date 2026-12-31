@@ -27,6 +27,7 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
 * **They want the glass look** ("زجاج ونيون", a speaker in their own shop with a light word behind the head, panes of glass, a list under glass): style 34, `references/glass.md`.
 * **They want the rope** ("ستايل الحبل", a poem or a proud statement by voice alone, acted out by a rope, statues and old portraits on one colour): style 35, `references/rope.md`.
 * **They want two worlds** ("ستايل عالمين", a before and an after by voice alone: a paper world that breaks, a word that tears open, and the brand's own shining world behind it): style 36, `references/door.md`.
+* **They ask how to use this, how to ask for a style, or what it can do** ("شلون اطلب ستايل", "شلون استخدم السكل", "شنو تكدر تسوي"): `references/how-to-ask-ar.md`, a ready sentence for each of the 36 styles. Send the part that fits, not all of it.
 * **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
@@ -159,6 +160,8 @@ When the person sends a video as an example to follow ("مرجع", "حلله", "
 
 ## Keep in mind
 
+* Colours are the brand's own two or three. A colour from a reference or a style that is not theirs is exchanged for one of them.
+* When they ask for "the same as the reference", lay both side by side, moment by moment, before sending: moves, transitions, type and sound.
 * The person's files are copied and checksummed; never write to `sources/` or to the originals.
 * The project folder is not committed to git, and the machine may be temporary. Send finished files and the `.mfs` file to the person.
 * Do not alter a real person's face or body, and do not reuse a reference video's footage or music: follow its rhythm and moves instead.
