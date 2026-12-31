@@ -1,0 +1,16 @@
+{
+  "colors": {"main": "#0e9f6e"},
+  "paper": [
+    {"thing": "shop", "does": "shrinks", "on": "فارغ", "rows": ["محلك فارغ"]},
+    {"thing": "camera", "does": "crossed", "on": "مو", "rows": ["المشكلة", "مو بالبضاعة"]}
+  ],
+  "above": ["كلشي"],
+  "door": "يتغير",
+  "world": [
+    {"thing": "phone", "rows": ["صور وفيديو"]},
+    {"thing": "shop", "rows": ["والزبائن", "عندك"]}
+  ],
+  "around": ["camera", "star", "chat"],
+  "mark": {"thing": "shop", "rows": ["راسلنا اليوم"]},
+  "music": {"file": "future-house-pulse", "drop": 15.83}
+}

@@ -148,9 +148,9 @@ def draft(said, brief, photos, logo=None):
     return "\n".join([*out, "start(END);", ""])
 
 
-def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft, before=None):
+def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft, before=None, plan_file="reel.js"):
     """Write the speech, the pictures and, if there is none yet, a draft into <project>/reel. Returns (folder, notes).
-    name, folder and make are given by styles 30 to 35, which are handed over in the same way; before(timeline, folder) runs ahead of the draft and returns notes."""
+    name, folder and make are given by styles 30 to 36, which are handed over in the same way; before(timeline, folder) runs ahead of the draft and returns notes; plan_file is what the draft is called."""
     from mfs_audio import mix, synth
     from mfs_timeline import timeline as T
 
@@ -215,13 +215,13 @@ def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=dr
     if not (out / "settings.js").exists():
         (out / "settings.js").write_text("window.SIZE={W:1920,H:1080};\n" if wide else "window.SIZE={W:1080,H:1920};\n", encoding="utf-8")
     photos = sorted({f.stem for f in (out / "photos").iterdir() if f.suffix.lower() in PICTURES and not f.name.startswith("_")})
-    if not (out / "reel.js").exists():
-        (out / "reel.js").write_text(make(said, {**brief, "style": name}, photos, logo), encoding="utf-8")
-        notes.append(f"reel.js is a first draft with {len(photos)} photos. Photos: scripts/photos.py, cut out with scripts/cutout.py; then give every scene its own picture of what is meant")
+    if not (out / plan_file).exists():
+        (out / plan_file).write_text(make(said, {**brief, "style": name}, photos, logo), encoding="utf-8")
+        notes.append(f"{plan_file} is a first draft with {len(photos)} photos. Photos: scripts/photos.py, cut out with scripts/cutout.py; then give every scene its own picture of what is meant")
         if wide:
             notes.append("The draft is laid out for a tall film. For 16:9 set the places in reel.js anew: the screen is 1920 x 1080")
     elif old and old != new:
-        notes.append("The words changed since reel.js was written. Go through its scenes: line numbers and words may be others now")
+        notes.append(f"The words changed since {plan_file} was written. Go through its scenes: line numbers and words may be others now")
     jsonio.save(out / "said.json", {"lines": said, "seconds": round(end, 3)})
     return out, notes
 

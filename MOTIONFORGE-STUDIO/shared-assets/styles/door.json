@@ -1,0 +1,8 @@
+{
+  "id": "door",
+  "directing": "door",
+  "label_ar": "عالمين",
+  "description": "A film from a voice alone in two worlds. The first is cut out of grey paper and moved by hand, twelve pictures a second: there the trouble is told, and each thing suffers what is said of it: a telephone falls over and its pulse goes flat, a camera is crossed out with paper strips, a film is cut, a shop shrinks. Then the letters of one word tear out of the paper, the light of another world falls through them, and the camera flies through the word: the same things stand there solid, shining and in the brand's colour, the pulse beats again, and the thing in the middle turns round and is the logo. The music is muffled in the first world and opens with the word. Drawn by Blender with the tool of the skill, not by mfs edit: mfs door P hands everything over",
+  "pace": {"max_pause": 0.3, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.0},
+  "music": {"mood": "trap", "gain_db": -20, "duck_db": -6}
+}

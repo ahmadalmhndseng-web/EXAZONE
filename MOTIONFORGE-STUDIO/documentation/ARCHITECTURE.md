@@ -115,6 +115,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   puts the same lit pixels back over what stands behind the person, so no edge is drawn. The wall and the glass things were modelled for the studio in Blender, in grey, and are coloured in the engine.
 * Style 34 is drawn the same way by the skill's `glass/`; `mfs glass` uses the speaker, mask and grid of style 32. A light word is stretched with joining lines until its letters stand clear of the person on both sides for as long as it is up;
   only the line lies behind the head. The renderer also reports a piece that comes where no word begins.
+* Style 36 is drawn by the skill's `door/` in Blender: `film.json` is the plan, `film.py` gives every row the second at which it is said, has each world drawn apart (kept by a hash of what it depends on), and lays the other world behind
+  the hole that the door word leaves in the transparent paper picture, with its light on the paper. `mix.py` muffles a music part with `"low": Hz`.
 * Style 35 is drawn by the skill's `rope/`; `mfs rope` picks a scene for each line by the words in it. The rope is stamped strand by strand along any line, so it can be drawn into a sign. Sounds that belong to a scene are cues named `lib:<sound>`:
   `mix.py` takes them from the library at the second the scene gives.
 * The shadow a person casts on type behind them is not part of the exported layers.

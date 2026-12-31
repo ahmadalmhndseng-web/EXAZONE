@@ -8,7 +8,7 @@ tick.wav, key.wav or camera.wav in a folder called sounds/.
 music.json is optional too: {"start": 45.6, "keys": [[0,0],[13.2,0],[15.5,-14]]} starts 45.6 s into the track and changes its
 loudness in dB at those seconds of the reel. Or it puts the music together from pieces, the library's own included:
 {"parts": [{"file": "dark-trailer-strings", "from": 8.2, "at": 0, "to": 15.9}, …], "duck": 0.62, "level": -27, "keys": […]}
-duck is how far it steps back under speech (0.42), level its loudness (-31.5).
+"low": 520 in a part muffles it, as behind a wall. duck is how far it steps back under speech (0.42), level its loudness (-31.5).
 sounds.json adds library sounds by name: [["stone-hit", 4.46, -12], …] = name, second at which its LOUDEST moment falls, dB, side.
 sounds/swish-2.wav, swish-3.wav … take turns with swish.wav, so that no sound is heard twice in a row. A film of style 30 brings its own sounds/ and more of them, louder in their place.
 A recording in one piece is voice/all.wav; then every line in words.js says when it starts (at).
@@ -80,7 +80,9 @@ if m or J.get('parts'):
     if J.get('parts'):
         x = np.zeros((N, 2), 'f4'); m = m or ['parts']
         for q in J['parts']:
-            y = load(find(q['file'], 'templates/library/music'))[round(q.get('from', 0) * R):][:round((q.get('to', END) - q['at']) * R) + 960] * db(q.get('db', 0)); e = min(960, len(y))
+            y = load(find(q['file'], 'templates/library/music'))[round(q.get('from', 0) * R):][:round((q.get('to', END) - q['at']) * R) + 960] * db(q.get('db', 0))
+            if q.get('low'): k = rms(y); y = sosfilt(butter(4, q['low'], 'low', fs=R, output='sos'), y, axis=0).astype('f4'); y *= k / rms(y)  # heard through a wall, as loud as before
+            e = min(960, len(y))
             y[:e] *= np.linspace(0, 1, e)[:, None]; y[len(y) - e:] *= np.linspace(1, 0, e)[:, None]; add(x, y, q['at'])
     else: x = load(m[0], END + J.get('start', 0))[round(J.get('start', 0) * R):]
     if LIVELY: x = sosfilt(butter(2, 90, 'high', fs=R, output='sos'), x, axis=0).astype('f4')  # its thumps need the deep end for themselves
