@@ -67,6 +67,12 @@ def test_a_sound_track_that_begins_late_in_the_file_is_found(tmp_path):
     assert i["level"] == "fail" and "late" in i["message"]
 
 
+def test_a_voice_that_repeats_itself_is_not_called_late(tmp_path):
+    t = np.arange(SECONDS * film.SR) / film.SR
+    v = 0.5 * np.sin(2 * np.pi * 600 * t) * (t % 0.46 < 0.25) * np.linspace(0.6, 1, len(t))    # louder and louder: the next beat fits best
+    assert not bad(film.voice(write(tmp_path / "a.mp4", shots(), v + 0.02 * np.sin(t * 3)), v), "voice in time")
+
+
 def test_a_voice_that_drifts_away_in_the_second_half_is_found(tmp_path):
     v = speech()
     x = v.copy()

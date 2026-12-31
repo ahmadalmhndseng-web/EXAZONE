@@ -126,8 +126,13 @@ def voice(path, spoken):
         m = np.pad(mix[lo:a + len(c) + reach], (0, max(0, a + len(c) + reach - n)))
         N = 1 << int(np.ceil(np.log2(len(m) + len(c))))
         r = np.fft.irfft(np.fft.rfft(m, N) * np.conj(np.fft.rfft(c, N)), N)[:len(m) - len(c) + 1]
-        k = int(np.abs(r).argmax())
-        sure = abs(r[k]) / (np.linalg.norm(c) * np.linalg.norm(m[k:k + len(c)]) + 1e-9)
+        fit = lambda k: abs(r[k]) / (np.linalg.norm(c) * np.linalg.norm(m[k:k + len(c)]) + 1e-9)
+        k, home = int(np.abs(r).argmax()), a - lo
+        near = max(0, home - int(OFF * SR))
+        here = near + int(np.abs(r[near:home + int(OFF * SR) + 1]).argmax())
+        if fit(here) > 0.85 * fit(k):   # a beat or a tone repeats itself: it fits a little later nearly as well as where it is
+            k = here
+        sure = fit(k)
         offs.append((a / SR, (lo + k - a) / SR, sure))
     known = [o for o in offs if o[2] > 0.35]
     if not known:
