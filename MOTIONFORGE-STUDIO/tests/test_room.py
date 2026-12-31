@@ -155,3 +155,11 @@ def test_a_rented_town_leaves_no_lake_in_the_land(tmp_path):
     im, _ = still(f, 3)
     sea = (im[..., 2] > im[..., 0] * 1.6) & (im[..., 1] > im[..., 0] * 1.5)
     assert sea[700:1050, 300:800].mean() < .01
+
+
+def test_a_gold_number_has_the_same_type_as_the_words():
+    """The Arabic face and the Latin face must be declared for the same single weight, or the browser takes a serif for 2026."""
+    html = (TOOL / "engine" / "index.html").read_text(encoding="utf-8")
+    for weight in (700, 800):
+        assert html.count(f"font-weight:{weight};") == 2
+    assert "200 1000" not in html

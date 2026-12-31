@@ -8,7 +8,7 @@ The picture is 1080 x 1920; x and y are places on it, CX and CY its middle for t
 |---|---|
 | `stage({cam:[[t,x,y,zoom,turn],…]})` | The room. With footage it is the speaker, otherwise a library with a lamp. `pic:'name'`: a picture of `img/` instead, 1440 x 2560 or larger. `mood` 0 to 1 (.85): how dark the edges are. `lamp:[x,y]`: where the light stands. The camera eases by itself (a sixth value `'o'` brakes, `'i'` starts slowly, `'l'` even) and never shows the edge of the picture |
 | `opening(t,{lamp,zoom})` | Black and white, close and soft; back in .95 s; the lamp and the colours at `lamp` (t + .4). Words of the first line wait for it |
-| `thing(name,{on,x,y,w,…})` | A picture of `img/` lights up at `on`; y is its foot. `behind:1` stands behind the speaker, `red:1`, `turn`, `ring:0` without the ring, `off` when it leaves, `leave:'up'` or `'lens'` |
+| `thing(name,{on,x,y,w,…})` | A picture of `img/` lights up at `on`; y is its foot. `behind:1` stands behind the speaker, `red:1`, `turn`, `ring:0` without the ring, `off` when it leaves, `leave:'up'` or `'lens'`. `calm:1` for a large bright thing, a sheet of paper: it comes up without the three flickers, which would be too much flashing |
 | `alarm(t)` | The whole room is red for a second |
 | `dim(a,b,k)` | The room steps into the dark between two seconds, for the last sentence; .8 s before its first word |
 
@@ -26,7 +26,7 @@ The picture is 1080 x 1920; x and y are places on it, CX and CY its middle for t
 | `.mark(place,t,{side,size,text,red,plain,off})` | A name. `side`: left, right, up, down. `plain:1` without the point |
 | `.route([places],t0,t1,{bow,col})` | A line of light through them |
 | `.danger(place,t)` | A red ring from there puts out the lights, and the lines turn red |
-| `.thing(name,{on,x,y,w,turn,red})` | A picture lies there; x and y are its middle |
+| `.thing(name,{on,x,y,w,turn,red})` | A picture lies there; x and y are its middle. `calm:1` as above; `flat:1` for many small things that move (ships, cars): only the picture, quickly drawn, change its x, y and turn yourself in `seek` |
 
 ## Words
 
