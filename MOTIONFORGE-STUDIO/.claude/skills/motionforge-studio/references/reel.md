@@ -15,7 +15,7 @@ The tool is in `reel/` of this skill: `reel/GUIDE.md` (read it before writing a 
    ```
    It writes `P/reel`: the voice in lines with the second of every word, the pictures, music, and a first `reel.js` with a scene for every line. It prints the commands that follow, ready to use.
 3. Photos and cut-outs, then **write the scenes yourself**: the first draft is only a layout. Steps 2 to 6 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 30` (4K, 30 pictures a second like the preview; without the 30 it draws 60 and takes twice as long) and `mix.py … final`.
 
 ## In the brief

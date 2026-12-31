@@ -350,7 +350,22 @@ def file(project, tl, path, final=False, width=None):
     return out
 
 
-def run(project, tl, path, final=False, width=None):
-    items = [*sources(project), *file(project, tl, path, final, width), *layout(project, tl)]
+def loose(project, path):
+    """Loudness and stillness of a film that has no timeline here."""
+    from mfs_audio.mix import measure
+    cfg, out = project.config["audio"], []
+    if calm := still(path):
+        out.append(item("still picture", "warn", "hardly anything moves " + ", ".join(f"from {a:.1f}s to {b:.1f}s" for a, b in calm) + ": people scroll on. Give this part a movement, a picture or a cut"))
+    else:
+        out.append(item("still picture", "pass", "something moves all the time"))
+    if not probe(path)["has_audio"]:
+        return [*out, item("loudness", "fail", "the film has no sound track")]
+    m = measure(path)
+    ok = abs(m["lufs"] - cfg["target_lufs"]) <= 1.0 and m["peak_db"] <= cfg["true_peak_db"] + 0.5
+    return [*out, item("loudness", "pass" if ok else "warn", f"{m['lufs']:.1f} LUFS (target {cfg['target_lufs']:g}), peak {m['peak_db']:.1f} dBTP")]
+
+
+def run(project, tl, path, final=False, width=None, seen=()):
+    items = [*sources(project), *file(project, tl, path, final, width), *layout(project, tl), *seen]
     order = {"fail": 0, "warn": 1, "pass": 2}
     return {"ok": not any(i["level"] == "fail" for i in items), "timeline_hash": T.content_hash(tl), "items": sorted(items, key=lambda i: order[i["level"]])}

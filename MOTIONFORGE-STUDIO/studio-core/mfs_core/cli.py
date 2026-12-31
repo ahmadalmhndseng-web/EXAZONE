@@ -26,7 +26,7 @@ def _numbers(text):
 def _show(report):
     mark = {"pass": "ok  ", "warn": "WARN", "fail": "FAIL"}
     for i in report["items"]:
-        print(f"  {mark[i['level']]} {i['check']}: {i['message']}")
+        print(f"  {mark[i['level']]} {i['check']}: " + (f"{i['t']:.2f}s  " if "t" in i else "") + i["message"])
 
 
 def _brief(p, a):
@@ -72,6 +72,9 @@ def main(argv=None):
     for n, h in (("analyze", "Study the footage again"), ("status", "Show where the project stands"), ("layers", "List the layers, front to back"),
                  ("preview", "Render a preview, check it and open a review round"), ("undo", "Undo the last timeline change")):
         cmd(n, h).add_argument("project")
+    c = cmd("check", "Look at the finished film once more before it is sent: voice and words in time, spelling, transitions, numbers nobody gave, music over the voice")
+    c.add_argument("project")
+    c.add_argument("--video", help="another MP4 than the newest preview")
     c = cmd("menu", "Show every style on this footage in one numbered picture, before any editing")
     c.add_argument("project")
     c.add_argument("--only", help="some styles, by number or name: 1,4,viral")
@@ -306,6 +309,14 @@ def _run(a):
         _brief(p, a)
         _, notes = P.edit(p, say)
         print("\n".join(notes))
+    elif a.cmd == "check":
+        rep, sheet = P.check(p, a.video, say)
+        _show(rep)
+        n = sum(i["level"] != "pass" for i in rep["items"])
+        print(f"Checked {rep['film']}: " + (f"{n} to repair or to explain before it is sent." if n else "nothing found. Now watch it yourself."))
+        if sheet:
+            print(f"Look at the moments: {sheet}")
+        return 0 if rep["ok"] else 1
     elif a.cmd == "preview":
         d, rep = P.preview(p, say)
         _show(rep)

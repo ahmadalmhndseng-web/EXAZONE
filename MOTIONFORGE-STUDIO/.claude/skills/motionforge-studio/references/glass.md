@@ -14,7 +14,7 @@ The tool is in `glass/` of this skill: `glass/GUIDE.md` (read it before writing 
    ```
    It writes `P/glass`: the speech cut together with the pictures, the speaker as filmed with the mask, music and sounds out of the library, and a first `reel.js`, and prints the commands that follow.
 3. **Direct it yourself**: steps 2 to 4 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 30` (4K) and `mix.py … final`.
 
 ## In the brief

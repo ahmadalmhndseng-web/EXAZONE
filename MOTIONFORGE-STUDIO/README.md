@@ -25,6 +25,7 @@ mfs tidy projects/client1 --load plan.txt     # and use it
 mfs menu projects/client1        # every style on this footage in one numbered picture; choose with --style 3
 mfs edit projects/client1        # analyses the footage and builds the timeline
 mfs preview projects/client1     # renders, checks, opens a review round
+mfs check projects/client1       # any style, any MP4: voice, words, spelling, transitions, numbers, before it is sent
 
 mfs layers projects/client1                                   # what is in the video, front to back
 mfs set projects/client1 hero-1 text "كلمات جديدة"             # change anything

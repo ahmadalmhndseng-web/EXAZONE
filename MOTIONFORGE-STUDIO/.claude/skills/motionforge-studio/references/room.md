@@ -14,7 +14,7 @@ The tool is in `room/` of this skill: `room/GUIDE.md` (read it before writing a 
    ```
    It writes `P/room`: the speech, the speaker as filmed with the mask, the pictures, music, and a first `reel.js`, and prints the commands that follow. The colour is that of the country on the map; gold and red stay.
 3. **Direct it yourself**: steps 3 to 6 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 30` (4K) and `mix.py … final`.
 
 ## In the brief

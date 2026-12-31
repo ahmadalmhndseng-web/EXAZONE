@@ -3,7 +3,7 @@ from mfs_footage.analyze import analyze as analyze_source
 from mfs_footage.analyze import working_copy
 from mfs_project import bundle
 from mfs_project.project import Project
-from mfs_qc import checks
+from mfs_qc import checks, film
 from mfs_render import render as R
 from mfs_review import review
 from mfs_timeline import timeline as T
@@ -152,13 +152,76 @@ def change(p, fn, note):
     return False
 
 
+DRAWN = ("reel", "clippings", "depth", "room", "neon", "glass", "rope")  # styles 29 to 35 draw their film in a folder of the project
+
+
+def _known(p):
+    """What the person gave in writing, for numbers and names that are shown and not said."""
+    import json
+    return json.dumps(p.data.get("brief") or {}, ensure_ascii=False)
+
+
+def _seen(p, tl, video, say):
+    """The finished film against its timeline: words, voice, transitions, music."""
+    from mfs_audio.mix import SR, voice_stem
+    from scipy.signal import resample_poly
+    from .media import read_audio
+    ans = _analyses(p, say) if p.data["sources"] else []
+    music = tl["audio"].get("music") or {}
+    own = music.get("asset") == "voice"     # a song or a poem that is the film's own sound
+    v = voice_stem(tl, lambda s: read_audio(p.path("work", f"{s}.wav"), SR), round(T.seconds(tl) * SR)).mean(1) if tl["segments"] else None
+    quran = tl["style"] == "journey" and "quran" in str((p.data["brief"] or {})).lower()
+    return film.check(video, film.of_timeline(tl), film.said_in(tl, ans), None if v is None or not v.any() else resample_poly(v, 1, SR // film.SR), _known(p),
+                      [x["t"] for x in tl["audio"].get("sfx") or []], None if own or quran else "own" if music else "none", bool(music) and not music.get("asset"))
+
+
+def check(p, video=None, say=quiet):
+    """Look at the finished film once more, before it is sent. Works for every style, and for any MP4 with `video`."""
+    from pathlib import Path
+    folders = [p.path(f) for f in DRAWN if p.path(f, "out", "info.json").exists()]
+    films = [f for f in [p.path("renders", "preview.mp4"), *(d / "out" / f"{n}.mp4" for d in folders for n in ("preview", "final"))] if f.exists()]
+    if video is None and not films:
+        raise StudioError("There is no film yet: render a preview first")
+    path = Path(video) if video else max(films, key=lambda f: f.stat().st_mtime)
+    if not path.exists():
+        raise StudioError(f"There is no file {path}")
+    say(f"looking at {path}")
+    home = next((d for d in folders if d.resolve() in path.resolve().parents), None)
+    items = checks.sources(p)
+    if home:
+        f = film.of_folder(home)
+        if not f.pop("drawn"):
+            items.append(film.item("words in time", "warn", "the words of this film are not noted: run render.mjs <folder> info once more, then check again"))
+        if (home / "reel.js").stat().st_mtime > path.stat().st_mtime + 1:
+            items.append(film.item("newest version", "warn", "reel.js was changed after this film was drawn: draw it again"))
+        items += film.check(path, known=_known(p), **{**f, "music": "own" if f["music"] else "none"})
+    elif T.Document(p).path.exists() and path.parent == p.path("renders"):
+        if path.name == "preview.mp4":
+            items += [*checks.file(p, T.Document(p).load(), path), *checks.layout(p, T.Document(p).load())]
+        items += _seen(p, T.Document(p).load(), path, say)
+        if T.Document(p).path.stat().st_mtime > path.stat().st_mtime + 1:
+            items.append(film.item("newest version", "warn", "the edit was changed after this film was drawn: render it again"))
+    else:
+        items += film.check(path)
+    if not any(i["check"] == "loudness" for i in items):
+        items += checks.loose(p, path)
+    order = {"fail": 0, "warn": 1, "pass": 2}
+    items.sort(key=lambda i: (order[i["level"]], i.get("t", 0)))
+    out = p.path("review", "check")
+    out.mkdir(parents=True, exist_ok=True)
+    report = {"ok": not any(i["level"] == "fail" for i in items), "film": str(path), "items": items}
+    jsonio.save(out / "check.json", report)
+    (out / "moments.jpg").unlink(missing_ok=True)
+    return report, film.sheet(path, items, out / "moments.jpg")
+
+
 def preview(p, say=quiet):
     """Render, check and open a review round."""
     tl = T.Document(p).load()
     out = p.path("renders", "preview.mp4")
     R.render(p, tl, out, say=say)
     say("checking")
-    report = checks.run(p, tl, out)
+    report = checks.run(p, tl, out, seen=_seen(p, tl, out, say))
     sheet = p.path("renders", "frames.jpg")
     R.contact_sheet(p, tl, sheet)
     return review.open_round(p, tl, out, sheet, report), report

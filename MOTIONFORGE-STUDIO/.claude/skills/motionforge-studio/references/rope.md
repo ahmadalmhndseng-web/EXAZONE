@@ -14,7 +14,7 @@ The tool is in `rope/` of this skill: `rope/GUIDE.md` (read it before writing a 
    ```
    It writes `P/rope`: the speech with the second of every word, the pictures, and a first `reel.js` whose scenes are chosen by what each line speaks of; it prints the commands that follow.
 3. **Direct it yourself**: steps 2 to 4 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 60` (4K, 60 pictures a second) and `mix.py … final`.
 
 ## In the brief

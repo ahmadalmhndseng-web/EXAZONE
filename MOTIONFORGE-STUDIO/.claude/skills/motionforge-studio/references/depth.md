@@ -14,7 +14,7 @@ The tool is in `depth/` of this skill: `depth/GUIDE.md` (read it before writing 
    ```
    It writes `P/depth`: the voice in lines with the second of every word, the pictures, music, and a first `reel.js`. It prints the commands that follow. The first colour is on name plates and the last light, the second is the marker. Without colours: red and yellow.
 3. Pictures, then **build the worlds yourself**: in the draft each has only one thing in it. Steps 3 to 6 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 30` (4K) and `mix.py … final`.
 
 ## In the brief

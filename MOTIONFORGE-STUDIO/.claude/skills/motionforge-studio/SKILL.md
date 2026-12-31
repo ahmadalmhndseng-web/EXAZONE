@@ -107,6 +107,8 @@ Prices, phone numbers, offers and addresses come from the footage or the person.
 
 ## 5. Check it yourself, then send it
 
+First `$MFS check P`, for every film of every style, preview and final: it finds a voice or words out of time, slips of spelling, numbers nobody gave, unclean transitions and music over the voice, and lays those moments out in one picture. Open the picture, repair, draw again, check again. What each line means: `references/check.md`. Nothing goes out with a `FAIL`.
+
 Look at `review/round-NN/frames.jpg` and at close-ups of every moment where type sits behind the person (in styles 13 to 25 and 27: of every scene). Check:
 
 * the type and the speaker are two separate layers: clean hair and shoulder edges, no letter showing through the body;

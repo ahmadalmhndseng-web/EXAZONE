@@ -37,7 +37,7 @@ Directory names have hyphens, so each engine directory holds one importable pack
 | `layer-timeline/` | `mfs_timeline` | The editable document: schema, validation, edits, undo, interchange export |
 | `render-engine/` | `mfs_render` | Preview, final and per-layer rendering |
 | `review-engine/` | `mfs_review` | Review page, change requests, approvals |
-| `quality-control/` | `mfs_qc` | Automatic checks on timeline and rendered file |
+| `quality-control/` | `mfs_qc` | Automatic checks on timeline and rendered file; `film.py` looks at the finished MP4 of any style (`mfs check`) |
 
 Dependency direction: utilities in `mfs_core` <- engines <- `mfs_core.director` / `pipeline` / `cli`.
 Engines never import the pipeline.

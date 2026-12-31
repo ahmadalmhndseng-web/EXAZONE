@@ -14,7 +14,7 @@ The tool is in `clippings/` of this skill: `clippings/GUIDE.md` (read it before 
    ```
    It writes `P/clippings`: the voice in lines with the second of every word, the pictures, music, and a first `reel.js`. It prints the commands that follow, ready to use. Without colours: orange, blue, navy and cream.
 3. Pictures and cut-outs, then **write the scenes yourself**: in the first draft things only stand there. Steps 3 to 6 of the guide.
-4. `render.mjs … preview`, `mix.py`, `check.py`, look at frames of the MP4, show it, and wait.
+4. `render.mjs … preview`, `mix.py`, `check.py`, then `$MFS check P` and its picture (`references/check.md`), look at frames of the MP4, show it, and wait.
 5. After their yes in their own words: `render.mjs … final 2 30` (4K, 30 pictures a second like the preview; without the 30 it draws 60 and takes twice as long) and `mix.py … final`.
 
 ## In the brief

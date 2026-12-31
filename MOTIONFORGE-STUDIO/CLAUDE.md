@@ -8,6 +8,7 @@
 * With new footage, run `mfs menu` and let the person choose a style before `mfs edit`.
 * Before any new film, with or without footage: search words for reference videos and two choices (they upload a reference, or it is made without one), then wait.
 * Every film that needs sound gets its music and effects from the library (`templates/library`), from the first preview on. Never under the Quran, nor over a client's own song.
+* Before any film is shown, `mfs check` on it, and open the picture it makes. A `FAIL` is not sent.
 * After `mfs preview`, look at `review/round-NN/frames.jpg` yourself, read the captions for recognition errors, then show
   the person the preview and wait.
 * Never write to `sources/` or to the person's original files.
