@@ -119,7 +119,7 @@ if N==2: # an alarm clock that rings
         for k in range(3):
             a=s*rad(50+k*13)-rad(9);v=Vector((sin(a),0,cos(a)));c=Vector((-.1,0,1.38));tube([c+v*1.88,c+v*1.98,c+v*2.1,c+v*(2.26 if k==1 else 2.18)],.04,P)
 if N==3: # reading the client's mind: a crystal ball
-    c=(0,0,1.72);o=sph(1.2,c,GL);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.045;text('؟',1.75,(0,.1,1.72),mat('#ffffff',.3,0,0,.9),f='alm',ex=.1,bev=.04)
+    c=(0,0,1.72);o=sph(1.2,c,GL);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.02;em=mat('#ffffff',.3,0,.3,.35);qg=group((0,.05,1.76));into(qg,lambda:(tube([(a*cos(x),0,.3+a*sin(x)) for a,x in[(.42,rad(-10+i*12)) for i in range(19)]]+[(-.2,0,-.02),(-.02,0,-.18),(0,0,-.42)],.125,em),sph(.155,(0,0,-.74),em)))
     cyl(.98,.3,(0,0,.16),P,bev=.08,r2=.82);cyl(.66,.26,(0,0,.42),CH,bev=.05);tor(.7,.09,(0,0,.58),P);tor(.9,.05,(0,0,.3),CH)
     sparks(c,16,1.0,mat('#c9a8ff',.5,0,0,4),.01);point((0,.35,1.2),45,'#9a5cff',.4)
     for i in range(9):
