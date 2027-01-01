@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:Alm;font-weight:800;src:url(/fonts/almarai/arabic-800.woff2);unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:Alm;font-weight:800;src:url(/fonts/almarai/latin-800.woff2);unicode-range:U+0-2FF}
+@font-face{font-family:Mont;font-weight:900;src:url(/fonts/montserrat/latin-900.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(/own/playpen-sans-arabic-arabic-700-normal.woff2);unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:Hand;font-weight:700;src:url(/own/playpen-sans-arabic-latin-700-normal.woff2);unicode-range:U+0-2FF}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Alm;font-weight:800;color:var(--ink);background:#000}
+img,svg.full{position:absolute;inset:0;width:1080px;height:1350px}
+.bloom{mix-blend-mode:screen;filter:brightness(.72) contrast(2.3) blur(20px);opacity:.32}
+#head{position:absolute;right:64px;top:54px;text-align:right}
+#who{font-size:44px;color:var(--who);margin-bottom:14px}
+#a{font-size:136px;line-height:1.22}
+#b{display:inline-block;position:relative;transform:rotate(-3deg);transform-origin:100% 50%;background:var(--rib);color:var(--ribink);font-size:124px;line-height:1;padding:12px 36px 42px;box-shadow:0 18px 36px #12003a44;white-space:nowrap}
+#b:before{content:"";position:absolute;inset:0;border:3px solid var(--line);transform:translate(-14px,16px) rotate(-.8deg)}
+#logo{position:absolute;left:44px;top:40px;width:92px;text-align:center;color:var(--ink);font:900 17px Mont;direction:ltr;white-space:nowrap}
+#logo svg{width:66px;display:block;margin:0 auto 6px}
+#say{position:absolute;left:0;right:0;text-align:center;color:var(--pink)}
+#say b{font-size:38px;color:var(--pwho);display:block;line-height:1.35}
+#say p{font:700 44px/1.6 Hand;font-feature-settings:'liga' 0,'dlig' 0,'calt' 0}
+#say .btn{display:inline-block;margin-top:14px;background:#7b3aec;color:#fff;border-radius:50px;font-size:50px;line-height:1;padding:14px 50px 28px}
+</style><body>
+<img id="r"><img id="r2" class="bloom"><svg class="full" id="paper" viewBox="0 0 1080 1350"></svg>
+<div id="logo"><svg viewBox="310 50 462 444" fill="currentColor"><path d="M485 54h110q11 0 15 10l158 410q6 16-12 16H645q-11 0-15-11L540 228 450 479q-4 11-15 11H326q-18 0-12-16L470 64q4-10 15-10zM506 358q0-14 12-7l60 36q10 7 0 15l-60 36q-12 7-12-7z"/></svg>Ahmed edit</div>
+<div id="head"><div id="who"></div><div id="a"></div><div id="b"></div></div><div id="say"></div>
+<script>
+const N=+new URLSearchParams(location.search).get('n');
+const S=[,['واقع المونتير ويا الزبائن','تعديل','بسيط','','5 جمل يسمعها كل مونتير،<br>ويا كل وحدة حلها'],['الزبون:','أريده','اليوم','المونتير:','دزّ المواد قبل الموعد<br>والشغل يطلع أنظف'],['الزبون:','سوّيه','يخبّل','المونتير:','ما أقرأ أفكار! دزّ فيديو يعجبك<br>حتى أفهم ذوقك'],['الزبون:','كبّر','اللوغو','المونتير:','خلّي الناس تشوف المنتج<br>واللوغو يوقّع بالأخير'],['الزبون:','رجّعه','مثل قبل','المونتير:','اجمع ملاحظاتك كلها<br>برسالة وحدة'],['الزبون:','هاي','آخر نسخة','المونتير:','نتفق على الفكرة أول<br>وتقلّ التعديلات'],['ارتاح إنت','دزلي فيديوك','والباقي عليّ','','للشركات والمحلات وصناع المحتوى']][N];
+const dark=N%2==1,v=dark?{ink:'#fff',who:'#c3a6ff',rib:'#7b3aec',ribink:'#fff',line:'#ffffffaa',pink:'#2a1459',pwho:'#7b3aec'}:{ink:'#1c0a42',who:'#7b3aec',rib:'#7b3aec',ribink:'#fff',line:'#1c0a42',pink:'#fff',pwho:'#d9c8ff'};
+for(const k in v)document.body.style.setProperty('--'+k,v[k]);
+r.src=`/r/p${N}.png`;r2.src=r.src;if(!dark)r2.remove();
+who.textContent=S[0];a.textContent=S[1];b.textContent=S[2];if(N>5)b.style.marginTop='26px';if(N==7){a.style.fontSize='104px';b.style.fontSize='100px'}if(N>4&&N<7)b.style.fontSize='112px';
+say.innerHTML=(S[3]?`<b>${S[3]}</b>`:'')+`<p>${S[4]}</p>`+(N==7?'<span class="btn">راسلني خاص</span>':'');say.style.top=S[3]?'1126px':N==7?'1136px':'1162px';
+// torn paper: the edge leaves every slide at the same height, so it runs on at each swipe
+let sd=N*977+13;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+function tear(x0,x1,y,amp,fine){const k=9,c=Array.from({length:k+1},(_,i)=>i%k?(R()-.5)*2*amp:0),p=[];for(let x=x0,j=0;x<=x1;x+=5,j++){const t=(x-x0)/(x1-x0)*k,i=Math.min(k-1,t|0),f=t-i,s=f*f*(3-2*f),e=Math.min(1,(x-x0)/40,(x1-x)/40);p.push([x,y+c[i]*(1-s)+c[i+1]*s+((R()-.5)*fine+(R()<.07?(R()-.5)*fine*1.6:0))*e])}return p}
+const top1=tear(0,1080,1092,17,11),off=top1.map(([x,y],i)=>{const e=Math.min(1,x/60,(1080-x)/60);return[x,y+15+(Math.sin(x/37+N)*6+(R()-.5)*8)*e]});
+const d=p=>'M'+p.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L')+'L1080 1360L0 1360Z',col=dark?'#f7f4ff':'#7b3aec';
+paper.innerHTML=`<defs><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" seed="${N}" result="n"/><feDiffuseLighting in="n" surfaceScale="2.6" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in"/></filter><filter id="s" x="-5%" y="-30%" width="110%" height="150%"><feDropShadow dx="0" dy="-10" stdDeviation="14" flood-color="#12003a" flood-opacity=".5"/></filter></defs>
+<path d="${d(top1)}" fill="${dark?'#d8cbf5':'#fff'}" filter="url(#s)"/><path d="${d(off)}" fill="${col}"/><path d="${d(off)}" filter="url(#g)" style="mix-blend-mode:multiply" opacity=".5"/>`;
+Promise.all([r.decode(),document.fonts.load('700 40px Hand','ا1'),document.fonts.load('800 40px Alm','ا1'),document.fonts.load('900 40px Mont','A')]).then(()=>document.fonts.ready).then(()=>window.ready=1);
+</script></body></html>

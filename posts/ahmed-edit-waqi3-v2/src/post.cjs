@@ -1,0 +1,5 @@
+// node post.cjs <folder with p1..p7.png> [scale] -> ../slide-N.png
+const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('playwright');const fonts=path.resolve(__dirname,'../../../MOTIONFORGE-STUDIO/shared-assets/fonts');
+const map=[['/r/',process.argv[2]],['/fonts/',fonts],['/own/',path.join(__dirname,'fonts')]];
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],m=map.find(m=>u.startsWith(m[0])),f=m?path.join(m[1],u.slice(m[0].length)):path.join(__dirname,'post.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':m?'application/octet-stream':'text/html'});fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
+const b=await chromium.launch();await Promise.all([1,2,3,4,5,6,7].map(async n=>{const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:+process.argv[3]||2});p.on('pageerror',e=>console.log(n,e.message));await p.goto(`http://localhost:${srv.address().port}/?n=${n}`);await p.waitForFunction('window.ready');await p.screenshot({path:path.join(__dirname,`../slide-${n}.png`)})}));await b.close();srv.close()});
