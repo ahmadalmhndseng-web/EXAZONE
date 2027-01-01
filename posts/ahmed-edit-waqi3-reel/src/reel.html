@@ -16,7 +16,7 @@
 #stk{position:absolute;right:70px;top:690px;font:700 62px/1 Hand;background:#fff;color:#7b3aec;border-radius:22px;padding:16px 30px 34px;box-shadow:0 12px 30px #12003a44}
 #flash{position:absolute;inset:0;background:#fff}#vhs{position:absolute;inset:0;background-color:#1a063699;background-image:repeating-linear-gradient(0deg,#0000 0 5px,#12003a40 5px 9px)}#rw{position:absolute;left:60px;top:700px;font:900 70px Mont;color:#fff;direction:ltr}#band{position:absolute;left:0;right:0;height:110px;background:#ffffff38}
 </style><body><div id="w"><img id="pic"><div id="vhs"><div id="band"></div><div id="rw"><svg width="110" height="70" viewBox="0 0 110 70" fill="#fff"><path d="M50 0v70L0 35zM105 0v70L55 35z"/></svg></div></div>
-<div id="logo"><svg viewBox="310 50 462 444" fill="currentColor"><path d="M485 54h110q11 0 15 10l158 410q6 16-12 16H645q-11 0-15-11L540 228 450 479q-4 11-15 11H326q-18 0-12-16L470 64q4-10 15-10zM506 358q0-14 12-7l60 36q10 7 0 15l-60 36q-12 7-12-7z"/></svg>Ahmed edit</div>
+<div id="veil" style="position:absolute;left:0;top:0;width:1080px;height:700px;background:linear-gradient(#1b1139 72%,#1b113900)"></div><div id="logo"><svg viewBox="310 50 462 444" fill="currentColor"><path d="M485 54h110q11 0 15 10l158 410q6 16-12 16H645q-11 0-15-11L540 228 450 479q-4 11-15 11H326q-18 0-12-16L470 64q4-10 15-10zM506 358q0-14 12-7l60 36q10 7 0 15l-60 36q-12 7-12-7z"/></svg>Ahmed edit</div>
 <div id="head"><div id="who"></div><div id="a"></div><div id="b"></div></div><div id="stk"></div><div class="sheet" id="low"><img style="position:absolute;inset:0;width:1080px"><div id="say"></div></div></div><img class="sheet" id="wipe"><div id="flash"></div>
 <script>
 const B=60/110,F0=[0,0,6,12,18,24,30,36,44].map(b=>Math.round(b*B*30)),$=q=>document.querySelector(q);
@@ -36,7 +36,7 @@ window.seek=async f=>{let n=7;while(F0[n]>f)n--;const t=(f-F0[n])/30,b=t/B,dark=
  const first=n==1,T=x=>first?1:x,e1=T(out(ph(b,.3,.45))),e2=T(back(ph(b,.55,.5))),e3=T(ph(b,1,.45));
  $('#who').style.cssText=`opacity:${e1};transform:translateX(${60*(1-e1)}px)`;$('#a').style.opacity=T(ph(b,.5,.15));$('#a').style.transform=`translateY(${(1-e2)*70}px)`;
  const thump=first?Math.max(0,1-Math.abs(b-Math.round(b))*3.2)*(b>.6?.05:0):0;$('#b').style.opacity=e3>0?1:0;$('#b').style.transform=`rotate(${-3-9*(1-back(e3))}deg) scale(${1+.55*(1-out(e3))+thump})`;
- $('#logo').style.opacity=1;
+ $('#veil').style.display=n==7?'':'none';
  const ry=first?1:back(ph(b,n==7?2:2,.7),1.2);$('#low').style.transform=`translateY(${1360+620*(1-ry)}px)`;
  const bt=$('#btn');if(bt)bt.style.transform=`scale(${back(ph(b,2.6,.5))*(1+.06*beat*(b>3.2))})`;
  let sk='';if(n==4)sk=b>=4?'بعدددد!':b>=3?'بعد أكبر':b>=2?'أكبر شوية':'';const q=Math.floor(b);$('#stk').style.display=sk&&b<5.3?'':'none';$('#stk').textContent=sk;$('#stk').style.transform=`rotate(${q%2?-5:4}deg) scale(${back(ph(b,q,.3),3)})`;
