@@ -28,7 +28,7 @@ if N==1:
     def upd(t):
         global tmp
         clear(tmp);u=1-.97*ph(t,.55,2.35);k=ph(t,1.2,1.9);w=k*k;j=random.Random(int(t*15));s=1+.13*w*(.6+.4*sin(t*22));g.scale=(s*(1+.03*w*sin(t*30)),s,s)
-        g.rotation_euler=(0,rad(-16)+w*rad(5)*j.uniform(-1,1),w*rad(4)*j.uniform(-1,1));g.location=(.3+.06*w*j.uniform(-1,1),0,1.24*s);bpy.context.view_layer.update();M=g.matrix_world
+        g.rotation_euler=(0,rad(-16)+w*rad(5)*j.uniform(-1,1),w*rad(4)*j.uniform(-1,1));g.location=(-.12+.06*w*j.uniform(-1,1),0,1.24*s);bpy.context.view_layer.update();M=g.matrix_world
         e=cat(u);p=M@Vector((e.x,0,e.y));random.seed(int(t*15)*7+3)
         def f():
             tube([M@Vector((c.x,0,c.y)) for c in[cat(u*i/24) for i in range(25)]],.055*s,ROPE);sph(.09+.02*j.random(),p,HOT);sparks(p,80,.62+.35*w,SP,.013)
@@ -49,11 +49,11 @@ if N==2:
     def upd(t):
         global tmp
         clear(tmp);z=1-bounce(ph(t,0,.6));r=1 if t>.55 else 0;n=int(round(t*15));s=(-1)**n;hop=abs(sin(t*pi/B))*.13*r
-        g.location=(.05*s*r,0,1.38+4*z+hop);g.rotation_euler=(0,rad(-7)+rad(5)*s*r,rad(-10)+rad(3)*s*r);mh.rotation_euler=(0,t*t*2.4,0);hh.rotation_euler=(0,2+t*t*.5,0);ham.rotation_euler=(0,rad(13)*s*r,0)
+        g.location=(-.5+.05*s*r,0,1.38+4*z+hop);g.rotation_euler=(0,rad(-7)+rad(5)*s*r,rad(-10)+rad(3)*s*r);mh.rotation_euler=(0,t*t*2.4,0);hh.rotation_euler=(0,2+t*t*.5,0);ham.rotation_euler=(0,rad(13)*s*r,0)
         def f():
             for sd in(-1,1):
                 for k in range(3):
-                    a=sd*rad(50+k*13)-rad(7);v=Vector((sin(a),0,cos(a)));c=Vector((0,0,1.38));q=.12*((n+k)%3);tube([c+v*(1.85+q),c+v*(1.95+q),c+v*(2.05+q),c+v*(2.2+q)],.04,P)
+                    a=sd*rad(50+k*13)-rad(7);v=Vector((sin(a),0,cos(a)));c=Vector((-.5,0,1.38));q=.12*((n+k)%3);tube([c+v*(1.85+q),c+v*(1.95+q),c+v*(2.05+q),c+v*(2.2+q)],.04,P)
         tmp=made(f) if r else[]
 if N==3:
     c=(0,0,1.72);g=group();em=mat('#ffffff',.3,0,.3,.3);q=group((0,.02,1.72))
@@ -91,9 +91,9 @@ if N==5:
                 if v.co.z>0:v.co.x-=math.copysign(.17,v.co.x);v.co.y-=math.copysign(.14,v.co.y)
             fin(o,m,.13);text(tx,size,(0,0,.38),mt,(0,0,0),f='key',ex=.03,bev=0)
         into(h,f);return g
-    a=key((1.75,1.35),'Ctrl',(-.95,.25,.7),P,W,R3(58,4,8),.56);b=key((1.55,1.55),'Z',(.82,-.3,.76),W,P,R3(56,-3,-9),1.05);ar=group((0,.5,2.35))
+    a=key((1.75,1.35),'Ctrl',(-.95,.25,.7),P,W,R3(58,4,8),.56);b=key((1.55,1.55),'Z',(.82,-.3,.76),W,P,R3(56,-3,-9),1.05);ar=group((-.75,.5,2.24))
     def f():
-        q=[(.72*cos(x),0,.72*sin(x)) for x in[rad(-150+i*10) for i in range(29)]];tube(q,.13,W);e=rad(138);shape([[(-.36,.12),(.36,.12),(0,-.44)]],.06,.07,W,(.72*cos(e),0,.72*sin(e)),(pi/2,rad(46),0),.07)
+        q=[(.52*cos(x),0,.52*sin(x)) for x in[rad(-150+i*10) for i in range(29)]];tube(q,.11,W);e=rad(138);shape([[(-.3,.1),(.3,.1),(0,-.37)]],.06,.06,W,(.52*cos(e),0,.52*sin(e)),(pi/2,rad(46),0),.07)
     into(ar,f)
     def upd(t):
         for i,(o,z0) in enumerate(((a,.7),(b,.76))):o.location.z=z0+4*(1-bounce(ph(t,i*.15,.55)))

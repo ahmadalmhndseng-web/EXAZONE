@@ -32,12 +32,12 @@ window.seek=async f=>{let n=7;while(F0[n]>f)n--;const t=(f-F0[n])/30,b=t/B,dark=
  let pf=Math.max(even(F0[n]+1),even(f)),rw=n==5&&b>=3.95&&b<5.35;if(rw){const k=(b-3.95)/1.4;pf=even(Math.round(F0[5]-14-k*(F0[5]-40)))}
  $('#pic').src=await load(pf);await $('#pic').decode();$('#vhs').style.display=rw?'':'none';$('#band').style.top=(f*97%1900)+'px';
  const beat=Math.max(0,1-(b%1)*2.2);let sh=0;if(n==1)sh=ph(b,2.2,3.4)**2*9;if(n==2&&b>1)sh=3;if(n==4)for(const q of[2,3,4])if(b>=q)sh=Math.max(sh,14*(1-ph(b,q,.5)));if(n==6&&b>4.6)sh=16*(1-ph(b,4.6,1));if(rw)sh=7;
- const r=i=>Math.sin(f*12.9898*i+i*78.233)*43758.5453%1;$('#pic').style.transform=`translate(${sh*r(1)}px,${sh*r(2)}px) scale(${1.02+.05*(t/3.3)+.012*beat})`;
+ const r=i=>Math.sin(f*12.9898*i+i*78.233)*43758.5453%1;$('#pic').style.transform=`translate(${sh*r(1)}px,${40+sh*r(2)}px) scale(${1.045+.05*(t/3.3)+.012*beat})`;
  const first=n==1,T=x=>first?1:x,e1=T(out(ph(b,.3,.45))),e2=T(back(ph(b,.55,.5))),e3=T(ph(b,1,.45));
  $('#who').style.cssText=`opacity:${e1};transform:translateX(${60*(1-e1)}px)`;$('#a').style.opacity=T(ph(b,.5,.15));$('#a').style.transform=`translateY(${(1-e2)*70}px)`;
  const thump=first?Math.max(0,1-Math.abs(b-Math.round(b))*3.2)*(b>.6?.05:0):0;$('#b').style.opacity=e3>0?1:0;$('#b').style.transform=`rotate(${-3-9*(1-back(e3))}deg) scale(${1+.55*(1-out(e3))+thump})`;
  $('#logo').style.opacity=1;
- const ry=first?1:back(ph(b,n==7?2:2,.7),1.2);$('#low').style.transform=`translateY(${1330+640*(1-ry)}px)`;
+ const ry=first?1:back(ph(b,n==7?2:2,.7),1.2);$('#low').style.transform=`translateY(${1360+620*(1-ry)}px)`;
  const bt=$('#btn');if(bt)bt.style.transform=`scale(${back(ph(b,2.6,.5))*(1+.06*beat*(b>3.2))})`;
  let sk='';if(n==4)sk=b>=4?'بعدددد!':b>=3?'بعد أكبر':b>=2?'أكبر شوية':'';const q=Math.floor(b);$('#stk').style.display=sk&&b<5.3?'':'none';$('#stk').textContent=sk;$('#stk').style.transform=`rotate(${q%2?-5:4}deg) scale(${back(ph(b,q,.3),3)})`;
  // torn sheet across every cut
