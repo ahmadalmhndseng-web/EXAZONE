@@ -73,5 +73,5 @@ Carousel: slides in order, one sentence on the idea, a caption in the client's d
 are softer in the preview. In the 4K file words and paper are drawn at 2160x3840 and the objects at 1080x1920 and enlarged;
 `--percent 200` draws them in full 4K too and takes about four times as long. Say which one you sent.
 
-Needs: node with Playwright and a Chromium, ffmpeg, Python with Pillow and numpy, and the `ai-video-library` skill beside this
-one for music and effects.
+Needs: node with Playwright and a Chromium, ffmpeg, Python with Pillow and numpy, and for music and effects
+either the `ai-video-library` skill beside this one or the folder `assets/sound`, which the packed copy of this skill carries.
