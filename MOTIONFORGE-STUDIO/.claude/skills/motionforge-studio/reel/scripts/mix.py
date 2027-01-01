@@ -120,7 +120,7 @@ if not os.path.exists(fr + '/fps.txt') and os.path.exists(P('out', which + '.mp4
     os.replace(o + '.new.mp4', o); sys.exit(print('Saved', o, 'with the new sound, same pictures'))
 if not os.path.exists(fr + '/fps.txt'): sys.exit(f'Sound is ready in out/mix.wav. There are no {which} pictures yet: run node render.mjs <reel> {which}')
 o = P('out', which + '.mp4')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', open(fr + '/fps.txt').read().strip(), '-i', fr + '/f%05d.jpg', '-i', P('out/mix.wav'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', open(fr + '/fps.txt').read().strip(), '-i', fr + '/f%05d.jpg', '-i', P('out/mix.wav'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23' if which == 'draft' else '17', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', o], check=True)
 shutil.rmtree(fr)  # thousands of pictures, now in the film
 print('Saved', o)
