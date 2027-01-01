@@ -56,7 +56,7 @@ def font(name):
     f=TMP/f'{name}.ttf'
     if not f.exists():
         from fontTools.ttLib import TTFont
-        src={'mont':'montserrat/latin-900','alm':'almarai/arabic-800'}[name];t=TTFont(HERE/f'../../../MOTIONFORGE-STUDIO/shared-assets/fonts/{src}.woff2');t.flavor=None;t.save(f)
+        src={'mont':'montserrat/latin-900','alm':'almarai/arabic-800','key':'almarai/latin-800'}[name];t=TTFont(HERE/f'../../../MOTIONFORGE-STUDIO/shared-assets/fonts/{src}.woff2');t.flavor=None;t.save(f)
     return bpy.data.fonts.load(str(f))
 def text(s,size,l,m,rot=(pi/2,0,0),f='mont',ex=.05,bev=.02):
     c=bpy.data.curves.new('x','FONT');c.body=s;c.size=size;c.font=font(f);c.extrude=ex;c.bevel_depth=bev;c.bevel_resolution=5;c.align_x='CENTER';c.align_y='CENTER';o=bpy.data.objects.new('x',c);sc.collection.objects.link(o);o.location=l;o.rotation_euler=rot;c.materials.append(m);return o
@@ -137,7 +137,7 @@ if N==5: # Ctrl + Z
             bpy.ops.mesh.primitive_cube_add(size=1);o=A();o.scale=(s[0],s[1],.72);bpy.ops.object.transform_apply()
             for v in o.data.vertices:
                 if v.co.z>0:v.co.x-=math.copysign(.17,v.co.x);v.co.y-=math.copysign(.14,v.co.y)
-            fin(o,m,.13);text(t,size,(0,0,.38),mt,(0,0,0),ex=.03,bev=0)
+            fin(o,m,.13);text(t,size,(0,0,.38),mt,(0,0,0),f='key',ex=.03,bev=0)
         into(g,f)
     key((1.75,1.35),'Ctrl',(-.86,.25,.7),P,W,(rad(58),rad(4),rad(8)),.5)
     key((1.55,1.55),'Z',(.78,-.35,.76),W,P,(rad(56),rad(-3),rad(-9)),.95)
