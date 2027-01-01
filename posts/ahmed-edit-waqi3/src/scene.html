@@ -1,0 +1,99 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<style>
+@font-face{font-family:Alm;font-weight:800;src:url(/fonts/almarai/arabic-800.woff2);unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:Alm;font-weight:800;src:url(/fonts/almarai/latin-800.woff2);unicode-range:U+0-2FF}
+@font-face{font-family:Alm;font-weight:700;src:url(/fonts/almarai/arabic-700.woff2);unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:Alm;font-weight:700;src:url(/fonts/almarai/latin-700.woff2);unicode-range:U+0-2FF}
+@font-face{font-family:Mont;font-weight:900;src:url(/fonts/montserrat/latin-900.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:Alm;font-weight:800;background:var(--bg);color:var(--ink)}
+#glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,var(--glow),transparent 62%)}
+canvas{position:absolute;inset:0;width:1080px!important;height:1350px!important}
+.c{position:absolute;left:0;right:0;text-align:center}
+#tag span{display:inline-block;padding:10px 30px 16px;border-radius:60px;font-size:36px;background:var(--pill);color:var(--pillink);transform:rotate(-2deg)}
+#h{line-height:1.22;color:var(--head);filter:url(#puff) drop-shadow(0 12px 14px var(--sh))}
+#l{font-size:47px;line-height:1.4;font-weight:700}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+#bar{position:absolute;left:258px;top:1276px;width:564px;height:26px;display:flex;gap:10px;direction:rtl}
+#bar i{flex:1;border-radius:8px;background:var(--bar);position:relative}
+#bar i.on{flex:1.9}#bar i.on:after{content:"";position:absolute;left:50%;top:-18px;width:24px;height:56px;margin-left:-12px;background:var(--ph);clip-path:polygon(0 0,100% 0,100% 16%,67% 36%,67% 100%,33% 100%,33% 36%,0 16%)}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="puff" x="-5%" y="-10%" width="110%" height="125%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+<feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.18" lighting-color="#fff" result="d"><feDistantLight azimuth="255" elevation="58"/></feDiffuseLighting>
+<feComponentTransfer in="d" result="d2"><feFuncR type="table" tableValues=".5 1"/><feFuncG type="table" tableValues=".4 1"/><feFuncB type="table" tableValues=".85 1"/></feComponentTransfer>
+<feComposite in="SourceGraphic" in2="d2" operator="arithmetic" k1=".75" k2=".28" result="m"/>
+<feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="250" elevation="48"/></feSpecularLighting>
+<feComposite in="m" in2="s" operator="arithmetic" k2="1" k3=".7" result="t"/><feComposite in="t" in2="SourceAlpha" operator="in"/></filter></svg>
+<body><div id="glow"></div><div id="three"></div><div id="labs"></div>
+<div class="c" id="tag"><span></span></div><div class="c" id="h"></div><div class="c" id="l"></div><div id="bar"></div>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","j/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import{RoundedBoxGeometry}from'j/geometries/RoundedBoxGeometry.js';import{RoomEnvironment}from'j/environments/RoomEnvironment.js';
+const N=+new URLSearchParams(location.search).get('n')||1;
+const P='#7b3aec',L='#a98df7',W='#dedcff',D='#38256b';
+const purple={bg:P,glow:'#9058f8',ink:'#fff',head:'#fff',sh:'#3a0f8a88',pill:'#fff',pillink:P,bar:'#fff',ph:'#1c0a42'};
+const white={bg:'#f7f4ff',glow:'#ffffff',ink:'#2a1459',head:P,sh:'#5a2fc044',pill:P,pillink:'#fff',bar:'#cdbcfb',ph:'#1c0a42'};
+const dark={bg:'#1f0c48',glow:'#35176f',ink:'#fff',head:'#fff',sh:'#08021a99',pill:L,pillink:'#1f0c48',bar:'#7a5ccb',ph:'#fff'};
+const lav={...white,bg:'#dccfff',glow:'#ebe3ff',bar:'#a98df7'};
+const S={1:{t:purple,tag:'واقع المونتير ويا الزبائن',h:'تعديل بسيط',hs:170,l:'5 جمل يسمعها كل مونتير'},
+2:{t:white,h:'أريده اليوم',hs:160,l:'دزّ المواد قبل الموعد<br>والشغل يطلع أنظف'},
+3:{t:dark,h:'سوّيه يخبّل',hs:160,l:'دزّ فيديو يعجبك<br>حتى أفهم ذوقك'},
+4:{t:lav,h:'كبّر اللوغو',hs:160,l:'خلّي الناس تشوف المنتج<br>واللوغو يوقّع بالأخير'},
+5:{t:purple,h:'رجّعه مثل قبل',hs:146,l:'اجمع ملاحظاتك كلها<br>برسالة وحدة'},
+6:{t:white,h:'هاي آخر نسخة',hs:146,l:'نتفق على الفكرة أول<br>وتقلّ التعديلات'},
+7:{t:purple,h:'دزلي فيديوك<br>والباقي عليّ',hs:118,l:''}}[N];
+for(const k in S.t)document.body.style.setProperty('--'+k,S.t[k]);
+const $=q=>document.querySelector(q);
+$('#tag').style.top='62px';$('#tag span').textContent=S.tag||'الزبون يگول';
+$('#h').innerHTML=S.h;$('#h').style.cssText=`top:${N==1?118:150}px;font-size:${S.hs}px`;
+$('#l').innerHTML=S.l;$('#l').style.top='1092px';if(N==1)$('#l').style.top='1130px';
+for(let i=1;i<8;i++){const e=document.createElement('i');if(i==N)e.className='on';$('#bar').append(e)}
+const lab=(t,x,y,s,c,x2='')=>{const e=document.createElement('div');e.className='lab';e.innerHTML=t;e.style.cssText=`left:${x}px;top:${y}px;font-size:${s}px;color:${c};${x2}`;$('#labs').append(e)};
+// 3D, one unit = one pixel
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(1080,1350);r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;$('#three').append(r.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.42;
+const cam=new T.OrthographicCamera(-540,540,675,-675,1,5000),a=.17;cam.position.set(0,2000*Math.sin(a),2000*Math.cos(a));cam.lookAt(0,0,0);
+const sun=new T.DirectionalLight('#fff',1.55);sun.position.set(-260,900,1300);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-900,right:900,top:900,bottom:-900,near:10,far:4000});sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;sun.shadow.blurSamples=25;sun.shadow.bias=-.0006;sun.shadow.normalBias=2;s.add(sun);s.add(new T.AmbientLight('#e9dfff',.35));
+const back=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.ShadowMaterial({color:'#25086a',opacity:N==3?.55:.34}));back.position.z=-45;back.receiveShadow=true;s.add(back);
+const Y=y=>(675-y)/Math.cos(a),X=x=>x-540;
+const mat=c=>new T.MeshPhysicalMaterial({color:c,roughness:.36,clearcoat:.6,clearcoatRoughness:.25});
+const put=(g,c,x,y,rot=0,z=0)=>{const m=new T.Mesh(g,mat(c));m.position.set(X(x),Y(y),z);m.rotation.z=rot*Math.PI/180;m.castShadow=m.receiveShadow=true;s.add(m);return m};
+const clip=(x,y,w,h,c,rot=0,z=0,d=64)=>put(new RoundedBoxGeometry(w,h,d,8,Math.min(24,h*.28,d*.45)),c,x,y,rot,z);
+function poly(pts,R){const sh=new T.Shape();pts.forEach((p,i)=>{const q=pts[(i+pts.length-1)%pts.length],n=pts[(i+1)%pts.length],rr=p[2]??R;const u=(o)=>{const l=Math.hypot(o[0]-p[0],o[1]-p[1]);return[p[0]+(o[0]-p[0])/l*rr,p[1]+(o[1]-p[1])/l*rr]};const A=u(q),B=u(n);i?sh.lineTo(...A):sh.moveTo(...A);sh.quadraticCurveTo(p[0],p[1],...B)});sh.closePath();return sh}
+const ext=(sh,d=50,b=10)=>new T.ExtrudeGeometry(sh,{depth:d,bevelSize:b,bevelThickness:b,bevelSegments:8,curveSegments:16}).translate(0,0,-d/2);
+// playhead, origin at the tip of the stem
+const head=(x,y,h,c,rot=0,z=70,k=1)=>{const w=39*k,t=14*k,hh=34*k;return put(ext(poly([[-t,0],[t,0],[t,h-hh-28*k],[w,h-hh],[w,h],[-w,h],[-w,h-hh],[-t,h-hh-28*k]],6*k),26*k,5),c,x,y,rot,z)};
+const logo=(x,y,k,c,rot=0,z=0)=>{const q=(px,py)=>[(px-540)*k,(490-py)*k];for(const g of[[q(470,54),q(610,54),q(770,490),q(632,490),q(540,228),q(448,490),q(310,490)],[q(506,345),q(590,396),q(506,447)]])put(ext(poly(g,18*k),60*k,8*k),c,x,y,rot,z)};
+// the track leaves each slide at the same height, with half of the same clip on both edges
+const RY=985,RH=104;const edge=()=>{clip(0,RY,250,RH,L);clip(1080,RY,250,RH,L)};
+const row=(list,y=RY)=>list.forEach(([x,w,c,rot=0,dy=0])=>clip(x,y+dy,w,RH,c,rot));
+if(N==1){edge();row([[238,200,W],[842,200,D]]);clip(540,RY,372,RH,W);
+ head(540,1040,250,D,0,75,1.25);let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const rows=[[1,210],[2,350],[3,510],[4,660],[5,800],[6,930]];const cs=[W,L,D,W,L,W,D,L,W,D,L,W,L,D,W,D,L,W,P,W,L,D];let q=0;
+ rows.forEach(([n,w],i)=>{const y=752-i*67;let x=540-w/2,ws=Array.from({length:n},()=>.75+rnd()*.5),t=ws.reduce((a,b)=>a+b);ws.forEach(v=>{const cw=w*v/t;clip(x+cw/2+(rnd()-.5)*8,y+(rnd()-.5)*8,cw-10,60,cs[q++],(rnd()-.5)*9+(x+cw/2-540)*.012*-1,(rnd()-.5)*26);x+=cw})});
+}
+if(N==2){edge();row([[238,200,P],[842,200,D]]);clip(540,RY,372,RH,L);
+ const cx=540,cy=640,R=222;for(let i=0;i<12;i++){const t=i*30,A=t*Math.PI/180;clip(cx+R*Math.sin(A),cy-R*Math.cos(A),96,62,i==0?D:i%3==0?P:L,-t)}
+ head(cx,cy,172,D,0,40,.95);const m=head(cx,cy,126,P,-122,80,.95);put(new T.SphereGeometry(27,40,30),W,cx,cy,0,100);}
+if(N==3){edge();row([[238,200,P],[842,200,W]]);clip(540,RY,372,RH,P);
+ const pts=[];for(let t=-95;t<=112;t+=34.5)pts.push([540-150*Math.sin(t*Math.PI/180),560-150*Math.cos(t*Math.PI/180),t]);
+ const cs=[W,L,W,P,W,L,W];pts.forEach((p,i)=>clip(p[0],p[1],82,78,cs[i],p[2]));
+ clip(484,692,84,78,P,-38);clip(534,762,84,78,W,-80);
+ head(540,985+50,188,L,0,75,1.1);}
+if(N==4){edge();clip(214,RY+22,160,RH,P,-16);clip(866,RY+22,160,RH,D,16);clip(540,RY+44,430,44,W,0);
+ logo(540,RY+12,1.42,W,0,20);}
+if(N==5){edge();row([[238,200,W],[842,200,D]]);clip(540,RY,372,RH,W);
+ const cx=540,cy=660,R=205;const cs=[W,L,W,D,W,L,W,D,W];for(let i=0;i<6;i++){const t=-4+i*31.5,A=t*Math.PI/180;clip(cx+R*Math.sin(A),cy-R*Math.cos(A),98,78,cs[i],-t)}
+ put(ext(poly([[45,112],[-150,0],[45,-112],[-2,0]],18),48,9),W,cx-88,cy-R+34,30,20);
+ head(540,1040,196,D,0,75,1.1);}
+if(N==6){edge();const st=[['نهائي',L,D],['نهائي 2',P,'#fff'],['نهائي جديد',D,'#fff'],['نهائي والله',P,'#fff'],['نهائي أخير 7',L,D]];
+ st.forEach(([t,c,k],i)=>{const y=RY-i*106,w=330,x=300+i*121;clip(x,y,w,94,c,0,i*3);lab(t,x,y+3,46,k)});
+ clip(842+10,RY,180,RH,L);clip(620,RY,250,RH,L);head(784,RY-4*106-44,118,D,8,20,1);}
+if(N==7){$('#tag').remove();edge();row([[238,200,L],[842,200,D]]);clip(540,RY,372,RH,W);head(540,1046,166,D,0,75,1.15);
+ logo(540,392,.76,W);$('#h').style.top='500px';
+ lab('Ahmed edit',540,452,54,'#fff','font-family:Mont;font-weight:900;direction:ltr');
+ lab('للشركات والمحلات وصناع المحتوى',540,838,42,'#e6dbff','font-weight:700');
+ lab('راسلني خاص',540,1160,54,P,'background:#fff;border-radius:60px;padding:8px 46px 22px');}
+await document.fonts.load('800 50px Alm','ا1');await document.fonts.ready;r.render(s,cam);window.ready=1;
+</script></body></html>
