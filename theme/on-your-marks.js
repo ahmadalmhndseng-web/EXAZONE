@@ -28,6 +28,9 @@
   const clip = (v) => max(0, min(1, v)), smooth = (v) => ((v = clip(v)), v * v * (3 - 2 * v)), mix = (a, b, p) => a + (b - a) * p;
   const go = (t, a, b) => smooth((t - a) / (b - a)), out = (t, a, d = .17) => 1 - (1 - clip((t - a) / d)) ** 4;
   const rng = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+  // Arabic (not in the original theme): the first word goes on the right, and short words are not stretched out of shape
+  const AR = /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/, rtl = (list) => list.some((w) => AR.test(w));
+  const order = (list) => { const o = list.map((_, i) => i); return rtl(list) ? o.reverse() : o; };   // word numbers, from left to right on screen
   const canvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   const HIT = { behind: 1, number: 1, launch: 1.5, sparks: 1, over: .9, through: .7, words: 0, speaker: .35, beside: .5, photo: .6 };
 
@@ -69,8 +72,8 @@
     function cover(im, { x = .5, y = .5, zoom = 1 }, ctx = g) { if (!im) return; const s = max(W / im.width, H / im.height) * zoom, w = im.width * s, h = im.height * s; ctx.drawImage(im, min(0, max(W - w, W / 2 - x * w)), min(0, max(H - h, H / 2 - y * h)), w, h); }
     function glow(x, y, w, h, col, a) { if (a < .01) return; g.save(); g.globalCompositeOperation = "screen"; g.globalAlpha = clip(a); g.translate(x, y); g.scale(w, h); const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, col); r.addColorStop(.25, col + "99"); r.addColorStop(.56, col + "33"); r.addColorStop(1, col + "00"); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); }
     function big(s, x, y, w, h, col) {                                       // fits the letters themselves, not their line box, into w by h
-      g.save(); g.font = '200px "OYM Anton", Impact, sans-serif'; g.textBaseline = "alphabetic"; const m = g.measureText(s), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, A = m.actualBoundingBoxAscent, D = m.actualBoundingBoxDescent;
-      g.translate(x, y); g.transform(1, 0, -.075, 1, 0, 0); g.scale(w / (L + R), h / (A + D)); g.fillStyle = col; g.fillText(s, (L - R) / 2, (A - D) / 2); g.restore();
+      g.save(); g.font = '200px "OYM Anton", Impact, sans-serif'; g.textBaseline = "alphabetic"; const ar = AR.test(s); g.textAlign = "left"; g.direction = ar ? "rtl" : "ltr"; const m = g.measureText(s), L = m.actualBoundingBoxLeft, R = m.actualBoundingBoxRight, A = m.actualBoundingBoxAscent, D = m.actualBoundingBoxDescent;
+      g.translate(x, y); g.transform(1, 0, -.075, 1, 0, 0); let sx = w / (L + R), sy = h / (A + D); if (ar) { sx = min(sx, sy * 1.35); sy = min(sy, sx * 2.2); } g.scale(sx, sy); g.fillStyle = col; g.fillText(s, (L - R) / 2, (A - D) / 2); g.restore();
     }
     const share = (list, room, p) => { const n = list.map((s) => s.length ** p), t = n.reduce((a, b) => a + b, 0); return n.map((v) => (v / t) * room); };
     const when = (s, i, step = .2) => (s.on && s.on[i] !== undefined ? s.on[i] : s.at + i * step);
@@ -90,8 +93,8 @@
       speaker(s, lt, d) { room(s, lt, d); person(pic(s.cut, "mono", lt, s.from), look(s, lt, d, [1.1, 1])); },
       behind(s, lt, d, t) {
         fill(C.red); g.save(); g.strokeStyle = "#ff7546"; g.lineWidth = 4; for (let j = 0; j < 5; j++) { g.beginPath(); g.moveTo(-300, H - 20 * j); g.lineTo(W + 200, H * .6 - j * 126); g.stroke(); } g.restore();
-        const o = look(s, lt, d, [1.06, 1]), two = s.words.length === 2 && !TALL, hole = W * .1, ws = two ? [W * (o.x - .025) - hole / 2, W * (.975 - o.x) - hole / 2] : share(s.words, W * .95, .4); let x = W * .025;
-        s.words.forEach((q, i) => { const a = when(s, i), v = out(t, a, .3); if (t >= a) { if (TALL) big(q, W / 2 + (i % 2 ? 1 : -1) * W * (1 - v), H * (.14 + .2 * i), W * .92, H * (.16 + .02 * v), C.black); else big(q, x + ws[i] / 2 + (i % 2 ? 1 : -1) * W * .36 * (1 - v), H * .47, ws[i] - 26, H * (.62 + .12 * v), C.black); } x += ws[i] + (two ? hole : 0); });
+        const o = look(s, lt, d, [1.06, 1]), two = s.words.length === 2 && !TALL, hole = W * .1, ws = two ? [W * (o.x - .025) - hole / 2, W * (.975 - o.x) - hole / 2] : share(order(s.words).map((i) => s.words[i]), W * .95, .4); let x = W * .025;
+        order(s.words).forEach((i, j) => { const q = s.words[i], a = when(s, i), v = out(t, a, .3); if (t >= a) { if (TALL) big(q, W / 2 + (i % 2 ? 1 : -1) * W * (1 - v), H * (.14 + .2 * i), W * .92, H * (.16 + .02 * v), C.black); else big(q, x + ws[j] / 2 + (j % 2 ? 1 : -1) * W * .36 * (1 - v), H * .47, ws[j] - 26, H * (.62 + .12 * v), C.black); } x += ws[j] + (two ? hole : 0); });
         person(pic(s.cut, "mono", lt, s.from), o);
       },
       beside(s, lt, d, t) {
@@ -108,7 +111,7 @@
       words(s, lt, d, t) {
         fill(C.black); const hot = s.accent ?? s.words.length - 1, gap = W * .05;
         if (TALL) { const n = s.words.length, h = min(H * .24, H * .8 / n); s.words.forEach((w, i) => { const a = when(s, i); if (t >= a) { const v = out(t, a); big(w, W / 2, H / 2 + (i - (n - 1) / 2) * h * 1.14 + H * .6 * (1 - v), W * .84, h * (1 - .03 * lt / d), i === hot ? C.red : C.bone); } }); return; }
-        const ws = share(s.words, W * .92 - gap * (s.words.length - 1), .62); let x = W * .04; s.words.forEach((w, i) => { const a = when(s, i); if (t >= a) { const v = out(t, a); big(w, x + ws[i] / 2, H * .5 + H * .63 * (1 - v), ws[i], H * (.61 - .03 * lt / d), i === hot ? C.red : C.bone); } x += ws[i] + gap; });
+        const o = order(s.words), ws = share(o.map((i) => s.words[i]), W * .92 - gap * (s.words.length - 1), .62); let x = W * .04; o.forEach((i, j) => { const w = s.words[i], a = when(s, i); if (t >= a) { const v = out(t, a); big(w, x + ws[j] / 2, H * .5 + H * .63 * (1 - v), ws[j], H * (.61 - .03 * lt / d), i === hot ? C.red : C.bone); } x += ws[j] + gap; });
       },
       sparks(s, lt, d) { sparks(s, lt, d); },
       over(s, lt, d, t) {
@@ -122,9 +125,9 @@
       },
       launch(s, lt, d, t) {
         if (s.src) { cover(pic(s.src, "ink", lt), { x: s.x, y: s.y, zoom: 1.3 - .1 * out(lt, 0, .6) }); fill(C.red, .55); } else fill(C.red);
-        const a = out(t, when(s, 0), .24), b = out(t, when(s, 1, .05), .27), gap = W * .16, ws = share(s.words, W * .93 - gap, .42), gx = W * .035 + ws[0] + gap / 2, h = H * (.65 + .14 * b);
+        const a = out(t, when(s, 0), .24), b = out(t, when(s, 1, .05), .27), gap = W * .16, [l, n] = order(s.words), pa = l ? b : a, pb = l ? a : b, ws = share([s.words[l], s.words[n]], W * .93 - gap, .42), gx = W * .035 + ws[0] + gap / 2, h = H * (.65 + .14 * b);
         if (TALL) { big(s.words[0], W / 2 - W * (1 - a), H * .17, W * .9, H * .25, C.bone); big(s.words[1], W / 2 + W * (1 - b), H * .8, W * .9, H * .25, C.bone); }
-        else { big(s.words[0], W * .035 + ws[0] / 2 - W * .36 * (1 - a), H * .49, ws[0] - 10, h, C.bone); big(s.words[1], W * .965 - ws[1] / 2 + W * .36 * (1 - b), H * .49, ws[1] - 10, h, C.bone); }
+        else { big(s.words[l], W * .035 + ws[0] / 2 - W * .36 * (1 - pa), H * .49, ws[0] - 10, h, C.bone); big(s.words[n], W * .965 - ws[1] / 2 + W * .36 * (1 - pb), H * .49, ws[1] - 10, h, C.bone); }
         const st = sin(lt * 15), P = { h: (s.size || 1) * (TALL ? .62 : .98), x: TALL ? .5 : gx / W, headX: s.headX ?? .5, headY: s.headY ?? .15, base: TALL ? .82 : 1, zoom: 1.12 - .16 * out(lt, 0, d), turn: .035 * st, dy: -10 * abs(cos(lt * 15)) };
         const ink = pic(s.cut, "ink", lt, s.from); for (let j = 3; j >= 1; j--) person(ink, { ...P, dx: -j * (26 + 60 * (1 - a)), dy: P.dy + j * 9, zoom: P.zoom * (1 + .02 * j), turn: .035 * sin((lt - j * .05) * 15), alpha: .34 - .08 * j });
         person(pic(s.cut, "mono", lt, s.from), P); const f = exp(-lt * 11); glow(W / 2, H / 2, W * .8, H, "#fd4004", .8 * f); glow(W / 2, H / 2, W * 1.4, 120, "#fff3b7", f);
@@ -160,10 +163,10 @@
     const list = CONFIG.scenes.map((s, i, a) => ({ ...s, end: a[i + 1] ? a[i + 1].at : DUR })); list.forEach((s) => { if (!S[s.type]) throw new Error("[on-your-marks] unknown scene type: " + s.type); });
     const noise = [1, 2, 3].map((n) => { const c = canvas(512, 512), q = c.getContext("2d"), p = q.createImageData(512, 512), r = rng(n * 991); for (let i = 0; i < p.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 92; p.data[i] = p.data[i + 1] = p.data[i + 2] = v; p.data[i + 3] = 255; } q.putImageData(p, 0, 0); return c; });
     function caption(q, t) {
-      const size = (CONFIG.captionSize || 104) * (TALL ? .94 : 1), gap = size * .25; g.save(); g.font = `${size}px "OYM Anton", Impact, sans-serif`; g.textBaseline = "alphabetic"; const rows = [[]]; let w = 0;
+      const size = (CONFIG.captionSize || 104) * (TALL ? .94 : 1), gap = size * .25; g.save(); g.font = `${size}px "OYM Anton", Impact, sans-serif`; g.textBaseline = "alphabetic"; const ar = rtl(q.words.map((e) => e[0])), rows = [[]]; g.textAlign = "left"; g.direction = ar ? "rtl" : "ltr"; let w = 0;
       q.words.forEach(([s, a], i) => { const n = g.measureText(s).width; if (w + n > W * .86 && w) { rows.push([]); w = 0; } rows[rows.length - 1].push({ s, a, n, i }); w += n + gap; });
       const y0 = H * (TALL ? .84 : .89), sh = g.createLinearGradient(0, H * .68, 0, H); sh.addColorStop(0, "#08050400"); sh.addColorStop(1, "#080504b8"); g.fillStyle = sh; g.fillRect(0, H * .68, W, H * .32);
-      rows.forEach((r, k) => { let x = W / 2 - (r.reduce((p, e) => p + e.n + gap, 0) - gap) / 2; const y = y0 + (k - rows.length + 1) * size * 1.16;
+      rows.forEach((r, k) => { if (ar) r.reverse(); let x = W / 2 - (r.reduce((p, e) => p + e.n + gap, 0) - gap) / 2; const y = y0 + (k - rows.length + 1) * size * 1.16;
         for (const e of r) { if (t >= e.a) { const v = out(t, e.a - .03); g.save(); g.globalAlpha = v; g.translate(x, y + 26 * (1 - v)); g.transform(1, 0, -.075, 1, 0, 0); g.shadowColor = "#000a"; g.shadowBlur = 14; g.fillStyle = q.accent === e.i ? C.red : C.bone; g.fillText(e.s, 0, 0); g.restore(); } x += e.n + gap; } });
       g.restore();
     }
@@ -179,7 +182,7 @@
       const v = main.createRadialGradient(W / 2, H / 2, min(W, H) * .35, W / 2, H / 2, max(W, H) * .62); v.addColorStop(0, "#0000"); v.addColorStop(1, "#0006"); main.fillStyle = v; main.fillRect(0, 0, W, H);
       main.globalCompositeOperation = "overlay"; main.globalAlpha = CONFIG.grain ?? .3; const n = noise[fr % 3], r = rng(fr * 33 + 37), ox = -floor(r() * 512), oy = -floor(r() * 512); for (let y = oy; y < H; y += 512) for (let x = ox; x < W; x += 512) main.drawImage(n, x, y); main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;
     }
-    document.fonts.load('200px "OYM Anton"').then(() => draw(cur), () => {});
+    Promise.all([document.fonts.load('200px "OYM Anton"'), document.fonts.load('200px "OYM Anton"', "\u0627")]).then(() => draw(cur), () => {});
     const clock = { v: 0, get t() { return this.v; }, set t(x) { this.v = x; draw(x); } };
     tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none" }, 0); draw(0);
   }

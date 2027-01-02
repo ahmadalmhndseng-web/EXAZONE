@@ -75,6 +75,12 @@ For another subject keep the shape and change the body: a swimmer on the block, 
 - Every scene and option is listed at the top of `on-your-marks.js`.
 - For `sparks` with your own person, run `python points.py person.webp my-points.js` and load that file in place of `assets/front-points.js`.
 
+## Arabic (added here, not in the original theme)
+- Write Arabic words in `words`, `lines`, `word` and `captions` in the order they are spoken. The player sets them in Cairo Black and puts the first word on the right.
+- Words of 4 to 6 letters fill the frame best. Shorter ones are kept in proportion instead of being stretched.
+- The theme does not hold GSAP. Load `gsap.min.js` from the library's `assets/vendor/`.
+- Running `npx ai-video-library add` again overwrites these changes.
+
 ## Do not
 - Add a second accent colour, or leave a photo in its own colours.
 - Put a big word over eyes or a mouth.

@@ -1,6 +1,8 @@
 /* On Your Marks: red, bone and black, Anton slanted back a little, film grain. 1920x1080 or 1080x1920 stage.
    The picture is drawn on a canvas by on-your-marks.js, which takes its colours from CONFIG.colors. The variables are for anything you add on top in HTML. */
 @font-face { font-family: "OYM Anton"; src: url("fonts/anton-regular.woff2") format("woff2"); font-display: block; }
+/* Arabic letters (not in the original theme): Cairo Black, Open Font License, see fonts/LICENSE-cairo.txt */
+@font-face { font-family: "OYM Anton"; src: url("fonts/cairo-900.woff2") format("woff2"); font-display: block; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 :root { --oym-red: #ff4214; --oym-bone: #ffefd5; --oym-black: #0b0909; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow: hidden; background: var(--oym-black); }
