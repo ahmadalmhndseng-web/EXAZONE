@@ -4,7 +4,7 @@
   "colors": {"main": "#7b3aec", "main3d": "#8428e6", "soft": "#a98df7", "ink": "#1c0a42", "deep": "#1a0636", "pale": "#f7f4ff"},
   "mark": {"outlines": [[[470,54],[610,54],[770,490],[632,490],[540,228],[448,490],[310,490]], [[506,345],[590,396],[506,447]]], "accent": [1]}
  },
- "bpm": 110, "music": "heist-groove", "music_start": 17.61,
+ "bpm": 110, "style": "social", "music": "hype-hop-piano", "music_start": 17.5,
  "scenes": [
   {"object": "bomb", "who": "واقع المونتير ويا الزبائن", "line": "تعديل", "ribbon": "بسيط", "reply": ["5 جمل يسمعها كل مونتير،", "ويا كل وحدة حلها"]},
   {"object": "clock", "who": "الزبون:", "line": "أريده", "ribbon": "اليوم", "speaker": "المونتير:", "reply": ["دزّ المواد قبل الموعد", "والشغل يطلع أنظف"]},

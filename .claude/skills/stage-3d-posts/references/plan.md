@@ -3,7 +3,7 @@
 ```json
 {
  "brand": {"name": "...", "colors": {"main": "#7b3aec"}, "logo_png": "logo.png"},
- "bpm": 110, "music": "heist-groove", "music_start": 17.61,
+ "bpm": 110, "style": "social", "music": "hype-hop-piano",
  "scenes": [ {"object": "clock", "who": "الزبون:", "line": "أريده", "ribbon": "اليوم",
               "speaker": "المونتير:", "reply": ["دزّ المواد قبل الموعد", "والشغل يطلع أنظف"]} ]
 }
@@ -31,7 +31,7 @@
 | `beats` | length in beats, usually 6 (3.3 s at 110), the last 8 |
 | `more_fx` | added to the object's own effects; `fx` replaces them |
 | `sfx` | `[name, beat, loudness 0-1]`, replaces the object's own. Names: `ai-video-library/library/sfx/synth` |
-| `quiet` | `[from, to, factor]`: the music steps back |
+| `energy`, `hits`, `build`, `break`, `half`, `quiet`, `bar` | the music of the scene, in beats from its start: see `beat-sync-music/references/score.md`. Each object brings its own; a new object needs `hits` on its moments |
 | `shift`, `pose` | slides only: move the object left (0.07) or right (negative); the second of the movement to show |
 | `from_beat` | cover only: the beat of the movement the reel starts with |
 
@@ -56,6 +56,7 @@ An offer on `gift` has to be a real one.
 
 ## Music
 
-`music` is a track of the `ai-video-library` skill (`library/music/manifest.json`, fetched when needed) or a file in the project.
-Set `bpm` to the track and `music_start` to a beat where the groove starts. `heist-groove` is light and cheeky; 110 BPM. Others
-with a measured beat: `kitchen-groove` (food), `hype-hop-piano`, `machine-pulse`, all 110 BPM; the manifest says where they drop.
+At the top of the plan: `style` (`social`, `luxury`, `tech`, `sports`, `food`, `cinematic`), `music` (a track of the
+`ai-video-library` skill or a file in the project), `bpm` of that track, `music_start` if not its drop, `end` (beat of the final
+hit, two before the end if left out), and for a voice `voice`, `voice_at`. `effects`, `drums`, `bass`, `bed` set the loudness.
+The words land on beats 1 and 2, the button on 3, the camera follows kicks and hits. Which track fits what: `beat-sync-music`.

@@ -64,7 +64,8 @@ Open the sheets and then single frames at full size. What went wrong before:
 * the first frame is not a finished cover;
 * too many words for the seconds they stay.
 
-You cannot hear the sound: say so, and ask the person to listen.
+The music is composed on the scenes by the `beat-sync-music` skill (its rules hold here), and `preview` ends with its check,
+which has to say ok. You cannot hear the sound: say so, and ask the person to listen.
 
 ## 5. Hand over
 
@@ -73,5 +74,5 @@ Carousel: slides in order, one sentence on the idea, a caption in the client's d
 are softer in the preview. In the 4K file words and paper are drawn at 2160x3840 and the objects at 1080x1920 and enlarged;
 `--percent 200` draws them in full 4K too and takes about four times as long. Say which one you sent.
 
-Needs: node with Playwright and a Chromium, ffmpeg, Python with Pillow and numpy, and for music and effects
-either the `ai-video-library` skill beside this one or the folder `assets/sound`, which the packed copy of this skill carries.
+Needs: node with Playwright and a Chromium, ffmpeg, Python with Pillow and numpy, the `beat-sync-music` skill (the packed copy has its
+`beat.py` inside), and for music and effects either the `ai-video-library` skill beside this one or the folder `assets/sound`, which the packed copy of this skill carries.

@@ -71,7 +71,7 @@ $MFS edit P --style 3 --keywords "كلمة,كلمة" --cta "اسم المحل" -
 $MFS preview P
 ```
 
-`--style` takes the number or the name. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
+`--style` takes the number or the name. The music of an ad is made with the `beat-sync-music` skill (rhythm composed on the cuts, ducked under the voice), not laid under it. Add a logo or music first with `$MFS add P logo.png --as logo`, `$MFS add P song.mp3 --as music`.
 For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`) and 20 (`app3d`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Prices, phone numbers, offers and addresses come from the footage or the person. If one is missing, leave it out and say so.

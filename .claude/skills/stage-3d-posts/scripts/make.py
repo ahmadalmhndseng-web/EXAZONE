@@ -39,7 +39,7 @@ def resolve(proj):
         o=s.get('object');d={**base.get(o,{}),**s}
         if o not in names:err.append(f'scene {i}: no object "{o}"; there are {", ".join(sorted(names))}')
         d['fx']=base.get(o,{}).get('fx',[])*('fx' not in s)+s.get('fx',[])+s.get('more_fx',[])
-        if i<3:d['fx']=[f for f in d['fx'] if f['type']!='rewind']
+        if i<3:d['fx']=[f for f in d['fx'] if f['type']!='rewind'];(d.pop('break',None) if o=='keys' else None)
         d.setdefault('beats',6);d.setdefault('dark',i%2==1);d['f0']=round(x*B*30);x+=d['beats'];d['f1']=round(x*B*30)
         for k in('line','ribbon'):
             if not str(d.get(k,'')).strip():err.append(f'scene {i}: {k} is empty')
@@ -55,8 +55,12 @@ def resolve(proj):
         if o=='keys' and not all(t.isascii() for t in d.get('args',{}).get('keys',[])):err.append(f'scene {i}: keys takes Latin letters only')
         if i==1 and o in names: # the first frame is the cover: the object is already there, and its movement goes on from that beat
             k=d.setdefault('from_beat',-int(-poses[o]/B//1));cut=lambda v:max(0,v-k)
-            d['fx']=[{**f,**{q:cut(f[q]) for q in('from','to','beat','until') if q in f}} for f in d['fx'] if f.get('to',f.get('beat',99))>k];d['sfx']=[[n,t-k,g] for n,t,g in d.get('sfx',[]) if t>=k];d['quiet']=[[cut(a),cut(z),g] for a,z,g in d.get('quiet',[]) if z>k]
+            d['fx']=[{**f,**{q:cut(f[q]) for q in('from','to','beat','until') if q in f}} for f in d['fx'] if f.get('to',f.get('beat',99))>k];d['sfx']=[[n,t-k,g] for n,t,g in d.get('sfx',[]) if t>=k];d['quiet']=[[cut(a),cut(z),g] for a,z,g in d.get('quiet',[]) if z>k];d['hits']=[[t-k,g] for t,g in d.get('hits',[]) if t>=k and(t>k or t>1)]
+            for q in('build','break'):
+                if d.get(q):d[q]=[cut(v) for v in d[q]];d[q]=d[q] if d[q][1]-d[q][0]>.4 else None
         d['wipe']=d.get('wipe') or(out[-1].get('next_wipe') if out else None) or('pale' if d['dark'] else 'main');out.append(d)
+    from_style=('social','luxury','tech','sports','food','cinematic')
+    if p.setdefault('style','social') not in from_style:err.append('style: '+', '.join(from_style))
     p['scenes']=out;p['frames']=out[-1]['f1'] if out else 0
     if err:sys.exit('The plan has mistakes:\n- '+'\n- '.join(err))
     w=proj/'work';w.mkdir(exist_ok=True)
@@ -69,6 +73,7 @@ def resolve(proj):
     (w/'blender.json').write_text(json.dumps(p,ensure_ascii=False),'utf-8')
     for k in('logo_png','logo_light','logo_dark'):
         if page['brand'].get(k):page['brand'][k]='w/'+Path(page['brand'][k]).name
+    import sound;page['cues']=sound.E.cuefile(sound.score(p)) # the picture follows the same kicks and hits
     (w/'resolved.json').write_text(json.dumps(page,ensure_ascii=False),'utf-8');return p,w,warn
 def run(*a):
     r=subprocess.run([str(x) for x in a],capture_output=True,text=True);o=r.stdout+r.stderr
@@ -128,7 +133,7 @@ def main():
     miss=[i for i,s in enumerate(p['scenes'],1) if any(not(d/f'{f:04d}.png').exists() for f in range(s['f0']+s['f0']%2,s['f1'],2))]
     if miss:sys.exit(f'scenes {miss} are not rendered yet; run again without --only')
     shutil.rmtree(w/'pic',ignore_errors=True);glow(p,d,w/'pic',False);fr=w/'frames';shutil.rmtree(fr,ignore_errors=True);run('node',HERE/'browser.cjs',w,'frames',fr,2 if fin else 1)
-    import sound;sound.build(p,w/'sound.wav');f=o/('final-4k.mp4' if fin else 'preview.mp4')
-    run('ffmpeg','-v','error','-y','-framerate',30,'-i',fr/'%04d.jpg','-i',w/'sound.wav','-af','volume=-1dB,alimiter=limit=0.8:level=0','-ar',48000,'-c:v','libx264','-crf',17 if fin else 18,'-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',f);print(f)
+    import sound;sound.build(p,w/'sound.wav');(w/'score.json').write_text(json.dumps(sound.score(p)));f=o/('final-4k.mp4' if fin else 'preview.mp4')
+    run('ffmpeg','-v','error','-y','-framerate',30,'-i',fr/'%04d.jpg','-i',w/'sound.wav','-ar',48000,'-c:v','libx264','-crf',17 if fin else 18,'-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',f);print(f);sound.E.check(sound.score(p),w/'sound.wav',proj)
     sheet([fr/f'{k:04d}.jpg' for k in range(0,p['frames'],15)],o/'reel-sheet.jpg',12,(216,384))
 main()
