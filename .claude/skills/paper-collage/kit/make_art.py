@@ -33,7 +33,7 @@ for n,a in A['cutouts'].items():
     o=cv2.GaussianBlur(o,(0,0),1.3); t=(m/255.)[...,None]; out=np.dstack([(rgb*t+(np.array([222,236,244.])+rng.normal(0,4,m.shape)[...,None])*(1-t)).clip(0,255),o]); ys,xs=np.where(o>8); out=out[ys.min():ys.max()+1,xs.min():xs.max()+1].astype(np.uint8)
     s=min(1,1300/max(out.shape[:2])); out=cv2.resize(out,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); cv2.imwrite(f'tex/{n}.png',out)
     print(n,'size',out.shape[1],'x',out.shape[0],'| a point (x,y) in the crop is ((x%+d)*%.3f, (y%+d)*%.3f) in the cut-out'%(p-xs.min(),s,p-ys.min(),s))
-W,H=2000,1160
+W,H=A.get('size',[2000,1160])
 def noise(s): return cv2.resize(rng.normal(size=(int(H/s)+2,int(W/s)+2)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)
 def paper(n,c,f=.05,cr=.05):
     fib=np.zeros((H,W),np.float32); yy,xx=np.mgrid[:H,:W].astype(np.float32); k=0

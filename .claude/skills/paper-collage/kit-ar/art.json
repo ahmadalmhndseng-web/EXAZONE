@@ -1,0 +1,6 @@
+{"size": [1200, 2134], 
+ "cutouts": {
+  "octo": {"url": "https://bhl-open-data.s3.amazonaws.com/images/popularnaturalhi00wood/popularnaturalhi00wood_0602.jp2", "crop": [0.55, 0.88, 0.05, 0.55], "box": [95, 140, 1125, 1180], "close": 7, "fill": 0.01, "border": 0.012},
+  "top": {"url": "https://bhl-open-data.s3.amazonaws.com/images/standardnaturalh01king/standardnaturalh01king_0501.jp2", "crop": [0.376, 0.84, 0.33, 0.92], "box": [205, 0, 880, 732], "close": 7, "fill": 0.03, "border": 0.014},
+  "crawl": {"url": "https://bhl-open-data.s3.amazonaws.com/images/standardnaturalh01king/standardnaturalh01king_0501.jp2", "crop": [0.38, 0.84, 0.33, 0.92], "polygon": [[153, 985], [160, 920], [200, 880], [260, 862], [300, 872], [318, 848], [345, 846], [365, 878], [400, 858], [410, 800], [440, 822], [490, 833], [540, 798], [600, 773], [680, 750], [745, 737], [830, 753], [900, 783], [930, 820], [917, 880], [892, 922], [830, 965], [790, 1000], [825, 1008], [848, 1045], [832, 1085], [770, 1117], [700, 1127], [625, 1112], [600, 1137], [560, 1144], [500, 1122], [450, 1097], [420, 1112], [370, 1122], [320, 1112], [290, 1057], [230, 1047], [188, 1012]], "border": 0.013}}, 
+ "pages": {"book": {"url": "https://bhl-open-data.s3.amazonaws.com/images/popularnaturalhi00wood/popularnaturalhi00wood_0602.jp2", "crop": [0.512, 1, 0.05, 0.62], "strength": 0.4}}}

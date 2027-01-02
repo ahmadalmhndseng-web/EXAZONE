@@ -9,11 +9,11 @@ if a and a[0]=='grid':
     for v in range(st,w,st): cv2.line(o,(int(v*s),0),(int(v*s),o.shape[0]),(0,0,255),1); cv2.putText(o,str(v),(int(v*s)+2,12),0,.45,(255,0,0),1)
     for v in range(st,h,st): cv2.line(o,(0,int(v*s)),(o.shape[1],int(v*s)),(0,0,255),1); cv2.putText(o,str(v),(2,int(v*s)-2),0,.45,(255,0,0),1)
     cv2.imwrite('grid.jpg',o); print('crop is',w,'x',h); sys.exit()
-F=a or sorted(glob.glob('shots/*.jpg')); n=2 if not a else 4; W=960 if n==2 else 440; T=[]
+F=a or sorted(glob.glob('shots/*.jpg')); tall=not a and F and (lambda s:s[0]>s[1])(cv2.imread(F[0]).shape); n=2 if not a and not tall else 4; W=960 if n==2 else 480 if tall else 440; T=[]
 for f in F:
     im=cv2.imread(f)
     if im is None: print('cannot read',f); continue
-    H=int(W*.5625) if n==2 else 560; s=min(W/im.shape[1],H/im.shape[0]); t=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); c=np.full((H+(0 if n==2 else 30),W,3),255,np.uint8); c[:t.shape[0],:t.shape[1]]=t
+    H=int(W*.5625) if n==2 else 853 if tall else 560; s=min(W/im.shape[1],H/im.shape[0]); t=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); c=np.full((H+(0 if n==2 else 30),W,3),255,np.uint8); c[:t.shape[0],:t.shape[1]]=t
     if a: cv2.putText(c,f[-38:],(4,H+20),0,.5,(0,0,200),1)
     T.append(c)
 while len(T)%n: T.append(T[0]*0+255)
