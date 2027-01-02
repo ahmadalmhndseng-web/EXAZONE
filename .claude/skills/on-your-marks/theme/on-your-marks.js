@@ -20,7 +20,7 @@
    words     words: ["NO", "ONE", "WAS."], on, accent: 2                       on black, nothing else. Cut the music here
    sparks    cut, points: [[x, y, light], ...]                                 a cloud of sparks becomes the person in `cut`
    over      cut, word, on                                                     the real person, one red word in front
-   through   src, cut, word, on                                                a word between the place and the person
+   through   src, cut, word, on, wordY: height of the word, 0 to 1 (0.42)                                       a word between the place and the person
    launch    src, cut, words: ["GET", "STARTED"], on                           the person breaks out between two words
    every scene also takes: from: second the footage starts at, hit: 0 to 2 (camera shake, 0 = none), flash: false, fade: seconds to black at the end */
 (() => {
@@ -122,7 +122,7 @@
       },
       through(s, lt, d, t) {
         const z = pair(s.zoom, [1.16, 1.04]), v = { x: s.x, y: s.y, zoom: mix(z[0], z[1], smooth(lt / d)) }, a = when(s, 0); cover(pic(s.src, "ink", lt, s.from), v);
-        if (t >= a) big(s.word, W / 2 + W * .7 * (1 - out(t, a, .24)), H * .42, W * .9, H * (TALL ? .3 : .66), C.bone); cover(pic(s.cut, "mono", lt, s.from), v);
+        if (t >= a) big(s.word, W / 2 + W * .7 * (1 - out(t, a, .24)), H * (s.wordY || .42), W * .9, H * (TALL ? .3 : .66), C.bone); cover(pic(s.cut, "mono", lt, s.from), v);
       },
       launch(s, lt, d, t) {
         if (s.src) { cover(pic(s.src, "ink", lt), { x: s.x, y: s.y, zoom: 1.3 - .1 * out(lt, 0, .6) }); fill(C.red, .55); } else fill(C.red);

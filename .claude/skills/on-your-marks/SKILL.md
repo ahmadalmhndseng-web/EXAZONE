@@ -48,7 +48,7 @@ film and the do-nots, and the top of the `.js` for every scene and option. Talk 
 ## Arabic
 Write words in the order they are spoken; the first goes on the right. Four to six letters fill a frame best. Use ؟ and ، and
 digits 0-9. **Check the dots.** In `behind`, `through` and `launch` a person stands in front of the word, and hidden dots make another word:
-a leg over "اشتغل" read as "استغل". Choose a word that survives it, lower the person with `size`, or move `x`.
+a leg over "اشتغل" read as "استغل". Choose a word that survives it, lower the person with `size`, move `x`, or in `through` move the word with `wordY`.
 `captionY: 0.78` keeps captions clear of the buttons of Instagram and TikTok; leave them out during a `beside` scene in 9:16.
 
 ## Where it comes from
