@@ -1,0 +1,275 @@
+{
+"base": "https://raw.githubusercontent.com/Aaryan6/ai-video-library/afaaa73916f77669701657aefa4abb1f26092c40/",
+"tracks": {
+"afro-house-rhythm": {
+"mood": "electronic",
+"title": "Afro House Rhythm",
+"bytes": 1626525,
+"sha256": "03fbe03f69f9a1d4a20e3173234c848f85f47535edc72321b22347bb01021a21"
+},
+"afro-pop-plucks": {
+"mood": "groove",
+"title": "Laid-Back Afro Pop with Plucks",
+"bytes": 1913662,
+"sha256": "e56a3f29b9837fa3e821dd73c381bb9ff0552e2aa820bbc43930c51ea1efbe1a"
+},
+"bouncy-electro-pop": {
+"mood": "groove",
+"title": "Bouncy Electro-Pop Hip Hop",
+"bytes": 1447847,
+"sha256": "2a7e4505806d665c9446075536526e03b9b29ffa6b05835820cee6789ea6d1cd"
+},
+"brass-808-cinematic": {
+"mood": "cinematic",
+"title": "Brass & 808 Cinematic Hip Hop",
+"bytes": 1793917,
+"sha256": "92173ebb78c444ea4092b778376824b07369b2d61689f42fc6f281fd363f2fae"
+},
+"chillhop-bed": {
+"mood": "quiet-bed",
+"title": "Chillhop Bed",
+"bytes": 1566338,
+"sha256": "6fad768176258c4c487d09f6c7c5f4627d269a3b44afcebd571f5463a182e660"
+},
+"dark-electro-fashion": {
+"mood": "dark",
+"title": "Dark Electro Fashion Film",
+"bytes": 2259106,
+"sha256": "faf47ca42929745756b2cb8b81a1d11d36bcaceb8c380f06648e306bf63934af"
+},
+"dark-pop-trailer": {
+"mood": "dark",
+"title": "Dark Pop-Electronic Trailer Beat",
+"bytes": 2417094,
+"sha256": "08453890ccb612060b65967327b09c0809371ada24ad9c8faee3a41fafb8b322"
+},
+"dark-synthwave": {
+"mood": "dark",
+"title": "Dark Synthwave",
+"bytes": 1715550,
+"sha256": "a8bcfc507152dbb393948107feb87b53692f3c91167dc356a43f6e4ffb6b7834"
+},
+"dark-trailer-strings": {
+"mood": "cinematic",
+"title": "Dark Trailer Strings",
+"bytes": 2181365,
+"sha256": "a6228c2d159ecb3e66e437d1bca8a5e9e0e185f75d075a542fdb822fbfa2d375"
+},
+"deep-space-drone": {
+"mood": "quiet-bed",
+"title": "Deep Space Drone",
+"bytes": 4175031,
+"sha256": "f98562bbecf476ffa27a59c04e2cb2c5cd5644d7f10603523ff2fe68e3cac811"
+},
+"detective-investigation": {
+"mood": "documentary",
+"title": "Detective Investigation",
+"bytes": 1892347,
+"sha256": "972750b98cd2ba03a3f3e5d51a0b767e2516326c9bedf5785d72c954314543ef"
+},
+"detective-mystery-groove": {
+"mood": "documentary",
+"title": "Detective Mystery Groove",
+"bytes": 1903005,
+"sha256": "395e8c6d7dc5f3498b818f6c9924d033fdb7c108aed5902a8a9d4821c4ed58ac"
+},
+"detective-noir": {
+"mood": "documentary",
+"title": "Detective Noir",
+"bytes": 1983880,
+"sha256": "8da2ebff295b4f7ee596313705862e8e6420cafdd497d32472290e7553a00c1a"
+},
+"electro-funk-bounce": {
+"mood": "groove",
+"title": "Electro Funk Bounce",
+"bytes": 1571354,
+"sha256": "2c26c487faef3babf0ae898333d06574e2cfefc9ff1358659bc927af9f52f139"
+},
+"electro-house-drop": {
+"mood": "electronic",
+"title": "Electro House Drop",
+"bytes": 1497375,
+"sha256": "45a1a26aa36b51c6cb16397e43c715e5da7373e73d3e0a1580fadc1cc835fbc2"
+},
+"founder-story-bed": {
+"mood": "cinematic",
+"title": "Founder Story Bed (Beat Switch)",
+"bytes": 2210348,
+"sha256": "0758a3c6a5da2ade1e415c8c9e7c9359ceea309e46a21332e452c669b360e05a"
+},
+"french-touch-electro-funk": {
+"mood": "electronic",
+"title": "French-Touch Electro Funk",
+"bytes": 2810812,
+"sha256": "e6a5a25b080c0a8a7a2bfa70f47b7fb68e97afd2991ce2e1994a07dd7f8eef87"
+},
+"funk-pop-slap-bass": {
+"mood": "groove",
+"title": "Funk Pop Groove with Slap Bass",
+"bytes": 1996418,
+"sha256": "b161ec01037a5a9f65b28ba03a4614092ac59e41807a1e35ed9cfa922f694e1f"
+},
+"future-house-pulse": {
+"mood": "electronic",
+"title": "Future House Pulse",
+"bytes": 1502391,
+"sha256": "98916f132c45f3e26b540c65d57756456446698a45ec763e422f391f84aca8c1"
+},
+"halftime-hype-808": {
+"mood": "cinematic",
+"title": "Half-Time Hype Beat with 808s",
+"bytes": 1835922,
+"sha256": "6eefed7504d3a9f368866a40c84780f60e4a9d4540c234cf6fe926403026b828"
+},
+"hard-trap-beat": {
+"mood": "dark",
+"title": "Hard Trap Beat",
+"bytes": 1584520,
+"sha256": "612c41c48a79da59b549cac6a106f91fa61edf2f0cf65fde271aaa9ef84a5135"
+},
+"heist-groove": {
+"mood": "documentary",
+"title": "Heist Groove (Upright Bass & Snaps)",
+"bytes": 2633388,
+"sha256": "98c7e613ba498a8a3bf50c600e61778464bc799a45ec03b00d60dc70e15670bc"
+},
+"hype-beat": {
+"mood": "cinematic",
+"title": "Hype Beat",
+"bytes": 1503018,
+"sha256": "3212fae1a70ba1f4ef72bb3524df4a3db2aac16cb5f8654dfbfe0a7cf5357b74"
+},
+"hype-hop-piano": {
+"mood": "cinematic",
+"title": "Hype Hop (808, Claps & Chopped Piano)",
+"bytes": 2193904,
+"sha256": "3d69d6a82dbaadc60d8b76047fc79f5d894e06c200998a6ce01900cca19f3a24"
+},
+"jazzhop-lofi": {
+"mood": "quiet-bed",
+"title": "Jazzhop Lo-Fi",
+"bytes": 1660379,
+"sha256": "5b27e0ba8b3d2cc49ec9108026e236b632a1b3243062561fd81acee56def7f84"
+},
+"kitchen-groove": {
+"mood": "documentary",
+"title": "Kitchen Groove (Plates, Glasses & Funk Bass)",
+"bytes": 2188889,
+"sha256": "fe874bee56210f65dd184dc8dc0e08371b283a2e38036b4fd743339d56570bab"
+},
+"launch-pulse": {
+"mood": "pulse",
+"title": "Launch Pulse",
+"bytes": 1525535,
+"sha256": "4bbfc22131068ffe04d2132f862e520e0a7ac0647282f76fe13cdf32b1ebe36c"
+},
+"liquid-dnb-drive": {
+"mood": "electronic",
+"title": "Liquid DnB Drive",
+"bytes": 1447220,
+"sha256": "5e46325217b8eccd1c2135db0f30f94c6e222774fcd74f569a0ae9d70e048f28"
+},
+"machine-pulse": {
+"mood": "dark",
+"title": "Machine Pulse (Dark Minimal Electronic)",
+"bytes": 2592637,
+"sha256": "89f97a04a5817d0a209de698b26d88140f5422264d424d4ca2aab45bfe5c88ea"
+},
+"midnight-dark-beat": {
+"mood": "dark",
+"title": "Midnight Dark Beat",
+"bytes": 1612105,
+"sha256": "f4512a9a2d73867655b1c8a4d2731d6e1a7eeecc1d32f224cd59c68edd3fab14"
+},
+"minimal-focused-pulse": {
+"mood": "quiet-bed",
+"title": "Minimal Focused Pulse",
+"bytes": 2747491,
+"sha256": "d2634b6b3aff48c18633d601fa3985783c6cfb23590718c1fb8d02daa008dc61"
+},
+"neo-soul-groove": {
+"mood": "quiet-bed",
+"title": "Neo-Soul Groove",
+"bytes": 1577623,
+"sha256": "e571c2383d2b9c498c6db59ee00e058721ff1bcc1bc4961d9f2869d601493bb2"
+},
+"news-pulse": {
+"mood": "pulse",
+"title": "News Pulse",
+"bytes": 1593872,
+"sha256": "fef90261bbac3625a97047eb4b34b9934e0345069645795b8eb56b3cbe20be14"
+},
+"nightdrive-trap": {
+"mood": "dark",
+"title": "Nightdrive Trap",
+"bytes": 1610851,
+"sha256": "ee993585867ced317797629b55516896dafbe7e934dccee226a3035249e1786f"
+},
+"phonk-drive": {
+"mood": "dark",
+"title": "Phonk Drive",
+"bytes": 1580131,
+"sha256": "bb20e10dbd70a0c85eda4aa404287248d0da1cc50c8e6de4d827b9616f15b0fd"
+},
+"sky-pulse": {
+"mood": "pulse",
+"title": "Sky Pulse",
+"bytes": 1724954,
+"sha256": "79c648ba3114f090efc6356306a7d256b9a7e0886ee33ecc347a73af461b3935"
+},
+"soft-confident-groove": {
+"mood": "quiet-bed",
+"title": "Soft Confident Groove",
+"bytes": 2676647,
+"sha256": "64a28a7d8e27f35c3d78b1f016d43a6b0007f1c4fbfaa0612623cbd3fc73ab87"
+},
+"steady-pulse": {
+"mood": "pulse",
+"title": "Steady Pulse",
+"bytes": 1490479,
+"sha256": "8c40d16bc94d6ac20d4dddf67194d4b1cf05580310a057808a35d793e021bf88"
+},
+"studio-groove": {
+"mood": "groove",
+"title": "Studio Groove",
+"bytes": 1584520,
+"sha256": "c6dfb9312e8d316e57da7aa9cc0a1daff49f7b8a90f68dd6b03c2826397df7b8"
+},
+"sunset-synth": {
+"mood": "electronic",
+"title": "Sunset Synth",
+"bytes": 1607089,
+"sha256": "cc51bf388d4c39f47a73f53a08384316a4f6295c05ae8ac8fe999c59b223fd5b"
+},
+"triumphant-strings-horns": {
+"mood": "cinematic",
+"title": "Triumphant Strings, Horns & Double-Time Hats",
+"bytes": 1505525,
+"sha256": "ad044039bff91ec7c6e5212a3d01b4d35eae52e36e3d0efc0eeb83c2b610de3a"
+},
+"upbeat-brass-house": {
+"mood": "groove",
+"title": "Upbeat Brass House",
+"bytes": 1507406,
+"sha256": "226a6f6f24285815ad44d02d8e3ddf41503a9e721e065c2700200e11680e8dd4"
+},
+"upbeat-pop-drive": {
+"mood": "groove",
+"title": "Upbeat Pop Drive",
+"bytes": 1515556,
+"sha256": "37b0f700e82c1481ce86990cedfbb2a1d1127c2e7e1eaa75fdbb33dbf1bad517"
+},
+"warm-light-guitar-beat": {
+"mood": "quiet-bed",
+"title": "Warm Light Beat with Muted Guitar",
+"bytes": 2894822,
+"sha256": "6e37ff160f3517a1c881cb3d629cd079e51ef9ea56bfdc330cf8fe1384ab139b"
+},
+"warm-nu-disco-house": {
+"mood": "electronic",
+"title": "Warm Nu-Disco House",
+"bytes": 1995165,
+"sha256": "462cc9f773263b267780aa17a5517429fd30772e27eb68f0a657cbdf4a35e651"
+}
+}
+}
