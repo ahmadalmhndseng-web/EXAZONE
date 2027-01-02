@@ -8,12 +8,29 @@ description: Turns a speech, podcast clip or talking head (or a script with no f
 The whole frame is drawn by `theme/on-your-marks.js` from one `CONFIG`. Read `theme/THEME.md` for the idea, the shape of a
 film and the do-nots, and the top of the `.js` for every scene and option. Talk to the person in their language; Arabic plain and short.
 
-`SKILL` is this folder. `AVL` is `python3 <.claude/skills>/ai-video-library/scripts/avl.py`. Work outside the repository.
+`SKILL` is this folder; `RENDER` is `node SKILL/render.cjs`. Run `bash SKILL/setup.sh` once. Work outside the repository.
+
+## What it is for
+When they ask what it can do, give this list in their language and ask which one they want.
+
+| Use | Words on screen | Who or what runs |
+|---|---|---|
+| **Motivational reel** (ريل تحفيزي) | the doubt, then the order: "ابدأ اليوم" | the runner, or their own footage |
+| **Founder or success story** (قصة نجاح) | where it began, the hardest line alone on black, what came of it | the founder cut out, the shop or workshop as `room` |
+| **Podcast or speech clip** (مقطع بودكاست) | the speaker's strongest 20 to 40 seconds, in their own words | the speaker |
+| **Gym, club, sportswear ad** (إعلان نادي) | the offer as `number`, the call as `launch` | the client's athletes |
+| **Opening or launch teaser** (افتتاح أو إطلاق) | the date as `number`, the name on the last hit | the product or place as `photo` |
+| **Season or campaign film** (رمضان، اليوم الوطني، بداية السنة) | one sentence spread over the film | people of the brand |
+| **Course or event invitation** (دورة أو فعالية) | the question people ask themselves, then the date | the trainer |
+| **YouTube or event opener**, 16:9 | the title as `behind` or `words` | any cut-out |
+
+Lengths: 15 seconds (cover, speaker, silent line, launch), 30 (the template), 45 at most. Names, dates, prices, numbers and
+results come from the client; leave a scene out when there is no fact for it. For a calm, funny or step-by-step film say so and offer another style.
 
 ## Order of work
 1. **Style first.** If they gave footage and have not named this style, show the style choices and wait. Before a brand new
    film, send search words for references and two options (they upload one, or go without) and wait.
-2. **Clean the speech.** Silences, repeats and retakes out (`cut-silences`, `cut-mistakes`, or the studio skill), a sensible
+2. **Clean the speech.** Silences, repeats and retakes out (with `cut-silences`, `cut-mistakes` or the studio skill when they are there, else ffmpeg and word times from Whisper), a sensible
    order that keeps the meaning, the best sentence first. Get word times from the cleaned clip and correct the words by hand.
 3. **Start the folder:** `bash SKILL/new.sh <new folder>` gives `index.html`, a working Arabic 9:16 film of 29 seconds.
    Every word in it is made up and its people are generated: replace all of them. Never present them as a customer or a real person.
@@ -29,16 +46,16 @@ film and the do-nots, and the top of the `.js` for every scene and option. Talk 
    second the word is heard. `words` on the line that turns the argument, `launch` on the last one, then 2 to 4 seconds more.
    Scene 0 is the cover: its words have `on: -1`, so the first frame is complete. Keep that, with the film's own hook.
    Words that are big on screen do not repeat in the captions.
-6. **Look:** `AVL render index.html look.png --still 5.5` for each scene, then a sheet of the whole film.
-   The words are drawn on a canvas, so the `words in it:` line of the renderer stays empty: read them in the picture.
-7. **Preview:** `AVL render index.html preview.mp4`. Send it and wait for approval.
+6. **Look:** `RENDER index.html look.png --still 5.5` for each scene, then a sheet of the whole film.
+   The words are drawn on a canvas, so the renderer cannot list them: read them in the picture.
+7. **Preview:** `RENDER index.html preview.mp4`. Send it and wait for approval.
 8. **Final:** the same with `--scale 2` gives 2160x3840, drawn at that size. Run it in the background: 29 seconds
    took 2 minutes at 1080, and 4K takes several times that. Film grain makes the files huge, so send a smaller copy:
    `ffmpeg -i preview.mp4 -c:v libx264 -preset veryfast -crf 24 -maxrate 12M -bufsize 24M -c:a copy -movflags +faststart send.mp4` (45M and 90M for 4K).
 
 ## Sound
 - `theme/assets/on-your-marks-score.mp3` has its hits placed for the sample. Keep it only if the scene times stay.
-- Otherwise `theme/assets/on-your-marks-music.mp3` (the same music without the hits) and effects from `AVL find --in sfx` (`hit` on big words, `whoosh` on cuts,
+- Otherwise `theme/assets/on-your-marks-music.mp3` (the same music without the hits) and effects from `sfx/` (`hit` on big words, `whoosh-fast` on cuts, `riser` before the launch,
   `reverse-swell` into the sparks, `stone-hit` at the end). Each is an `<audio preload="none" src data-start data-duration data-volume>` inside the stage.
 - With a voice, mix first so the music steps back under it, then render with `--audio mix.wav`:
   ```bash
