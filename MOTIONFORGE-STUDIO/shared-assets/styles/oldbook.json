@@ -1,0 +1,8 @@
+{
+  "id": "oldbook",
+  "directing": "oldbook",
+  "label_ar": "كولاج ورقي",
+  "description": "A film from a voice alone that looks like a scrapbook made by hand: engravings out of old books and the client's own pictures, cut out with a white scissor edge, slapped on torn coloured paper twelve times a second; titles of letters cut out of newspapers, a caption on a paper strip whose spoken word turns red, and below a dark panel with the headline, one large number, the source of the picture and a timeline along which the film walks. Each scene is a sheet of paper that slides over the last one. Drawn by the paper collage kit of the skill, not by mfs edit: mfs oldbook P hands everything over",
+  "pace": {"max_pause": 0.3, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 3.0},
+  "music": {"mood": "chill", "gain_db": -20, "duck_db": -6}
+}

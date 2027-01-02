@@ -9,6 +9,7 @@ const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;document.
 const mk=()=>{const c=document.createElement('canvas');c.width=W*SC;c.height=H*SC;return c};
 const LA=mk(),LB=mk(),CC=mk();
 let g; // current ctx
+const TEXTS=new Map(),shown=(s,t)=>{s=s.replace(/\|/g,' ');const k=s+'@'+Math.round(t*2);if(!TEXTS.has(k)||TEXTS.get(k)[1]>t)TEXTS.set(k,[s,t])}; // what is written and from when, for the check
 let T=0,PT=0; // smooth time, posed time
 function hash(...a){let h=2166136261;for(const c of a.join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return (h>>>0)/4294967296}
 const rr=(a,b,...k)=>a+(b-a)*hash(...k);
@@ -40,13 +41,13 @@ const EVEN={};const even=f=>{if(!EVEN[f[0]]){g.font=fnt(f,100);EVEN[f[0]]=72/g.m
 const ar=(al='center')=>{g.direction='rtl';g.textAlign=al;g.textBaseline='alphabetic'};
 // ransom('ثلاثة قلوب',x,y,size,start,{maxw,seed}): (x,y) is the middle; '|' starts a new line; whole:true keeps every word on one scrap
 function ransom(word,cx,cy,size,t0,{stag=.07,maxw=960,seed=word,cols=null,whole=false,gap=1.5}={}){
- const lines=word.split('|'),hl=size*gap;let n=0,prev=-1,pf=-1;ar();
+ const lines=word.split('|'),hl=size*gap;let n=0,prev=-1,pf=-1;ar();if(PT>=t0)shown(word,Math.max(0,t0));
  lines.forEach((ln,li)=>{const P=[];ln.trim().split(/\s+/).forEach((w,wi)=>{if(wi)P.push({w:size*.3});let fi=Math.floor(hash(seed,wi,li,'f')*FT.length);if(fi==pf)fi=(fi+1)%FT.length;pf=fi;(whole?[w]:pieces(w)).forEach(s=>{const i=n++;let ci=Math.floor(hash(seed,i,'c')*COL.length);if(ci==prev)ci=(ci+1)%COL.length;prev=ci;
    const f=FT[fi],px=size*even(f);g.font=fnt(f,px);const m=g.measureText(s);P.push({s,i,f,px,C:cols?cols[i%cols.length]:COL[ci],w:Math.max(m.actualBoundingBoxLeft+m.actualBoundingBoxRight,size*.22)+size*.18,dx:(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,a:m.actualBoundingBoxAscent,d:Math.max(0,m.actualBoundingBoxDescent)})})});
   const A=Math.max(...P.map(q=>q.a||0)),D=Math.max(...P.map(q=>q.d||0)),tot=P.reduce((a,b)=>a+b.w*.97,0),k=Math.min(1,maxw/tot),y=cy+(li-(lines.length-1)/2)*hl;let x=cx+tot*k/2;
   P.forEach(q=>{const w=q.w*.97*k;if(q.s)slapped(t0+q.i*stag,seed+q.i,x-w/2,y+rr(-.05,.05,seed,q.i,'y')*size,rr(-.06,.06,seed,q.i,'r'),()=>{g.scale(k,k);const e=size*.15,hw=q.w/2*1.05,base=(A-D)/2,j=a=>rr(-7,7,seed,q.i,a),up=Math.max(q.a,A*.8)+e,dn=Math.max(q.d,D*.55)+e;
    cut([[-hw+j(1),base-up+j(2)],[hw+j(3),base-up+j(4)],[hw+j(5),base+dn+j(6)],[-hw+j(7),base+dn+j(8)]],q.C[0],{sha:.55,b:16});g.fillStyle=q.C[1];g.font=fnt(q.f,q.px);ar();g.fillText(q.s,q.dx,base)});x-=w})})}
-function label(txt,x,y,size,t0,{r=0,c='red',ink='#f6ecd8',font='Lalezar',id=txt,padx=.42,maxw=980}={}){slapped(t0,id,x,y,r,()=>{g.font=`${size}px ${font}`;ar();const m=g.measureText(txt),tw=m.width,k=Math.min(1,maxw/(tw+size*padx*2));g.scale(k,k);const w=tw/2+size*padx,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,h=(a+d)/2+size*.24,j=q=>rr(-6,6,id,q);cut([[-w+j(1),-h+j(2)],[w+j(3),-h+j(4)],[w+j(5),h+j(6)],[-w+j(7),h+j(8)]],c,{sha:.55});g.fillStyle=ink;g.font=`${size}px ${font}`;ar();g.fillText(txt,0,(a-d)/2)})}
+function label(txt,x,y,size,t0,{r=0,c='red',ink='#f6ecd8',font='Lalezar',id=txt,padx=.42,maxw=980}={}){if(PT>=t0)shown(txt,Math.max(0,t0));slapped(t0,id,x,y,r,()=>{g.font=`${size}px ${font}`;ar();const m=g.measureText(txt),tw=m.width,k=Math.min(1,maxw/(tw+size*padx*2));g.scale(k,k);const w=tw/2+size*padx,a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,h=(a+d)/2+size*.24,j=q=>rr(-6,6,id,q);cut([[-w+j(1),-h+j(2)],[w+j(3),-h+j(4)],[w+j(5),h+j(6)],[-w+j(7),h+j(8)]],c,{sha:.55});g.fillStyle=ink;g.font=`${size}px ${font}`;ar();g.fillText(txt,0,(a-d)/2)})}
  // puppet: a cut-out body with cut-out limbs that swing. d={body,x,y (body point that sits on x,y), limbs:[{img,at:[x,y] on the body point,pin:[x,y] in the limb image,rest,swing,phase,scale,front}]}
 function puppet(d,x,y,s,{ph=0,run=0,flip=false,tilt=0,id=d.body}={}){const b=boil(id,1.5),up=run?-Math.abs(Math.cos(ph))*46*run:Math.sin(ph)*5;
  at(x+b[0],y+b[1]+up*s,(tilt+(run?Math.sin(ph*2)*.03:Math.sin(ph)*.015)+b[2])*(flip?-1:1),[flip?-s:s,s],()=>{
@@ -58,14 +59,14 @@ function sun(x,y,r,f='red'){const p=[];for(let i=0;i<40;i++){const a=i/40*6.283;
 function hill(y,f,seed,h=60){const p=[[-40,H+60],[-40,y]];for(let i=0;i<=8;i++)p.push([i/8*(W+80)-40,y+Math.sin(i*1.3+seed.length)*h*.5+rr(-h/2,h/2,seed,i)]);p.push([W+40,H+60]);torn(p,seed,f,{amp:7})}
 function cam(z0,z1,u,cx=W/2,cy=H/2){const z=z0+(z1-z0)*u;g.translate(cx,cy);g.scale(z,z);g.translate(-cx,-cy);g.translate(Math.sin(T*1.7)*3,Math.cos(T*1.3)*3)}
 const strip=(y0,y1,seed,f,amp=10,h=30)=>torn([[-60,y0],[W*.35,y0+h],[W*.68,y0-h*.6],[W+60,y0+h*.4],[W+60,y1],[-60,y1]],seed,f,{amp});
-let TM,ST,S,Z,CS,CAP,BEATS,BC,RUN=null;
+let TM,ST,S,Z,CS,CAP,BEATS,BC,LOOP=true,RUN=null;
 function setup(tm,sc){const L=sc.lines;TM={dur:tm.dur,vo:tm.vo.map(v=>[v.start,v.end])};S=window.SCENES;Z=L.length-1;RUN=window.RUNNER||null;
  if(S.length!=L.length)throw new Error(`video.js has ${S.length} scenes, script.json has ${L.length} lines`);
  CS=tm.vo.map(v=>v.parts);CAP=L.map(l=>l.caption);if(sc.panel===false){PY=H;CY=1480}BC=L.map((l,i)=>l.color||COLS[i%COLS.length]);
- BEATS=L.map(l=>[l.beat,...l.from,l.headline,l.number,l.sub]);ST=TM.vo.map((v,i)=>i?v[0]-.16:0);ST.push(TM.dur)}
+ LOOP=sc.loop!==false;BEATS=L.map(l=>[l.beat,...(l.from||['','']),l.headline,l.number,l.sub]);ST=TM.vo.map((v,i)=>i?v[0]-.16:0);ST.push(TM.dur)}
 const TR=.36;
 // caption on a paper strip, one or two rows, the spoken word in red
-function caption(i,t){const V=TM.vo[i],l=T-V[0],P=CS[i];if(T>V[1]+.5&&i<Z)return;let k=0;while(k<P.length-1&&l>=P[k+1].t)k++;const s=CAP[i][k],words=s.trim().split(/\s+/),px=60;g.font=`700 ${px}px Amiri`;ar('right');
+function caption(i,t){const V=TM.vo[i],l=T-V[0],P=CS[i];if(T>V[1]+.5&&i<Z||!LOOP&&i==Z&&T>V[1]+.15)return;let k=0;while(k<P.length-1&&l>=P[k+1].t)k++;const s=CAP[i][k],words=s.trim().split(/\s+/),px=60;shown(s,V[0]+P[k].t);g.font=`700 ${px}px Amiri`;ar('right');
  const sp=g.measureText(' ').width*1.15,ws=words.map(w=>g.measureText(w).width),sum=a=>a.reduce((x,y)=>x+y,0)+sp*(a.length-1);let rows=[[0,words.length]];if(sum(ws)>880){let b=1,bd=1e9;for(let c=1;c<words.length;c++){const d=Math.max(sum(ws.slice(0,c)),sum(ws.slice(c)));if(d<bd){bd=d;b=c}}rows=[[0,b],[b,words.length]]}
  let on=-1;if(P[k].w&&P[k].w.length==words.length)P[k].w.forEach((a,q)=>{if(l>=a-.04)on=q});if(l>V[1]-V[0]+.1)on=-1;
  const w=Math.max(...rows.map(q=>sum(ws.slice(...q)))),lh=86,h=rows.length*lh/2+16,z=Math.min(1,940/w),b=boil('cap'+i+k,1),age=cl((l-P[k].t+(i||k?.04:9))/.1);
@@ -80,7 +81,7 @@ function layout(){g=cv.getContext('2d');g.setTransform(SC,0,0,SC,0,0);g.globalAl
  let i=0;while(i<Z&&T>=ST[i+1]+.12)i++;const B=BEATS[i],CR='#f3e8d2',DM='rgba(243,232,210,.66)',X=1024;
  torn([[-60,PY],[W*.35,PY+12],[W*.7,PY-8],[W+60,PY+8],[W+60,H+80],[-60,H+80]],'panel','black',{amp:7});const pg=g.createLinearGradient(0,PY+20,0,PY+150);pg.addColorStop(0,'rgba(16,14,17,0)');pg.addColorStop(1,'rgba(16,14,17,.5)');g.fillStyle=pg;g.fillRect(0,PY+20,W,H);
  const a=i?eo((T-ST[i]-.12)/.25):1;g.save();g.globalAlpha=a;g.translate((a-1)*24,0);
- txt(B[3],X,PY+92,'800 46px Cairo',CR,'right',600);txt('الصورة من',X,PY+140,'600 23px Cairo',DM);txt(B[1],X,PY+176,'800 30px Cairo',CR,'right',600);txt(B[2],X,PY+210,'600 25px Cairo',DM,'right',600);
+ txt(B[3],X,PY+92,'800 46px Cairo',CR,'right',600);if(B[1]||B[2])txt('الصورة من',X,PY+140,'600 23px Cairo',DM);txt(B[1],X,PY+176,'800 30px Cairo',CR,'right',600);txt(B[2],X,PY+210,'600 25px Cairo',DM,'right',600);
  g.font='150px Lalezar';g.fillStyle=CR;g.direction='ltr';g.textAlign='center';const nw=g.measureText(B[4]).width,nk=Math.min(1,320/nw);g.save();g.translate(220,PY+162);g.scale(nk,nk);g.fillText(B[4],0,0);g.restore();txt(B[5],220,PY+210,'800 30px Cairo','#f0574d','center',350);g.restore();
  // timeline, from right to left
  const x0=46,x1=W-46,xt=t=>x1-(x1-x0)*t/TM.dur,y=PY+244;
@@ -91,7 +92,7 @@ function layout(){g=cv.getContext('2d');g.setTransform(SC,0,0,SC,0,0);g.globalAl
 function frame(n){T=n/FPS;PT=Math.floor(T*PF+1e-6)/PF;let i=0;while(i<Z&&T>=ST[i+1])i++;
  const m=CC.getContext('2d');let u=1,next=-1;
  // incoming sheet at scene start; loop sheet at end
- const st=ST[i];if(i>0&&T-st<TR){u=(T-st)/TR;next=i;i=i-1}else if(i==Z&&T>TM.dur-TR-.04){u=(T-(TM.dur-TR-.04))/TR;next=0}
+ const st=ST[i];if(i>0&&T-st<TR){u=(T-st)/TR;next=i;i=i-1}else if(LOOP&&i==Z&&T>TM.dur-TR-.04){u=(T-(TM.dur-TR-.04))/TR;next=0}
  if(next<0){drawScene(i,LA,PT-ST[i],ST[i+1]-ST[i]);g=m;g.setTransform(SC,0,0,SC,0,0);g.drawImage(LA,0,0,W,H)}
  else{drawScene(i,LA,PT-ST[i],ST[i+1]-ST[i]);
   if(next==0&&i==Z){const sT=T,sP=PT;PT=0;T=0;drawScene(0,LB,0,ST[1]);PT=sP;T=sT}else drawScene(next,LB,PT-ST[next],ST[next+1]-ST[next]);
@@ -108,4 +109,5 @@ window.ready=(async()=>{await Promise.all(FT.map(async([f])=>{const r=await fetc
  const js=async u=>(await fetch(u)).json(),li=await js('tex/list.json');for(const n of li.cutouts)await ld(n,`tex/${n}.png`);for(const n of li.papers)await ld(n,`tex/${n}.jpg`);const c=document.createElement('canvas');c.width=1300;c.height=2140;const x=c.getContext('2d'),d=x.createImageData(1300,2140);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=80+(s>>16)%96;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);IM.grain=c;
  WV=await js('wave.json');setup(await js('timing.json'),await js('script.json'));return TM.dur})();
 async function ld(n,u){const i=new Image();i.src=u;await i.decode();IM[n]=await createImageBitmap(i)}
+window.info=()=>({END:TM.dur,LINES:[0,...TM.vo.map(v=>v[0])],texts:[...TEXTS.values()]});
 window.shot=n=>{frame(n);return cv.toDataURL('image/jpeg',.94)};

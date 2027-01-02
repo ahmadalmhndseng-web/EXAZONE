@@ -2,7 +2,7 @@
 are the transitions clean, does the music leave the voice alone.
 
 Works on any MP4. The words, the speech and the sounds come from a timeline (`of_timeline`) or from the folder of a drawn film
-(`of_folder`, styles 29 to 36), and every finding carries the second to look at.
+(`of_folder`, styles 29 to 37), and every finding carries the second to look at.
 """
 import json
 import re
@@ -296,7 +296,7 @@ def said_in(tl, analyses):
 
 
 def of_folder(folder):
-    """The same for the folder of a drawn film (styles 29 to 36)."""
+    """The same for the folder of a drawn film (styles 29 to 37)."""
     folder = Path(folder)
     info = json.loads((folder / "out" / "info.json").read_text())
     said = [(w, a, b) for line in json.loads((folder / "said.json").read_text())["lines"] for w, a, b in line]

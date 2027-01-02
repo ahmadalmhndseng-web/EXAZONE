@@ -9,4 +9,7 @@ fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir);let dur,bad=0;
 const pages=await Promise.all([...Array(what=='all'?Math.min(4,os.cpus().length):1)].map(async()=>{const p=await b.newPage();p.on('pageerror',e=>{bad=1;console.log('ERROR',e.message)});await p.goto(url);dur=await p.evaluate(()=>window.ready);return p}));
 const N=Math.round(dur*24),L=what=='all'?[...Array(N).keys()]:what.split(',').map(x=>Math.min(N-1,Math.round(x*24)));
 await Promise.all(pages.map(async p=>{while(L.length){const n=L.shift(),u=await p.evaluate(n=>window.shot(n),n);fs.writeFileSync(`${dir}/${String(n).padStart(5,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}}));
+if(what=='all'){ // what was written and when, and the sounds: mfs check reads it
+ const I=await Promise.all(pages.map(p=>p.evaluate(()=>window.info()))),m=new Map();for(const i of I)for(const [s,t] of i.texts){const k=s+'@'+Math.round(t*2);if(!m.has(k)||m.get(k)[1]>t)m.set(k,[s,t])}
+ fs.mkdirSync('out',{recursive:true});fs.writeFileSync('out/info.json',JSON.stringify({...I[0],texts:[...m.values()].sort((a,b)=>a[1]-b[1]),CUES:fs.existsSync('cues.json')?JSON.parse(fs.readFileSync('cues.json')):[]}))}
 await b.close();srv.close();console.log(dir,'ok');process.exit(bad);

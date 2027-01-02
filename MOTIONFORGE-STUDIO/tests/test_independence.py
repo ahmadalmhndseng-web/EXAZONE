@@ -17,6 +17,7 @@ def test_no_reference_to_motionforge_ai():
 
 def test_imports_come_only_from_the_studio_its_dependencies_or_python():
     allowed = {"numpy", "scipy", "cv2", "skia", "uharfbuzz", "fontTools", "onnxruntime", "moderngl", "ai_edge_litert", "sherpa_onnx", "soundfile",
+               "kokoro_onnx", "certifi", "imageio_ffmpeg",  # the paper collage kit when it is used alone, without the studio
                "diorama_kit",  # the studio's own, read by style 36 inside Blender
                "bpy", "bmesh", "mathutils",  # Blender, on request, in an environment and a process of its own
                "pytest", "edge_tts", "media", "e2e", "test_type_motion", "test_collage_style"}

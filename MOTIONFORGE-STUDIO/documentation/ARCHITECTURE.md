@@ -117,6 +117,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   only the line lies behind the head. The renderer also reports a piece that comes where no word begins.
 * Style 36 is drawn by the skill's `door/` in Blender: `film.json` is the plan, `film.py` gives every row the second at which it is said, has each world drawn apart (kept by a hash of what it depends on), and lays the other world behind
   the hole that the door word leaves in the transparent paper picture, with its light on the paper. `mix.py` muffles a music part with `"low": Hz`.
+* Style 37 is drawn by the kit in the skill's `oldbook/`: `said.json` keeps the second of every word, and the "say" lines of `script.json` only tell which words share a scene and a caption. The browser draws each picture at the size asked for, so 4K is
+  not enlarged; what was written, and when, goes into `out/info.json` for `mfs check`. The pictures of its example come from the Biodiversity Heritage Library, from books of 1885 and earlier.
 * Style 35 is drawn by the skill's `rope/`; `mfs rope` picks a scene for each line by the words in it. The rope is stamped strand by strand along any line, so it can be drawn into a sign. Sounds that belong to a scene are cues named `lib:<sound>`:
   `mix.py` takes them from the library at the second the scene gives.
 * The shadow a person casts on type behind them is not part of the exported layers.

@@ -95,6 +95,9 @@ def main(argv=None):
     c = cmd("neon", "Style 33: hand the speech, the speaker with the mask, the pictures, music and a first draft of the film to the neon tool")
     c.add_argument("project")
     briefed.append(c)
+    c = cmd("oldbook", "Style 37: hand the speech, the pictures and a first plan of the film to the paper collage kit")
+    c.add_argument("project")
+    briefed.append(c)
     c = cmd("door", "Style 36: hand the speech, the pictures and a first plan of the film to the tool of the two worlds")
     c.add_argument("project")
     briefed.append(c)
@@ -304,7 +307,7 @@ def _run(a):
     elif a.cmd == "screen":
         out, notes = P.screen(p, say)
         print("\n".join(notes) + f"\nFolder of the film: {out}")
-    elif a.cmd in ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door"):
+    elif a.cmd in ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook"):
         _brief(p, a)
         out, notes = getattr(P, a.cmd)(p, say)
         print("\n".join(notes) + f"\nFolder of the film: {out}")

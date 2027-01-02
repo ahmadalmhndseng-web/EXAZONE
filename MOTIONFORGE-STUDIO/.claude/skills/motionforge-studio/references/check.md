@@ -7,7 +7,7 @@ $MFS check P --video other.mp4     # another file, such as the one of style 26
 
 Run it on every film before the person sees it, the preview and the final alike. It looks at the MP4 itself. It exists because the person had to
 point out these faults themselves: words that did not match the voice, transitions that were not clean, music over the voice.
-For styles 29 to 35 run `render.mjs <folder> info` first, so that the words are noted (style 36: `film.py <folder> info`).
+For styles 29 to 35 run `render.mjs <folder> info` first, so that the words are noted (style 36: `film.py <folder> info`; style 37 notes them by itself).
 
 It prints `ok`, `WARN` or `FAIL` with the second, and lays every such moment out in `review/check/moments.jpg`: just before, then, just after. **Open that picture.**
 

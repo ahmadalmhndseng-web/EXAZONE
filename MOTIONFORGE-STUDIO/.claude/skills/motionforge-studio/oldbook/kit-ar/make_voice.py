@@ -3,6 +3,18 @@ A recording in my_voice/ (0.mp3, 1.mp3 ... one file per line; wav, mp3, m4a) is 
 import json,os,re,glob,asyncio,subprocess,numpy as np,soundfile as sf
 S=json.load(open('script.json')); SR=24000; t=.12; o=[]
 letters=lambda s:sum(c.isalnum() and not '\u064b'<=c<='\u0670' for c in s)
+if os.path.exists('said.json'):  # the studio's own voice: its words and their seconds are known, "say" only tells which of them belong together
+    H=json.load(open('said.json')); W=[w for l in H['lines'] for w in l]; n=0
+    for i,l in enumerate(S['lines']):
+        parts=[len(p.split()) for p in l['say'].split('...') if p.strip()]; assert len(parts)==len(l['caption']),f'line {i+1}: "say" has {len(parts)} parts between ..., "caption" has {len(l["caption"])}'
+        q=W[n:n+sum(parts)]; assert len(q)==sum(parts),f'line {i+1}: "say" has more words than the voice. All "say" lines together are the spoken words, in their order'
+        a=q[0][1]; P=[]; k=0
+        for c in parts: w=[round(x[1]-a,3) for x in q[k:k+c]]; P.append(dict(t=w[0],w=w)); k+=c
+        P[0]['t']=0; o.append(dict(start=round(a,3),end=round(q[-1][2],3),parts=P)); n+=len(q)
+    assert n==len(W),f'"say" has {n} words, the voice has {len(W)}: the speech changed, go through the lines'
+    D=round((max(o[-1]['end'],H['seconds'])+S.get('tail',1.4))*24)/24; json.dump(dict(vo=o,dur=D),open('timing.json','w')); print('length',D,'s')
+    for i,x in enumerate(o): print(i,x['start'],x['end'],'words (seconds after the scene starts):',' '.join(f'{w}@{v+(.16 if i else x["start"]):.2f}' for p,q in zip([p.split() for p in S['lines'][i]['say'].split('...') if p.strip()],x['parts']) for w,v in zip(p,q['w'])))
+    raise SystemExit
 def decode(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
 async def speak(text,f):
     import certifi

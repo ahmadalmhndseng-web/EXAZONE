@@ -149,6 +149,9 @@ Its tool (`glass/`, made for the studio) shares the same tools: `mfs glass P`. S
 `door` tells a before and an after by voice alone: a world of grey paper, one word that tears open, and the brand's own 3D world behind it.
 Its tool (`door/`, made for the studio) draws with Blender: `mfs door P`. Style 36; see `references/door.md` there.
 
+`oldbook` tells a true story with engravings out of old books, cut out on torn paper, under titles of newspaper letters, with a panel for the number and the source.
+Its kit (`oldbook/`, which also works alone as the skill `paper-collage`) draws in the browser: `mfs oldbook P`. Style 37; see `references/oldbook.md` there.
+
 `rope` tells a voice alone with one rope that is tied, opened, drawn into a sign and tied again round the logo, between statues and old portraits on the brand's one colour.
 Its tool (`rope/`, made for the studio) shares the same tools: `mfs rope P`. Style 35; see `references/rope.md` there.
 

@@ -1,13 +1,17 @@
 """Downloads what art.json lists, cuts it out with a white scissor edge and makes the paper. Output in tex/."""
 import cv2,json,os,urllib.request,numpy as np
 A=json.load(open('art.json')); rng=np.random.default_rng(5); os.makedirs('art/raw',exist_ok=True); os.makedirs('tex',exist_ok=True)
-def load(url):
+def load(a):
+    if 'file' in a:  # a picture of the client's own, beside art.json; cut out already (PNG with a clear ground) or not
+        im=cv2.imread(a['file'],cv2.IMREAD_UNCHANGED); assert im is not None,'cannot read '+a['file']; return im if im.ndim==3 else cv2.cvtColor(im,cv2.COLOR_GRAY2BGR)
+    url=a['url']
     f='art/raw/'+url.split('/')[-1]
     if not os.path.exists(f): urllib.request.urlretrieve(url,f+'.part'); os.rename(f+'.part',f)
     im=cv2.imread(f); assert im is not None,'cannot read '+f; return im
 def part(im,c): h,w=im.shape[:2]; return im[int(c[0]*h):int(c[1]*h),int(c[2]*w):int(c[3]*w)]
 def style(im,k):
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32)
+    if k=='own': return im  # a product or a logo keeps its colours
     if k=='color': h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV).astype(np.float32); h[...,1]*=.75; return cv2.cvtColor(h.clip(0,255).astype(np.uint8),cv2.COLOR_HSV2BGR)
     if k=='photo':  # halftone print
         g=cv2.createCLAHE(3,(8,8)).apply(g.astype(np.uint8)).astype(np.float32); y,x=np.mgrid[:g.shape[0],:g.shape[1]]; c=max(5,g.shape[1]/330); u,v=(x+y)*.7071,(x-y)*.7071
@@ -26,7 +30,7 @@ def mask(im,a):
         if s[j,4]<a.get('fill',.004)*m.size: m[l==j]=255
     return m
 for n,a in A['cutouts'].items():
-    im=part(load(a['url']),a.get('crop',[0,1,0,1])); m=mask(im,a); rgb=style(im,a.get('style','engraving')); b=max(4,int(a.get('border',.011)*max(np.ptp(np.where(m)[0]),np.ptp(np.where(m)[1])))); p=b*3
+    im=part(load(a),a.get('crop',[0,1,0,1])); clear=im.shape[2]==4 and im[...,3].min()<128; m=im[...,3].copy() if clear else np.full(im.shape[:2],255,np.uint8) if a.get('whole') else mask(im[...,:3],a); im=im[...,:3].copy(); rgb=style(im,a.get('style','engraving')); b=max(4,int(a.get('border',.011)*max(np.ptp(np.where(m)[0]),np.ptp(np.where(m)[1])))); p=b*3
     rgb=cv2.copyMakeBorder(rgb,p,p,p,p,cv2.BORDER_REPLICATE); m=cv2.GaussianBlur(cv2.copyMakeBorder(m,p,p,p,p,cv2.BORDER_CONSTANT),(0,0),1.5)
     o=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*b+1,)*2)); cs,h=cv2.findContours((o>127).astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE); o[:]=0
     cv2.drawContours(o,[cv2.approxPolyDP(c,b*.25,True) for c in cs],-1,255,-1,hierarchy=h) if len(cs)<2 else cv2.fillPoly(o,[cv2.approxPolyDP(c,b*.25,True) for c in cs],255)
@@ -44,6 +48,6 @@ PAL=dict(cream=(233,220,192),red=(190,38,34),black=(33,31,32),gold=(214,160,62),
 for n,c in PAL.items(): v=paper(n,c,*((.13,.16) if sum(c)<150 else (.03,.03) if n=='white' else ()))
 v=paper('cream',PAL['cream'])
 for n,a in A.get('pages',{}).items():  # real book page as background
-    g=cv2.cvtColor(part(load(a['url']),a['crop']),cv2.COLOR_BGR2GRAY).astype(np.float32); s=max(W/g.shape[1],H/g.shape[0]); g=cv2.resize(g,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC)[:H,:W]
+    g=cv2.cvtColor(part(load(a),a['crop'])[...,:3],cv2.COLOR_BGR2GRAY).astype(np.float32); s=max(W/g.shape[1],H/g.shape[0]); g=cv2.resize(g,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC)[:H,:W]
     g=1-a.get('strength',.55)*(1-np.clip(g/cv2.GaussianBlur(cv2.dilate(g,np.ones((15,15))),(0,0),20),0,1)); cv2.imwrite(f'tex/{n}.jpg',(np.array(PAL['cream'],np.float32)[::-1]*(v*g)[...,None]).clip(0,255).astype(np.uint8),[1,93])
 json.dump(dict(cutouts=list(A['cutouts']),papers=list(PAL)+list(A.get('pages',{}))),open('tex/list.json','w'))

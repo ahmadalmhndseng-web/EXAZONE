@@ -8,6 +8,8 @@ description: Turns a topic into a finished paper collage explainer video - old e
 Turn the topic into a finished video. If there is no topic, pick a surprising true story yourself.
 
 ## Start
+For a project of MotionForge Studio (`project.json`) this is style 37: use `scripts/oldbook.sh` of that skill, as its `references/oldbook.md` says, not `new.sh`.
+
 Work outside the repository: every build writes hundreds of frames. `new.sh` copies the kit there and sets it up.
 
     bash <this folder>/new.sh <work folder> ar     # Arabic reel, 1080x1920. The default for an Arabic request
@@ -32,7 +34,7 @@ The steps further down hold for both; this is what differs.
   ar-EG-SalmaNeural ... with "rate" and "pitch". "pause" is the longest silence kept (0.38). `make_voice.py` prints the
   second of every word: put titles, slaps and sounds on those.
 - **Own recording** (ElevenLabs, a voice actor): one file per line in my_voice/, 0.mp3, 1.mp3 ... It replaces the free voice; the
-  caption then changes at the longest pause, without red words. Prefer it for a client's ad: the free voice is the read-aloud
+  caption then changes at the longest pause, without red words (made through the studio, style 37, they turn red there too). Prefer it for a client's ad: the free voice is the read-aloud
   service of the Edge browser, used unofficially, with no licence for commercial use.
 - **Sounds.** Music and effects come from the ready library, in sounds/. "music" is a track name in sounds/music.json
   (jazzhop-lofi, detective-noir, heist-groove ...; downloaded when first used), "music_from" its start second. "sounds" is [effect, second, how many,
@@ -47,7 +49,7 @@ The steps further down hold for both; this is what differs.
 1. **Facts.** Look the topic up. Use only numbers that two good sources agree on. If a number is a claim, write "claimed". No facts, no video.
 2. **Story.** 4 to 7 lines in script.json. Line 1 is the hook and names the strange thing. One idea per line, under 14 words. End on a twist that leads back to the first picture, because the video loops. Put "..." where the voice should wait: the caption switches there. Write numbers as words in "say" and as digits in "caption".
 3. **Pictures.** Real old art looks far better than drawn shapes. `python3 find_art.py book "Latin name"` for animals and plants, `python3 find_art.py museum "word"` for people, machines and objects. Compare them with `python3 sheet.py <image> <image>` and open check.jpg. Check the date and rights: old books and CC0 only. Choose a full body on clean paper. Never use a photo of a living person.
-4. **Cut out.** In art.json: "crop" is the part of the page [top, bottom, left, right] from 0 to 1. On clean paper give only a "box" in pixels and it cuts by itself. If something touches the drawing, run `python3 sheet.py grid <image> top bottom left right`, open grid.jpg and trace a "polygon" of 30 to 80 points just around the figure. If a cut-out has holes, raise "fill" (0.01, 0.03). "style" is engraving, photo or color. For moving legs or arms, cut the body and one limb apart and use puppet().
+4. **Cut out.** In art.json: "crop" is the part of the page [top, bottom, left, right] from 0 to 1. On clean paper give only a "box" in pixels and it cuts by itself. If something touches the drawing, run `python3 sheet.py grid <image> top bottom left right`, open grid.jpg and trace a "polygon" of 30 to 80 points just around the figure. A picture of your own: "file" in place of "url", with "style":"own" to keep its colours; a PNG with a clear ground is taken as it is cut, "whole":true keeps the whole picture. If a cut-out has holes, raise "fill" (0.01, 0.03). "style" is engraving, photo or color. For moving legs or arms, cut the body and one limb apart and use puppet().
 5. **Scenes.** One function per line in video.js. Tools: bg(paper), strip(y0,y1,seed,paper) for torn ground, torn(points,seed,paper), cut(points,paper or #color), spr(name,x,y,height,{r,flip}), puppet(), ransom('WORD',x,y,size,start,{maxw,seed}), label('TEXT',x,y,size,start,{r,c,ink}), slapped(start,id,x,y,r,draw), sun(), wheat(), hill(), cam(). Papers: cream red black gold ochre kraft white blue, plus your own under "papers" and "pages".
 6. **Look, fix, look.** `python3 make_art.py`, `python3 make_voice.py`, `python3 make_sound.py`, then `bash build.sh check` with two moments per scene. Fix what you see. Finish with `bash build.sh` and give the person video.mp4.
 

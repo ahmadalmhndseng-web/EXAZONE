@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, in style 33 (neon): mfs neon, in style 34 (glass): mfs glass, in style 35 (rope): mfs rope, or in style 36 (door): mfs door")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, in style 33 (neon): mfs neon, in style 34 (glass): mfs glass, in style 35 (rope): mfs rope, in style 36 (door): mfs door, or in style 37 (oldbook): mfs oldbook")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -152,7 +152,7 @@ def change(p, fn, note):
     return False
 
 
-DRAWN = ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door")  # styles 29 to 36 draw their film in a folder of the project
+DRAWN = ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook")  # styles 29 to 37 draw their film in a folder of the project
 
 
 def _known(p):
@@ -192,7 +192,7 @@ def check(p, video=None, say=quiet):
         f = film.of_folder(home)
         if not f.pop("drawn"):
             items.append(film.item("words in time", "warn", "the words of this film are not noted: run render.mjs <folder> info once more, then check again"))
-        made = next(home / f for f in ("reel.js", "film.json") if (home / f).exists())
+        made = next(home / f for f in ("reel.js", "film.json", "video.js") if (home / f).exists())
         if made.stat().st_mtime > path.stat().st_mtime + 1:
             items.append(film.item("newest version", "warn", f"{made.name} was changed after this film was drawn: draw it again"))
         items += film.check(path, known=_known(p), **{**f, "music": "own" if f["music"] else "none"})
@@ -269,4 +269,10 @@ def door(p, say=quiet):
     return R36.hand_over(p, _analyses(p, say), say)
 
 
-__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "edit", "change", "preview", "export", "save", "open_saved"]
+def oldbook(p, say=quiet):
+    """The same for the paper collage kit (style 37)."""
+    from . import oldbook as K37
+    return K37.hand_over(p, _analyses(p, say), say)
+
+
+__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook", "edit", "change", "preview", "export", "save", "open_saved"]

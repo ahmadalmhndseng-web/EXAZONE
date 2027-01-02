@@ -150,7 +150,7 @@ def draft(said, brief, photos, logo=None):
 
 def hand_over(p, analyses, say=lambda m: None, name=NAME, folder=FOLDER, make=draft, before=None, plan_file="reel.js"):
     """Write the speech, the pictures and, if there is none yet, a draft into <project>/reel. Returns (folder, notes).
-    name, folder and make are given by styles 30 to 36, which are handed over in the same way; before(timeline, folder) runs ahead of the draft and returns notes; plan_file is what the draft is called."""
+    name, folder and make are given by styles 30 to 37, which are handed over in the same way; before(timeline, folder) runs ahead of the draft and returns notes; plan_file is what the draft is called."""
     from mfs_audio import mix, synth
     from mfs_timeline import timeline as T
 
