@@ -1,6 +1,6 @@
 ---
 name: paper-collage
-description: Turns a topic into a finished paper collage explainer video - old engravings cut out with a white scissor edge, torn paper, ransom-note titles, voice, captions, music, a panel and a timeline, 15 to 30 seconds. Two versions - Arabic reels in 9:16 with joined letters, Arabic voice, word-by-word captions and sounds from ai-video-library, up to 4K; and English 1920x1080. Use it for a true-story, science, history or "did you know" explainer in a collage, cut-out, vintage or old-book look. Arabic requests too, such as "كولاج ورقي", "فيديو كولاج", "قصاصات ورق قديمة", "ستايل الكتب القديمة", "فيديو معلومة", "هل تعلم". For coloured paper shapes without old art use paper-cut-motion.
+description: Turns a topic into a finished paper collage explainer video - old engravings cut out with a white scissor edge, torn paper, ransom-note titles, voice, captions, music, a panel and a timeline, 15 to 30 seconds. Two versions - Arabic reels in 9:16 with joined letters, Arabic voice, word-by-word captions and sounds from the ready library, up to 4K; and English 1920x1080. Use it for a true-story, science, history or "did you know" explainer in a collage, cut-out, vintage or old-book look. Arabic requests too, such as "كولاج ورقي", "فيديو كولاج", "قصاصات ورق قديمة", "ستايل الكتب القديمة", "فيديو معلومة", "هل تعلم". For coloured paper shapes without old art use paper-cut-motion.
 ---
 
 # Paper collage video kit
@@ -34,8 +34,8 @@ The steps further down hold for both; this is what differs.
 - **Own recording** (ElevenLabs, a voice actor): one file per line in my_voice/, 0.mp3, 1.mp3 ... It replaces the free voice; the
   caption then changes at the longest pause, without red words. Prefer it for a client's ad: the free voice is the read-aloud
   service of the Edge browser, used unofficially, with no licence for commercial use.
-- **Sounds.** Music and effects come from the ai-video-library skill beside this one. "music" is a track name there
-  (jazzhop-lofi, detective-noir, heist-groove ...), "music_from" its start second. "sounds" is [effect, second, how many,
+- **Sounds.** Music and effects come from the ready library, in sounds/. "music" is a track name in sounds/music.json
+  (jazzhop-lofi, detective-noir, heist-groove ...; downloaded when first used), "music_from" its start second. "sounds" is [effect, second, how many,
   seconds between]: paper-flick, paper-slide, tape-rip, pop, hit, swipe, marker ... The music steps back under speech by itself.
 - **4K.** Once the person approves the preview: `bash build.sh 4k` gives video-4k.mp4, 2160x3840, text and paper edges
   drawn at that size. Old art stays as sharp as its scan, so choose large scans for big subjects.
