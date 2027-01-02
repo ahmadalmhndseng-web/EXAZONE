@@ -1,6 +1,6 @@
 ---
 name: motionforge-studio
-description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 37 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "فيديو شرح", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
+description: Makes finished reels and ads with MotionForge Studio, from a client's footage or from nothing. A new ad goes step by step - raw footage or not, kind of ad, 15-45 second script for ElevenLabs or Gemini, search words for references - and only then the film. For footage it takes out silences and repeated takes, opens with the best sentence, shows 38 numbered styles, waits for a choice, then edits with type behind the speaker, collage, captions and music, and exports MP4. Holds 528 ready templates, sounds and music. On request, thumbnails and carousels. Use it whenever someone wants an ad, a reel, a thumbnail or a carousel, uploads clips or a .mfs file, asks for styles or an ad script or sends a reference. Arabic too, such as "اريد اعمل اعلان", "سوي اعلان", "سكربت اعلان", "منتج هذا الفيديو", "عدل الفيديو", "احذف السكتات", "اعطني الاستايلات", "سوي ريلز", "الكلام خلف المتحدث", "موشن كرافيك", "قوالب", "حلل هذا المرجع", "ثمنيل", "كاروسيل", "صدر الفيديو", "فيديو شرح", "قصيدة", "اغنية", "قرآن", "مونتاج الشاشة".
 ---
 
 # MotionForge Studio
@@ -28,7 +28,8 @@ ask for changes in plain words, and get a file they can hand over. Answer in the
 * **They want the rope** ("ستايل الحبل", a poem or a proud statement by voice alone, acted out by a rope, statues and old portraits on one colour): style 35, `references/rope.md`.
 * **They want two worlds** ("ستايل عالمين", a before and an after by voice alone: a paper world that breaks, a word that tears open, and the brand's own shining world behind it): style 36, `references/door.md`.
 * **They want the paper collage** ("كولاج ورقي", "قصاصات ورق قديمة", "ستايل الكتب القديمة", "هل تعلم", a true story with engravings out of old books on torn paper): style 37, `references/oldbook.md`.
-* **They ask how to use this, how to ask for a style, or what it can do** ("شلون اطلب ستايل", "شلون استخدم السكل", "شنو تكدر تسوي"): `references/how-to-ask-ar.md`, a ready sentence for each of the 37 styles. Send the part that fits, not all of it.
+* **They want a film about their page or their works, to a song and without a voice** ("فيديو عن صفحتي", "الصفحة تنفجر", "فيديو يعرض اعمالي", "على انغام هاي الموسيقى"): style 38, `references/pageburst.md`.
+* **They ask how to use this, how to ask for a style, or what it can do** ("شلون اطلب ستايل", "شلون استخدم السكل", "شنو تكدر تسوي"): `references/how-to-ask-ar.md`, a ready sentence for each of the 38 styles. Send the part that fits, not all of it.
 * **They sent a `.mfs` file**: a project saved earlier. Set up as in section 1, `$MFS open <file> $PROJECTS/<client>`, then section 6 for the change.
 
 **Before any new film is made**, whichever way it came in: send search words for reference videos and two choices, 1. they upload a reference, 2. you make it without one, and wait
@@ -72,7 +73,7 @@ Write a headline from what is actually said (2 to 5 words), then:
 $MFS menu $PROJECTS/<client> --headline "ماك بوك\nبأنسب سعر"
 ```
 
-(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 37 styles on their own footage in
+(In bash, write the line break as `$'ماك بوك\nبأنسب سعر'`.) This makes one numbered picture of all 38 styles on their own footage in
 about a minute and a half. Send the picture and recommend two or three with the reason (see `references/styles.md`). In the same message give the tidied speech (the hook, the new order, what went out, length before and after), the search words
 and the two choices of `references/before-render.md`: 1. they upload a reference video, 2. a number from the picture. Ask there too for
 whatever is missing: phone or handle, address, logo, product photos, wanted length.
@@ -91,7 +92,7 @@ $MFS preview P
 For styles 1 (`scene`), 13 (`collage`), 14 (`brand_motion`), 15 (`app_pop`), 16 (`space`), 17 (`agency`), 18 (`world`), 19 (`halftone`), 20 (`app3d`), 21 (`poem`), 22 (`magazine`), 23 (`journey`), 24 (`diorama`), 25 (`tower`), 27 (`tale`) and 28 (`duo`) read their sections in `references/styles.md`: they need a brief file to be at their best.
 
 Style 26 (`screen`, مونتاج الشاشة) is not made with `edit` and `preview`: once they chose it, follow `references/screen.md`.
-Styles 29 (`reel`, ريل سينمائي), 30 (`clippings`, قصاصات وثائقية), 31 (`depth`, وثائقي بعمق), 32 (`room`, غرفة الوثائقي), 33 (`neon`, نيون الاستوديو), 34 (`glass`, زجاج ونيون), 35 (`rope`, الحبل), 36 (`door`, عالمين) and 37 (`oldbook`, كولاج ورقي) neither: follow `references/reel.md`, `references/clippings.md`, `references/depth.md`, `references/room.md`, `references/neon.md`, `references/glass.md`, `references/rope.md`, `references/door.md` and `references/oldbook.md`.
+Styles 29 (`reel`, ريل سينمائي), 30 (`clippings`, قصاصات وثائقية), 31 (`depth`, وثائقي بعمق), 32 (`room`, غرفة الوثائقي), 33 (`neon`, نيون الاستوديو), 34 (`glass`, زجاج ونيون), 35 (`rope`, الحبل), 36 (`door`, عالمين), 37 (`oldbook`, كولاج ورقي) and 38 (`pageburst`, الصفحة تنفجر) neither: follow `references/reel.md`, `references/clippings.md`, `references/depth.md`, `references/room.md`, `references/neon.md`, `references/glass.md`, `references/rope.md`, `references/door.md`, `references/oldbook.md` and `references/pageburst.md`.
 
 Where no style covers a moment, take a ready piece from `templates/` and lay it over the film (`references/templates.md`).
 On a spoken word, over any style: a 3D ring of pictures around the speaker, black and white prints, a grid of pictures, a map card, a picture inside a word, or a proof: a real customer's comment as a card with a highlighter over the line that counts: `$MFS effect` (`references/effects.md`).

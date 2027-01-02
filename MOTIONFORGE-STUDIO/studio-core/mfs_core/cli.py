@@ -98,6 +98,10 @@ def main(argv=None):
     c = cmd("oldbook", "Style 37: hand the speech, the pictures and a first plan of the film to the paper collage kit")
     c.add_argument("project")
     briefed.append(c)
+    c = cmd("pageburst", "Style 38: hand the works, the logo and the music of a page to the engine, with a first plan of the film on its beats")
+    c.add_argument("project")
+    c.add_argument("--library", help="folder with the library's music, for a film without a song of its own")
+    briefed.append(c)
     c = cmd("door", "Style 36: hand the speech, the pictures and a first plan of the film to the tool of the two worlds")
     c.add_argument("project")
     briefed.append(c)
@@ -310,6 +314,10 @@ def _run(a):
     elif a.cmd in ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook"):
         _brief(p, a)
         out, notes = getattr(P, a.cmd)(p, say)
+        print("\n".join(notes) + f"\nFolder of the film: {out}")
+    elif a.cmd == "pageburst":
+        _brief(p, a)
+        out, notes = P.pageburst(p, say, a.library)
         print("\n".join(notes) + f"\nFolder of the film: {out}")
     elif a.cmd == "edit":
         _brief(p, a)

@@ -34,6 +34,7 @@
 | A change in style 35 (the rope) | `references/rope.md`: the scenes are in `P/rope/reel.js` |
 | A change in style 36 (two worlds) | `references/door.md`: the plan is in `P/door/film.json` |
 | A change in style 37 (paper collage) | `references/oldbook.md`: the plan is in `P/oldbook`: `script.json`, `art.json`, `video.js` |
+| A change in style 38 (the page bursts) | `references/pageburst.md`: the plan is in `P/pageburst/film.json`; then `scripts/pageburst.sh P` again |
 | Other style | `mfs edit P --style 5`; words and contact details are kept |
 
 Ids differ between styles, so look at `mfs layers P` first. All settings: `documentation/TIMELINE.md` in the studio folder.

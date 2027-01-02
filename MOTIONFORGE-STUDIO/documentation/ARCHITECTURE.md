@@ -119,6 +119,8 @@ synthesised beats, PSNR of a re-stacked layer package against the direct render.
   the hole that the door word leaves in the transparent paper picture, with its light on the paper. `mix.py` muffles a music part with `"low": Hz`.
 * Style 37 is drawn by the kit in the skill's `oldbook/`: `said.json` keeps the second of every word, and the "say" lines of `script.json` only tell which words share a scene and a caption. The browser draws each picture at the size asked for, so 4K is
   not enlarged; what was written, and when, goes into `out/info.json` for `mfs check`. The pictures of its example come from the Biodiversity Heritage Library, from books of 1885 and earlier.
+* Style 38 has no speech: `mfs_core/pageburst.py` fits a grid of beats to the song, lets the burst fall on the beat after which it is most louder than before, and writes that grid into `film.json`; the engine in the skill's `pageburst/` knows only
+  beat numbers. Letters are filled with the font's own winding rule and traced again as one outline for the whole line, so that joined Arabic letters have no seam in 3D. All colours are turned to the hue of the brand.
 * Style 35 is drawn by the skill's `rope/`; `mfs rope` picks a scene for each line by the words in it. The rope is stamped strand by strand along any line, so it can be drawn into a sign. Sounds that belong to a scene are cues named `lib:<sound>`:
   `mix.py` takes them from the library at the second the scene gives.
 * The shadow a person casts on type behind them is not part of the exported layers.

@@ -1,0 +1,8 @@
+{
+  "id": "pageburst",
+  "directing": "pageburst",
+  "label_ar": "الصفحة تنفجر",
+  "description": "A film about a page or a shop's works on the beats of a song, without a voice. The page stands calm in its telephone in a white studio and its squares light up one by one, each on a beat and each playing one of the works. A thumb presses, the page trembles, and when the music comes in it bursts: the squares fly out into a space in the brand's colour. The camera flies from work to work, every one with a word of solid letters; in the quiet part the services are named between two moving rows of works; then four full-screen slams on four beats, and everything gathers as small squares and is the logo, with the handle and a button. The first frame is a thumbnail with the page half burst. Drawn by the page engine of the skill, not by mfs edit: mfs pageburst P hands everything over",
+  "pace": {"max_pause": 0.3, "punch": 0, "alt_zoom": 1.0, "push": 0, "max_shot": 99, "shot": 2.0},
+  "music": {"mood": "trap", "gain_db": 0, "duck_db": 0}
+}

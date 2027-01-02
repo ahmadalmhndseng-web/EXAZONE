@@ -81,7 +81,7 @@ def style_menu(p, which=None, say=quiet):
     """All styles on this footage in one picture. The timeline and the brief stay as they are."""
     from . import menu
     if p.blank:
-        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, in style 33 (neon): mfs neon, in style 34 (glass): mfs glass, in style 35 (rope): mfs rope, in style 36 (door): mfs door, or in style 37 (oldbook): mfs oldbook")
+        raise StudioError("There is no footage to show the styles on. A film from a voice alone is made in style 14 (brand_motion), 15 (app_pop), 18 (world), 20 (app3d), 21 (poem), 22 (magazine), 23 (journey), 24 (diorama), 25 (tower) or 27 (tale): mfs edit, in style 29 (reel): mfs reel, in style 30 (clippings): mfs clippings, in style 31 (depth): mfs depth, in style 32 (room): mfs room, in style 33 (neon): mfs neon, in style 34 (glass): mfs glass, in style 35 (rope): mfs rope, in style 36 (door): mfs door, or in style 37 (oldbook): mfs oldbook. A page set to music, without a voice: style 38 (pageburst), mfs pageburst")
     _analyses(p, say)
     out = p.path("renders", "styles.jpg")
     return out, menu.make(p, out, which, say)
@@ -152,7 +152,7 @@ def change(p, fn, note):
     return False
 
 
-DRAWN = ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook")  # styles 29 to 37 draw their film in a folder of the project
+DRAWN = ("reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook", "pageburst")  # styles 29 to 38 draw their film in a folder of the project
 
 
 def _known(p):
@@ -275,4 +275,10 @@ def oldbook(p, say=quiet):
     return K37.hand_over(p, _analyses(p, say), say)
 
 
-__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook", "edit", "change", "preview", "export", "save", "open_saved"]
+def pageburst(p, say=quiet, library=None):
+    """Style 38, a page set to music. There is no speech to hand over: works, logo and the beats of the song."""
+    from . import pageburst as B38
+    return B38.hand_over(p, None, say, library)
+
+
+__all__ = ["Project", "analyze", "style_menu", "screen", "reel", "clippings", "depth", "room", "neon", "glass", "rope", "door", "oldbook", "pageburst", "edit", "change", "preview", "export", "save", "open_saved"]

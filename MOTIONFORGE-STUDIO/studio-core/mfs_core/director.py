@@ -25,7 +25,7 @@ brief (every field optional):
   In the "tower" style also: colors, tower {"lines", "refrain", "sound", "echo"} (see tower_director).
   In the "duo" style also: colors, pictures [{"asset" or "big", "say", "layout", "label", "for", "from", "fit", "proof", "mark", "hide"}, ..] (see duo_director).
   In the "tale" style also: colors, pictures, tale {"hero", "scenes", "lines", "question", "answer", "steps", "sound"} (see tale_director).
-  In the "reel" style also: colors, reel {"objects": [{"say", "photo"}, ..], "sound", "music"} (see reel); in "clippings" and "depth" the same as clippings {..} and depth {..}; in "room": colors, room {"objects", "sound", "music", "size"} (see room); in "neon" and "glass": colors, neon {..} or glass {"objects", "sound", "music", "size"} (see neon, glass); in "rope": colors, rope {"objects", "sound", "music"} (see rope); in "door": colors, door {"word", "objects", "sound", "music"} (see door); in "oldbook": colors, oldbook {"objects", "sound", "music", "panel"} (see oldbook).
+  In the "reel" style also: colors, reel {"objects": [{"say", "photo"}, ..], "sound", "music"} (see reel); in "clippings" and "depth" the same as clippings {..} and depth {..}; in "room": colors, room {"objects", "sound", "music", "size"} (see room); in "neon" and "glass": colors, neon {..} or glass {"objects", "sound", "music", "size"} (see neon, glass); in "rope": colors, rope {"objects", "sound", "music"} (see rope); in "door": colors, door {"word", "objects", "sound", "music"} (see door); in "oldbook": colors, oldbook {"objects", "sound", "music", "panel"} (see oldbook); in "pageburst": colors, name, cta, pageburst {"works", "say", "stops", ..} (see pageburst).
   parts     [[from, to], ..] seconds of the footage to use, for a short version of a long recording
   order     [["s1", from, to], ..] what is said, in the order of the film; written by mfs tidy (see speech_cut)
   clean     [{"source": "s1", "box": [left, top, right, bottom], "edge": [[x, y], ..]}, ..] takes a burned-in title off footage
@@ -398,6 +398,8 @@ def direct(project, analyses, say=lambda m: None):
         raise StudioError("Style 31 (depth) is made by the depth tool, which comes with the skill. Hand it the voice with: mfs depth <project>. For another style: mfs edit <project> --style <number>")
     if known[name].get("directing") == "room":
         raise StudioError("Style 32 (room) is made by the room tool, which comes with the skill. Hand it the film with: mfs room <project>. For another style: mfs edit <project> --style <number>")
+    if known[name].get("directing") == "pageburst":
+        raise StudioError("Style 38 (pageburst) shows a page on the beats of its music and is drawn by the engine that comes with the skill. Hand it the film with: mfs pageburst <project>. For another style: mfs edit <project> --style <number>")
     if known[name].get("directing") == "oldbook":
         raise StudioError("Style 37 (oldbook) is made by the paper collage kit, which comes with the skill. Hand it the film with: mfs oldbook <project>. For another style: mfs edit <project> --style <number>")
     if known[name].get("directing") == "door":

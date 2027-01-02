@@ -152,6 +152,9 @@ Its tool (`door/`, made for the studio) draws with Blender: `mfs door P`. Style 
 `oldbook` tells a true story with engravings out of old books, cut out on torn paper, under titles of newspaper letters, with a panel for the number and the source.
 Its kit (`oldbook/`, which also works alone as the skill `paper-collage`) draws in the browser: `mfs oldbook P`. Style 37; see `references/oldbook.md` there.
 
+`pageburst` shows a page to a song, without a voice: its squares light up on the beat, burst out of the telephone when the music comes in, play the works, and come back as the logo.
+Its engine (`pageburst/`, made for the studio) draws in the browser: `mfs pageburst P`. Style 38; see `references/pageburst.md` there.
+
 `rope` tells a voice alone with one rope that is tied, opened, drawn into a sign and tied again round the logo, between statues and old portraits on the brand's one colour.
 Its tool (`rope/`, made for the studio) shares the same tools: `mfs rope P`. Style 35; see `references/rope.md` there.
 
