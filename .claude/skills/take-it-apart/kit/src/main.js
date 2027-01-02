@@ -8,6 +8,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { buildAircraft, V } from './air.js';
 
 const REC = location.hash.includes('rec');
+// words of the site, set in page.html. rtl:true shows the other side of the machine, so it faces left and the text stands on the right
+const SITE = { word: 'BLACKBIRD', font: '"Big Shoulders Stencil"', labels: ['Inlet spike', 'Compressor', 'Bypass tubes', 'Turbine', 'Afterburner', 'Ejector nozzle'], alt: 85069, sound: ['Sound on', 'Sound off'], rtl: false, ...window.SITE }, F = SITE.rtl ? -1 : 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -63,8 +65,8 @@ function noiseTex(n = 512, oct = 5) {
 
 /* ---------- worlds ---------- */
 const NOISE = noiseTex();
-const skyU = { uFly: { value: 0 }, uN: { value: NOISE }, uT: { value: 0 }, uSun: { value: new THREE.Vector3(-.93, .05, -.22).normalize() } };
-const skyFrag = `uniform float uFly,uT;uniform sampler2D uN;uniform vec3 uSun;varying vec3 vD;
+const skyU = { uFly: { value: 0 }, uN: { value: NOISE }, uT: { value: 0 }, uF: { value: F }, uSun: { value: new THREE.Vector3(-.93, .05, -.22 * F).normalize() } };
+const skyFrag = `uniform float uFly,uT,uF;uniform sampler2D uN;uniform vec3 uSun;varying vec3 vD;
   float h(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}
   void main(){vec3 d=normalize(vD);vec3 c;
     if(uFly<.5){float e=max(d.y,0.);float s=max(dot(d,uSun),0.);
@@ -75,7 +77,7 @@ const skyFrag = `uniform float uFly,uT;uniform sampler2D uN;uniform vec3 uSun;va
     }else{float e=d.y+.10;
       c=mix(vec3(.10,.30,.72),vec3(.012,.035,.13),smoothstep(0.,.09,e));c=mix(c,vec3(.0015,.003,.012),smoothstep(.05,.30,e));c+=vec3(.55,.78,1.)*exp(-abs(e)*70.)*.9;
       vec3 q=floor(d*620.);float st=step(.9988,h(q));c+=st*smoothstep(.1,.4,e)*vec3(.7)*h(q+3.);
-      float s=max(dot(d,normalize(vec3(-.35,.5,-.8))),0.);c+=vec3(1.,.95,.85)*(pow(s,1400.)*22.+pow(s,60.)*.12);
+      float s=max(dot(d,normalize(vec3(-.35,.5,-.8*uF))),0.);c+=vec3(1.,.95,.85)*(pow(s,1400.)*22.+pow(s,60.)*.12);
       if(e<0.){vec2 p=d.xz/(-e+.012)*.055;p.x-=uT*.05;float n=texture2D(uN,p).r*.6+texture2D(uN,p*3.1+.3).r*.4;float n2=texture2D(uN,p*.4+.6).r;float cl=smoothstep(.46,.68,n*.7+n2*.36);
         vec3 g=mix(vec3(.008,.045,.13),vec3(.018,.085,.19),n2);vec3 k=mix(g,vec3(.62,.72,.84),cl);c=mix(vec3(.45,.68,.98),k,1.-exp(e*9.)*.95);}
     }gl_FragColor=vec4(c,1.);}`;
@@ -83,7 +85,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 32), new THREE.Sha
 scene.add(sky);
 // two reflection maps: runway at dusk (with long softboxes) and high altitude
 const pm = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene(), envSky = sky.clone(); envScene.add(envSky);
-const strip = (x, y, z, w, h, c, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); return m; };
+const strip = (x, y, z, w, h, c, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide })); m.position.set(x, y, z * F); m.lookAt(0, 0, 0); envScene.add(m); return m; };
 const strips = [strip(0, 60, -26, 150, 7, '#ffd9b8', 7), strip(0, 60, 34, 150, 5, '#a8c4ff', 6), strip(80, 26, 50, 60, 8, '#9db9ff', 3.5), strip(-80, 20, -40, 60, 20, '#ff8a4a', 4)];
 const env0 = pm.fromScene(envScene, .01, 1, 3000).texture;
 strips.forEach(s => s.visible = false); skyU.uFly.value = 1; const sunS = strip(-35, 50, -80, 60, 60, '#fff2dd', 12); const env1 = pm.fromScene(envScene, .01, 1, 3000).texture; skyU.uFly.value = 0; sunS.visible = false;
@@ -109,11 +111,11 @@ mirror.rotation.x = -Math.PI / 2; mirror.position.y = GY; ground.add(mirror);
 }
 // the name behind the jet
 const wordMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false });
-const word = new THREE.Mesh(new THREE.PlaneGeometry(50, 12.5), wordMat); word.position.set(-14, 6.2, -14); ground.add(word);
+const word = new THREE.Mesh(new THREE.PlaneGeometry(50, 12.5), wordMat); word.position.set(-14, 6.2, -14 * F); ground.add(word);
 
 /* ---------- light ---------- */
-const sun = new THREE.DirectionalLight('#ffb27a', 3.4); sun.position.set(-34, 16, -26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 18, bottom: -18, near: 1, far: 100 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
-const key = new THREE.SpotLight('#cfdcff', 900, 90, .75, .8, 1.7); key.position.set(16, 20, 20); key.target.position.set(0, 0, 0);
+const sun = new THREE.DirectionalLight('#ffb27a', 3.4); sun.position.set(-34, 16, -26 * F); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 18, bottom: -18, near: 1, far: 100 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+const key = new THREE.SpotLight('#cfdcff', 900, 90, .75, .8, 1.7); key.position.set(16, 20, 20 * F); key.target.position.set(0, 0, 0);
 const fire = new THREE.PointLight('#ff7a30', 0, 40, 1.6); fire.position.set(-16, .3, 0);
 const hemi = new THREE.HemisphereLight('#c9d4ff', '#4a3a34', .25);
 scene.add(hemi, sun, key, key.target, fire);
@@ -159,7 +161,7 @@ function post() {
 
 /* ---------- the story: one row per scroll stop ---------- */
 // p, camera, target, fov, then how far each group is taken apart
-const K = (p, c, t, f, o = {}) => ({ p, c, t, f, o });
+const fz = v => [v[0], v[1], v[2] * F], K = (p, c, t, f, o = {}) => ({ p, c: fz(c), t: fz(t), f, o });
 const Z = { skin: 0, belly: 0, wing: 0, tank: 0, seat: 0, fin: 0, nac: 0, nac2: 0, spike: 0, eng: 0, eng2: 0, burn: 0, heat: 0, side: 0, word: 0 };
 const KEYS = [
   K(0, [30, 2.2, 19], [.6, 2.1, 0], 31, { word: 1 }),
@@ -188,26 +190,27 @@ function state(p) {
   vc.setFromSpherical(new THREE.Spherical(mix(sa.radius, sb.radius, t), mix(sa.phi, sb.phi, t), sa.theta + dt * t)).add(vt); o.fov = mix(a.f, b.f, t); return o;
 }
 let hold = 0, flying = null;
-const LABELS = [['Inlet spike', 13.9, 'spike', -.75], ['Compressor', 20.0, 'eng', 1.0], ['Bypass tubes', 23.2, 'eng', 2.95], ['Turbine', 24.2, 'eng', -.85], ['Afterburner', 27.3, 'eng', 1.0], ['Ejector nozzle', 31.0, 'eng', -1.05]];
+const LABELS = [[SITE.labels[0], 13.9, 'spike', -.75], [SITE.labels[1], 20.0, 'eng', 1.0], [SITE.labels[2], 23.2, 'eng', 2.95], [SITE.labels[3], 24.2, 'eng', -.85], [SITE.labels[4], 27.3, 'eng', 1.0], [SITE.labels[5], 31.0, 'eng', -1.05]];
 const labEl = [];
 export function draw(p, t, dt = 0) {
   const o = state(p), fly = p >= FLY, W = innerWidth, H = innerHeight, tall = cam.aspect < 1;
-  if (fly !== flying) { flying = fly; ground.visible = !fly; jet.gear.visible = !fly; streaks.visible = fly; scene.environment = fly ? env1 : env0; scene.environmentIntensity = fly ? .75 : .85; skyU.uFly.value = fly ? 1 : 0; sun.color.set(fly ? '#fff3e2' : '#ffb27a'); sun.intensity = fly ? 4.2 : 3.4; sun.position.set(...(fly ? [-18, 28, -30] : [-34, 16, -26])); }
+  if (fly !== flying) { flying = fly; ground.visible = !fly; jet.gear.visible = !fly; streaks.visible = fly; scene.environment = fly ? env1 : env0; scene.environmentIntensity = fly ? .75 : .85; skyU.uFly.value = fly ? 1 : 0; sun.color.set(fly ? '#fff3e2' : '#ffb27a'); sun.intensity = fly ? 4.2 : 3.4; sun.position.set(...(fly ? [-18, 28, -30 * F] : [-34, 16, -26 * F])); }
   key.intensity = fly ? 260 : 900 + 1500 * o.belly + 300 * o.skin - 450 * o.nac * (1 - o.skin); renderer.toneMappingExposure = 1.05 + .75 * o.belly; hemi.intensity = fly ? .5 : .25 + 1.5 * o.belly;
-  jet.explode({ skin: o.skin, belly: o.belly, wing: o.wing, tank: o.tank, seat: o.seat, fin: o.fin, ribs: o.wing, nacT1: o.nac, nacB1: o.nac, nacF1: o.nac * .55 + o.spike * .3, 'nacT-1': o.nac2, 'nacB-1': o.nac2, 'nacF-1': o.nac2 * .85, spike1: o.spike, 'spike-1': o.nac2, eng1: o.eng, 'eng-1': o.eng2 });
+  const A = F, B = -F; // A is the side that faces the camera
+  jet.explode({ skin: o.skin, belly: o.belly, wing: o.wing, tank: o.tank, seat: o.seat, fin: o.fin, ribs: o.wing, ['nacT' + A]: o.nac, ['nacB' + A]: o.nac, ['nacF' + A]: o.nac * .55 + o.spike * .3, ['nacT' + B]: o.nac2, ['nacB' + B]: o.nac2, ['nacF' + B]: o.nac2 * .85, ['spike' + A]: o.spike, ['spike' + B]: o.nac2, ['eng' + A]: o.eng, ['eng' + B]: o.eng2 });
   const burn = Math.max(o.burn, hold * (1 - o.eng) * 1.1), fp = burn * (.94 + .06 * Math.sin(t * 47));
   flameU.uP.value = fp; flameU.uT.value = t; flames.forEach((f, i) => { f.visible = burn > .01; if (i < 4) f.scale.y = .25 + .75 * Math.min(1.2, burn); }); fire.intensity = fp * 260; mirror.material.uniforms.uGlow.value = fp;
-  heatU.value = Math.max(o.heat, 0); skyU.uT.value = t; grade.uniforms.uT.value = t % 10; grade.uniforms.uSide.value = tall ? 0 : o.side; grade.uniforms.uFlash.value = Math.max(ss(.868, .8795, p) * (fly ? 0 : 1), fly ? 1 - ss(.88, .898, p) : 0);
+  heatU.value = Math.max(o.heat, 0); skyU.uT.value = t; grade.uniforms.uT.value = t % 10; grade.uniforms.uSide.value = tall ? 0 : o.side * F; grade.uniforms.uFlash.value = Math.max(ss(.868, .8795, p) * (fly ? 0 : 1), fly ? 1 - ss(.88, .898, p) : 0);
   wordMat.opacity = o.word; word.visible = o.word > .01; word.position.y = 6.2 + (1 - o.word) * 3; word.scale.setScalar(tall ? .5 : 1); word.rotation.y = Math.atan2(cam.position.x - word.position.x, cam.position.z - word.position.z);
-  jet.root.rotation.set(fly ? -.16 + .015 * Math.sin(t * .9) : 0, 0, fly ? .05 + .008 * Math.sin(t * .7) : 0); jet.root.position.y = fly ? .1 * Math.sin(t * .8) : 0; if (fly) streaks.position.x = -((t * 160) % 60);
+  jet.root.rotation.set(fly ? F * (-.16 + .015 * Math.sin(t * .9)) : 0, 0, fly ? .05 + .008 * Math.sin(t * .7) : 0); jet.root.position.y = fly ? .1 * Math.sin(t * .8) : 0; if (fly) streaks.position.x = -((t * 160) % 60);
   cam.fov = tall ? Math.min(74, o.fov * 1.9) : o.fov * clamp(1.78 / cam.aspect, 1, 1.35); cam.position.copy(vc); if (tall) cam.position.sub(vt).multiplyScalar(1.25).add(vt); const sh = burn > .9 ? .018 : .0; cam.position.x += sh * Math.sin(t * 61); cam.position.y += sh * Math.sin(t * 53) + .05 * Math.sin(t * .5); if (cam.position.y < GY + .45 && !fly) cam.position.y = GY + .45; cam.lookAt(vt); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); sky.position.copy(cam.position);
   comp.render();
   // words and labels
   document.querySelectorAll('[data-ch]').forEach(e => { const [a, b] = e.dataset.ch.split(',').map(Number), v = ss(a, a + .022, p) * (1 - ss(b - .018, b, p)); e.style.opacity = v; e.style.visibility = v > .01 ? 'visible' : 'hidden'; e.style.setProperty('--in', (1 - v).toFixed(3)); });
   const lv = ss(.58, .605, p) * (1 - ss(.635, .655, p));
-  LABELS.forEach((l, i) => { const e = labEl[i], w = V(l[1], .06 + l[3], 4).project(cam); e.style.opacity = tall ? 0 : lv; e.style.transform = `translate(${(w.x * .5 + .5) * W}px,${(-w.y * .5 + .5) * H}px)`; });
+  LABELS.forEach((l, i) => { const e = labEl[i], w = V(l[1], .06 + l[3], 4 * F).project(cam); e.style.opacity = tall ? 0 : lv; e.style.transform = `translate(${(w.x * .5 + .5) * W}px,${(-w.y * .5 + .5) * H}px)`; });
   const chs = [0, .125, .41, .665, .88], ch = chs.filter(c => p >= c).length - 1; nav.forEach((n, i) => n.classList.toggle('on', i === ch)); num.textContent = '0' + (ch + 1); bar.style.transform = `scaleX(${p})`;
-  const m = p < .8 ? 0 : ss(.845, .96, p) * 3.2, alt = ss(.86, .985, p) * 85069; mach.textContent = m.toFixed(1); feet.textContent = Math.round(alt).toLocaleString('en-US');
+  const m = p < .8 ? 0 : ss(.845, .96, p) * 3.2, alt = ss(.86, .985, p) * SITE.alt; mach.textContent = m.toFixed(1); feet.textContent = Math.round(alt).toLocaleString('en-US');
 }
 let nav, num, bar, mach, feet;
 function size() { const w = innerWidth, h = innerHeight, dpr = REC ? 1 : Math.min(devicePixelRatio, w > 1600 ? 1.25 : 1.6); renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); comp.setPixelRatio(dpr); comp.setSize(w, h); cam.aspect = w / h; }
@@ -219,8 +222,8 @@ let au; function sound(on) {
 }
 
 (async function start() {
-  await document.fonts.load('800 100px "Big Shoulders Stencil"'); await document.fonts.ready;
-  { const [c, g] = canvas(4096, 1024); g.font = '900 880px "Big Shoulders Stencil"'; g.textAlign = 'center'; g.textBaseline = 'middle'; const gr = g.createLinearGradient(0, 120, 0, 950); gr.addColorStop(0, '#fff1e2'); gr.addColorStop(1, '#ff8a55'); g.fillStyle = gr; g.fillText('BLACKBIRD', 2048, 540, 4000); wordMat.map = tex(c, 1); }
+  await Promise.all([document.fonts.load('800 100px "Big Shoulders Stencil"'), document.fonts.load('800 100px ' + SITE.font, SITE.word)]); await document.fonts.ready;
+  { const [c, g] = canvas(4096, 1024); g.textAlign = 'center'; g.direction = F < 0 ? 'rtl' : 'ltr'; let px = 880, m; do { g.font = `900 ${px}px ${SITE.font}`; m = g.measureText(SITE.word); px -= 20; } while (F < 0 && px > 200 && (m.width > 4000 || m.actualBoundingBoxAscent + m.actualBoundingBoxDescent > 1000)); const wy = 540 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; const gr = g.createLinearGradient(0, 120, 0, 950); gr.addColorStop(0, '#fff1e2'); gr.addColorStop(1, '#ff8a55'); g.fillStyle = gr; if (F > 0) { g.textBaseline = 'middle'; g.fillText(SITE.word, 2048, 540, 4000); } else g.fillText(SITE.word, 2048, wy); wordMat.map = tex(c, 1); }
   M = materials(); jet = buildAircraft(M); scene.add(jet.root); makeFlames(); post();
   const $ = id => document.getElementById(id); nav = [...document.querySelectorAll('nav a')]; num = $('num'); bar = $('bar'); mach = $('mach'); feet = $('feet');
   LABELS.forEach(l => { const e = document.createElement('div'); e.className = 'lab' + (l[3] < 0 ? ' dn' : ''); e.innerHTML = `<i></i><span>${l[0]}</span>`; $('labs').append(e); labEl.push(e); });
@@ -228,8 +231,8 @@ let au; function sound(on) {
   const maxS = () => document.documentElement.scrollHeight - innerHeight;
   nav.forEach((n, i) => n.onclick = e => { e.preventDefault(); scrollTo({ top: [.0, .335, .62, .745, .985][i] * maxS(), behavior: 'smooth' }); });
   const b = $('burn'), dn = e => { e.preventDefault(); b.dataset.h = 1; }, up = () => b.dataset.h = ''; b.addEventListener('pointerdown', dn); addEventListener('pointerup', up); addEventListener('pointercancel', up); b.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') dn(e); }; b.onkeyup = up;
-  const sb = $('snd'); sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', on); sb.textContent = on ? 'Sound on' : 'Sound off'; sound(on); };
-  const cp = $('copy'); cp.onclick = async () => { const t = $('kit').textContent.trim().replaceAll('<\\/script', '</script'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } cp.textContent = ok ? 'Copied. Paste it into Claude' : 'Copy failed, try again'; setTimeout(() => cp.textContent = 'Copy the free skill', 3500); };
+  const sb = $('snd'); sb.onclick = () => { const on = sb.getAttribute('aria-pressed') !== 'true'; sb.setAttribute('aria-pressed', on); sb.textContent = SITE.sound[on ? 0 : 1]; sound(on); };
+  const cp = $('copy'); if (cp) cp.onclick = async () => { const t = $('kit').textContent.trim().replaceAll('<\\/script', '</script'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); } cp.textContent = ok ? 'Copied. Paste it into Claude' : 'Copy failed, try again'; setTimeout(() => cp.textContent = 'Copy the free skill', 3500); };
   document.body.classList.add('ready');
   if (REC) { window.draw = (p, t) => draw(p, t); window.READY = 1; draw(0, 0); return; }
   let cur = scrollY / Math.max(1, maxS()), last = performance.now();

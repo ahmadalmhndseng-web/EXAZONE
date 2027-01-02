@@ -9,21 +9,29 @@ Build a 3D website where scrolling takes a machine apart and puts it back togeth
 client's product if this is for a client; otherwise pick one with a shape everyone knows.
 
 ## Start
-Work in a copy outside the repository.
+Work outside the repository. `new.sh` copies the kit there, sets it up and builds the example, an SR-71 Blackbird.
 
-    cp -r <this folder>/kit <work folder> && cd <work folder>
-    bash setup.sh && python3 build.py
+    bash <this folder>/new.sh <work folder> ar     # Arabic, right to left, WhatsApp button. The default for an Arabic request
+    bash <this folder>/new.sh <work folder>        # English
 
-out/index.html is the finished example, an SR-71 Blackbird: one file, no server, no outside requests.
+out/index.html is the site: one file, no server, no outside requests. Rebuild with `python3 build.py`.
 
 ## Before giving it to a client
 - The example's words, numbers, markings ("U.S. AIR FORCE", 17972, NO STEP) and the "afterburner" button belong to the
   jet. Replace all of them, in src/page.html, and in planTextures(), finTexture(), LABELS and the big word in src/main.js.
 - The orange button (#copy) is hidden in this kit. Give the last stop the client's own call to action, such as a WhatsApp
   or order link, as a new `<a>`.
-- **Arabic is not ready as it is.** build.py keeps only Latin letters in the fonts, both fonts are Latin, and the page reads
-  from left to right. An Arabic site needs an Arabic font (Cairo, Lalezar) with its letters and layout features kept in the
-  subset, `dir="rtl"`, and the text sides and `side` values in KEYS checked again at every stop.
+- build.py of the Arabic version says NOT READY FOR A CLIENT until SITE has a real WhatsApp number. Open the button's link once.
+
+## The Arabic version
+- **SITE** at the top of src/page.html holds the big word, the part names, the sound texts, the end number of the second
+  counter and the WhatsApp number and message. All other words are in the page below it.
+- **Mirrored scene.** `rtl:true` films the other side of the machine: it faces left, text stands on the right, and
+  sun and lights follow. Keep writing KEYS as in the English version (z positive, `side` -1 = text on the left); the code turns them.
+  The side facing the camera is the one built with sd = -1, so give both sides the same detail, or `F` in main.js its side.
+- **Fonts.** Changa for headlines, IBM Plex Sans Arabic for text. Another font goes in setup.sh, build.py and the CSS. No letter-spacing:
+  it cuts the joins. After changing fonts delete fonts/*.woff2.
+- **Text.** Headlines of one or two words, short sentences, digits 0-9.
 
 ## Look at it
 `node shot.mjs 0,0.33,0.62,0.76,1` saves out/s0.jpg and so on. The numbers are how far down the page you are, from 0 to 1. Open the pictures and judge them. It runs without a graphics card.
