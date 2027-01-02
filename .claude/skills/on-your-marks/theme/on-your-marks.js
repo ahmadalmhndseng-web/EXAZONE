@@ -8,6 +8,7 @@
                      { name: { src: "talk/####.webp", count: 120, fps: 30 } }  footage as numbered frames (frames.py makes them)
                      colour is fine, everything is turned into the theme's tones. Flat footage: add contrast: 0 to 1, light: 0 to 1
    CONFIG.captions   [{ end: 3, accent: 2, words: [["SAY", 1.0], ["IT", 1.2], ["LOUD", 1.4]] }]   each word shows at the second it is heard
+   CONFIG.captionY   height of the last caption line, 0 to 1. 0.78 keeps clear of the buttons of Instagram and TikTok
    CONFIG.scenes     in order: { at: second it starts, type: "...", ...options }
 
    type      options
@@ -35,9 +36,9 @@
   const HIT = { behind: 1, number: 1, launch: 1.5, sparks: 1, over: .9, through: .7, words: 0, speaker: .35, beside: .5, photo: .6 };
 
   function run(stage, tl, CONFIG) {
-    const W = +stage.dataset.width || 1920, H = +stage.dataset.height || 1080, TALL = H > W, DUR = CONFIG.duration;
+    const W = +stage.dataset.width || 1920, H = +stage.dataset.height || 1080, TALL = H > W, DUR = CONFIG.duration, Q = CONFIG.scale || max(1, min(2, window.devicePixelRatio || 1));   // Q: 2 draws everything at 4K (not in the original theme)
     const C = { red: "#ff4214", bone: "#ffefd5", black: "#0b0909", ...(CONFIG.colors || {}) };
-    const view = canvas(W, H), main = view.getContext("2d"), buf = canvas(W, H), g = buf.getContext("2d"), tmp = canvas(W, H), x2 = tmp.getContext("2d");
+    const view = canvas(W * Q, H * Q), main = view.getContext("2d"), buf = canvas(W * Q, H * Q), g = buf.getContext("2d"), tmp = canvas(W, H), x2 = tmp.getContext("2d");
     view.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:block`; stage.prepend(view);
     let cur = 0, playing = false, rest = 0;
 
@@ -62,9 +63,9 @@
     }
     function pic(name, tone, lt = 0, from = 0) {
       const e = store[name]; if (!e) throw new Error("[on-your-marks] no media called " + name);
-      if (e.frames) { const im = e.frames[max(0, min(e.frames.length - 1, floor((from + lt) * (e.fps || 30) + 1e-4)))]; return im.complete && im.naturalWidth ? grade(im, tone, max(W, H), e) : null; }
+      if (e.frames) { const im = e.frames[max(0, min(e.frames.length - 1, floor((from + lt) * (e.fps || 30) + 1e-4)))]; return im.complete && im.naturalWidth ? grade(im, tone, max(W, H) * Q, e) : null; }
       if (!e.im.complete || !e.im.naturalWidth) return null;
-      return e.baked[tone] || (e.baked[tone] = grade(e.im, tone, 2200, e));
+      return e.baked[tone] || (e.baked[tone] = grade(e.im, tone, 2200 * Q, e));
     }
 
     // ---------- drawing
@@ -117,7 +118,7 @@
       over(s, lt, d, t) {
         const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, "#b9ad9a"); q.addColorStop(1, "#efe2ca"); g.fillStyle = q; g.fillRect(0, 0, W, H);
         person(pic(s.cut, "mono", lt, s.from), body(s, 1 + .16 * lt / d)); const a = when(s, 0);
-        if (s.word && t >= a) { const v = out(t, a, .2), w = W * (TALL ? .86 : min(.8, .11 * s.word.length)); g.save(); g.shadowColor = "#0008"; g.shadowBlur = 40; big(s.word, W / 2, H * (TALL ? .76 : .78) + H * .3 * (1 - v), w * (1 - .02 * lt / d), H * (TALL ? .2 : .35), C.red); g.restore(); }
+        if (s.word && t >= a) { const v = out(t, a, .2), w = W * (TALL ? .86 : min(.8, .11 * s.word.length)); g.save(); g.shadowColor = "#0008"; g.shadowBlur = 40 * Q; big(s.word, W / 2, H * (TALL ? .76 : .78) + H * .3 * (1 - v), w * (1 - .02 * lt / d), H * (TALL ? .2 : .35), C.red); g.restore(); }
       },
       through(s, lt, d, t) {
         const z = pair(s.zoom, [1.16, 1.04]), v = { x: s.x, y: s.y, zoom: mix(z[0], z[1], smooth(lt / d)) }, a = when(s, 0); cover(pic(s.src, "ink", lt, s.from), v);
@@ -165,19 +166,19 @@
     function caption(q, t) {
       const size = (CONFIG.captionSize || 104) * (TALL ? .94 : 1), gap = size * .25; g.save(); g.font = `${size}px "OYM Anton", Impact, sans-serif`; g.textBaseline = "alphabetic"; const ar = rtl(q.words.map((e) => e[0])), rows = [[]]; g.textAlign = "left"; g.direction = ar ? "rtl" : "ltr"; let w = 0;
       q.words.forEach(([s, a], i) => { const n = g.measureText(s).width; if (w + n > W * .86 && w) { rows.push([]); w = 0; } rows[rows.length - 1].push({ s, a, n, i }); w += n + gap; });
-      const y0 = H * (TALL ? .84 : .89), sh = g.createLinearGradient(0, H * .68, 0, H); sh.addColorStop(0, "#08050400"); sh.addColorStop(1, "#080504b8"); g.fillStyle = sh; g.fillRect(0, H * .68, W, H * .32);
+      const y0 = H * (CONFIG.captionY || (TALL ? .84 : .89)), sh = g.createLinearGradient(0, H * .68, 0, H); sh.addColorStop(0, "#08050400"); sh.addColorStop(1, "#080504b8"); g.fillStyle = sh; g.fillRect(0, H * .68, W, H * .32);
       rows.forEach((r, k) => { if (ar) r.reverse(); let x = W / 2 - (r.reduce((p, e) => p + e.n + gap, 0) - gap) / 2; const y = y0 + (k - rows.length + 1) * size * 1.16;
-        for (const e of r) { if (t >= e.a) { const v = out(t, e.a - .03); g.save(); g.globalAlpha = v; g.translate(x, y + 26 * (1 - v)); g.transform(1, 0, -.075, 1, 0, 0); g.shadowColor = "#000a"; g.shadowBlur = 14; g.fillStyle = q.accent === e.i ? C.red : C.bone; g.fillText(e.s, 0, 0); g.restore(); } x += e.n + gap; } });
+        for (const e of r) { if (t >= e.a) { const v = out(t, e.a - .03); g.save(); g.globalAlpha = v; g.translate(x, y + 26 * (1 - v)); g.transform(1, 0, -.075, 1, 0, 0); g.shadowColor = "#000a"; g.shadowBlur = 14 * Q; g.fillStyle = q.accent === e.i ? C.red : C.bone; g.fillText(e.s, 0, 0); g.restore(); } x += e.n + gap; } });
       g.restore();
     }
     function draw(t, still) {
       playing = !!window.hfp && !window.__renderTl && !still && t > cur && t - cur < .4; clearTimeout(rest); if (playing) rest = setTimeout(() => draw(cur, true), 500);
       cur = t; t = max(0, min(DUR - 1e-4, t)); let i = 0; while (i < list.length - 1 && t >= list[i + 1].at - 1e-4) i++; const s = list[i], lt = max(0, t - s.at), d = s.end - s.at, fr = floor(t * 30 + 1e-3);
-      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; fill(C.black); S[s.type](s, lt, d, t);
+      g.setTransform(Q, 0, 0, Q, 0, 0); g.globalAlpha = 1; fill(C.black); S[s.type](s, lt, d, t);
       if (s.flash !== false && s.type !== "words") { const side = i % 2 ? W : 0, k = exp(-lt * 13) * .75; glow(side, H * .6, W * 1.1, H * 1.3, "#ff621a", k); glow(side, H * .5, W * .19, H * 1.2, "#ffca80", k * .8); }
       for (const q of CONFIG.captions || []) if (t >= q.words[0][1] && t < q.end) caption(q, t);
       if (s.fade) fill("#000000", go(t, s.end - s.fade, s.end - .05));
-      const h = (s.hit ?? HIT[s.type]) * exp(-lt * 12.5), z = 1 + .035 * h; main.setTransform(1, 0, 0, 1, 0, 0); main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;
+      const h = (s.hit ?? HIT[s.type]) * exp(-lt * 12.5), z = 1 + .035 * h; main.setTransform(Q, 0, 0, Q, 0, 0); main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;
       main.drawImage(buf, W / 2 - W * z / 2 + sin(fr * 2.7) * 9 * h, H / 2 - H * z / 2 + cos(fr * 3.9) * 9 * h, W * z, H * z);
       const v = main.createRadialGradient(W / 2, H / 2, min(W, H) * .35, W / 2, H / 2, max(W, H) * .62); v.addColorStop(0, "#0000"); v.addColorStop(1, "#0006"); main.fillStyle = v; main.fillRect(0, 0, W, H);
       main.globalCompositeOperation = "overlay"; main.globalAlpha = CONFIG.grain ?? .3; const n = noise[fr % 3], r = rng(fr * 33 + 37), ox = -floor(r() * 512), oy = -floor(r() * 512); for (let y = oy; y < H; y += 512) for (let x = ox; x < W; x += 512) main.drawImage(n, x, y); main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;

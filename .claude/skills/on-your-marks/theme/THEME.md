@@ -47,7 +47,7 @@ For another subject keep the shape and change the body: a swimmer on the block, 
 
 ## Sound
 - `assets/on-your-marks-score.mp3` is the music with hits already placed for the sample. It fits only if you keep these scene times.
-- For your own timing use `music/on-your-marks.mp3` and sounds from `sfx/synth/`: `hit` for big words, `whoosh-fast` on cuts, `reverse-swell` into the sparks, `stone-hit` for the last foot.
+- For your own timing use `assets/on-your-marks-music.mp3` and sounds from `sfx/synth/`: `hit` for big words, `whoosh-fast` on cuts, `reverse-swell` into the sparks, `stone-hit` for the last foot.
 - Under a voice, keep the music about 8 dB lower and let it rise in the gaps. Lower it again for the word on the launch.
 
 ## Make your own
@@ -78,8 +78,7 @@ For another subject keep the shape and change the body: a swimmer on the block, 
 ## Arabic (added here, not in the original theme)
 - Write Arabic words in `words`, `lines`, `word` and `captions` in the order they are spoken. The player sets them in Cairo Black and puts the first word on the right.
 - Words of 4 to 6 letters fill the frame best. Shorter ones are kept in proportion instead of being stretched.
-- The theme does not hold GSAP. Load `gsap.min.js` from the library's `assets/vendor/`.
-- Running `npx ai-video-library add` again overwrites these changes.
+- This copy was changed for Arabic and 4K. Do not put the version from `npx ai-video-library add` over it.
 
 ## Do not
 - Add a second accent colour, or leave a photo in its own colours.
